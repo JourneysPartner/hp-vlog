@@ -47,21 +47,22 @@ tax_risk_score: 3
 recommendation: "publish"
 review_warning: "計画: 資料が見つからない制度 事業所得と雑所得の区分"
 summary: "確定申告してない期間があるインフルエンサーは、調査の連絡前に自主的に期限後申告すれば無申告加算税は5%。納付の日までは延滞税もかかります。申告義務の判定と手順を整理します。"
-review_status: "draft"
+review_status: "approved"
 review_comment: ""
-approved_at: ""
-publish_at: ""
+approved_at: "2026-11-29T18:09:38.709+09:00"
+publish_at: "2026-11-30T11:05:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-11-27T00:06:31.009Z"
-updated_at: "2026-11-29T09:08:19.613Z"
+updated_at: "2026-11-29T18:09:38.709+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 49 件: 裏付けあり 43・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 6 件・AI 裏付けあり・数字未確認 1 件・候補の外の資料で裏付け 1 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 数年前からYouTubeの広告収入やInstagramの案件報酬が入るようになったものの、確定申告は一度もしていない。そんな状態が続くと、気になるのが税金の扱いです。
