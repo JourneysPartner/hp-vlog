@@ -264,7 +264,7 @@ test('O6', 'レビュー画面と公開監査は部分ごとの抜粋を表示�
 test('O7', '落とした答えの番号と引用を行に残し、表へ入れない', async () => {
   const r = await judge('控除は120万円です。', RIGHT, '1');
   assert.equal(r.status, '資料なし');
-  assert.deepEqual(r.rejected_answer, { status: '裏付けあり', evidence: 'e1', basis: '1', quote: RIGHT });
+  assert.deepEqual(r.rejected_answer, { status: '裏付けあり', evidence: 'e1', basis: '1', quote: RIGHT, title: 'e1', url: 'https://example.jp/e1' });
   assert.deepEqual(F.compactRecord({ claims: [r] }).claims[0].rejected_answer, r.rejected_answer);
   const bad = await judge(RIGHT, RIGHT, '1234567890'.repeat(8), { answer: { evidence_id: 99 } });
   assert.equal(bad.rejected_answer.evidence, 99); assert.equal(bad.rejected_answer.basis.length, 40); assert.equal(bad.rejected_answer.quote, '');
@@ -305,7 +305,7 @@ test('O8', '差分記録のextract_effort不一致と古い記録のeffortを確
     assert.equal(same.record.incremental.reused, 1);
     const changed = await F.checkArticle(after, { ...opts, extractEffort: 'low', previousRaw: before, persist: false });
     assert.equal(changed.record.incremental, undefined);
-    assert.equal(changed.record.logic_version, 'plan2-s11');
+    assert.equal(changed.record.logic_version, 'plan2-s12');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 test('O8', '省略したcorrect・資料なしの番号が従来の空欄と同じ記録になる', async () => {

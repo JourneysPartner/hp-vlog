@@ -453,7 +453,7 @@ test('B', 'T26 前回の照合の止めを、文字がそのまま残ってい�
   const raw = `---\ntitle: "題名"\nsummary: "要約の古い記述。"\nslug: "${slug}"\nrecommendation: "publish"\n---\n${body}`;
   const file = F.recordPath(slug, dir);
   const write = record => fs.writeFileSync(file, JSON.stringify(record), 'utf8');
-  const base = (consistency, corrections = []) => ({ version: 1, slug, status: 'revise', logic_version: 'plan2-s11', corrections, consistency });
+  const base = (consistency, corrections = []) => ({ version: 1, slug, status: 'revise', logic_version: 'plan2-s12', corrections, consistency });
   const opts = { callLLM: fakeAI({}).fn, searchEvidence: () => [], recordDir: dir, persist: false, now };
   try {
     write(base({ checked: true, corrections: [], findings: [
@@ -509,7 +509,7 @@ test('B', 'T30 失敗の引き継ぎを直した文そのもので続け、別�
     const rawSmall = article(`## 制度\n${AFTER}\n`);
     const file = F.recordPath(slug, dir);
     const write = record => fs.writeFileSync(file, JSON.stringify(record), 'utf8');
-    const base = extra => ({ version: 1, slug, status: 'revise', logic_version: 'plan2-s11', corrections: [], ...extra });
+    const base = extra => ({ version: 1, slug, status: 'revise', logic_version: 'plan2-s12', corrections: [], ...extra });
     const opts = { callLLM: consistencyFake([]).fn, searchEvidence: () => [consistencyRef()], recordDir: dir, now };
     // 前回が failed。直した文（after）が今も本文に在る。直しの無い照合を3回続けても切らない。
     write(base({ consistency: { checked: false, failed: true, carried: true, corrections: [], afters: [AFTER], findings: [], dropped: 0 } }));
@@ -567,7 +567,7 @@ test('B', 'T31 照合できなかった回も前回の止めた理由を記録�
     const raw = `---\ntitle: "題名"\nsummary: "${fixture.summary}"\nslug: "${slug}"\nrecommendation: "publish"\n---\n${body}`;
     const file = F.recordPath(slug, dir);
     const finding = { where: 'summary', text: fixture.summary, heading: '', s: null, correction_id: 'c1', reason: '矛盾します', suggestion: '直します' };
-    const write = consistency => fs.writeFileSync(file, JSON.stringify({ version: 1, slug, status: 'revise', logic_version: 'plan2-s11', corrections: [], consistency }), 'utf8');
+    const write = consistency => fs.writeFileSync(file, JSON.stringify({ version: 1, slug, status: 'revise', logic_version: 'plan2-s12', corrections: [], consistency }), 'utf8');
     const read = () => JSON.parse(fs.readFileSync(file, 'utf8'));
     const opts = { callLLM: fakeAI({}).fn, searchEvidence: () => [], recordDir: dir, now };
     write({ checked: true, corrections: [], findings: [finding], dropped: 0 });

@@ -198,7 +198,7 @@ test('R3', '保持数字を差分照合で使い回し、LLMの2範囲はレビ�
     prior.logic_version = '03o'; fs.writeFileSync(file, JSON.stringify(prior));
     const old = await F.checkArticle(raw(giftClaim.sentence + '\n案内を追記します。'), { ...opts, previousRaw: before, persist: false });
     assert.equal(old.record.incremental, undefined);
-    assert.equal(old.record.logic_version, 'plan2-s11');
+    assert.equal(old.record.logic_version, 'plan2-s12');
   } finally { fs.rmSync(dir, { recursive: true, force: true }); }
 });
 const filler = Array(5).fill('中間の説明が続いています'.repeat(15) + '。');
@@ -282,7 +282,8 @@ const replacement = '結婚・子育て資金は1,000万円まで非課税です
 test('R4', '一部だけ裏付けのある数字を元の表記で記録する', async () => {
   const row = await judge(wedding, weddingRef, '1');
   assert.equal(row.status, '資料なし'); assert.deepEqual(row.supported_numbers, ['1,000万円']);
-  assert.deepEqual(row.rejected_answer, { status: '裏付けあり', evidence: weddingRef.id, basis: '1', quote: weddingRef.text });
+  assert.deepEqual(row.rejected_answer, { status: '裏付けあり', evidence: weddingRef.id, basis: '1', quote: weddingRef.text,
+    title: weddingRef.title, url: weddingRef.url });
   const fullwidth = { ...wedding, claim: wedding.claim.replace('1,000万円', '１，０００万円'), sentence: wedding.sentence.replace('1,000万円', '１，０００万円') };
   assert.deepEqual((await judge(fullwidth, weddingRef, '1')).supported_numbers, ['１，０００万円']);
   const noSummaryNumbers = { ...wedding, claim: '結婚・子育て資金には非課税枠があります。' };
@@ -323,8 +324,8 @@ test('R4', '抜き出しは従来どおり、判定は条件付きの別額の�
     assert.equal(req.system.split(addedRule).length, 2);
     assert.equal(req.staticSystem.split(addedRule).length, 2);
     const prior = { ...req, system: req.system.replace(addedRule, ''), staticSystem: req.staticSystem.replace(addedRule, '') };
-    assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'), '648c1d093a68aba2cf5c4071e6a6d524aefd2f594f9c6d882619e2f922a9d844');
-    assert.equal(createHash('sha256').update(JSON.stringify(req)).digest('hex'), '1be8cd93ca54f5e0106c28ce4a5ca4eee65dfff1b334a80f6cb7c898621ed810');
+    assert.equal(createHash('sha256').update(JSON.stringify(prior)).digest('hex'), 'f58b8469bc86d1e02aa78863c46cc9ab12910f3de8012ab1308fd3abef6135a9');
+    assert.equal(createHash('sha256').update(JSON.stringify(req)).digest('hex'), 'cc9126a829ef41b4b66b692207e2e9010e6fd3710800a2b9189afbf6b42dc37d');
     return [{ id: 'c1', status: '裏付けあり', evidence_id: 1, basis: '1' }];
   }, options);
 });
@@ -394,9 +395,9 @@ test('R5', '別番号・番号の主張・法令資料・5桁の番号は除外�
   assert.equal((await judge({ ...c, type: '番号' }, ref('短', '2080'), '1')).status, '資料なし');
   assert.equal((await judge({ ...c, claim: c.claim.replace('2080', '20801'), sentence: c.sentence.replace('2080', '20801') }, ref(books, '2080'), '1')).status, '資料なし');
 });
-test('版', 'LOGIC_VERSIONはplan2-s11', async () => {
+test('版', 'LOGIC_VERSIONはplan2-s12', async () => {
   const result = await F.checkFacts('案内です。', { ...options, callLLM: async () => [], repair: false });
-  assert.equal(result.record.logic_version, 'plan2-s11');
+  assert.equal(result.record.logic_version, 'plan2-s12');
 });
 
 (async () => {
