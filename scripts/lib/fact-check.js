@@ -394,7 +394,8 @@ function boundaryMarks(text) {
   for (const match of source.matchAll(/(\d+(?:\.\d+)?)(億|万|千)?円/g)) {
     const before = source.slice(0, match.index);
     // 「1億2,000万円」「1万5,000円」のような 2 段の書き方や、数字の途中からは読まない。
-    if (/[\d,.億万千]$/.test(before)) continue;
+    // 読点として書いた「，」「,」は数字の間のカンマと違って残るので、直後の金額は読む。
+    if (/[\d.億万千]$/.test(before)) continue;
     const value = Math.round(Number(match[1]) * (BOUNDARY_UNITS[match[2]] || 1));
     if (!Number.isSafeInteger(value)) continue;
     const rest = source.slice(match.index + match[0].length);
@@ -431,11 +432,14 @@ function boundaryMarks(text) {
   }
   // 「〜の部分」「〜の金額」と書いた境目は、所得税法 89 条のような区切られた部分の言い方。
   // 記事の側だけで印を付け、比べない（引用には伝えない）。後ろの境目から前へ伝える。
-  marks.forEach(mark => { mark.partPhrase = /^\s*の?(部分|金額)/.test(source.slice(mark.end)); });
+  // 語の並びで「超え」が先に当たるので、`超える部分`・`超えた部分` の先頭の 1 文字は許す。
+  // ただし「…以下の金額の場合」「…以下の人の税率」は、その金額の人についての主張なので印を付けない。
+  marks.forEach(mark => { mark.partPhrase = /^\s*[るた]?の?(部分|金額)(?!\s*(?:の場合|の人|の方|となる|である|なら|であれば))/.test(source.slice(mark.end)); });
   for (let i = marks.length - 2; i >= 0; i--) {
     if (!marks[i + 1].partPhrase) continue;
     // 語の並びで「超え」が先に当たるので、「超えて」の残りの「て」1 文字だけは間として許す。
-    if (/^て?[\s、,]*$/.test(source.slice(marks[i].end, marks[i + 1].start))) marks[i].partPhrase = true;
+    // 「195万円超～330万円以下」の波ダッシュ（`~`・`〜`）も間として許す。
+    if (/^て?[\s、,~〜]*$/.test(source.slice(marks[i].end, marks[i + 1].start))) marks[i].partPhrase = true;
   }
   return marks;
 }

@@ -483,6 +483,59 @@ test('F2', 'T28: 「超えて」の後ろの「て」を間として許し、ほ
   }
 });
 
+// N1: 印 1 の先頭の「る」「た」と、印 2 の間の波ダッシュ
+test('N1', 'T29: 「を超える部分」「超～…の部分」にも印を付け、印の境目は比べない', () => {
+  // 語の並びで「超え」が先に当たるので、後ろが「る部分」になる。
+  assert.equal(F.boundaryMismatch('課税所得のうち330万円を超える部分には20%がかかります', c45.claim.quote), null);
+  const marked = text => F.boundaryMarks(text).filter(m => m.partPhrase).map(m => m.value);
+  assert.deepEqual(marked('195万円を超えた部分の税率は10%'), [1950000]);
+  assert.deepEqual(marked('4,000万円を超える金額は45%'), [40000000]);
+  // 全角チルダ（U+FF5E、NFKC で `~` になる）と波ダッシュ（U+301C、NFKC の後も残る）。
+  for (const dash of ['\uFF5E', '\u301C']) {
+    assert.equal(F.boundaryMismatch(`195万円超${dash}330万円以下の部分の税率は10%です`, c45.claim.quote), null, dash);
+  }
+  // 今の期待のまま（c45・離れた部分の言い方・「る」の後ろが金額）。
+  assert.deepEqual(F.boundaryMismatch(c45.claim.sentence, c45.claim.quote).items, [
+    { article: '195万円を超え', source: '195万円以上' },
+    { article: '330万円以下', source: '330万円未満' },
+  ]);
+  assert.deepEqual(F.boundaryMismatch('195万円を超える人は…。330万円以下の部分は…', c45.claim.quote).items,
+    [{ article: '195万円を超え', source: '195万円以上' }]);
+  assert.deepEqual(F.boundaryMismatch('195万円を超える330万円以下の部分の税率は10%です', c45.claim.quote).items,
+    [{ article: '195万円を超え', source: '195万円以上' }]);
+});
+
+// N2: 「…以下の金額の場合」「…以下の人」は部分の言い方にしない
+test('N2', 'T30: 「金額の場合」「人」は比べ、「部分の税率」は比べない', () => {
+  assert.deepEqual(F.boundaryMismatch('課税所得金額が195万円を超え330万円以下の金額の場合、税率は10%です', c45.claim.quote).items, [
+    { article: '195万円を超え', source: '195万円以上' },
+    { article: '330万円以下', source: '330万円未満' },
+  ]);
+  assert.deepEqual(F.boundaryMismatch(c45.claim.sentence, c45.claim.quote).items, [
+    { article: '195万円を超え', source: '195万円以上' },
+    { article: '330万円以下', source: '330万円未満' },
+  ]);
+  const marked = text => F.boundaryMarks(text).filter(m => m.value === 3300000).map(m => m.partPhrase);
+  assert.deepEqual(marked('330万円以下の部分の税率は10%です'), [true]);
+  for (const suffix of ['の場合', 'の人', 'の方', 'となる', 'である', 'なら', 'であれば']) {
+    assert.deepEqual(marked(`330万円以下の金額${suffix}の税率は10%です`), [false], suffix);
+  }
+  // 「金額」と接尾の間に空白があっても付けない。
+  assert.deepEqual(marked('330万円以下の金額 の場合の税率は10%です'), [false]);
+});
+
+// N3: 読点として書いた「，」「,」の直後の金額を読む
+test('N3', 'T31: 読点の直後の金額を読んで比べる', () => {
+  assert.deepEqual(F.boundaryMarks('195万円を超え，330万円以下').map(m => m.value), [1950000, 3300000]);
+  assert.equal(F.boundaryMismatch('課税所得が195万円を超え，330万円以下の部分の税率は10%です', c45.claim.quote), null);
+  assert.deepEqual(F.boundaryMismatch('課税所得が195万円を超え，330万円以下の人の税率は10%です', c45.claim.quote).items, [
+    { article: '195万円を超え', source: '195万円以上' },
+    { article: '330万円以下', source: '330万円未満' },
+  ]);
+  // 数字の間のカンマと 2 段の書き方は今のまま（T18・T20）。
+  assert.deepEqual(F.boundaryMarks('1万5,000円以下'), []);
+});
+
 (async () => {
   const fetch = global.fetch;
   global.fetch = async () => { throw new Error('試験中の通信は禁止'); };

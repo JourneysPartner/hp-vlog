@@ -5,6 +5,7 @@ const assert = require('assert/strict');
 const fs = require('fs');
 const path = require('path');
 const page = require('../../../netlify/functions/review-page');
+const F = require('../../../scripts/lib/fact-check');
 const cases = require('../../../docs/codex-tasks/fact-judgment/fixtures/cases.json');
 const c25 = cases.pr796_evening.c25, c43 = cases.pr809.c43;
 const REVIEW = 'AI は食い違いと答えた（確かめで採らなかった）';
@@ -157,12 +158,22 @@ test('画面', 'T27: 原文と一致しなかった引用にだけ断りを付�
     rejected_answer: { status: '食い違い', correct: '別の内容です。', title: '確定申告', url: URL2020,
       quote: '資料にある引用です。', evidence: URL2020 } });
   for (const html of [summary(record({ review_items: [mismatched, other] })), detail(record({ review_items: [mismatched, other] }))]) {
-    const note = '資料の原文と一致しなかった引用です（AI が書いた文のまま）';
+    const note = '資料の原文と一致しなかった引用です（AI が指した番号の文を機械が切り出したもの）';
     assert.equal(html.split(note).length - 1, 1);
     assert.ok(html.includes(`${note}</div><blockquote>&lt;script&gt;alert(&quot;quote&quot;)&lt;/script&gt;</blockquote>`));
     assert.ok(html.includes('<blockquote>資料にある引用です。</blockquote>'));
     assert.equal(html.includes('<script>'), false);
   }
+});
+
+test('画面', 'T32: 引用が資料に無い理由の文字が fact-check.js と同じ', () => {
+  assert.equal(page.QUOTE_NOT_IN_SOURCE_REASON, F.QUOTE_NOT_IN_SOURCE_REASON);
+  assert.equal(page.QUOTE_NOT_IN_SOURCE_REASON, '引用が資料に無い');
+  const item = aiItem({ reject_reason: page.QUOTE_NOT_IN_SOURCE_REASON,
+    rejected_answer: { status: '食い違い', correct: '申告の義務は残ります。', title: '確定申告',
+      url: URL2020, quote: '資料に無い引用です。', evidence: URL2020 } });
+  const html = summary(record({ review_items: [item] }));
+  assert.ok(html.includes('資料の原文と一致しなかった引用です（AI が指した番号の文を機械が切り出したもの）</div><blockquote>資料に無い引用です。</blockquote>'));
 });
 
 let passed = 0;

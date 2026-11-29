@@ -158,7 +158,7 @@ function renderAiContradictions(record, items) {
     const accusation = typeof answer.correct === 'string' && answer.correct
       ? `AI の指摘（${label}）: ${escapeHtml(answer.correct)}` : `AI の指摘（${label}）: 記録なし`;
     const quoteNote = item.reject_reason === QUOTE_NOT_IN_SOURCE_REASON
-      ? '<div class="small">資料の原文と一致しなかった引用です（AI が書いた文のまま）</div>' : '';
+      ? '<div class="small">資料の原文と一致しなかった引用です（AI が指した番号の文を機械が切り出したもの）</div>' : '';
     return `<div class="border rounded p-3 mb-2 bg-white">${item.heading ? `<div class="small">${escapeHtml(item.heading)}</div>` : ''}<div>${factSentence(item.sentence)}</div>
       <div class="small">${accusation}</div>
       <div class="small">機械が採らなかった理由: ${escapeHtml(item.reject_reason || '')}</div>
@@ -945,5 +945,7 @@ exports.renderReviewPage = renderReviewPage;
 exports.parseFrontmatter = parseFrontmatter;
 exports.renderFactCheck = renderFactCheck;
 exports.REVERTED_FIX_REVIEW = REVERTED_FIX_REVIEW;
+// fact-check.js の同じ名前の定数と同じ文字（試験で一致を確かめる）。
+exports.QUOTE_NOT_IN_SOURCE_REASON = QUOTE_NOT_IN_SOURCE_REASON;
 exports.renderFactCheckSummary = renderFactCheckSummary;
 exports.fetchFactCheck = fetchFactCheck;
