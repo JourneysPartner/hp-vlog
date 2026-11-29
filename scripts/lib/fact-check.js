@@ -371,12 +371,15 @@ const BOUNDARY_WORDS = new Map([
 /** 比べるための正規化。元の文字の位置を保ち、金額の数字の間のカンマだけを落とす。 */
 function boundarySource(text) {
   const original = String(text || '');
+  // 全角・半角を揃えた後の文字で、カンマが数字の間にあるかを判定する。
+  const parts = [];
+  for (let i = 0; i < original.length; i++) parts.push(original[i].normalize('NFKC'));
   let normalized = '';
   const positions = [];
-  for (let i = 0; i < original.length; i++) {
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
     // 数字の間のカンマだけを無視する（文章の読点は残す）。
-    if (original[i] === ',' && /\d/.test(normalized.at(-1) || '') && /\d/.test(original[i + 1] || '')) continue;
-    const part = original[i].normalize('NFKC');
+    if (part === ',' && /\d$/.test(normalized) && /^\d/.test(parts[i + 1] || '')) continue;
     normalized += part;
     for (let j = 0; j < part.length; j++) positions.push([i, i + 1]);
   }
@@ -390,8 +393,8 @@ function boundaryMarks(text) {
   const found = [];
   for (const match of source.matchAll(/(\d+(?:\.\d+)?)(億|万|千)?円/g)) {
     const before = source.slice(0, match.index);
-    // 「1億2,000万円」のような 2 段の書き方や、数字の途中からは読まない。
-    if (/億$/.test(before) || /\d$/.test(before)) continue;
+    // 「1億2,000万円」「1万5,000円」のような 2 段の書き方や、数字の途中からは読まない。
+    if (/[\d,.億万千]$/.test(before)) continue;
     const value = Math.round(Number(match[1]) * (BOUNDARY_UNITS[match[2]] || 1));
     if (!Number.isSafeInteger(value)) continue;
     const rest = source.slice(match.index + match[0].length);
@@ -400,25 +403,39 @@ function boundaryMarks(text) {
     // correct に出す金額は、記事の文に書かれた元の文字（カンマを含む）を使う。
     const token = original.slice(positions[match.index][0], positions[match.index + match[0].length - 1][1]);
     found.push({ value, token, word: mark[2], joiner: mark[1] || '',
-      phrase: `${token}${mark[1] || ''}${mark[2]}`, index: match.index });
+      phrase: `${token}${mark[1] || ''}${mark[2]}`, index: match.index,
+      end: match.index + match[0].length + mark[0].length });
   }
   const marks = [];
   let pendingFrom = null;
   for (const mark of found) {
     if (mark.word === 'から') { pendingFrom = mark; continue; }
     if (mark.word === 'まで') {
-      if (pendingFrom) {
-        marks.push({ value: pendingFrom.value, side: 'lower', inclusive: true, token: pendingFrom.token, phrase: pendingFrom.phrase });
-        marks.push({ value: mark.value, side: 'upper', inclusive: true, token: mark.token, phrase: mark.phrase });
-        pendingFrom = null;
+      // 「から」と「まで」の間に空白以外があるときは組にしない（離れた「まで」を単独で扱う）。
+      if (pendingFrom && /^\s*$/.test(source.slice(pendingFrom.end, mark.index))) {
+        marks.push({ value: pendingFrom.value, side: 'lower', inclusive: true, token: pendingFrom.token,
+          phrase: pendingFrom.phrase, start: pendingFrom.index, end: pendingFrom.end });
+        marks.push({ value: mark.value, side: 'upper', inclusive: true, token: mark.token,
+          phrase: mark.phrase, start: mark.index, end: mark.end });
       } else {
-        marks.push({ value: mark.value, side: 'upper', inclusive: true, token: mark.token, phrase: mark.phrase });
+        marks.push({ value: mark.value, side: 'upper', inclusive: true, token: mark.token,
+          phrase: mark.phrase, start: mark.index, end: mark.end });
       }
+      pendingFrom = null;
       continue;
     }
     pendingFrom = null;
     const [side, inclusive] = BOUNDARY_WORDS.get(mark.word);
-    marks.push({ value: mark.value, side, inclusive, token: mark.token, phrase: mark.phrase });
+    marks.push({ value: mark.value, side, inclusive, token: mark.token, phrase: mark.phrase,
+      start: mark.index, end: mark.end });
+  }
+  // 「〜の部分」「〜の金額」と書いた境目は、所得税法 89 条のような区切られた部分の言い方。
+  // 記事の側だけで印を付け、比べない（引用には伝えない）。後ろの境目から前へ伝える。
+  marks.forEach(mark => { mark.partPhrase = /^\s*の?(部分|金額)/.test(source.slice(mark.end)); });
+  for (let i = marks.length - 2; i >= 0; i--) {
+    if (!marks[i + 1].partPhrase) continue;
+    // 語の並びで「超え」が先に当たるので、「超えて」の残りの「て」1 文字だけは間として許す。
+    if (/^て?[\s、,]*$/.test(source.slice(marks[i].end, marks[i + 1].start))) marks[i].partPhrase = true;
   }
   return marks;
 }
@@ -457,6 +474,8 @@ function boundaryMismatch(sentence, quote) {
   const source = quoteBoundaryMarks(quote);
   const items = [];
   for (const mark of article) {
+    // 「〜の部分」「〜の金額」と書いた境目は、資料の表と含み方が違っても正しい。
+    if (mark.partPhrase) continue;
     const same = source.filter(candidate => candidate.value === mark.value && candidate.side === mark.side);
     if (!same.length) continue;
     if (same.some(candidate => candidate.inclusive === mark.inclusive)) continue;
@@ -773,6 +792,8 @@ const LOGIC_VERSION = 'plan2-s12';
 const AI_SUPPORTED_NUMBERS_REVIEW = 'AI は裏付けあり（数字は機械で確かめられなかった）';
 const AI_CONTRADICTION_REVIEW = 'AI は食い違いと答えた（確かめで採らなかった）';
 const REVERTED_FIX_REVIEW = '自動修正を元の文に戻した（修正案を確かめる）';
+// quoteExists が偽のときに付く理由。引用が資料の原文に無いことを画面で断る。
+const QUOTE_NOT_IN_SOURCE_REASON = '引用が資料に無い';
 
 function aiRejectedContradiction(c) {
   return c.status === '資料なし' && ['食い違い', '期限の書き漏れ'].includes(c.rejected_answer?.status);
@@ -1069,7 +1090,7 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
       if (status !== '資料なし') {
         const rejected = !evidenceNo ? '資料の番号が読めない' : !page ? '資料の番号がこの主張の候補でない' : !quote ? '根拠の文の番号が読めない・範囲外'
           : tooMany ? '数字の主張の根拠が2文を超える'
-          : !quoteExists(quote, ref) ? '引用が資料に無い'
+          : !quoteExists(quote, ref) ? QUOTE_NOT_IN_SOURCE_REASON
             : !sufficientQuote(c, grounded, ref, status, sumSupport) ? '引用が短い・数字が引用の近くに無い'
               : ['食い違い', '期限の書き漏れ'].includes(status) && !correct.trim() ? '正しい内容が空' : '';
         if (inCandidates && status === '裏付けあり' && ['金額', '割合', '期限', '適用年'].includes(c.type) && rejected === '引用が短い・数字が引用の近くに無い') {
@@ -1143,7 +1164,7 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
         missing: tally.missing - beforeTally.missing, samples: tally.samples.slice(beforeTally.samples) });
     }
     if (ownWriter.length && !options[JUDGE_RETRIED]) {
-      const eligible = new Set(['引用が資料に無い', '引用が短い・数字が引用の近くに無い', '根拠の文の番号が読めない・範囲外', '数字の主張の根拠が2文を超える', '正しい内容が空']);
+      const eligible = new Set([QUOTE_NOT_IN_SOURCE_REASON, '引用が短い・数字が引用の近くに無い', '根拠の文の番号が読めない・範囲外', '数字の主張の根拠が2文を超える', '正しい内容が空']);
       const rejected = batch.filter(c => eligible.has(results.get(c.id)?.reject_reason) && results.get(c.id)?.rejected_answer);
       const pack = { pages, block: pages.map(p => p.block).join('\n\n') };
       for (let i = 0; i < rejected.length; i += 10) {
@@ -2477,4 +2498,4 @@ module.exports = { extractClaims, judgeClaims, searchEvidence, repairBody, repai
   applyFactResult, updateMeta, recordPath, changedText, preservesOtherText, normalizedQuote, sourceDate, config, inheritFactMetadata, secondReplacement,
   normalizeBody, bodyHash, compactRecord, evidenceRefs, outsideCandidateClaims, normalizedNumbers, sufficientQuote, quoteParts, correctionPairs, supportNumbersFromSiblings, WARNING_RE,
   LOGIC_VERSION, AI_CONTRADICTION_REVIEW, aiRejectedContradiction, boundaryMarks, boundaryMismatch,
-  REVERTED_FIX_REVIEW };
+  quoteBoundaryMarks, QUOTE_NOT_IN_SOURCE_REASON, REVERTED_FIX_REVIEW };

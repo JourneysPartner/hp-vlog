@@ -139,6 +139,32 @@ test('画面', 'T17: 案内に変えた箇所と未解決の資料なしに AI �
   assert.equal(plain.includes('AI の指摘:'), false);
 });
 
+test('画面', 'T26: correct が無い期限の書き漏れは見出しも期限にする', () => {
+  const deadline = aiItem({ id: 'c4', sentence: c43.claim.sentence, type: '期限', subject: '延滞税',
+    claim: c43.claim.claim, s: 81, rejected_answer: { status: '期限の書き漏れ', evidence: 'law:tsusoku_hou:60' } });
+  const contradiction = aiItem({ id: 'c5', rejected_answer: { status: '食い違い', evidence: URL2020 } });
+  const html = summary(record({ review_items: [deadline, contradiction] }));
+  assert.ok(html.includes('AI の指摘（期限の書き漏れ）: 記録なし'));
+  assert.ok(html.includes('AI の指摘（食い違い）: 記録なし'));
+});
+
+test('画面', 'T27: 原文と一致しなかった引用にだけ断りを付け、引用はエスケープする', () => {
+  const quote = '<script>alert("quote")</script>';
+  const mismatched = aiItem({ reject_reason: '引用が資料に無い',
+    rejected_answer: { status: '食い違い', correct: '申告の義務は残ります。', title: '確定申告',
+      url: URL2020, quote, evidence: URL2020 } });
+  const other = aiItem({ id: 'c6', sentence: '別の確認する文です。', reject_reason: '引用が短い・数字が引用の近くに無い',
+    rejected_answer: { status: '食い違い', correct: '別の内容です。', title: '確定申告', url: URL2020,
+      quote: '資料にある引用です。', evidence: URL2020 } });
+  for (const html of [summary(record({ review_items: [mismatched, other] })), detail(record({ review_items: [mismatched, other] }))]) {
+    const note = '資料の原文と一致しなかった引用です（AI が書いた文のまま）';
+    assert.equal(html.split(note).length - 1, 1);
+    assert.ok(html.includes(`${note}</div><blockquote>&lt;script&gt;alert(&quot;quote&quot;)&lt;/script&gt;</blockquote>`));
+    assert.ok(html.includes('<blockquote>資料にある引用です。</blockquote>'));
+    assert.equal(html.includes('<script>'), false);
+  }
+});
+
 let passed = 0;
 for (const t of tests) {
   try { t.run(); passed++; console.log(`PASS 試験${t.group}: ${t.name}`); }

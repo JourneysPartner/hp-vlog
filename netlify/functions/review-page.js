@@ -126,6 +126,8 @@ function renderFactConsistency(record, detail = false) {
 const AI_SUPPORTED_NUMBERS_REVIEW = 'AI は裏付けあり（数字は機械で確かめられなかった）';
 const AI_CONTRADICTION_REVIEW = 'AI は食い違いと答えた（確かめで採らなかった）';
 const REVERTED_FIX_REVIEW = '自動修正を元の文に戻した（修正案を確かめる）';
+// fact-check.js の QUOTE_NOT_IN_SOURCE_REASON と同じ文字。引用が原文に無い理由の行に断りを出す。
+const QUOTE_NOT_IN_SOURCE_REASON = '引用が資料に無い';
 // 200 字ちょうどの引用は、記録の時点で切れている可能性があるため、その旨を添える。
 const QUOTE_TRUNCATED_NOTE = '<div class="small text-muted">この引用は 200 字ちょうどのため、記録の時点で切れている可能性があります（2026-11-13 より前の記録は先頭 200 字だけを残していました）。続きは資料のリンク先で確かめてください。</div>';
 function quoteTruncatedNote(answer) {
@@ -154,12 +156,14 @@ function renderAiContradictions(record, items) {
       : escapeHtml(title || String(answer.evidence || ''));
     const label = answer.status === '期限の書き漏れ' ? '期限の書き漏れ' : '食い違い';
     const accusation = typeof answer.correct === 'string' && answer.correct
-      ? `AI の指摘（${label}）: ${escapeHtml(answer.correct)}` : 'AI の指摘（食い違い）: 記録なし';
+      ? `AI の指摘（${label}）: ${escapeHtml(answer.correct)}` : `AI の指摘（${label}）: 記録なし`;
+    const quoteNote = item.reject_reason === QUOTE_NOT_IN_SOURCE_REASON
+      ? '<div class="small">資料の原文と一致しなかった引用です（AI が書いた文のまま）</div>' : '';
     return `<div class="border rounded p-3 mb-2 bg-white">${item.heading ? `<div class="small">${escapeHtml(item.heading)}</div>` : ''}<div>${factSentence(item.sentence)}</div>
       <div class="small">${accusation}</div>
       <div class="small">機械が採らなかった理由: ${escapeHtml(item.reject_reason || '')}</div>
       <div class="small">AI が見た資料: ${source}</div>
-      ${answer.quote ? `<blockquote>${escapeHtml(String(answer.quote))}</blockquote>${quoteTruncatedNote(answer)}` : ''}</div>`;
+      ${answer.quote ? `${quoteNote}<blockquote>${escapeHtml(String(answer.quote))}</blockquote>${quoteTruncatedNote(answer)}` : ''}</div>`;
   };
   const main = ordered.filter(item => !residentTax(item));
   const resident = ordered.filter(residentTax);
