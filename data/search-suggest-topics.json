@@ -1879,7 +1879,97 @@
       "primary_question": "消費税の中間納付を払えない場合、どのように対応すればよいのでしょうか？",
       "reader_problem": "消費税の中間納付が難しく、納付猶予や相談の方法を知りたい。",
       "selected_at": "2026-11-08T20:56:24.049Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-shiwake-f8fcbd",
+      "seed_id": "ec-yunyu-shiwake",
+      "phrases": [
+        "輸入消費税 仕訳 税込経理",
+        "輸入消費税 仕訳 税抜経理",
+        "輸入消費税 仕訳 税込",
+        "簡易課税 輸入消費税 仕訳",
+        "免税事業者 輸入消費税 仕訳"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "comparison_decision",
+      "primary_question": "輸入消費税は、税込経理・税抜経理や事業者の課税区分によってどのように仕訳が変わりますか？",
+      "reader_problem": "自社の経理方式や消費税の課税区分に合った輸入消費税の仕訳がわからない。",
+      "selected_at": "2026-11-15T21:28:41.132Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-kojo-8f1436",
+      "seed_id": "ec-yunyu-kojo",
+      "phrases": [
+        "輸入消費税 控除 仕組み",
+        "輸入消費税 控除 時期"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入消費税はどのような条件で、いつ仕入税額控除できますか？",
+      "reader_problem": "輸入消費税を控除するための要件や、申告で控除できる時期がわからない。",
+      "selected_at": "2026-11-15T21:28:41.132Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-kojo-9d1baf",
+      "seed_id": "ec-yunyu-kojo",
+      "phrases": [
+        "輸入消費税 控除対象外消費税"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入消費税が仕入税額控除の対象外となった場合、どのように処理すればよいですか？",
+      "reader_problem": "控除できない輸入消費税の税務上・会計上の扱いがわからない。",
+      "selected_at": "2026-11-15T21:28:41.132Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-menzei-4abf66",
+      "seed_id": "ec-yunyu-menzei",
+      "phrases": [
+        "輸入消費税 免税事業者 仕訳",
+        "輸入消費税 勘定科目 免税事業者"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "免税事業者が輸入時に支払った消費税は、どの勘定科目で仕訳すればよいですか？",
+      "reader_problem": "免税事業者として輸入消費税を仕入税額控除できない場合の会計処理に迷っている。",
+      "selected_at": "2026-11-15T21:28:41.133Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-kyoka-52210a",
+      "seed_id": "ec-yunyu-kyoka",
+      "phrases": [
+        "輸入許可通知書 消費税"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入消費税の仕入税額控除を受けるには、輸入許可通知書をどのように確認・保存すればよいですか？",
+      "reader_problem": "輸入許可通知書が控除の根拠書類になるのか、記載内容や保存方法がわからない。",
+      "selected_at": "2026-11-15T21:28:41.133Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-shiwake-810b2e",
+      "seed_id": "ec-yunyu-shiwake",
+      "phrases": [
+        "簡易課税 輸入消費税 仕訳"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "簡易課税を適用している事業者は、輸入消費税をどのように仕訳すればよいですか？",
+      "reader_problem": "簡易課税の場合に輸入消費税を仕入税額控除として扱えるのか、帳簿上どう処理するのかわからない。",
+      "selected_at": "2026-11-22T22:18:08.813Z"
     }
   ],
-  "updated_at": "2026-11-08T20:56:24.049Z"
+  "updated_at": "2026-11-22T22:18:08.814Z"
 }
