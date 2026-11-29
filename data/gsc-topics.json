@@ -112,7 +112,10 @@
       "article_type": "basic_explainer",
       "primary_question": "建設業の個人事業主は、確定申告で何を申告すればよいですか？",
       "reader_problem": "建設業を個人で営んでいるものの、確定申告の対象や手続きがわからず困っている。",
-      "selected_at": "2026-11-23T00:15:33.322Z"
+      "selected_at": "2026-11-23T00:15:33.322Z",
+      "status": "rejected",
+      "rejected_at": "2026-11-29",
+      "reject_reason": "既存の一人親方の確定申告記事（suggest-kensetsu-hitori-5cdd76、2026-09-03）が同じ主題を扱う"
     }
   ],
   "updated_at": "2026-11-23T00:15:33.322Z"
