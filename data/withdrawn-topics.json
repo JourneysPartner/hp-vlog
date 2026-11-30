@@ -211,6 +211,26 @@
       "target_query": "youtuber 税金 いくら",
       "date": "2026-11-23",
       "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/45086695901"
+    },
+    {
+      "topic_id": "suggest-furima-mercari-b5aca3",
+      "stage": "pregen-dedup",
+      "similar_to": "mercari-yahoo-auction-tax-filing-threshold",
+      "reason": "既存記事と同じく「メルカリ（フリマ）の売上に税金がかかるか・確定申告の要否ライン」という論点で、persona違いでも読者からは同一の記事と見られるため。",
+      "url_slug": "mercari-secondhand-income-tax",
+      "target_query": "メルカリ 売上 税金 不用品",
+      "date": "2026-11-30",
+      "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/46326789218"
+    },
+    {
+      "topic_id": "suggest-furima-mercari-07538a",
+      "stage": "pregen-dedup",
+      "similar_to": "mercari-yahoo-auction-tax-filing-threshold",
+      "reason": "「メルカリで売った利益に税金がかかるか・確定申告は必要か」という同一の論点であり、グッズ・トレカという題材の違いは論点の差異にならないため。",
+      "url_slug": "mercari-goods-trading-card-tax",
+      "target_query": "メルカリ 売上 税金 グッズ",
+      "date": "2026-11-30",
+      "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/46326789218"
     }
   ]
 }
