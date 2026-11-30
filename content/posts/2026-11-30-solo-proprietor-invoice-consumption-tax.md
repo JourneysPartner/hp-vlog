@@ -59,21 +59,22 @@ tax_risk_score: 3
 recommendation: "publish"
 review_warning: "出典: 補助出典の確信度が低い論点: 適格請求書発行事業者（0.88）、課税事業者選択届出書（0.77） / 計画: 資料が見つからない制度 消費税の課税事業者と免税事業者・消費税の申告と納付"
 summary: "インボイス登録すると売上1,000万円以下でも課税事業者となり、消費税の申告と納税が必要です。令和8年分は2割特例、令和9・10年分は個人なら3割特例、建設業の簡易課税は第3種70%で納付は売上税額の3割が目安です。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ SEO: h2_missing_query ／ ⚠ 論点別ルールが未反映: invoice_registration_cancel（表の該当行が現行の制度に合うか確認してください） / 論点別ルールが未反映: specified_period（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: withholding_scope（該当箇所が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-11-30T15:52:25.674+09:00"
+publish_at: "2026-12-01T11:49:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-11-30T00:07:31.618Z"
-updated_at: "2026-11-30T00:07:31.618Z"
+updated_at: "2026-11-30T15:52:25.674+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 65 件: 裏付けあり 55・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 2・捨てた主張 2・人が確かめる箇所 13 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 3 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 結論から書くと、インボイス（適格請求書発行事業者）の登録をすると、工事の売上が1,000万円以下でも課税事業者になり、消費税の申告と納税が必要になります。納付額は登録した時期と選ぶ計算方法で変わり、建設業は売上税額の3割前後が目安です。
