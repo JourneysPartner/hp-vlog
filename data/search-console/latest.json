@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-11-23T00:06:45.938Z",
+  "fetched_at": "2026-11-30T01:12:29.119Z",
   "range": {
-    "start": "2026-10-24",
-    "end": "2026-11-20"
+    "start": "2026-10-31",
+    "end": "2026-11-27"
   },
   "property": "https://mori-zeirishi.net/",
   "files": {
-    "queries": "20261123/queries.json",
-    "pages": "20261123/pages.json",
-    "query-page": "20261123/query-page.json",
-    "indexStatus": "20261123/index-status.json"
+    "queries": "20261130/queries.json",
+    "pages": "20261130/pages.json",
+    "query-page": "20261130/query-page.json",
+    "indexStatus": "20261130/index-status.json"
   }
 }
