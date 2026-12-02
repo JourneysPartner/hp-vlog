@@ -9,17 +9,16 @@
   "shokai_yoshi": "がけ地等を有する宅地については、どのように評価するのでしょうか。",
   "kaitou_yoshi": "がけ地等で通常の用途に供することができないと認められる部分を有する宅地(財産評価基本通達20-6(土砂災害特別警戒区域内にある宅地の評価)の定めにより評価するものを除きます。)の価額は、その宅地のうちに存するがけ地等の部分ががけ地等でないとした場合の価額に、がけ地補正率を乗じて計算した価額によって評価します。 評価額 (注) がけ地の方位は斜面の向きによります。",
   "kankei_hourei": "財産評価基本通達20-5",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "がけ地等を有する宅地については、どのように評価するのでしょうか。 がけ地等で通常の用途に供することができないと認められる部分を有する宅地(財産評価基本通達20-6(土砂災害特別警戒区域内にある宅地の評価)の定めにより評価するものを除きます。)の価額は、その宅地のうちに存するがけ地等の部分ががけ地等でないとした場合の価額に、がけ地補正率を乗じて計算した価額によって評価します。 評価額 (注) がけ地の方位は斜面の向きによります。",
   "char_count_body": 215,
-  "fetched_at": "2026-06-22T06:57:26.934Z",
-  "last_checked_at": "2026-11-17T11:50:33.347Z",
-  "html_hash": "c9608e210101bf3f75447f4c960ce8873f677bd52550ac491333215579ce483b",
+  "fetched_at": "2026-12-02T13:31:01.187Z",
+  "last_checked_at": "2026-12-02T13:31:00.186Z",
+  "html_hash": "f8554072b99234afcaf61a7f68b1be661d540b81a63d98594ccace9b5faf7476",
   "byte_size": 4860,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:26 GMT",
-  "etag": "\"12fc-64508063a5508\"",
-  "figures_checked_at": "2026-09-06T09:10:13.144Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"12fc-661237a854198\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/20_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 4954,
       "sha256": "7cc41fb7b16e0ddcad2f8aa4739177f3d6698678be55df382c98755ee0431921",
-      "page_html_hash": "c9608e210101bf3f75447f4c960ce8873f677bd52550ac491333215579ce483b"
+      "page_html_hash": "f8554072b99234afcaf61a7f68b1be661d540b81a63d98594ccace9b5faf7476"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/20_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 1891,
       "sha256": "f35e71a49a6d2e8d5c74929444a209a75dcb3e97e532f017f736e70721852f00",
-      "page_html_hash": "c9608e210101bf3f75447f4c960ce8873f677bd52550ac491333215579ce483b"
+      "page_html_hash": "f8554072b99234afcaf61a7f68b1be661d540b81a63d98594ccace9b5faf7476"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/20_03.gif",
@@ -52,8 +51,11 @@
       "media_type": "image/gif",
       "bytes": 1554,
       "sha256": "c62a9ec643ceff340ae57dbba5c18f25910b95fa4e5b7e52824d05492a9549be",
-      "page_html_hash": "c9608e210101bf3f75447f4c960ce8873f677bd52550ac491333215579ce483b"
+      "page_html_hash": "f8554072b99234afcaf61a7f68b1be661d540b81a63d98594ccace9b5faf7476"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:37.047Z"
+  "first_fetched_at": "2026-06-21T14:13:37.047Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:31:01.187Z"
 }

@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような形状の宅地の間口距離はいずれによるのでしょうか。",
   "kaitou_yoshi": "間口距離は、原則として道路と接する部分の距離によります。したがって、Aの場合はa、Bの場合はa+cによります。Cの場合はbによりますが、aによっても差し支えありません。 また、Aの場合で私道部分を評価する際には、角切で広がった部分は間口距離に含めません。",
   "kankei_hourei": "財産評価基本通達20-4",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような形状の宅地の間口距離はいずれによるのでしょうか。 間口距離は、原則として道路と接する部分の距離によります。したがって、Aの場合はa、Bの場合はa+cによります。Cの場合はbによりますが、aによっても差し支えありません。 また、Aの場合で私道部分を評価する際には、角切で広がった部分は間口距離に含めません。",
   "char_count_body": 159,
-  "fetched_at": "2026-06-22T06:57:14.812Z",
-  "last_checked_at": "2026-11-17T11:50:20.338Z",
-  "html_hash": "b28a40720ea4605c898e1a3739ed33b71d0bd8a6a17b9239dc2250e843e7a158",
+  "fetched_at": "2026-12-02T13:29:55.187Z",
+  "last_checked_at": "2026-12-02T13:29:54.187Z",
+  "html_hash": "45ad13ab4ed8e15a7e2888df809c15943a9febf2a90856cacf1e296a2dd56f8b",
   "byte_size": 4377,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"1119-645080641a420\"",
-  "figures_checked_at": "2026-09-06T09:09:25.140Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"1119-661237a8dd100\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/08_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 2214,
       "sha256": "75c83476a6d9e157ca584239211d11222126f64ca74a6ad66adc73da3a44e2f1",
-      "page_html_hash": "b28a40720ea4605c898e1a3739ed33b71d0bd8a6a17b9239dc2250e843e7a158"
+      "page_html_hash": "45ad13ab4ed8e15a7e2888df809c15943a9febf2a90856cacf1e296a2dd56f8b"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:24.048Z"
+  "first_fetched_at": "2026-06-21T14:13:24.048Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:29:55.187Z"
 }

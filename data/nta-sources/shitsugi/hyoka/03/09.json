@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のように路線に接する間口が狭い宅地はどのように評価するのでしょうか。",
   "kaitou_yoshi": "路線価に奥行価格補正率及び間口狭小補正率を乗じ、更に奥行が長大な宅地については、奥行長大補正率を乗じた価額によって評価します。 なお、間口が狭小な宅地とは、次の表に掲げる間口距離を有する宅地をいい、奥行が長大な宅地とは奥行距離を間口距離で除して得た数値が次の表に掲げるものをいいます。",
   "kankei_hourei": "財産評価基本通達20-4",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のように路線に接する間口が狭い宅地はどのように評価するのでしょうか。 路線価に奥行価格補正率及び間口狭小補正率を乗じ、更に奥行が長大な宅地については、奥行長大補正率を乗じた価額によって評価します。 なお、間口が狭小な宅地とは、次の表に掲げる間口距離を有する宅地をいい、奥行が長大な宅地とは奥行距離を間口距離で除して得た数値が次の表に掲げるものをいいます。",
   "char_count_body": 180,
-  "fetched_at": "2026-06-22T06:57:15.827Z",
-  "last_checked_at": "2026-11-17T11:50:21.340Z",
-  "html_hash": "8e0353267e6f02fe0a2ab0a5bd316be5085fb5aee64918105ec0a82786e441a8",
+  "fetched_at": "2026-12-02T13:29:58.188Z",
+  "last_checked_at": "2026-12-02T13:29:57.188Z",
+  "html_hash": "83eda4bf580b7b01fcc394c60abf4710e64ea6971fecf5a4604ba87c2cc38058",
   "byte_size": 4589,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"11ed-645080640fc28\"",
-  "figures_checked_at": "2026-09-06T09:09:27.141Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"11ed-661237a8d2908\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/09_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 3877,
       "sha256": "9cb8ded53d1aea1f6322519b109493ac9abcea8e0012024dd529e1e19f107201",
-      "page_html_hash": "8e0353267e6f02fe0a2ab0a5bd316be5085fb5aee64918105ec0a82786e441a8"
+      "page_html_hash": "83eda4bf580b7b01fcc394c60abf4710e64ea6971fecf5a4604ba87c2cc38058"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/09_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 6129,
       "sha256": "4763064e40d8106ad316a9e15eb16ace261528c62f525b5a0743b7ec234de90c",
-      "page_html_hash": "8e0353267e6f02fe0a2ab0a5bd316be5085fb5aee64918105ec0a82786e441a8"
+      "page_html_hash": "83eda4bf580b7b01fcc394c60abf4710e64ea6971fecf5a4604ba87c2cc38058"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:25.048Z"
+  "first_fetched_at": "2026-06-21T14:13:25.048Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:29:58.188Z"
 }

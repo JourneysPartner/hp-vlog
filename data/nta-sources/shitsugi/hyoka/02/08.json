@@ -9,17 +9,16 @@
   "shokai_yoshi": "甲は、次の図のように所有するA土地に隣接しているB土地を借地して、A、B土地上に建物を所有しています。この場合の宅地及び借地権の価額は、どのように評価するのでしょうか。",
   "kaitou_yoshi": "甲の所有する土地及び借地権の価額は、A、B土地全体を1画地として評価した価額を基に、次の算式によって評価します。 なお、丙の貸宅地を評価する場合には、B土地を1画地の宅地として評価します。 (説明) 甲は、A土地に所有権、B土地に借地権という異なる権利を有していますが、同一の者が権利を有し一体として利用していることから、全体を1画地として評価し、各々の権利の価額はそれぞれの宅地の地積の割合に応じてあん分した価額を基に評価します。",
   "kankei_hourei": "財産評価基本通達7-2",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "甲は、次の図のように所有するA土地に隣接しているB土地を借地して、A、B土地上に建物を所有しています。この場合の宅地及び借地権の価額は、どのように評価するのでしょうか。 甲の所有する土地及び借地権の価額は、A、B土地全体を1画地として評価した価額を基に、次の算式によって評価します。 なお、丙の貸宅地を評価する場合には、B土地を1画地の宅地として評価します。 (説明) 甲は、A土地に所有権、B土地に借地権という異なる権利を有していますが、同一の者が権利を有し一体として利用していることから、全体を1画地として評価し、各々の権利の価額はそれぞれの宅地の地積の割合に応じてあん分した価額を基に評価します。",
   "char_count_body": 301,
-  "fetched_at": "2026-06-22T06:57:01.739Z",
-  "last_checked_at": "2026-11-17T11:50:00.330Z",
-  "html_hash": "dc604a4d3bca312520acbf99f5ce1123aa2792d8cc13da95d56b651501e0e6af",
+  "fetched_at": "2026-12-02T13:28:26.183Z",
+  "last_checked_at": "2026-12-02T13:28:25.183Z",
+  "html_hash": "76ead30747ef56876f2bc30036d275c8b3fc2f0e75c010e1835d072b71cb57d9",
   "byte_size": 4910,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"132e-64508064958c8\"",
-  "figures_checked_at": "2026-09-06T09:08:46.143Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"132e-661237a9673f0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/08_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 2050,
       "sha256": "acf9764b59f31068576774382dc6963c2acdd6788d6380372c6e08a32d86e89b",
-      "page_html_hash": "dc604a4d3bca312520acbf99f5ce1123aa2792d8cc13da95d56b651501e0e6af"
+      "page_html_hash": "76ead30747ef56876f2bc30036d275c8b3fc2f0e75c010e1835d072b71cb57d9"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/08_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 3963,
       "sha256": "89274baf631817412428c9686f9087f94ac5c3fffc866e61da844dc2c3fb2bec",
-      "page_html_hash": "dc604a4d3bca312520acbf99f5ce1123aa2792d8cc13da95d56b651501e0e6af"
+      "page_html_hash": "76ead30747ef56876f2bc30036d275c8b3fc2f0e75c010e1835d072b71cb57d9"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:04.052Z"
+  "first_fetched_at": "2026-06-21T14:13:04.052Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:28:26.183Z"
 }

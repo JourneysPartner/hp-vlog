@@ -9,17 +9,16 @@
   "shokai_yoshi": "甲は、次の図のように隣接している土地を乙、丙から借地して、これを一体として利用していますが、この場合の借地権の評価単位はどのように判定するのでしょうか。",
   "kaitou_yoshi": "2以上の者から隣接している土地を借りてこれを一体として利用している場合の借地権の価額は、借地権の目的となっているA土地及びB土地を合わせて1画地の宅地として評価します。 なお、乙及び丙の貸宅地を評価する場合には、それぞれの所有する土地ごとに1画地の宅地として評価します。",
   "kankei_hourei": "財産評価基本通達7-2",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "甲は、次の図のように隣接している土地を乙、丙から借地して、これを一体として利用していますが、この場合の借地権の評価単位はどのように判定するのでしょうか。 2以上の者から隣接している土地を借りてこれを一体として利用している場合の借地権の価額は、借地権の目的となっているA土地及びB土地を合わせて1画地の宅地として評価します。 なお、乙及び丙の貸宅地を評価する場合には、それぞれの所有する土地ごとに1画地の宅地として評価します。",
   "char_count_body": 212,
-  "fetched_at": "2026-06-22T06:56:59.736Z",
-  "last_checked_at": "2026-11-17T11:49:58.331Z",
-  "html_hash": "fe0b733bb359512c12501f00723819a839abd21bbb92aba2f71ac904ec4c533d",
+  "fetched_at": "2026-12-02T13:28:20.181Z",
+  "last_checked_at": "2026-12-02T13:28:19.180Z",
+  "html_hash": "dcaf774ddfc8a2eb2618192bbe1dac051f5c36de4b6fd7f584a2c9a6391895c2",
   "byte_size": 4521,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"11a9-64508064a6268\"",
-  "figures_checked_at": "2026-09-06T09:08:42.145Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"11a9-661237a97a0b8\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/06_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 2201,
       "sha256": "c9dbbf3a40aa1abeda8b9ad07a401bfbe3a2615e707715d360c167f1062f4c78",
-      "page_html_hash": "fe0b733bb359512c12501f00723819a839abd21bbb92aba2f71ac904ec4c533d"
+      "page_html_hash": "dcaf774ddfc8a2eb2618192bbe1dac051f5c36de4b6fd7f584a2c9a6391895c2"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:02.054Z"
+  "first_fetched_at": "2026-06-21T14:13:02.054Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:28:20.181Z"
 }

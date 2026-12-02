@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような帯状部分を有する宅地はどのように評価するのでしょうか。",
   "kaitou_yoshi": "帯状部分(乙)とその他部分(甲)に分けて評価した価額の合計額により評価し、不整形地としての評価は行いません。 (計算例) 1 甲土地の評価額 2 乙土地の評価額 3 評価額 (参考) 評価対象地を不整形地として評価するとした場合このように、帯状部分を有する土地について、形式的に不整形地補正を行うとかげ地割合が過大となり、帯状部分以外の部分を単独で評価した価額(20,000千円)より低い不合理な評価額となるため、不整形地としての評価は行いません。",
   "kankei_hourei": "財産評価基本通達20",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような帯状部分を有する宅地はどのように評価するのでしょうか。 帯状部分(乙)とその他部分(甲)に分けて評価した価額の合計額により評価し、不整形地としての評価は行いません。 (計算例) 1 甲土地の評価額 2 乙土地の評価額 3 評価額 (参考) 評価対象地を不整形地として評価するとした場合このように、帯状部分を有する土地について、形式的に不整形地補正を行うとかげ地割合が過大となり、帯状部分以外の部分を単独で評価した価額(20,000千円)より低い不合理な評価額となるため、不整形地としての評価は行いません。",
   "char_count_body": 259,
-  "fetched_at": "2026-06-22T06:57:23.902Z",
-  "last_checked_at": "2026-11-17T11:50:29.344Z",
-  "html_hash": "ea94acfd1fcbb008a5da6428da0518f097457bd5549f6fcb11571287981470c8",
+  "fetched_at": "2026-12-02T13:30:37.180Z",
+  "last_checked_at": "2026-12-02T13:30:36.181Z",
+  "html_hash": "704fe8a6ef34d8b6a9d4525bbe78ca37e0feb289061fc5a281a26a2b86268bf6",
   "byte_size": 5615,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:26 GMT",
-  "etag": "\"15ef-64508063c3d50\"",
-  "figures_checked_at": "2026-09-06T09:09:58.146Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"15ef-661237a875ca8\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/17_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 7753,
       "sha256": "478521f316ab365f1be03876b2d9fe59f6bde93c6cd8ee158a90890b60aae7c9",
-      "page_html_hash": "ea94acfd1fcbb008a5da6428da0518f097457bd5549f6fcb11571287981470c8"
+      "page_html_hash": "704fe8a6ef34d8b6a9d4525bbe78ca37e0feb289061fc5a281a26a2b86268bf6"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/17_03.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 2091,
       "sha256": "5dfc217de4e076e0075231bfd56b052d5cd61c491d5eed884c2d181258f49b2a",
-      "page_html_hash": "ea94acfd1fcbb008a5da6428da0518f097457bd5549f6fcb11571287981470c8"
+      "page_html_hash": "704fe8a6ef34d8b6a9d4525bbe78ca37e0feb289061fc5a281a26a2b86268bf6"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/17_04.gif",
@@ -52,7 +51,7 @@
       "media_type": "image/gif",
       "bytes": 2039,
       "sha256": "e20e5b22de927a8e4f3cd1cc315729cba08399cf1aad96459481a226690fefd9",
-      "page_html_hash": "ea94acfd1fcbb008a5da6428da0518f097457bd5549f6fcb11571287981470c8"
+      "page_html_hash": "704fe8a6ef34d8b6a9d4525bbe78ca37e0feb289061fc5a281a26a2b86268bf6"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/17_05.gif",
@@ -63,8 +62,11 @@
       "media_type": "image/gif",
       "bytes": 1921,
       "sha256": "8a8a465415a74e567711f9c80ad01fa7748c73ab5a9f1fd082512cdd95f2d742",
-      "page_html_hash": "ea94acfd1fcbb008a5da6428da0518f097457bd5549f6fcb11571287981470c8"
+      "page_html_hash": "704fe8a6ef34d8b6a9d4525bbe78ca37e0feb289061fc5a281a26a2b86268bf6"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:33.048Z"
+  "first_fetched_at": "2026-06-21T14:13:33.048Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:30:37.180Z"
 }

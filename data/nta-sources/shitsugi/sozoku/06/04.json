@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の場合、被相続人に相続が開始したときに、G、H及びIは、養子Cの代襲相続人となりますか。",
   "kaitou_yoshi": "民法第887条第2項に規定する「被相続人の直系卑属」とは、相続開始前に死亡した被相続人の子を通じて「被相続人の直系卑属」でなければならないと解されますから、G、H及びIは養子Cの代襲相続人となりません。",
   "kankei_hourei": "相続税法第15条第2項、第16条民法第887条第2項",
-  "law_version": "令和７年８月１日現在の法令・通達等",
+  "law_version": "令和８年８月１日現在の法令・通達等",
   "body_combined": "次の場合、被相続人に相続が開始したときに、G、H及びIは、養子Cの代襲相続人となりますか。 民法第887条第2項に規定する「被相続人の直系卑属」とは、相続開始前に死亡した被相続人の子を通じて「被相続人の直系卑属」でなければならないと解されますから、G、H及びIは養子Cの代襲相続人となりません。",
   "char_count_body": 147,
-  "fetched_at": "2026-06-22T07:04:36.530Z",
-  "last_checked_at": "2026-11-17T11:48:08.311Z",
-  "html_hash": "bf5e1bcc33aa120468c5e0969dd35600b8bda5e2728aafc3ca76ab623e6ac285",
-  "byte_size": 4611,
+  "fetched_at": "2026-12-02T13:24:23.151Z",
+  "last_checked_at": "2026-12-02T13:24:22.150Z",
+  "html_hash": "2b15a99844f796806354b96f84c62a1fa7da15b38a478412317557b1829b95d0",
+  "byte_size": 4487,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:09 GMT",
-  "etag": "\"1203-645080531a738\"",
-  "figures_checked_at": "2026-09-06T09:50:20.716Z",
+  "last_modified": "Thu, 26 Nov 2026 01:00:10 GMT",
+  "etag": "\"1187-661237716f9c0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/sozoku/06/img/04_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 2876,
       "sha256": "f60b2c27070f1da59414281ed92b320dc6d54e1d61c2b3020f9ba7423c89ffa7",
-      "page_html_hash": "bf5e1bcc33aa120468c5e0969dd35600b8bda5e2728aafc3ca76ab623e6ac285"
+      "page_html_hash": "2b15a99844f796806354b96f84c62a1fa7da15b38a478412317557b1829b95d0"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:11:12.053Z"
+  "first_fetched_at": "2026-06-21T14:11:12.053Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:24:23.151Z"
 }

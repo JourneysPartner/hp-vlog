@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のように、地区の異なる2の路線に接する宅地の価額は、高度商業地区、普通商業・併用住宅地区のいずれの地区の奥行価格補正率を適用して評価するのでしょうか。",
   "kaitou_yoshi": "正面路線の地区である高度商業地区の奥行価格補正率を適用して評価します。 また、側方路線影響加算額についても正面路線の地区、すなわち高度商業地区の奥行価格補正率及び側方路線影響加算率を適用して計算します。 なお、借地権の価額を評価する場合において、接する各路線の借地権割合が異なるときには、原則として、正面路線の借地権割合を適用して評価します。したがって、図の場合の借地権割合は80%となります。",
   "kankei_hourei": "財産評価基本通達15、16",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のように、地区の異なる2の路線に接する宅地の価額は、高度商業地区、普通商業・併用住宅地区のいずれの地区の奥行価格補正率を適用して評価するのでしょうか。 正面路線の地区である高度商業地区の奥行価格補正率を適用して評価します。 また、側方路線影響加算額についても正面路線の地区、すなわち高度商業地区の奥行価格補正率及び側方路線影響加算率を適用して計算します。 なお、借地権の価額を評価する場合において、接する各路線の借地権割合が異なるときには、原則として、正面路線の借地権割合を適用して評価します。したがって、図の場合の借地権割合は80%となります。",
   "char_count_body": 276,
-  "fetched_at": "2026-06-22T06:57:09.774Z",
-  "last_checked_at": "2026-11-17T11:50:09.333Z",
-  "html_hash": "4ecef3675f2a185856e4b962ae3e59240c711579868d379ae06d49067bebf810",
+  "fetched_at": "2026-12-02T13:29:06.187Z",
+  "last_checked_at": "2026-12-02T13:29:05.187Z",
+  "html_hash": "fe09897cb77284c5864903f5c3bacc91863febe901e1f438cc27f72e97a75aec",
   "byte_size": 4917,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"1335-645080644a990\"",
-  "figures_checked_at": "2026-09-06T09:09:10.135Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"1335-661237a910550\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/03_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 4320,
       "sha256": "ef18415ddbcc7951392c47474e7a309df1ea37f0437c99de4f4c74b2a69da7ac",
-      "page_html_hash": "4ecef3675f2a185856e4b962ae3e59240c711579868d379ae06d49067bebf810"
+      "page_html_hash": "fe09897cb77284c5864903f5c3bacc91863febe901e1f438cc27f72e97a75aec"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/03_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 3505,
       "sha256": "1048a9484ffe8874dbdc0d9f02f3ed4fb028ece8f04a97097ba46da6aed0e16d",
-      "page_html_hash": "4ecef3675f2a185856e4b962ae3e59240c711579868d379ae06d49067bebf810"
+      "page_html_hash": "fe09897cb77284c5864903f5c3bacc91863febe901e1f438cc27f72e97a75aec"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:13.050Z"
+  "first_fetched_at": "2026-06-21T14:13:13.050Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:29:06.187Z"
 }

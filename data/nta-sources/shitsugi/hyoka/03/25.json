@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような不整形地の二方路線影響加算はどのような計算をするのでしょうか。",
   "kaitou_yoshi": "上記のように、裏面路線に接する部分がその宅地に係る想定整形地の間口距離より短い場合には、裏面路線に接する部分がその宅地に係る想定整形地の間口距離に占める割合により加算額を調整します。",
   "kankei_hourei": "財産評価基本通達17",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような不整形地の二方路線影響加算はどのような計算をするのでしょうか。 上記のように、裏面路線に接する部分がその宅地に係る想定整形地の間口距離より短い場合には、裏面路線に接する部分がその宅地に係る想定整形地の間口距離に占める割合により加算額を調整します。",
   "char_count_body": 130,
-  "fetched_at": "2026-06-22T06:57:31.993Z",
-  "last_checked_at": "2026-11-17T11:50:13.335Z",
-  "html_hash": "dd92a225335cd1be8d937b5dde0561eee5f440fb0923e076f4266bd0e6171feb",
+  "fetched_at": "2026-12-02T13:29:24.188Z",
+  "last_checked_at": "2026-12-02T13:29:23.189Z",
+  "html_hash": "e62a7525445419836a7d6974dce56d1f7b85ee7de7f93f20cd3ed415310bf302",
   "byte_size": 4491,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:26 GMT",
-  "etag": "\"118b-6450806375f38\"",
-  "figures_checked_at": "2026-09-06T09:10:34.143Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"118b-661237a81aba0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/25_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 2656,
       "sha256": "7822e6a5990992794122afb200fbde9307b33e7108a5f53ff2db8d54fc5e4ba0",
-      "page_html_hash": "dd92a225335cd1be8d937b5dde0561eee5f440fb0923e076f4266bd0e6171feb"
+      "page_html_hash": "e62a7525445419836a7d6974dce56d1f7b85ee7de7f93f20cd3ed415310bf302"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/25_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 1590,
       "sha256": "a321d3ebc46d0abc67eb15b5f674a70756973107f7e0725706e3fa3618307d4a",
-      "page_html_hash": "dd92a225335cd1be8d937b5dde0561eee5f440fb0923e076f4266bd0e6171feb"
+      "page_html_hash": "e62a7525445419836a7d6974dce56d1f7b85ee7de7f93f20cd3ed415310bf302"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:17.049Z"
+  "first_fetched_at": "2026-06-21T14:13:17.049Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:29:24.188Z"
 }

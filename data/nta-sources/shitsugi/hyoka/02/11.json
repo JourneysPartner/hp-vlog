@@ -9,17 +9,16 @@
   "shokai_yoshi": "乙は、亡父甲から次の図のような宅地のうち、A土地を生前の贈与により取得していました。今回、甲の相続開始により、乙はB土地を相続により取得することとなりましたが、この場合のB土地はどのように評価するのでしょうか。",
   "kaitou_yoshi": "A土地は単独では通常の宅地として利用できない宅地であり、生前の贈与における土地の分割は不合理なものと認められます。したがって、分割前の画地(A、B土地全体)を「1画地の宅地」とし、その価額を評価した上で個々の宅地を評価するのが相当ですから、原則として、A、B土地全体を1画地の宅地として評価した価額に、A、B土地を別個に評価した価額の合計額に占めるB土地の価額の比を乗じて評価します。 （計算例） A、B土地全体を1画地として評価した価額 Aを単独で評価した価額 Bを単独で評価した価額 Bの評価額なお、贈与税の申告におけるA土地の評価額も、原則として、A、B土地全体を評価した価額にA土地の価額の比を乗じて算出することに留意してください。",
   "kankei_hourei": "財産評価基本通達7-2",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "乙は、亡父甲から次の図のような宅地のうち、A土地を生前の贈与により取得していました。今回、甲の相続開始により、乙はB土地を相続により取得することとなりましたが、この場合のB土地はどのように評価するのでしょうか。 A土地は単独では通常の宅地として利用できない宅地であり、生前の贈与における土地の分割は不合理なものと認められます。したがって、分割前の画地(A、B土地全体)を「1画地の宅地」とし、その価額を評価した上で個々の宅地を評価するのが相当ですから、原則として、A、B土地全体を1画地の宅地として評価した価額に、A、B土地を別個に評価した価額の合計額に占めるB土地の価額の比を乗じて評価します。 （計算例） A、B土地全体を1画地として評価した価額 Aを単独で評価した価額 Bを単独で評価した価額 Bの評価額なお、贈与税の申告におけるA土地の評価額も、原則として、A、B土地全体を評価した価額にA土地の価額の比を乗じて算出することに留意してください。",
   "char_count_body": 426,
-  "fetched_at": "2026-06-22T06:57:04.753Z",
-  "last_checked_at": "2026-11-17T11:50:04.330Z",
-  "html_hash": "b25e825c97ab80a9f896687a48b33482a9b8eaff1619e744c4bbc74392364bcf",
+  "fetched_at": "2026-12-02T13:28:41.183Z",
+  "last_checked_at": "2026-12-02T13:28:40.183Z",
+  "html_hash": "5afb75728727c22de58cc757240f057121352fb95fbcde370eacec24d3e1b205",
   "byte_size": 5778,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"1692-645080647a348\"",
-  "figures_checked_at": "2026-09-06T09:08:54.141Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"1692-661237a9460b0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/11_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 3698,
       "sha256": "195a12e4c55ac39c13d6206e071459861bcc2da3a20e85930c7733e7b068438c",
-      "page_html_hash": "b25e825c97ab80a9f896687a48b33482a9b8eaff1619e744c4bbc74392364bcf"
+      "page_html_hash": "5afb75728727c22de58cc757240f057121352fb95fbcde370eacec24d3e1b205"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/11_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 2053,
       "sha256": "e15b45028d18becdd5ece5dc074a10391ef8247f92ff27b7ca80ede1f8633ed8",
-      "page_html_hash": "b25e825c97ab80a9f896687a48b33482a9b8eaff1619e744c4bbc74392364bcf"
+      "page_html_hash": "5afb75728727c22de58cc757240f057121352fb95fbcde370eacec24d3e1b205"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/11_03.gif",
@@ -52,7 +51,7 @@
       "media_type": "image/gif",
       "bytes": 2010,
       "sha256": "997e35565d0c6584315e6f64134699fce79fd6d84a6caa9f04074dce36983a5b",
-      "page_html_hash": "b25e825c97ab80a9f896687a48b33482a9b8eaff1619e744c4bbc74392364bcf"
+      "page_html_hash": "5afb75728727c22de58cc757240f057121352fb95fbcde370eacec24d3e1b205"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/11_04.gif",
@@ -63,8 +62,11 @@
       "media_type": "image/gif",
       "bytes": 960,
       "sha256": "d9b3e45a66e921b574195b0dcb9cead5d6d65dfe53f19c262a612437083123fe",
-      "page_html_hash": "b25e825c97ab80a9f896687a48b33482a9b8eaff1619e744c4bbc74392364bcf"
+      "page_html_hash": "5afb75728727c22de58cc757240f057121352fb95fbcde370eacec24d3e1b205"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:08.050Z"
+  "first_fetched_at": "2026-06-21T14:13:08.050Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:28:41.183Z"
 }

@@ -9,17 +9,16 @@
   "shokai_yoshi": "借地権と高圧架空電線の架設を目的とする区分地上権に準ずる地役権とが設定されている宅地の価額はどのように評価するのですか。",
   "kaitou_yoshi": "借地権と区分地上権に準ずる地役権とが競合して設定されている承役地である宅地の価額は、その宅地の自用地価額から区分地上権に準ずる地役権の価額とその宅地に区分地上権に準ずる地役権が設定されていることに伴う調整をした後の借地権の価額を控除した価額によって評価します。 （設例） 自用地価額 5,000万円・・・ 借地権割合 60％ 区分地上権に準ずる地役権の割合 30％ （計算例） 区分地上権に準ずる地役権の価額借地権の価額借地権と区分地上権に準ずる地役権とが競合する場合の宅地の価額",
   "kankei_hourei": "財産評価基本通達25-3(3)、27-5、27-6(2)",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "借地権と高圧架空電線の架設を目的とする区分地上権に準ずる地役権とが設定されている宅地の価額はどのように評価するのですか。 借地権と区分地上権に準ずる地役権とが競合して設定されている承役地である宅地の価額は、その宅地の自用地価額から区分地上権に準ずる地役権の価額とその宅地に区分地上権に準ずる地役権が設定されていることに伴う調整をした後の借地権の価額を控除した価額によって評価します。 （設例） 自用地価額 5,000万円・・・ 借地権割合 60％ 区分地上権に準ずる地役権の割合 30％ （計算例） 区分地上権に準ずる地役権の価額借地権の価額借地権と区分地上権に準ずる地役権とが競合する場合の宅地の価額",
   "char_count_body": 301,
-  "fetched_at": "2026-06-22T06:58:20.457Z",
-  "last_checked_at": "2026-11-17T11:51:16.360Z",
-  "html_hash": "bf437d690481445d00bff848465a344756ed14790362ce0c726cf7f3e70dc662",
+  "fetched_at": "2026-12-02T13:33:26.201Z",
+  "last_checked_at": "2026-12-02T13:33:25.200Z",
+  "html_hash": "8c6fa276dc701f6f01685a16bf1991bab108fa90ed324ce2c1be4cac03171896",
   "byte_size": 6005,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:24 GMT",
-  "etag": "\"1775-64508061a6540\"",
-  "figures_checked_at": "2026-09-06T09:12:07.146Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:04 GMT",
+  "etag": "\"1775-661237a5dcc08\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/42-1.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 3937,
       "sha256": "5f3880dc2739092e9b81f8f2de15ffc9c45964ed233aaf6e4e179277404d24eb",
-      "page_html_hash": "bf437d690481445d00bff848465a344756ed14790362ce0c726cf7f3e70dc662"
+      "page_html_hash": "8c6fa276dc701f6f01685a16bf1991bab108fa90ed324ce2c1be4cac03171896"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/42-2.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 1053,
       "sha256": "6bd6488f78552a27fada486e63f7ff94d31e34b03f2a0f4eaf5326a823cff46a",
-      "page_html_hash": "bf437d690481445d00bff848465a344756ed14790362ce0c726cf7f3e70dc662"
+      "page_html_hash": "8c6fa276dc701f6f01685a16bf1991bab108fa90ed324ce2c1be4cac03171896"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/42-3.gif",
@@ -52,7 +51,7 @@
       "media_type": "image/gif",
       "bytes": 1266,
       "sha256": "b39fe7f49af49697d0d405330e46a21a4accdd96799985418f107f637d20a25d",
-      "page_html_hash": "bf437d690481445d00bff848465a344756ed14790362ce0c726cf7f3e70dc662"
+      "page_html_hash": "8c6fa276dc701f6f01685a16bf1991bab108fa90ed324ce2c1be4cac03171896"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/42-4.gif",
@@ -63,8 +62,11 @@
       "media_type": "image/gif",
       "bytes": 862,
       "sha256": "c20975023f306ea2c6112a9a88d65eaf13c19e75ee6cb9dcb27c4fb8f0b69123",
-      "page_html_hash": "bf437d690481445d00bff848465a344756ed14790362ce0c726cf7f3e70dc662"
+      "page_html_hash": "8c6fa276dc701f6f01685a16bf1991bab108fa90ed324ce2c1be4cac03171896"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:14:20.052Z"
+  "first_fetched_at": "2026-06-21T14:14:20.052Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:33:26.201Z"
 }

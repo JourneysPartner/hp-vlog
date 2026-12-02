@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のように2方向にがけ地部分を有する宅地のがけ地補正率はどのようにして求めるのでしょうか。",
   "kaitou_yoshi": "2方向以上にがけ地を有する宅地のがけ地補正率は、評価対象地の総地積に対するがけ地部分の全地積の割合に応ずる各方位別のがけ地補正率を求め、それぞれのがけ地補正率を方位別のがけ地の地積で加重平均して求めます。 （計算例） 1 総地積に対するがけ地部分の割合 2 方位別のがけ地補正率がけ地割合0.50の場合の西方位のがけ地補正率 0.78 がけ地割合0.50の場合の南方位のがけ地補正率 0.82 3 加重平均によるがけ地補正率",
   "kankei_hourei": "財産評価基本通達20-5",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のように2方向にがけ地部分を有する宅地のがけ地補正率はどのようにして求めるのでしょうか。 2方向以上にがけ地を有する宅地のがけ地補正率は、評価対象地の総地積に対するがけ地部分の全地積の割合に応ずる各方位別のがけ地補正率を求め、それぞれのがけ地補正率を方位別のがけ地の地積で加重平均して求めます。 （計算例） 1 総地積に対するがけ地部分の割合 2 方位別のがけ地補正率がけ地割合0.50の場合の西方位のがけ地補正率 0.78 がけ地割合0.50の場合の南方位のがけ地補正率 0.82 3 加重平均によるがけ地補正率",
   "char_count_body": 260,
-  "fetched_at": "2026-06-22T06:57:28.955Z",
-  "last_checked_at": "2026-11-17T11:50:35.347Z",
-  "html_hash": "6e434b1f275636939e23b279d40548a1a603d7a1299cad5f958ba97b7ff40b53",
+  "fetched_at": "2026-12-02T13:31:10.182Z",
+  "last_checked_at": "2026-12-02T13:31:09.183Z",
+  "html_hash": "ba19b42936a9c1a5644dd85befeda8a6ee9d364cca37e626f9772167fe6e84c0",
   "byte_size": 5127,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:26 GMT",
-  "etag": "\"1407-6450806392840\"",
-  "figures_checked_at": "2026-09-06T09:10:20.143Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"1407-661237a83b328\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/22_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 5530,
       "sha256": "63a77ef10413fe1d74718c9677e2f520d54b36b03178743ecc3ff35826c34c66",
-      "page_html_hash": "6e434b1f275636939e23b279d40548a1a603d7a1299cad5f958ba97b7ff40b53"
+      "page_html_hash": "ba19b42936a9c1a5644dd85befeda8a6ee9d364cca37e626f9772167fe6e84c0"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/22_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 1355,
       "sha256": "39b1be0b36b615097bfd9791b7d27a14188ec1a3c78f2733b5934016aeb611a8",
-      "page_html_hash": "6e434b1f275636939e23b279d40548a1a603d7a1299cad5f958ba97b7ff40b53"
+      "page_html_hash": "ba19b42936a9c1a5644dd85befeda8a6ee9d364cca37e626f9772167fe6e84c0"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/22_03.gif",
@@ -52,8 +51,11 @@
       "media_type": "image/gif",
       "bytes": 2260,
       "sha256": "9bcb3d454a872174e5ccebade42b9b90af80c9c1642f15fc11e1d6262265a252",
-      "page_html_hash": "6e434b1f275636939e23b279d40548a1a603d7a1299cad5f958ba97b7ff40b53"
+      "page_html_hash": "ba19b42936a9c1a5644dd85befeda8a6ee9d364cca37e626f9772167fe6e84c0"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:39.045Z"
+  "first_fetched_at": "2026-06-21T14:13:39.045Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:31:10.182Z"
 }

@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のように正面と側方と裏面の三つの路線又は四つの路線に接する宅地の価額はどのように評価するのでしょうか。",
   "kaitou_yoshi": "三方又は四方が路線に接する宅地の価額は、正面と側方が路線に接する宅地の評価方法と正面と裏面が路線に接する宅地の評価方法を併用して計算した価額に地積を乗じた金額によって評価します。 (1) 三方が路線に接する宅地の価額 (2) 四方が路線に接する宅地の価額 (注) 財産評価基本通達20-2の「地積規模の大きな宅地の評価」については、考慮しないこととして計算しています。",
   "kankei_hourei": "財産評価基本通達18",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のように正面と側方と裏面の三つの路線又は四つの路線に接する宅地の価額はどのように評価するのでしょうか。 三方又は四方が路線に接する宅地の価額は、正面と側方が路線に接する宅地の評価方法と正面と裏面が路線に接する宅地の評価方法を併用して計算した価額に地積を乗じた金額によって評価します。 (1) 三方が路線に接する宅地の価額 (2) 四方が路線に接する宅地の価額 (注) 財産評価基本通達20-2の「地積規模の大きな宅地の評価」については、考慮しないこととして計算しています。",
   "char_count_body": 239,
-  "fetched_at": "2026-06-22T06:57:12.798Z",
-  "last_checked_at": "2026-11-17T11:50:16.335Z",
-  "html_hash": "658728d23a1c4c219bcec834236d1b73785b72530f74455dbd7e5af916d57038",
+  "fetched_at": "2026-12-02T13:29:38.186Z",
+  "last_checked_at": "2026-12-02T13:29:37.187Z",
+  "html_hash": "b0e031751445504914f1b5c62ef6ad64af395b42e483087763604fd60f1763ce",
   "byte_size": 5042,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"13b2-645080642c148\"",
-  "figures_checked_at": "2026-09-06T09:09:19.138Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"13b2-661237a8f0980\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/06_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 10142,
       "sha256": "806aa36fa9e383e93009c6540e35f6a2969b48721c9da9c449ebdf26864cdebd",
-      "page_html_hash": "658728d23a1c4c219bcec834236d1b73785b72530f74455dbd7e5af916d57038"
+      "page_html_hash": "b0e031751445504914f1b5c62ef6ad64af395b42e483087763604fd60f1763ce"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/06_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 2739,
       "sha256": "0357336a63f3391e746ab3eff5ca6f1519a733138c8c66a9adf927e7c35638ec",
-      "page_html_hash": "658728d23a1c4c219bcec834236d1b73785b72530f74455dbd7e5af916d57038"
+      "page_html_hash": "b0e031751445504914f1b5c62ef6ad64af395b42e483087763604fd60f1763ce"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/06_03.gif",
@@ -52,8 +51,11 @@
       "media_type": "image/gif",
       "bytes": 3567,
       "sha256": "5ed456e22a622bdbac4ea5a263f23c1056a9cfc600f60869b065f8c332cf57e2",
-      "page_html_hash": "658728d23a1c4c219bcec834236d1b73785b72530f74455dbd7e5af916d57038"
+      "page_html_hash": "b0e031751445504914f1b5c62ef6ad64af395b42e483087763604fd60f1763ce"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:20.049Z"
+  "first_fetched_at": "2026-06-21T14:13:20.049Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:29:38.186Z"
 }
