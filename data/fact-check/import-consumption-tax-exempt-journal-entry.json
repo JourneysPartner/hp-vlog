@@ -1,0 +1,2466 @@
+{
+  "version": 1,
+  "logic_version": "plan2-s11",
+  "status": "ok",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "extract_model": "claude-opus-5-5",
+  "effort": null,
+  "extract_effort": null,
+  "batch": true,
+  "checked_at": "2026-12-02T00:08:13.515Z",
+  "body_sha256": "51ae6c4f5558d9a2b19a273e5ef5c40f4e976907be7936ab6ebd8d1a759bb6e0",
+  "claims": [
+    {
+      "id": "c1",
+      "sentence": "結論は、支払った輸入消費税を商品や備品の取得原価に含める、です。",
+      "heading": "",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "支払った輸入消費税は商品や備品の取得原価に含める",
+      "s": 8,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:4",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "law:shohizei_hou:51"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "免税事業者が輸入時に支払った消費税は、仕入税額控除ができません。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "免税事業者の仕入税額控除",
+      "claim": "免税事業者が輸入時に支払った消費税は仕入税額控除ができない",
+      "s": 17,
+      "status": "裏付けあり",
+      "quote": "納税義務が免除される事業者（以下「免税事業者」といいます。）は、課税資産の譲渡等を行っても、その課税期間は消費税の納税義務が免除されることになり、課税仕入れ（特定課税仕入れを含みます。）および課税貨物に係る消費税額の控除もできません（課税売上げに係る消費税額よりも課税仕入れ等に係る消費税額が多い場合でも、還付を受けることはできません。）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1200.htm",
+        "tsutatsu:shohi:11-1-8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "控除できない消費税は、商品を手元に引き取るために要した費用そのものですから、取得原価に含めます。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "控除できない輸入消費税は引取りに要した費用として取得原価に含める",
+      "s": 18,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:51",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm",
+        "law:shohizei_hou:47"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "売買目的の商品なら「仕入」、販売用でない備品なら「消耗品費」や「器具備品」に、消費税込みの金額で計上します。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "販売用商品は仕入、販売用でない備品は消耗品費か器具備品に税込額で計上する",
+      "s": 19,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "免税事業者は消費税の納税義務が免除され、課税仕入れや課税貨物に係る消費税額の控除もできません（国税庁タックスアンサー No.6613）。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "要件",
+      "subject": "免税事業者",
+      "claim": "免税事業者は納税義務が免除され、課税仕入れ等の消費税額の控除もできない",
+      "s": 21,
+      "status": "裏付けあり",
+      "quote": "納税義務が免除される事業者（以下「免税事業者」といいます。）は、課税資産の譲渡等を行っても、その課税期間は消費税の納税義務が免除されることになり、課税仕入れ（特定課税仕入れを含みます。）および課税貨物に係る消費税額の控除もできません（課税売上げに係る消費税額よりも課税仕入れ等に係る消費税額が多い場合でも、還付を受けることはできません。）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:51",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/26/03.htm"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "免税事業者は消費税の納税義務が免除され、課税仕入れや課税貨物に係る消費税額の控除もできません（国税庁タックスアンサー No.6613）。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "番号",
+      "subject": "免税事業者",
+      "claim": "免税事業者の取扱いは国税庁タックスアンサーNo.6613による",
+      "s": 21,
+      "status": "裏付けあり",
+      "quote": "納税義務が免除される事業者（以下「免税事業者」といいます。）は、課税資産の譲渡等を行っても、その課税期間は消費税の納税義務が免除されることになり、課税仕入れ（特定課税仕入れを含みます。）および課税貨物に係る消費税額の控除もできません（課税売上げに係る消費税額よりも課税仕入れ等に係る消費税額が多い場合でも、還付を受けることはできません。）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:51",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/26/03.htm"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "控除できない以上、支払った消費税はあとで戻ってくるお金ではなく、払い切りのコストになります。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "控除できない輸入消費税は戻らない払い切りのコストになる",
+      "s": 22,
+      "status": "裏付けあり",
+      "quote": "納税義務が免除される事業者（以下「免税事業者」といいます。）は、課税資産の譲渡等を行っても、その課税期間は消費税の納税義務が免除されることになり、課税仕入れ（特定課税仕入れを含みます。）および課税貨物に係る消費税額の控除もできません（課税売上げに係る消費税額よりも課税仕入れ等に係る消費税額が多い場合でも、還付を受けることはできません。）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:4",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:51",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "所得税の棚卸資産の取得価額は、購入の代価に、引取運賃、荷役費、運送保険料、購入手数料、関税その他購入のために要した費用を加えた金額です。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "要件",
+      "subject": "棚卸資産の取得価額",
+      "claim": "所得税の棚卸資産の取得価額は購入代価に引取運賃・関税等の購入費用を加えた額",
+      "s": 23,
+      "status": "裏付けあり",
+      "quote": "第九十九条第一項（棚卸資産の評価の方法）又は第九十九条の二第一項（棚卸資産の特別な評価の方法）の規定による棚卸資産の評価額の計算の基礎となる棚卸資産の取得価額は、別段の定めがあるものを除き、次の各号に掲げる資産の区分に応じ当該各号に定める金額とする。一　購入した棚卸資産次に掲げる金額の合計額イ　当該資産の購入の代価（引取運賃、荷役費、運送保険料、購入手数料、関税（関税法第二条第一項第四号の二（定義）に規定する附帯税を除く。）その他当該資産の購入のために要した費用がある場合には、その費用の額を加算した金額）",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_rei:103",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:47",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm",
+        "law:shotokuzei_rei:103",
+        "tsutatsu:shotoku:47-15",
+        "law:shotokuzei_rei:104"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "輸入消費税はこの「購入のために要した費用」に当たります。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "判定",
+      "subject": "棚卸資産の取得価額",
+      "claim": "輸入消費税は購入のために要した費用に当たる",
+      "s": 24,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:4",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm",
+        "tsutatsu:shohi:12-7-1",
+        "tsutatsu:shohi:12-7-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "租税公課は、事業税や固定資産税、印紙税のように、事業を維持するために払う税金の科目です。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "要件",
+      "subject": "租税公課",
+      "claim": "租税公課は事業税・固定資産税・印紙税など事業維持のための税金の科目",
+      "s": 25,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "商品を引き取るために払った消費税は商品の価値の一部なので、原価に入れるのが筋です。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "商品引取りのための消費税は商品価値の一部なので原価に入れる",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:51",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm",
+        "law:shohizei_hou:47"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "保税地域から引き取られる外国貨物には、原則として消費税がかかります。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "要件",
+      "subject": "輸入取引の消費税",
+      "claim": "保税地域から引き取られる外国貨物には原則として消費税がかかる",
+      "s": 28,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目消費税概要保税地域から引き取られる外国貨物、いわゆる輸入品には、原則として消費税がかかります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:26",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:5-6-3",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "引き取る者が納税義務者になり、免税事業者であっても、個人事業者でない給与所得者等であっても、輸入品を引き取るときには納税義務者です（No.6563）。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "要件",
+      "subject": "輸入取引の納税義務者",
+      "claim": "外国貨物を引き取る者が納税義務者で、免税事業者や給与所得者も含まれる",
+      "s": 29,
+      "status": "裏付けあり",
+      "quote": "対象者または対象物納税義務者輸入品を引き取る者が消費税の納税義務を負います。したがって、免税事業者はもとより、個人事業者でない給与所得者等であっても、輸入品を引き取るときには納税義務者となります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "law:shohizei_hou:26"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "引き取る者が納税義務者になり、免税事業者であっても、個人事業者でない給与所得者等であっても、輸入品を引き取るときには納税義務者です（No.6563）。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "番号",
+      "subject": "輸入取引の納税義務者",
+      "claim": "輸入取引の納税義務はタックスアンサーNo.6563による",
+      "s": 29,
+      "status": "裏付けあり",
+      "quote": "対象者または対象物納税義務者輸入品を引き取る者が消費税の納税義務を負います。したがって、免税事業者はもとより、個人事業者でない給与所得者等であっても、輸入品を引き取るときには納税義務者となります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "国内取引との違いがここにあり、免税事業者だから払わなくてよい、という話にはなりません。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "判定",
+      "subject": "輸入取引の納税義務者",
+      "claim": "免税事業者であることを理由に輸入消費税の支払は免れない",
+      "s": 30,
+      "status": "裏付けあり",
+      "quote": "したがって、免税事業者はもとより、個人事業者でない給与所得者等であっても、輸入品を引き取るときには納税義務者となります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "課税標準は、関税課税価格（CIF価格）に消費税以外の個別消費税の額と関税の額を加えた金額です（同）。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "要件",
+      "subject": "輸入取引の課税標準",
+      "claim": "課税標準はCIF価格に個別消費税額と関税額を加えた金額",
+      "s": 31,
+      "status": "裏付けあり",
+      "quote": "課税標準外国貨物の課税標準は、関税課税価格いわゆるCIF価格（注）に消費税以外の個別消費税の額および関税の額に相当する金額を加算した合計額です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:28",
+        "law:shohizei_hou:47",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6301.htm",
+        "tsutatsu:shohi:5-6-2"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "引き取る者が納税義務者になり、免税事業者であっても、個人事業者でない給与所得者等であっても、輸入品を引き取るときには納税義務者です（No.6563）。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "番号",
+      "subject": "輸入取引の課税標準",
+      "claim": "課税標準の根拠はタックスアンサーNo.6563",
+      "s": 29,
+      "status": "裏付けあり",
+      "quote": "課税標準外国貨物の課税標準は、関税課税価格いわゆるCIF価格（注）に消費税以外の個別消費税の額および関税の額に相当する金額を加算した合計額です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:28",
+        "law:shohizei_hou:47",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm",
+        "law:shohizei_hou:5"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "仕入先への支払額だけでなく関税も含めた金額に税率を掛けた消費税が請求されます。",
+      "heading": "免税事業者でも輸入消費税は必ずかかる",
+      "type": "判定",
+      "subject": "輸入取引の課税標準",
+      "claim": "関税を含めた金額に税率を掛けた消費税が請求される",
+      "s": 32,
+      "status": "裏付けあり",
+      "quote": "課税標準外国貨物の課税標準は、関税課税価格いわゆるCIF価格（注）に消費税以外の個別消費税の額および関税の額に相当する金額を加算した合計額です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "law:shohizei_hou:28",
+        "law:shohizei_hou:47",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "231,000円は、CIF価格200,000円に関税10,000円と輸入消費税21,000円を足した金額です。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入商品の取得原価",
+      "claim": "仕入計上額はCIF価格に関税と輸入消費税を足した金額となる",
+      "s": 45,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "tsutatsu:sochi_shotoku:40の3の3-11",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "免税事業者なので仮払消費税は使いません。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "免税事業者の記帳",
+      "claim": "免税事業者は仮払消費税を使わない",
+      "s": 46,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "tsutatsu:shohi:14-1-12"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "輸入許可通知書に記載された消費税額をそのまま使えば、端数処理で迷いません。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入消費税の記帳",
+      "claim": "輸入許可通知書記載の消費税額をそのまま使えば端数処理で迷わない",
+      "s": 47,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "ケース2は販売用ではないので、仕入ではなく消耗品費や器具備品に消費税込みで計上します。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "販売用でない輸入品は消耗品費や器具備品に消費税込みで計上する",
+      "s": 48,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "金額が小さいものは消耗品費、長く使う高額なものは器具備品として、いずれも税込額で処理します。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "少額は消耗品費、長く使う高額品は器具備品とし、いずれも税込額で処理する",
+      "s": 49,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "tsutatsu:shohi:12-1-8",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "ケース3は、免税事業者が課税事業者となる日の前日において所有する棚卸資産のうち、免税事業者であった期間中の課税仕入れ等に係るものがある場合、その税額を課税事業者となった課税期間の仕入控除税額の計算の基礎とみなす調整があります（No.6491）。",
+      "heading": "仕訳例",
+      "type": "要件",
+      "subject": "納税義務免除を受けないこととなった場合の棚卸資産の調整",
+      "claim": "課税事業者となる前日に免税期間中の課税仕入れ等に係る棚卸資産を所有する場合が対象",
+      "s": 55,
+      "status": "裏付けあり",
+      "quote": "内容 1 免税事業者が課税事業者となる日の前日において所有する棚卸資産のうち、免税事業者であった期間中の課税仕入れ等に係るものがある場合は、その棚卸資産についての課税仕入れ等の税額は、課税事業者となった課税期間の仕入控除税額の計算の基礎となる課税仕入れ等の税額とみなします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "law:shohizei_hou:36",
+        "tsutatsu:shohi:12-7-5"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "ケース3は、免税事業者が課税事業者となる日の前日において所有する棚卸資産のうち、免税事業者であった期間中の課税仕入れ等に係るものがある場合、その税額を課税事業者となった課税期間の仕入控除税額の計算の基礎とみなす調整があります（No.6491）。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "納税義務免除を受けないこととなった場合の棚卸資産の調整",
+      "claim": "その税額を課税事業者となった課税期間の仕入控除税額の計算の基礎とみなす",
+      "s": 55,
+      "status": "裏付けあり",
+      "quote": "内容 1 免税事業者が課税事業者となる日の前日において所有する棚卸資産のうち、免税事業者であった期間中の課税仕入れ等に係るものがある場合は、その棚卸資産についての課税仕入れ等の税額は、課税事業者となった課税期間の仕入控除税額の計算の基礎となる課税仕入れ等の税額とみなします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "law:shohizei_hou:36",
+        "tsutatsu:shohi:12-7-5"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "ケース3は、免税事業者が課税事業者となる日の前日において所有する棚卸資産のうち、免税事業者であった期間中の課税仕入れ等に係るものがある場合、その税額を課税事業者となった課税期間の仕入控除税額の計算の基礎とみなす調整があります（No.6491）。",
+      "heading": "仕訳例",
+      "type": "番号",
+      "subject": "納税義務免除を受けないこととなった場合の棚卸資産の調整",
+      "claim": "この調整はタックスアンサーNo.6491による",
+      "s": 55,
+      "status": "裏付けあり",
+      "quote": "内容 1 免税事業者が課税事業者となる日の前日において所有する棚卸資産のうち、免税事業者であった期間中の課税仕入れ等に係るものがある場合は、その棚卸資産についての課税仕入れ等の税額は、課税事業者となった課税期間の仕入控除税額の計算の基礎となる課税仕入れ等の税額とみなします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "law:shohizei_hou:36",
+        "tsutatsu:shohi:12-7-5"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "適用には対象棚卸資産の明細を記録した書類の保存が必要です。",
+      "heading": "仕訳例",
+      "type": "要件",
+      "subject": "納税義務免除を受けないこととなった場合の棚卸資産の調整",
+      "claim": "適用には対象棚卸資産の明細を記録した書類の保存が必要",
+      "s": 56,
+      "status": "裏付けあり",
+      "quote": "なお、この調整措置の適用を受けるためには、その対象となる棚卸資産の明細を記録した書類をその作成した日の属する課税期間の末日の翌日から2か月を経過した日から7年間保存しなければなりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "law:shohizei_hou:36",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "tsutatsu:shohi:12-7-4"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "輸入した商品も棚卸資産である以上、この調整の対象になるかどうかは個別の確認が要ります。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "納税義務免除を受けないこととなった場合の棚卸資産の調整",
+      "claim": "輸入商品も棚卸資産なので調整対象かは個別確認が要る",
+      "s": 57,
+      "status": "裏付けあり",
+      "quote": "その受けないこととなつた課税期間の初日（第十条第一項、第十一条第一項又は第十二条第五項の規定により第九条第一項本文の規定の適用を受けないこととなつた場合には、その受けないこととなつた日）の前日において消費税を納める義務が免除されていた期間中に国内において譲り受けた課税仕入れに係る棚卸資産又は当該期間における保税地域からの引取りに係る課税貨物で棚卸資産に該当するもの（これらの棚卸資産を原材料として製作され、又は建設された棚卸資産を含む。以下この条において同じ。）を有しているときは、",
+      "correct": "",
+      "evidence_id": "law:shohizei_hou:36",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "law:shohizei_hou:5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "law:shohizei_hou:36",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "tsutatsu:shohi:12-7-4"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "<strong>租税公課で処理してしまう。</strong> 名前が税金なので選びたくなりますが、原価がその分だけ小さくなり、売上総利益が実態より良く見えます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "租税公課で処理すると原価が小さくなり売上総利益が過大に見える",
+      "s": 60,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "関税を取得原価に入れているのに消費税だけ別科目にするのも、同じ通関で払ったものとしては筋が通りません。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "関税を原価に入れて消費税だけ別科目にするのは筋が通らない",
+      "s": 61,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:51",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:12-1-8",
+        "law:shohizei_hou:28"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "<strong>仮払消費税で処理してしまう。</strong> 課税事業者向けの記帳例をそのまま真似すると、控除できない仮払消費税が帳簿に残り続けます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "免税事業者の記帳",
+      "claim": "仮払消費税で処理すると控除できない仮払消費税が帳簿に残り続ける",
+      "s": 62,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "tsutatsu:shohi:14-1-12"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "<strong>支払った消費税を無視してしまう。</strong> 免税事業者なら消費税を払わなくてよいと思い込み、輸入許可通知書の消費税欄を見ていないと、実際に払った金額が帳簿から抜け落ちます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "輸入消費税の記帳",
+      "claim": "輸入消費税を無視すると実際に払った金額が帳簿から抜け落ちる",
+      "s": 63,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "| 仮払消費税を使っていないか | 使わない。使っていたら仕入へ振替 |",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "判定",
+      "subject": "免税事業者の記帳",
+      "claim": "仮払消費税は使わず、使っていたら仕入へ振り替える",
+      "s": 69,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "tsutatsu:shohi:12-1-8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+        "tsutatsu:shohi:14-1-12"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "| 輸入許可通知書を保管しているか | 取得原価の根拠として保存 |",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "判定",
+      "subject": "輸入許可通知書",
+      "claim": "輸入許可通知書は取得原価の根拠として保存する",
+      "s": 70,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "tsutatsu:shohi:5-6-2",
+        "tsutatsu:sochi_shotoku:40の3の3-11",
+        "tsutatsu:shotoku:10-28",
+        "law:shotokuzei_hou:225",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "帳簿の裏付けとして保管しておくと、税務調査で取引の内容を説明しやすくなります。",
+      "heading": "輸入許可通知書は保存しておく必要がありますか？",
+      "type": "判定",
+      "subject": "輸入許可通知書",
+      "claim": "輸入許可通知書を保管すると税務調査で取引内容を説明しやすい",
+      "s": 78,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "law:shotokuzei_hou:225",
+        "tsutatsu:shotoku:10-28",
+        "law:shotokuzei_rei:352_4",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "免税事業者は仕入税額控除の対象ではありませんが、取得原価を裏付ける資料になります。",
+      "heading": "輸入許可通知書は保存しておく必要がありますか？",
+      "type": "判定",
+      "subject": "輸入許可通知書",
+      "claim": "免税事業者でも輸入許可通知書は取得原価を裏付ける資料になる",
+      "s": 79,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "tsutatsu:shohi:12-1-8",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "適格請求書発行事業者の登録を受けると、基準期間の課税売上高にかかわらず納税義務は免除されません（No.6501）。",
+      "heading": "免税事業者のままインボイス登録すると輸入消費税はどうなりますか？",
+      "type": "要件",
+      "subject": "適格請求書発行事業者",
+      "claim": "登録を受けると基準期間の課税売上高にかかわらず納税義務は免除されない",
+      "s": 81,
+      "status": "裏付けあり",
+      "quote": "適格請求書発行事業者の登録を受けている場合課税期間の基準期間における課税売上高が1,000万円以下であっても、適格請求書発行事業者の登録を受けている場合には、納税義務は免除されません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "tsutatsu:shohi:21-1-1",
+        "law:shohizei_hou:57_2",
+        "law:shohizei_hou:5"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "適格請求書発行事業者の登録を受けると、基準期間の課税売上高にかかわらず納税義務は免除されません（No.6501）。",
+      "heading": "免税事業者のままインボイス登録すると輸入消費税はどうなりますか？",
+      "type": "番号",
+      "subject": "適格請求書発行事業者",
+      "claim": "登録事業者の納税義務はタックスアンサーNo.6501による",
+      "s": 81,
+      "status": "裏付けあり",
+      "quote": "適格請求書発行事業者の登録を受けている場合課税期間の基準期間における課税売上高が1,000万円以下であっても、適格請求書発行事業者の登録を受けている場合には、納税義務は免除されません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "tsutatsu:shohi:21-1-1",
+        "law:shohizei_hou:57_2",
+        "law:shohizei_hou:5"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "課税事業者になった後の輸入消費税は仕入税額控除の対象になり得ます。",
+      "heading": "免税事業者のままインボイス登録すると輸入消費税はどうなりますか？",
+      "type": "判定",
+      "subject": "仕入税額控除",
+      "claim": "課税事業者になった後の輸入消費税は仕入税額控除の対象になり得る",
+      "s": 82,
+      "status": "裏付けあり",
+      "quote": "（理由） 消費税の仕入税額控除の対象となるのは、国内において行う課税仕入れのほか、保税地域からの課税貨物の引取りがあります。この保税地域から引き取った課税貨物に課された又は課されるべき消費税額について仕入税額控除を受けるべき事業者は、消費税法第30条《仕入れに係る消費税額の控除》の規定に基づき、当該課税貨物を引き取った者、すなわち輸入申告を行った者になります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "law:shohizei_hou:4",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1200.htm",
+        "tsutatsu:shohi:11-1-8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "商品の仕入れなら「仕入」として売上原価に入り、販売用でないものは消耗品費などの経費になります。",
+      "heading": "輸入消費税を経費として落とせますか？",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "商品分は仕入として売上原価に、販売用でないものは消耗品費等の経費になる",
+      "s": 85,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:4"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "免税事業者が輸入時に支払った消費税は、仕入税額控除ができない分を商品や備品の取得原価に含めます。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "免税事業者の輸入消費税は控除できない分を商品や備品の取得原価に含める",
+      "s": 88,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:4",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:51"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "商品は仕入、販売用でないものは消耗品費や器具備品で処理し、租税公課と仮払消費税は使いません。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "商品は仕入、販売用でないものは消耗品費か器具備品とし租税公課等は使わない",
+      "s": 89,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "law:shohizei_hou:4",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "law:shohizei_hou:51"
+      ]
+    },
+    {
+      "id": "c43",
+      "sentence": "関税と消費税を合算した金額で計上する点も忘れないようにしてください。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "輸入商品の取得原価",
+      "claim": "関税と消費税を合算した金額で計上する",
+      "s": 90,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+        "tsutatsu:shohi:5-6-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+        "tsutatsu:sochi_shotoku:40の3の3-11",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm"
+      ]
+    }
+  ],
+  "rechecked": [],
+  "corrections": [],
+  "dropped": 0,
+  "discarded": 0,
+  "discarded_claims": [],
+  "calls": [
+    {
+      "task": "extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 4479,
+      "output_chars": 3716,
+      "wait_seconds": 272,
+      "usage": {
+        "input_tokens": 3945,
+        "output_tokens": 3802,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "judge",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 73468,
+      "output_chars": 1849,
+      "wait_seconds": 242,
+      "usage": {
+        "input_tokens": 64047,
+        "output_tokens": 2629,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "input_chars_total": 77947,
+  "output_chars_total": 5565,
+  "review_items": [
+    {
+      "id": "c1",
+      "sentence": "結論は、支払った輸入消費税を商品や備品の取得原価に含める、です。",
+      "heading": "",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "支払った輸入消費税は商品や備品の取得原価に含める",
+      "s": 8,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "law:shohizei_hou:4:fb41e583346b14c0",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "law:shohizei_hou:51:643f554e9f79873c"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "控除できない消費税は、商品を手元に引き取るために要した費用そのものですから、取得原価に含めます。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "控除できない輸入消費税は引取りに要した費用として取得原価に含める",
+      "s": 18,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "law:shohizei_hou:51:643f554e9f79873c",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm:977587202f288ca1",
+        "law:shohizei_hou:47:49bead5dfc9c513b"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "売買目的の商品なら「仕入」、販売用でない備品なら「消耗品費」や「器具備品」に、消費税込みの金額で計上します。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "販売用商品は仕入、販売用でない備品は消耗品費か器具備品に税込額で計上する",
+      "s": 19,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "輸入消費税はこの「購入のために要した費用」に当たります。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "判定",
+      "subject": "棚卸資産の取得価額",
+      "claim": "輸入消費税は購入のために要した費用に当たる",
+      "s": 24,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm:762c12b0e078cdaa",
+        "law:shohizei_hou:4:fb41e583346b14c0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm:a0e12853823b8d20",
+        "tsutatsu:shohi:12-7-1:5f5a0129fe1a959c",
+        "tsutatsu:shohi:12-7-2:a2dcd52ac6c7de95",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm:1e08d43eb8d6da80"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "租税公課は、事業税や固定資産税、印紙税のように、事業を維持するために払う税金の科目です。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "要件",
+      "subject": "租税公課",
+      "claim": "租税公課は事業税・固定資産税・印紙税など事業維持のための税金の科目",
+      "s": 25,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm:a0e12853823b8d20",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm:25b5f60ab1ca2e59",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "商品を引き取るために払った消費税は商品の価値の一部なので、原価に入れるのが筋です。",
+      "heading": "なぜ租税公課ではなく取得原価なのか",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "商品引取りのための消費税は商品価値の一部なので原価に入れる",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "law:shohizei_hou:51:643f554e9f79873c",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm:977587202f288ca1",
+        "law:shohizei_hou:47:49bead5dfc9c513b"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "231,000円は、CIF価格200,000円に関税10,000円と輸入消費税21,000円を足した金額です。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入商品の取得原価",
+      "claim": "仕入計上額はCIF価格に関税と輸入消費税を足した金額となる",
+      "s": 45,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm:57d8e149dba1db73",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "tsutatsu:sochi_shotoku:40の3の3-11:423c6362e549ab1e",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm:fd17b04e72ebd2ae"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "免税事業者なので仮払消費税は使いません。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "免税事業者の記帳",
+      "claim": "免税事業者は仮払消費税を使わない",
+      "s": 46,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm:762c12b0e078cdaa",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm:972cb226f05a5ed4",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm:1e08d43eb8d6da80",
+        "tsutatsu:shohi:14-1-12:82cfe631cd8d23b1"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "輸入許可通知書に記載された消費税額をそのまま使えば、端数処理で迷いません。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入消費税の記帳",
+      "claim": "輸入許可通知書記載の消費税額をそのまま使えば端数処理で迷わない",
+      "s": 47,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "ケース2は販売用ではないので、仕入ではなく消耗品費や器具備品に消費税込みで計上します。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "販売用でない輸入品は消耗品費や器具備品に消費税込みで計上する",
+      "s": 48,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "金額が小さいものは消耗品費、長く使う高額なものは器具備品として、いずれも税込額で処理します。",
+      "heading": "仕訳例",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "少額は消耗品費、長く使う高額品は器具備品とし、いずれも税込額で処理する",
+      "s": 49,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "<strong>租税公課で処理してしまう。</strong> 名前が税金なので選びたくなりますが、原価がその分だけ小さくなり、売上総利益が実態より良く見えます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "租税公課で処理すると原価が小さくなり売上総利益が過大に見える",
+      "s": 60,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "関税を取得原価に入れているのに消費税だけ別科目にするのも、同じ通関で払ったものとしては筋が通りません。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "関税を原価に入れて消費税だけ別科目にするのは筋が通らない",
+      "s": 61,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "law:shohizei_hou:51:643f554e9f79873c",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "law:shohizei_hou:28:ca022d162781a984"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "<strong>仮払消費税で処理してしまう。</strong> 課税事業者向けの記帳例をそのまま真似すると、控除できない仮払消費税が帳簿に残り続けます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "免税事業者の記帳",
+      "claim": "仮払消費税で処理すると控除できない仮払消費税が帳簿に残り続ける",
+      "s": 62,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm:762c12b0e078cdaa",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm:972cb226f05a5ed4",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm:1e08d43eb8d6da80",
+        "tsutatsu:shohi:14-1-12:82cfe631cd8d23b1"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "<strong>支払った消費税を無視してしまう。</strong> 免税事業者なら消費税を払わなくてよいと思い込み、輸入許可通知書の消費税欄を見ていないと、実際に払った金額が帳簿から抜け落ちます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "輸入消費税の記帳",
+      "claim": "輸入消費税を無視すると実際に払った金額が帳簿から抜け落ちる",
+      "s": 63,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "| 仮払消費税を使っていないか | 使わない。使っていたら仕入へ振替 |",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "判定",
+      "subject": "免税事業者の記帳",
+      "claim": "仮払消費税は使わず、使っていたら仕入へ振り替える",
+      "s": 69,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm:762c12b0e078cdaa",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm:972cb226f05a5ed4",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm:1e08d43eb8d6da80",
+        "tsutatsu:shohi:14-1-12:82cfe631cd8d23b1"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "| 輸入許可通知書を保管しているか | 取得原価の根拠として保存 |",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "判定",
+      "subject": "輸入許可通知書",
+      "claim": "輸入許可通知書は取得原価の根拠として保存する",
+      "s": 70,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "tsutatsu:sochi_shotoku:40の3の3-11:423c6362e549ab1e",
+        "tsutatsu:shotoku:10-28:3be20faca17a8c54",
+        "law:shotokuzei_hou:225:ee3de3d5c7c85210",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm:762c12b0e078cdaa"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "帳簿の裏付けとして保管しておくと、税務調査で取引の内容を説明しやすくなります。",
+      "heading": "輸入許可通知書は保存しておく必要がありますか？",
+      "type": "判定",
+      "subject": "輸入許可通知書",
+      "claim": "輸入許可通知書を保管すると税務調査で取引内容を説明しやすい",
+      "s": 78,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "law:shotokuzei_hou:225:ee3de3d5c7c85210",
+        "tsutatsu:shotoku:10-28:3be20faca17a8c54",
+        "law:shotokuzei_rei:352_4:b960ab7762aeeb03",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "免税事業者は仕入税額控除の対象ではありませんが、取得原価を裏付ける資料になります。",
+      "heading": "輸入許可通知書は保存しておく必要がありますか？",
+      "type": "判定",
+      "subject": "輸入許可通知書",
+      "claim": "免税事業者でも輸入許可通知書は取得原価を裏付ける資料になる",
+      "s": 79,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm:8d10251943693cde",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "商品の仕入れなら「仕入」として売上原価に入り、販売用でないものは消耗品費などの経費になります。",
+      "heading": "輸入消費税を経費として落とせますか？",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "商品分は仕入として売上原価に、販売用でないものは消耗品費等の経費になる",
+      "s": 85,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "law:shohizei_hou:4:fb41e583346b14c0"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "免税事業者が輸入時に支払った消費税は、仕入税額控除ができない分を商品や備品の取得原価に含めます。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "輸入消費税の会計処理",
+      "claim": "免税事業者の輸入消費税は控除できない分を商品や備品の取得原価に含める",
+      "s": 88,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "law:shohizei_hou:4:fb41e583346b14c0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "law:shohizei_hou:51:643f554e9f79873c"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "商品は仕入、販売用でないものは消耗品費や器具備品で処理し、租税公課と仮払消費税は使いません。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "輸入消費税の勘定科目",
+      "claim": "商品は仕入、販売用でないものは消耗品費か器具備品とし租税公課等は使わない",
+      "s": 89,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "law:shohizei_hou:4:fb41e583346b14c0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "law:shohizei_hou:51:643f554e9f79873c"
+      ]
+    },
+    {
+      "id": "c43",
+      "sentence": "関税と消費税を合算した金額で計上する点も忘れないようにしてください。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "輸入商品の取得原価",
+      "claim": "関税と消費税を合算した金額で計上する",
+      "s": 90,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1",
+        "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm:57d8e149dba1db73",
+        "tsutatsu:sochi_shotoku:40の3の3-11:423c6362e549ab1e",
+        "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd"
+      ]
+    }
+  ],
+  "summary": "主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件・候補の外の資料で裏付け 2 件",
+  "remaining": [],
+  "slug": "import-consumption-tax-exempt-journal-entry",
+  "evidence": {
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "kind": "taxanswer",
+      "no": "6563",
+      "title": "輸入取引",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 85.94,
+      "text_ranges": [
+        [
+          0,
+          930
+        ]
+      ],
+      "text_deflate_base64": "nVbdbuJGFH4VXmCl7ja73euNFClXfYCqF1E3anuTSNnt/ZwJJDbmLxAgBCJgC4kDG0MhzRJwzLv0eMb2Fa9QzQx4DSTZqjfW+MzMOd/5+8785E5aLJ96y+5vN3hNe8nLbS/rsJrJh0V30vJu9J9jrOf4fzU9M+NVLX6n+YOJZ2b4JfUvwZ1eeGaG1fqsXkcwkOrMLiKkWbaEVEeaQmqwVolVH/yB6enXSAAhjjSL9Aip4dsjlmizAiB0EXpIgGXqTD9GMBHKCJehOYSU0C9MJBEchAoSGkMoIFhLBmj+WUyGTxKPWkK4EKrsojyWRLB4hUpLVwhdBdQ7HbKTJK+OkOZ5NseOx+Iuga8oad67TbuTM6mzg3AiQgB9sZ7jriItIKFyNylgRMEvAegitESw4BIpFSe1dkBOWa3PS/fRuPidgVwUpa1FaJSUmxU+Lq3YiG6pWASlT56ZUXLXafKGHc3S5vaWEs5sjQ/Nma0jdEME7qTNWiUBnRhMa0eQWUEzLZykGsJQmVgIu151xB4KAis1guMTIaR5lmx4VlnGrs5ymm9q8vCVculrsdB8NKMsW5K/KdZzBE5yhWDJ+MbV1szWvHiTxeuLX13qpAh/quB+O5r/kElsc3trZmub+x8+xrb3PvxxsLP3y25sZ+99bOtg9/dff/s4s/VF7EwVVqQtPBwiHSKd4qGNhw2k45mtsepDcF71B1N+VlCY+EXTndxJZBbCQGpoCZQEAjD84SES0WtBZcxLFd+xEabqikin1DM3TfOyZOIh9DB5ChKvffa1ez5qIpSVBtdpLqJMkRpbP76b2drWwe5ubH8v9m5/5+B9xLGuOymy3AnCCav1F91hzSGCGUJUyUTQEOpPIZvzimxIB6GO0JszjX7t3aYF3zjXzKj4JPFU6uXdVLTkoheR5v1BI2pSlZbkEpl6Aiwhzrtjg7dv5tRAqQg/1UQTEmDEcMfjyIErVVre35fuKMN1wpyyTxLezWpRIYGnYMv0phXnrXgqtzpLJPetuo/whExxBGtKrUOSUx0i9Dji12+qQISNoanzy33SkcoXNPlfuoXrhnd3jpBWhCljYwnWGhajzjxL1GmEI2m18hxpE2AFYLm0qOxiPzjOioaRdCKNmiFWWeIdBDEgfPPMF76JWohS+hIemuc68R/iCoDQUPoUFL8I5osw/2NZnY+M/zUU6ggNpTlq0btN81o9qOQEy07ulDCSdcs7Hfpd45HBZCTc6YUSuk5V+iJNh1tzPra8XpxVB+woITK1FLSIIUEfJCh++R7B4DUtKBVUx62BS/mdNFKYPwFWK3lRt+5UEM5690pqEdlW1RUO9miwl2vHEn1YM1mtP7M1NcmfSKYa9fEwpct39fX2W5/PCwzJ0IUV2Kz6wI4SK26GZwT/S06JmpakU0bIIvTEy0vt1j6zcTkkR3c0EQtquGODGRWuk3XwLJdyR0LOGrfygHxWrRVajDfuudEI33j8TuPD4gYSeI0EXr0Rn7dIYOMHIfpOfF6qdw6rjwNy/vrFmxevYv8C"
+    },
+    "tsutatsu:shohi:5-6-2": {
+      "id": "tsutatsu:shohi:5-6-2",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "5-6-2",
+      "variant": 0,
+      "title": "消費税法基本通達 （無償による貨物の輸入等）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/05/06.htm",
+      "law_version": "",
+      "text": "保税地域から引き取られる外国貨物については、国内において事業者が行った資産の譲渡等の場合のように、「事業として対価を得て行われる」ものには限られないのであるから、保税地域から引き取られる外国貨物に係る対価が無償の場合又は保税地域からの外国貨物の引取りが事業として行われるものではない場合のいずれについても法第4条第2項《外国貨物に対する消費税の課税》の規定が適用されるのであるから留意する。>",
+      "score": 90.61,
+      "text_ranges": [
+        [
+          0,
+          196
+        ]
+      ]
+    },
+    "law:shohizei_hou:4": {
+      "id": "law:shohizei_hou:4",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "4",
+      "title": "消費税法 課税の対象",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_4",
+      "score": 63.65,
+      "text_ranges": [
+        [
+          0,
+          1400
+        ]
+      ],
+      "text_deflate_base64": "vVfbcuJIDH3PV7e6BtaODSaES4BQhB0yMSExCclmwNw+Rt22eeIXttTdgLEhk6mp3Tdj1NKRdFo6lp2lLBYQRgiXCN8QfojQie6fE1ZAcJO+izBA6CVvf8W17whB8jyJpv342d4urNieyaCd/wthlAwncnmN0ELuIOcIAfLqpjVA8JDx+OlJTO3N3VFcWXERbpDx7cKW3iXCm/Yv5nVZuEfubheWxobgIzQJ6rxBcQmqg9yWXhPhCqF3FhivqlhFZFzM78XUQbhGCOLR3Tkk6v0YGWjL6K0uVw695BbyS2QQfVjJZB77ZeTV5HFiUmb8YruoImNi3Y39srx9kb2eQbmoI5Sk10BuI3eRO3LQkJ1lMvFje/gn8a6RsVPdcGWuydRY7lF4ULBgSFWhh0BaAxm0NYjoqU9vKt+k9xNhFJUnCFVCfPcuKxb95YbSKiKM5PoW4UYur6nzO3vyw0HbRzY7RsIJ91Fok6QiXdGwhlptMlRQ76jzDDSDzqA6pIkMZMU9BwbhUZn5CCWdr8Z/qoZjjVzM7+WASLfr6MNRJXOYxZTlmyI9C2GcTKZifqMI+6CrofEbDKct3UM47kQtfkTbI/BuZDN5ay6KMujpxLcLK2OZWLPE+kAGifUYD8No2EMGG/s1un+O/CFV254l/qt+Tq6aYnmrn6km/J/EX0hrSmy5e6QH6CIE5mqaEA/65TlIhPamTPeBaPBg+nIoJtlHtbWYDxAe9n3cGRxVb39/8va79O0LEbrImFzOpNMiWF5FrDoZR9uFFT31TzMsNcpoWGnSZ725aWZkSp83lp3lpt3ZgJMsprqy9JO1xbqfLmge89ej/+9VntrI2KYzj16aOhNpDeOa/3nddT6/PsWrZtxzRy2AQCy9yGaJc68y8ejKvhZ00WNvpXi3IqBq/MYfbbPtpkzO3tUyuJSvBbH09N01JUstDLWW6DpGt08ybKYDielc3X5HhI50WqrWhuzy9uViu6ghY5lt9idjWdco65BX9+s6vcPP2v9qi+b6NFLOS+TQLm3uCjSEQ5quui7pmfzfTX7yM2ikE4ygKmaFuP0taiwT/5kurs3kqhn75eitrkFG3b6CxzRsWRgpnIHsdOhSBu14NTw0+K0uwjB/XJZA50sHSyBm3fRZUj0/PNUjgp1BlWGSWRxQPKFxzrRjn7KsXCFcfeFenVJhMNq0KmY3pRTQJ1pMnSoi9E3x84yF4mkN+AOOQ49THs7tTWrxPlMqb6bdx6PX8GpnENlMK9MsAWZd1bua6WOnY9g7ZdL7SVGUAov98qZfisoPm9bgHBlk4Vm3/iuuqBc7bxl65GF/kSH5duQ0yZe6o/ysP+nR70qdi+2ijowpyXjYmEnfjXmo/WbUuxyvxKpPg3zVzMy+DGJ1ZK0WVmsvqiRzRBgeDYLvbVma6rOmeak3+3z2omSHJ4hrPsJI3ZmDNNl/tsjgQ4SOyrZHQw1GWoObeaQCieVaOWnqbZuSobSg9PzVp9L2RohoitHO1siICF2z7K/7ROfPBlJNT9wjcqmDOUKN5HilM0zeLTEtfw5X21xsF43cZ0xqUBx9uri7wtSpjdna1PdiJK0gjDLM1UahJ3xmi50zg0DLYKOD0nh2dfz0G8xJMflAsaONk/cMbvI4if3y7mcgy72o0TKk61aiRusgqX6jJkbonVRVyuDwZajG+OVBx6kL2CSdcfi4VqmqVa21T3ox79IOEOZkyUCnRMmMV8krffjF7y9xR+2Mxt8ITbkuqHnxKEJH+TytAJHxfwE="
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+      "kind": "shitsugi",
+      "no": "26",
+      "title": "輸入取引に係る輸入手続を委託した場合の仕入税額控除の取扱いについて",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+      "law_version": "令和7年8月1日現在の法令・通達等",
+      "score": 180.99,
+      "text_ranges": [
+        [
+          0,
+          897
+        ]
+      ],
+      "text_deflate_base64": "nVbtbupGEH2V/Gz/teoTtE/mWYUUsIGErxSTiBDCRyDX3JirGy4Y8jDj3bV/+RWqmbWNCUS9qhShaO2ZPXPmzBnLXUs/7RGWaIF+Xcn+DsH7k49sFJVotJMtQNGMVoEsjRF6KGyEhdy1EAYoqmgBwj2CFwVrekE0ZX8nr0oIXhI8cp6FnLaj2W0W20KYISwQbhH2/DtAS1zIXSt69tP7snSy0ZVBB2ERu31+dWKQyhS1E247sjRW/XW4rlJU7U02bsPNhu+Yo6iaPJE/05VnBE8GHdno0rlVSoJy+pT+r3AIXWEOdXslb6pU+dBBuMpwp2kZeg/BQQuyOgmYiQ23o2joRFYpz5kBXoTbEYoGwghhYq5QFVt/dwsX8S1CEEdcaZGW8P1ez+ry7qscDEyHikVR/neBwlbfy5G/1bN6EpTD7Thc22g5Blv+CK0a33XJf1yOJYgH0QzXluoJ7V4iLCL/QdklqsICuXfU7bjAPwE4tHm5T3uU8ZDfpftruWvFwxqKpmovVaVzTKnp7AHGBT/z5MM3eV0+YSEt8mM9pKknzpKqpPDIi+a+ntXDja3GX7gxUwRKYiqRjTLC8i+uw+MULgqHM1ZNRiM0PavHw5qqT+PeE+Fb7qPXIVdQ1PYHjdimoDnlOmloOjaMN+4+UnM9V9f/VquOAWUOlbuQnqvqc73z1KpDgZOG9FyifbBBGCPUeBQvSV3iCoUd964plZExOPK9FE0gA2ezwDymYclMGLh9FC2CG/nfDBlFDvXjppDxwM1nVR1iRfP/82eJiyQo6+sr3X5NgspFEdF/ZeVKqUw2jdSYDsDNxKXS4FTcdQ9hy22Ds+Nm3j+1FHKDA5ME3Kj4NAl7Wo2iyAcGxwkX0dxH6DCSgdHA4YTK+YFQy0mgmSoI/wwhoikbtwg3eWxhCI6mRK06+uXlj9/U/RCtaoGPj6bCd3ppesv+TIypJorFiebH0q0Sy7bHvWogDM+5b/YmFXqsDN49R55jVgZJRq1mpBeKEmWy/JRgJ5u5lNHUZWBKI/izQzNHuDSB+kuFgRGX+Toyh9Hsn4gWi2kmO5ywCzvK+flVkwTl1AlWHTnYqLuX2HJjaCdBNwlqSXDzy++/knkzJ7xTwRBHzOjSNAzcM3OZtfbcHB3WmcFXdM3MHpzziM/swTTQWOzHCczil/xe7ciJ8kYefxHMUvHevcRigrBQ9oMWP2i93FWMm/C1TuS/qYp92O2ZDvNAWf6q7y3qEV2ZeZBo6r7HCzBb4CM/y+PF3RbCNFemHPmR/5aWmFPe2EtvYL6UaAoy7Z3ce2J8nDNVmmim+9mC2HLlel3MnNeS6fnUQ+0Mm0PnPMvRs88fb58abq60fBElQVvdD5PgJn4onVlTR2psGzUaKf4L"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+      "kind": "shitsugi",
+      "no": "27",
+      "title": "国外事業者から商品の通関手配等を受託した場合の仕入税額控除の取扱いについて",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+      "law_version": "令和7年8月1日現在の法令・通達等",
+      "score": 171.53,
+      "text_ranges": [
+        [
+          0,
+          973
+        ]
+      ],
+      "text_deflate_base64": "nVbbbuJIEP2VPO68rXa/YP6sqxWIiW0gEMgAiQjhmjhpNjDaZcCQjym3L0/+hVV1t40hZCYaCSGEu8p1Tp061XLbjEY7hDkyCFYvsrdFEF+j0S71LdnbylE7WNvh+CVmpdSvINjIKwhCTq/j2Q3yhqzdIFwhg68qjRPejMPbZ4oslxBEMphK8SDrV3QIvHjxKIeLYG1J0aUsrbJsAh1j3aT9EFbspOQibwSbYTxwEDrIbYQZfThH8JCBzixZRa49hBWCCOvPsjQOxy/S7iBvqMAyQtMEwg3CBOEcYUcJGT87TOHpeLlzEDy5bcaPC1MWb5wEk8PQ9QWrTbBtElvDRbDaKJLmOR9TBI4wRJhIQ/SUHgNHfqkq6iFvIjiEzBzwEC5VvROd6KAmEMHbXTSrytt/ZL+/b4ffkrW2yukFbxy5Hf5rxYtNNKumvhVsxsHKRubE/oqoyh4hcxVD50V6CABvBCsWdnjUPVdo70O7REQykDvqcA6PXn+UNOqt5LaZDFwtjuT+m+HJNH1quqA6JOT9d1m33qE0II7rJW5GRW4Kj0T8tIhm1Vythntua15lzUKY66qFStFF7hTZDjYtWRpHs2oycMPqNOmMqL75Ln4dKJa0GHNZPWUd7BANCtAT5XrXMA1C15u0H6h5ohtVL8JlSxel/wy7nhTdsPoUbUW4bFHgpKYY82R/jTBGcJEB1cpryMvI7aRTp1TXS3l1ieDIt1I8gaw4W42MOC04xs8MFUUGo4d1IV9BhxmmeLgtYtrH0sj+LnuMn6W+FdXL0fVr6lfOihX9KqvCSSDnuTUUC9deYIShUqmeC4SNahqcHCZ9Pl7Mosrj4Ww5BR6pcK3h90mk30JwKYpGv3+Y0IufFggtVUlfK2D/D8H5geDmJNAgFWR/gpDcg7PYwggczEi4bEXPz3//Gd4NkF0W+Di2DPVOYdIz+yMpGk0UwfHGMXRWUqLtqF7VEAZaOkZkxq6zkwT0UBkId8bBGehIWWtLv6X9Nl78p/zWQ26p3nXzOrKpI90ZkzHCuMqNRRehXjzTXB0UB4IskP84HgW9PjJVqMVhBmKvmYuJtMqUYfaYdOq0Sm4ruhh6HW8Y0yVq7iiclYLNWI7aask5WfEi6gnlwX0KHDgRX+cbTjHrZposYpznOZUFNHWPZd0jWuk3kZv6lvGdZUv21+HtM+1guE79durfpL6b+k39jSBSv/HHX1++ENe5cxMxDOLF9/z6IN1vCN4nV/nn9vjQ7G6K9RKoIn3yranM7d3q2K+ID3r18+bI2iXC8rMdUHzT27dNqgq6H/n/sdb2Os8MWem8rxo6LAq+EGk2WnbV+szyy/ZrVJoGfveEdWfTf8pq59lF8BCRJlCzl90LnXf3LgUwA6FlUKwsU86xW2cZ5uqke0BR6lvhcpb6lZ9cUJ1TBlM2g8GAALYfgrUt7U4kBlG9HKyppWRvHOie9koeIS/WxJ7ZqMe+/z8="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+      "kind": "taxanswer",
+      "no": "6480",
+      "title": "事業者が商品購入時にポイントを使用した場合の消費税の仕入税額控除の考え方",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 164.44,
+      "text_ranges": [
+        [
+          0,
+          1038
+        ]
+      ],
+      "text_deflate_base64": "rVZtctpIEL2KDrBVa+djN/m559jau6gHhAUIZL6xsQtIMFaMEbGV2HwIfJe0eiT94gpbPRIYOyS7rt0qymWGnnndr1+/mT+DxYCq1juafXkjz8xD2boI7RWdOdJrBItBOM7/pdFkFd30Q6ccdlx5Z0a3i9Apk3EfLGvBqhjMi/JiHOkGgkWNHNUARTXyfDIuEFoI3fi0gzognCO4ZDfJb6x9M7q6DZ1ysGhwmLDWfh5hhDBAyCIMk/XQKcf9kixfxicDPrNvIeQQagiO+lyhKCCsEE4QLNQhQU+g5YngAzPnKAaY8TBjoqgGy4ew7iRZUe8LHZuow7YiBBd161liCKPgQaAoyvpE5hs0WQWrPoIb90uolxAmqIP2rdLTdqE2OBbqKSXy7Fqx1ed94JI+IL+BkJxxicAIaUZMw2RbzRaQjs3IMdX2Ior893BhZ0rLGpk5zu6owpGiSvcuQkthZbkVan3tm0kCtLK2wWs/r32r9H9YR1K/asAMofS/lMKJGE4K/rylutD4OxT2djY8mSs9NLhHooiZaxT3mPG50RvYfaW40ijKyzbCiB7OENoIw5c33Yr6TjiYp+gwZHJFEcGJ9AyCye3h9USZLrOyKeHZaOzMzogrVeLfJL9bkRv1nchpp71/acKiSuZANscKdJhoQtYnnCq3K2G8g6LGpK99U3rOIbdkdzT2jCS4MXxiVkWV7BZCRZHQRQGPnbfmZObCr1Z4nGPOJytFuxrAqRd+fuCqhYngxfBJ9vxoVJQ3Qnam4TjPoA/nNG6zsTwY0RD2SuRcUaxQdQhWRVXVZx7sa6ZAnc7YvNK6QObajZw2TT3pfo1PywmniTGhqLLNlY8Q6gps9LSAlmpPAcHe2JC1p+W6YEdQ2DfcQDHbThxCaUOs3mJJ3y7Wvqm9w0xFRS4StSaOy5FvXx9QLqf9qoX2Kj6qaIe/HPz2nnK5ZyccHvzkBI7n2f5RRmpsrxCyL0ztzX9O7W16QtypkF0m44LFtxFdMC0lMufQV4ccmWjzFS9QyZMnggyDljUuRn1FGEWeH93epwb49AYIx/nEJFNvVHu5YaIomzPpNdJbSJhsYY/s/NyNLRrkUdisfSHScYfJnsFSktmR6r+5N5Vsd0vd5pfQFOlGLLJkZB5ncHu1/fNFYr3c+p4M4No3n8kKwaFjS162mcqtmbxWDTNuYv10tx9k3tF8qNxJ2YjqxA4tqTM8sXH/lGqMGEz1yLwOT7MIV3Q0DI9zavQfnxCpi+rWS3FZTIVe2OnSvPXH2s+TXXhZEspwEepki9C4VF7R46sCssyI7M1ksbd9Xck7U3qN1wda3PwQ6x9ReMry89rh+4PfNdKLwXyOYAU+yItxeuk9fdSwc61aZJsIkz0PHPXmkvkbxUqBGjZClteFjdAhw6TOUhn8KG5+SJhAqIedaTQ6SihMft3h1U1+Da9qZH9MSo2G39WZqp3r8TCTU3+zajAKtJypE7sIfSWklvq/uPa7morIbj4m01iqU6GzmSdLSTCn/LmpYtL9waKQPGdkfUbN7OOkMQFCubSjsuukFzZD9lTW6UBqKD5wmomWE27drmwuN76f3fo7whnC7WNyTEIh7rc3eXfVlu0d9excmP4N"
+    },
+    "law:shohizei_hou:51": {
+      "id": "law:shohizei_hou:51",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "51",
+      "title": "消費税法 引取りに係る課税貨物についての納期限の延長",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_51",
+      "score": 62.19,
+      "text_ranges": [
+        [
+          0,
+          1347
+        ]
+      ],
+      "text_deflate_base64": "7VbbctowEH3vV3uVODWxjcHcmgBDksnFwdR0SCbhlvAxa8nyE7/QkWSwDSYNaej0IW8eWVqdPXvOruLmVeSV2UMjGgyo/pN1LxGCcGpFg0E41uILXX1Q53k5NyKvHF/aCEF0NaXBOULAmhM6d5bzEoLPbx25eIbEjOoPtHoaPdoieLLHYIPL+EJH8BFOEY4RblGztneiZiN4csMJakQGt2K4j+oeQgOJhcTk/VHklfnIi0r3SNxw0Y28Mu38or0egomkROcNBJs6TSS2iCMCCmBc05dzg77U+P0oF0Sgukawo9IkfE3ws/YYicucCv0+zR4XnEzr1Aaq+5KxfEaZCFzTC9Ihbnx2jeCgRrY5oRUL4cc6cdRAlKbdpjaE4yPWvVyXBiFYce4jMda052G3EHr04pFWjDxOUCSkR8Dn3g8uLpVHKlZS/alFnWcEn5VHCC4Skz0ZfDRbi4FWDO4ZybfuxUcedQyEoQB55Am1PNqs04vPKgh+3LwS8TVA6Ir9s6e48YzEpU4LoYrQQzhmLXmq/sB9U+WiwIhFrxw3r8QR8NMERTRTlG+V1J4I/ag9pi81VWK1jZl6uOiKqxVL+XvD17ZiSVbWRhimfKY708UNpYULkqVxpT1ZF3WqZO8stMjUROIgKSGc70jZShYTqNI10EuSgkDsIS5/0hEMhD7CcTQ8pu0RPdmwZ1KmtILEDccl1jHC2Y3aLBdPkzpKAhFqkhYL4U6QQ0zUyLfl3EVNK3D7p3pbGUaBZh1jORdAw7HCFBR0n9KEBuesYxQ1nXTnPpDMlSZ83h+tk0KYINiZkhe7IsUDgRBBx2Adn7VuEF4lm/5+ttktvr/rKbLFv8+Kb0t/y58HtGKG24wGJJ9KOdkiHtSxW0iq+eBBMmUfhytaDujnrORWYguihSU/hLY/bPiaMLwchnw+pvqNGp5x5sWhxLfx4hADVmpO4JDHC94X+bBI3LV13zB8wWjdmvZJ75CCXvkz8d57J+pGzPxc3WW8w03aHaiKc/zMsfx/jMeCCTa1PiBopai36p5PLevncNGlumBPcEIAwacLnd+CvIKomcH7tviVzg8ZpL4IZ9cIdyK79G9NTj7VoE83SpyaAnw6fH1TAzllboptr4eSlJPoTcSl1RfB/O6+UEdN+2MXKDQ8vatzr5XJ8MvDB/bw19P6Xz6tP9SYfgM="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+      "kind": "taxanswer",
+      "no": "6498",
+      "title": "適格請求書等保存方式（インボイス制度）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 93.61,
+      "text_ranges": [
+        [
+          0,
+          2533
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+      "kind": "taxanswer",
+      "no": "6501",
+      "title": "納税義務の免除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 62.06,
+      "text_ranges": [
+        [
+          0,
+          2996
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1200.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1200.htm",
+      "kind": "taxanswer",
+      "no": "1200",
+      "title": "税額控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1200.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 67.36,
+      "text_ranges": [
+        [
+          0,
+          5514
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:shohi:11-1-8": {
+      "id": "tsutatsu:shohi:11-1-8",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "11-1-8",
+      "variant": 0,
+      "title": "消費税法基本通達 （相続等により課税事業者となった場合の仕入税額控除）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/11/01.htm",
+      "law_version": "",
+      "text": "法第9条第1項本文《小規模事業者に係る納税義務の免除》の規定により消費税を納める義務が免除される事業者が、法第10条第1項《相続があった場合の納税義務の免除の特例》、第11条第1項《合併があった場合の納税義務の免除の特例》、第12条第1項若しくは第５項《分割等があった場合の納税義務の免除の特例》又は第57条の3第3項《適格請求書発行事業者が死亡した場合における手続等》の規定により、その課税期間の中途において法第9条第1項本文の規定の適用を受けないこととなった場合には、その適用を受けないこととなった日から、法第30条《仕入れに係る消費税額の控除》及び法第32条《仕入れに係る対価の返還等を受けた場合の仕入れに係る消費税額の控除の特例》の規定を適用することとなるのであるから留意する。（平13課消1－5、令５課消２－９により追加）p>\r\n(注) 法第12条第1項の規定により、その課税期間の中途において法第9条第1項本文の規定の適用を受けないこととなった場合とは、法第12条第7項第3号《分割等の意義》に該当する分割等による設立がこれに該当する。",
+      "score": 250.01,
+      "text_ranges": [
+        [
+          0,
+          474
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "kind": "taxanswer",
+      "no": "6491",
+      "title": "免税事業者が課税事業者となった場合等の棚卸資産に係る仕入控除税額の調整",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 239.71,
+      "text_ranges": [
+        [
+          0,
+          1330
+        ]
+      ],
+      "text_deflate_base64": "rVfrUuJIFH4VXmCmBHV0nmVr3yWnuRhICA4QkIGZyIAYSREVcBbk4rvsoTvJL19hq7sJlwCuVU6VZbXpPrfvfOfiX4tJmxb1czoenrCGGmfVG68wpw2bDczFpO31sn/H6P3cf2x6tuHVXfZb9fsTzzZYh/gdoOm8ZxuLZ43d9HwljaD73f72Fxuhi9BCsOj1kF6qCHMEC+F+56W+o83ZkXUQ7lEB1vpO8yN/cOGVWwjO4oUg0ZYKJyZN3yDRvV4WwfVsI2jmhWAbIYXQQQXkG2bcBrV2+MD1uy/MHHI3XtJ+B5bWSU44XEOFxIQ3OVR2w94N0uEvQ3v734ces4YVVErc1/qQZqUrm9/XqryHJrsqyVuq/qbPHQQ3gDuvbCMp0kIV4RsSTejPS6TeCpUU/aaOkAkDvkcgYcB1JCUeM82kqTuOxWPvTTXRWPUGwaXZvDisvWdZhTWyHEuibSfQRcggNPchdct9EshKOBaj3gqg7VQvWYCECIW6CEYL88GxQPiB4Ea4s+bFfrUrBnENb7A7ksv9uNuq51Y5ONaz1zYiPDhg10Z4EVaqe5iIUFrlkxldb+YeYISFBFblI4GQdb1O23ZK2JXhDR84R+yrQO8L8xarj4LmTyRFqWExazD1cnkls/74UyY4AgdrOPKB96KLg4Ykm0DQWENFUvSe9ACMDUX8+oyOhzzjLz9o70rcdUU0OsLDRmmGTE3E3tFR/gBFl+C9S/N+PASHnVW6ecwf4KT0Z1/L4Jn/czx06KUjSLSBuaTfm0TiLlIzQ0vA66c1kweaz63Oi4nJjPryu2GxH5esUuOP+/d++UkWPJ87SpWWQPh0iwp4hTmCEyasKsBKreufUzQlftY1I3xd9oNIG3BpoULn1cW8GU6LQw3D9QdTmr4JLr5JLBEmnK7gcO+nJi1UAtD8QRJJys//EyjXfF6W7ZW28H2JZ54UpTbJkVWVim7Ma2EpC66w1UW446S+dHhUnDjr2MRQDdu9TJlM+nZ+pJmSOOuiu+b3lH445LfZchCRCHbx+BFVMwju2efz16nqT2ZsVOfrg3Gxak5vUmaT//fxo3Op7cvnxMnrNIukyIw6JzdYYRLs6KT+V5nE5GbzdWOzkW1Ffo/H6Xh4zBrqsbyZCzDchOw5qEDQ6gcti1VqnJjg+r0+GzUje8QKKBGaTqcmQn4x0hCKSLJbGfLvBiKlhSWOir4pTKemFPOyY9/uIXlC0sakGkMlL6hcpgXipW+F/DWCyV1QSOx1qrKB/TrN7o7nJbLrfUSBAO7Y9dR3NPZIWH3k1Z79pr4SWUxuaLvCQ+XiHCmxHaxn20bDWs7abZ45QeWXZJhs5wfnkSzVSNcjxUghR1a+t4d3uLzV/q+LyZ2IM+CUjofxoz3U4MvwV86Mow1mvNGuxYoip1Lo5vnR6zTNExcaOz9kLH70cWtnUWtC6X5ziY+bO90xlzho7vjj5o6X5sKq74T9aGMfYtdjpl2v/mdhv1U2MBOowPEXWaaLSfsEFTg9kX9S6zlQvscTn84+8S90PEics/KY9VpsYAa1FM1enHLx0+MYQo6aBYQUJyMpINRpWqX1mWcbm5RHKHv1ke9cSIrJ2805Lm+9bokWWrKk/c5OPcsZhWSAyQEmM+J3SizmOTobC40W30J44FVx1l6nVky8SIU/Km8X+TLN1cN9XhftIINQRqiEQ5HLLyY5Otd5XZXHtJIS40nOIJcWiK8khaDJB35YtMLfwvKZAjEkv7ib5BGTU0zyZY66FqvM1qUcZgmhgdBfO8dByAXNq9Bva3vFjeiF0X8="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+      "kind": "taxanswer",
+      "no": "6613",
+      "title": "免税事業者と仕入税額の還付",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6613.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 10262.95,
+      "text_ranges": [
+        [
+          0,
+          1413
+        ]
+      ],
+      "text_deflate_base64": "3VfrVuJIEH4Vfs6esz9ER2fnWfbsu6RaLgkJXlBQxB1kVIyyBAcYh5vMu2ylO8kvXmFPdSchiTi3n3sO5DRNd9VXVV9d8qc7v+E16w8+Hb8Vl3penN16h0t+aYtR3Z3feH3jrxwfLP1PHc8+8FqOeNL94dyzD0SX+V2IfyL0EAbuzBS3fV8r8mKVzrMp15/4rItg+XYf4RiZgcxC6CJUkFVQA96eiVlDXLaDxslqoXPNdGezWA6Cw6/G/EhHGCD8TT+nY3oaVdSKtNZAHebTsVKUlyfuEBgyk6yYzV5KSd8JxSU3VwtDmlSRoE3/YejZB/x66E4qQe+c1Py+tbXlTsq8VHLnt+7EjKVK2IOEZxxvLL2xvOdmE8HixWrQvEGoS1csEZqrhS5GNunUWO5bp5kZ61gt9FCxZil3r9VrVQQboSA/pAA1Ji0aoAbKFn9U9k6vERy/PxSTjtc3kNX8joVwTeFhDDVQvlLnVYR+wjBmIpxIGD2EBxVsJcqd13nxFpm1WuieMeXORWYfWY0f9RC+psFXkOkIoxD/0PaMe4Se+1UGOkIVdKoIjji4IySMSSZUpZwWMmJYMpQItc0SmE6AGcsAIy9t1mjxmwuEQkSzO+XAgBXc+TmZc3imiBT5ZJABFtqosdzrd6zwDjMVxdYOTXAisyMvPqyFsFoAE1H5gHCG0F4f2+zxXtA8ilI23M/FXFWVY5dPx/mtsHS481u+tMhwuBdXC79nik9MtCZec+Z3rDSoM4Su15wH1nBtaxIR0eZGErirbE1WipiWiZTsIZj0YYcEGS5eJ+rgRQaGIfgh56sY83qJnwCy2pq10FYsR/YZ9xe4f4JsSlw8PHKXraSRdEzaL04HwqjLlGvzwdJddlQdRS1ZWUPe88tH0Zgm9i0ZsmVUUNepnpOgHYXMnV8H5WMER/K0l72TIPLrmtRdGYRE3vCB1PcTEkxkRpia8mLWuRkDwmzSILpzJiNgEaOhEOzbXC/Jy0zKsqUIQul9nHHnwjsd8eMKeVSmcxjbRNklTWkn/aJ7NuMrH6titIlUbWRAvJQQRWuCrCYOj3h5FtMMwXktx7/ZT0h14nA6izXgxS/u84l3UVgz7Z8O6SLTSggPMvfu1smeXy2M3KZO4PyPWneo09eKZPI2mfy9Eua8KF4hYUIhOyREtbfIYz8IihrxUxFBXwt7S8IyRFCFnH+q8PIszSAqLZv7gGruSZi7JDldWkMSxQFI082J6OZ4xtRdEk8DuPdO7TgTFUlF49G3+5GQJVEeBqE/Go9+99C3+14vDDOBWC30Pemz1sR7uiCqHunu82da6CVuDEP5qliGnPgVbKTonYxw7zzoVMMJRI1DFMwGX57JRn+WUpQRmMhmXyu6k4pvnyM4b/K/qTL35t1v0uq7VCPTwL8fScmHKvmQjWSvMPZ2t/KoWZvt0apSH/OKdyq68v4VpTwUKE//1eY51Y/fJyZ5hUTt5ym5dsSlvqP+UdCcbT4dU9A1CK6HwXVbNJrU1qKxMAM+rnneQZkKz6KOUJUJVMuMCWEBX9TDf6HHn0/iDrlZVzh/llJTiXz3IBgvCmGW/7LT0rrJxGU7EbLMu0dU+bOR0KykeTF0z5jSffYZ2Q3u6yoWCKdRONKBEIZJ5IWqquy8qHt9Qxia/1yghDeb3vMwhNmaBJ0P9G9yTkk0LmlTL9kDVIK6kz757OX8Dk40Q6hum5qX0zOso+ZWNc8GjY9hHz8/8MaP8sXi3O/YXt+gWspq4stcdk46w78W/S5E+VSJ3ama3KZ+1oxnptgcxQ6EOTE07fq4X8bdOwOPhMsY/AiqF0GO020vv0vplva38kdScDShhFO0Ctr381FcTYV5Fb9DiyddjOrbqMF7+QWH1vkteuTpsa0e4T4tdqLFanGKGuzQ2be79NjL/Qc="
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm",
+      "kind": "shitsugi",
+      "no": "06",
+      "title": "リース会計基準に基づき会計処理を行う場合の資産の譲渡等の時期の特例（経過措置）の適用について",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm",
+      "law_version": "令和7年8月1日現在の法令・通達等",
+      "score": 163.76,
+      "text_ranges": [
+        [
+          0,
+          1132
+        ]
+      ],
+      "text_deflate_base64": "1VbLdtpIEP0VlsnOxp7Myd+pmtiWkEAEkDQ4TDABBDYgx8J2eCjkY0rdklb8wpxuISFwwHYms5idLbrrce+tuu0vurSq/Uln96esKR8zq0eVEhIZSRELN1jwkMyoblLPWHkymxj+fB4MymxiBKPRu1P2dxvByQej0XF0dYbghLZOnUuEYRyCdtzQ/YagIRCEDkILCUFwEAYIBhINifokjYKkGrY1cd5G+IBEDSeF0J368zlCn4cialwKjywBs/ppEN+7DAcybc3Z3Fx5su8B642zH3mtJ1T/tvIUqssIt8z8+qrbJ6fxbYQhbc0Regil9ZELO6icZ6pv0at7WpFRgjRDOHbZtI0w9H8Q0dhFUO9w4MT3YKwgOKxBWLOF4ATKzF+qK08OHrQIyqx8E3x3RGonguugPlgjS4oIS4QGgooSya08meoklAorT8nlj/KndHb/nrN7wqwewnBfxwgaPRuF7YQbHtPinEmEfq+F1+7+i7cHaOBqgCInEmwsGEjaSLpYKGJhgmSGhcWOApLzHzk+7pQpKoKzhTBXj4VghzclJIBEEdUKrfBqtTQgMxtUt6husgbhfHVcf1qMhn8hDOK/abnlL9ucsoHsT4scQ6Iyc8YmXO9UccOJnchBQanEIVoU2PhLKt81ZfUZG3cQNE490TP1CF4kkjuMXXTxMfxcosY5rUGMApsYKc2+dxl0lyLTBsr8UT47tv6iR5daZKq0r8ZtRFIneKisc83u6dymehFh4s9V1hvHX3jpzVZkm1w6RElUlYwm1DaTmu1HjF3+KP/H7y4g1tkWPqSaVNVHKGWq+llhEslldoW2T5KHJ/9Vk00Xj0wxkotOrJ10AQYPmhCstbkCzu9eBtoWbQkQfBTgiqeWgDVH8fXM4RRNB+HWFzZwnN/xARhm+dzmbUgrQ55MKIVWPoQ3LneGZisyaztVbv/EVRw1KsnYJry9CSrnQf3ubc7/qSVll4gELyH5VTRmrU0sAodvDeVOZNxK/XLCM15nid3367RnNz7VLbEclZ0dnRP/tP7HzRA1mZHh2lIe5dBdPN8IIf/SYzNbppFZMdp6TBKU3zCrzybG8bu3HO9YqCvPikciGJSp/Jg4wRpCXhfURHNKBoDbLRdJSRR7NTs52Th75oKvzV0HPfSAen4p/uIQQX9Helkj30cO1cvBp2LsC5xqzoBDp1/p3efUIFLVbCOTiIhUExHtlY/40s2KxZ9K1LmMV9J/r50Gf0wK+t4/cczDS3ZTdtzRk8l+BpNEAPTHWWgDD7J5L35CUkOJ8FfiThRmE3F6Nz1KWo4pEmsqbHAd9Bfh4gvtmi971Dmp/x0EdZPyqdXl+AuMVBHqVCfBWR9BFxZn8AsS+Qc="
+    },
+    "law:shohizei_hou:47": {
+      "id": "law:shohizei_hou:47",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "47",
+      "title": "消費税法 引取りに係る課税貨物についての課税標準額及び税額の申告等",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_47",
+      "text": "関税法第六条の二第一項第一号（税額の確定の方式）に規定する申告納税方式が適用される課税貨物を保税地域から引き取ろうとする者は、他の法律又は条約の規定により当該引取りに係る消費税を免除されるべき場合を除き、次に掲げる事項を記載した申告書を税関長に提出しなければならない。一　当該引取りに係る課税貨物の品名並びに品名ごとの数量、課税標準である金額（次号において「課税標準額」という。）及び税率\n二　課税標準額に対する消費税額及び当該消費税額の合計額\n三　前二号に掲げる金額の計算の基礎その他財務省令で定める事項\n２　関税法第六条の二第一項第二号に規定する賦課課税方式が適用される課税貨物を保税地域から引き取ろうとする者は、他の法律又は条約の規定により当該引取りに係る消費税を免除されるべき場合を除き、その引き取る課税貨物に係る前項第一号に掲げる事項その他財務省令で定める事項を記載した申告書を税関長に提出しなければならない。\n３　第一項に規定する者がその引取りに係る課税貨物につき関税法第七条の二第二項（特例申告）に規定する特例申告を行う場合には、当該課税貨物に係る第一項の申告書の提出期限は、当該課税貨物の引取りの日の属する月の翌月末日とする。",
+      "score": 76.81,
+      "text_ranges": [
+        [
+          0,
+          521
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+      "kind": "taxanswer",
+      "no": "2091",
+      "title": "個人事業者の納税地等に異動があった場合の届出関係",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 55.62,
+      "text_ranges": [
+        [
+          0,
+          1287
+        ]
+      ],
+      "text_deflate_base64": "rVfbcuJGEP0VPSZvWeey8bek8i/Tg7ARCAuzgC/gwoANsgliMY4XJIP/Jc3MSE/5hdTMSELCZtdJ5YWipJnu05dzuvXbJrhhdfsjWz7+xDulD/zsVjhr1nH5vLkJbsTE+t1g03U46wn3RLQ9g1uErc+Ee4IEuF/jcyv35KkUPgTCPTH4kIZDMMKgz2ZFMbEQxkhLSMuMVDa+v/Er/HYSkiKCJx6rwj1hnc/6mGh+ZpUmgo1AEQYIXXb9yGolaQGmSEAerlyI1UPU/IIwZtM1whnCkNVM4XpsVmbHPm8vlDWPOzV27CPY7KUYDgHBRbhHWkZYI1wgoXF4CsoaoYswjQO27t6A/02wvLU0uFURT5cIVUM05uy0HENpLfm8aWyCQdhzxaWJcJ+CRZjyP3oIXthzEcahex4+yzsKb1nhHcV4JX4oI4FsvMrD1NCpSdx7vFdiR0UDoYLUwgJBOsTCHAsTLDxjwVI2q5lM/OfSUFPfQlpnQYFP+qoiaeG8TJwuwlVaF97pRhc1HbaRHjLYUZF5SyN7RkwsA0lt22yFIG02JKfG2y8yEcj/Cj5zSrLGNxZvPyKMo1Zfhk8rslTafebO/pAJbFYOtwjSOu9Y2gRvLdVJGaB+q41sggFCSbborBg/pPWMF1df37Wc9qO69Q5HufM7rnWBuEXiZpQH3G8iyZiKjb/bjqQkgqkpkaLN5naLLQ1hPxhD9H3mXWpCqU4aSy2Iy5NErqrK1nbOE60nfJLmED4p06OkBZpI7S0JlKFrCZ8AWz4ieBFpbBYThNHrXtpxHBfHdDi5iltG+nMVy6R0sS/D0D1PO02Gq3tyBzF4qcghjBMNy6K3d8m7JUCCKUeDTPJkSJftOH+ZdP7LXMr6voVsb16V3dc5gGl06fALmtjKh5XjPDnNaZQMpFWRgnM7ERNrqx/p61iMlDwpYYy7VoyCMOi/ZvWrm5mu396n9eS+FDl+dqsF9gNChXdKm+BWiS6pvZqPp4b4c7hZnPDGlFvNHUxRqxK6EywEsfFCoDFsw9KXY94pE7IcPRvhaA++pJSvNPk7JPZ7UomkKnUnLk1G02k9urjJVup7Y49T7ysJyiq4BrIbc3j/INyTzEyyvzJppA3RmCHYotFFOM+qdUS6SE0JBMbbGcrtKW+/6PaWJkt3ouEmravkKxbbkSRLbhqmEpBsBl4vXJnxLNmy104njXL6xj6TI1qW9q3PKpNj5gyYP9JQN+ur6PpZa0eefZUtnb8uBVvKe3H4Txfi6ZItbN5p8z9MpQz2X2dTXfy9fCeQCJypAzGQ2P/jHEZSNXaiTDI33S1d5v7Gr0TXRR2HXLRu/Hg93JfmrP14SdTSXX5DvaLCKoJPzO+Ijq0bU/NOT4vo+DT3pPzIClXW9bnfEu2BuBqI1UOyTdL3bapJzJTmMMnVcKSXwLBn88YLv+uqFCwQGqLvh/dVBEdNsqYsEKHxLsqKJblLcYuEK3Obh3SUFoK3hV+N+uwVg18veeU6/VCQJvm8eXBwiAQOfvxBlsgi4dA5/BUJHB7qzwM+b/78Mf5SGDoHvxgIZdZ0EEwVpIPQZsWSwdqrnbLKsNqLcHwck0YdYDMStYPwbha/ooHcb+kLFp5VUkdKHQfJJpLLnKEdINyod0MZrbIi7j8xZyBbD6ERDkcZ6g5lB+QcyjOJauTTreahh3SuVu4j9auIAmW2WiqjXYSeQnWm/lf+fu4a6oRpKEwmQsmQDqoNVm4n9bdVaxwhNBBaSVzSgrEJyrpsvLFkLVOF2kUKcp45NCQFdbOJ0E53MwXZiY9JCtO+SuFMfSJInWdel7dWmX0u5gRCB+Fhi06mohz1zhPkXXUlJdCOXVj8Aw=="
+    },
+    "tsutatsu:shohi:12-1-8": {
+      "id": "tsutatsu:shohi:12-1-8",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "12-1-8",
+      "variant": 0,
+      "title": "消費税法基本通達 （免税事業者であった課税期間において行った課税仕入れについて対価の返還等を受けた場合）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/01/01.htm",
+      "law_version": "",
+      "text": "免税事業者であった課税期間において行った課税仕入れについて、課税事業者となった課税期間において仕入れに係る対価の返還等を受けた場合には、当該対価の返還等の金額について法第32条《仕入れに係る対価の返還等を受けた場合の仕入れに係る消費税額の控除の特例》の規定の適用はないことに留意する。\n ただし、法第36条《納税義務の免除を受けないこととなった場合等の棚卸資産に係る消費税額の調整》の規定の適用を受けた棚卸資産の課税仕入れについてはこの限りではない。\r\np>",
+      "score": 239.36,
+      "text_ranges": [
+        [
+          0,
+          229
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/26/03.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/26/03.htm",
+      "kind": "shitsugi",
+      "no": "03",
+      "title": "免税事業者からの特定課税仕入れ",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/26/03.htm",
+      "law_version": "令和7年8月1日現在の法令・通達等",
+      "score": 221.85,
+      "text_ranges": [
+        [
+          0,
+          929
+        ]
+      ],
+      "text_deflate_base64": "vVbbbuJIEP0VHnffJiOtVvN3XW1MjG1iCLdJyIgwCffFZHEUcTUfU+62ecovrKptc41mWGa1L5bl7q6qc+rUaYtVOXz2EcbIQKzK0WAS9m7kQ3NTKyMMEZ4Rsgid8KUlvyarwngT8w6Cu4F+WOkh2AgDBAcZJBueJsHUFPmJKBrI+Zc/3pe6fBjIOUNwg7kl26OI6QhdhDtkHKGM4CI0ETyqorESzzUEV+iFsHezt3+I/Bk1D/katSVqBdQ01Az13UBuibkmSuZGLwTrFvLbwP+2eVwi1BF89WxSpQxOwlrI8whumJ8J9z5GECyqQm8jt9+XxnanKJYQSpvGQr7UN+w+WLeEQQSI1UxYdwiudIqB33hf5veZQ86RAWoD1IpUNp+hBqg9qfeprM3E0kkhmGHFEyUT+W3UshFyYq1HHVAEc+SWYqlLWPg1Qo4qZzwT83WERzh1hBJhZva/BYCscABAaQOZ/SFBanNP8ds5jsNvt2VQkTl9v5fhK7Uh9PvqiB0NJghVCkgZTeQmJYUscgd5jsCfx6B8M6LJIuzdUEdTNkln3Dpk01SyIP1lFIAy8gKx+3Oo463Qd0vUmRxCK0a4ZSRYkJD/s64QkqxKVFYpeh9R9m17ROW1T/TeJfzwtNVmEj8Oxa00r32xdKL+RKzKMempZrmq8+XXlXSehnatTQc/BkwEVSJvIKoOVcYNxebw1PkuNzywDwzvEPtZIrYS4YKdSjZxysxv0uv9nrnKiJknjeLnP8Xs9eqTfDCuZL0dLNqbOzW5sYd+18hH3kwEA6FDhkKjZKtRukY+VTY6RO6RpWo59cwSSGWg4Yg88bgPMAzW5ET7UxZTsKl9p6UT34g6Vth4VW2wdzXQanbXpajvqR1OfCaDzD5B0PylWlgho6anIhwe6l2V6pHEAlkq4HPK6BdidEeo8O2EzQPzsvc9V+ZZOMq/Lw2ZZ8Kvk4i8qnAMhLH0qsF8Hn+hueg4wr1P5oJ9EGRvxnfsqPukm+hfHbxoKhOD2sFZtJNr9uFFNJuKLTNmK758Iu86rDwRqaOJnMaCGKo4a6VJhYJz9eWg6zEu4dTEsrrzqHRWKOPYj/5uJV4Kg9SLG8jL8cz6yiLh5GazJdwGMz28z8raKuqNLiD9KML/yfiZFP+c3Jx+Si45WH9yylgwZZHxV0p99+gH4+BWSC+PQyd0z7U4Szy+qsXxBf87P76h/wE="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm",
+      "kind": "taxanswer",
+      "no": "2215",
+      "title": "固定資産税、登録免許税又は不動産取得税を支払った場合",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 56.45,
+      "text_ranges": [
+        [
+          0,
+          1328
+        ]
+      ],
+      "text_deflate_base64": "rVfrUhpJFH4VfmZ/pCpeErPPsrXvMmdAnRtilIsKOhIFBghjENYAo/gwZ7p7+OUrbJ3uBgFHN0ltFUVRfTn9ne9858JfcXTNjrzPbDzc5jVrg1caojBltYAPSnF0LXr23xl2M036dREciGrIbYNNKyI44E0zaQJv9Jh7ihCKYoDQjadVhBKaHppuMtgXxStafDTRdPm3OkKIpoWwh9ARLV8EBwg3aAA7zIlAW0YIZ/tfZvU8QpgElggr8chhj7tJE8Q/XnIbIXRFWGG7Df0QTBFO0TAzT/fWxtO9nWHVCQvP1OsiOKD1TVoXp9HMu2W7+STo6/UtWo9HeeaWRPGKFcrKNdralqZq3+NpXa98lEbsMbMarObT1uM5r9l695M0NXF5o8dtQy/u0GKy32FuKYmcFfufV7aI21V4CCErlLndR8jxUTWe1lnOZ/nhGqsvb0l662iAIlyzguBI6geaDYQuwjVCDqGJcBOPnCQ4QcNTUUUjjxCI0neEDpruAgiCx8IzNAFNW3LflIvrERD2OAn6PGijATO7T5QE7aXgdxVqwmBaaDo8aDOrjeCJ04ko+mTthXxeOHpOAtFnQkVtPK1L4SwEUiH88EVCVb44Em0VzWMNWEojscaJdYcGJFZHtCe87dPveXCWkafpndAi+ETLs2ue0ixC5/9wRD3hogHqPBsP6Ts9LZYP5xDOpPsumkczGHHnYn7gGCFA8BBaCPnnIC6giCCc1S9eZgdmo5eSxmy0lneYjZbTQfTsNc9n5xdpwtY6jUduEpzEUYNdlxHClycz71QWUv2IJsJui579RyaVktTFn9dg5l2qoN94Ly2IrylndlZ9QzaZd29r8xedXojjP3SWphsVzXgUIXi8F8WTukwwn10O2aG1XK/SqokOKxreG4VOnlwkQ1d1B1EdibszYh4mydCSSvURbpKhFY8OFgFUHilI2oJpssMunV9uE+qEFP4VFTAD4qmLYFGFyF5gdoDmD8y2MDtIBtnkdsQbPTSPWPmOagblSg7Bf4WLpsIaTyYInjpDd+9LCHlxd4pwOCeru0hl9cra0yQT5TZ0pUDIOC/ecLskYfvrJJq5l4kqejbCzU/1TlknHYnpWG7csPGAW4cbO2w83NBzASXj1HuG9hsRoZg6siIvN5VgqTRLOMuYdfacmrzmL4ofs/box2/ODaTylfnjwGf2vsRRUZJYPLSxyWvWFnn/dG+pqhuPejOjiNCaB157z/YnrPqA5tFqWmgVK4vpV6hpBwh52ZenUmRdURywLw6auWTQTDq3vE/FVUZUsyuG+Tg6IWdgLAu4ruds90f8cCzOcmTkK93SijfN+UOllN4tAV3SUQPWKzmJoy2lSlCSzi2Nf+Uxuy/M0Szo1OOHGOZluDxm7TH7VvGaMjqY7hzWyjiiZ0JtJKRmUc9LZs/l3Qv5HS4OzMoua7nEb6VBcevrJjdXypzu0NfVVnNHvLxyZa25BitdkzCvdM3nEpLCXii+fdvmNV/Z1c6kCW851FQ3ChVKFfBfwdRdSRvwFioTjx4bD0m51M80STLJVMlbxJ2Ib1GJTSeyhSAnFmnul1mRUnqbe51msqj8HvEZfjnm7uXizwq3DT4obe3Q/GsbcXS9sflJ/Wb+ZGacbe28/4gGbO28p+XtP99vURhq33l5TKIelLY+bWZm5a8z4wrNAWbvMWtnNjc+fMgsTyCSOJOUTDgqCA4rFRBylPBmAaHKdi1WfZDR787KX+c+FEV1lHT3dV+Tu0uyD9Wu6ByzwpVUezFpthAKMjFLsj9Soh7LgXRAbSK7J79zZBEc9jCWFn36A6CR+Qju072fkSdy84+FUGT5InOq0g9HtsNA5m4RoTxXCN2PI0cFiBfHrJyTrqtZN2QFMzGyuqRAdS4tVUgK+pgBGTS/yubWl3xaJO3Q5+UHXW6XyhBCDeH2GRyR4MzqJ3PcvryyqFlrdmH0Lw=="
+    },
+    "law:shotokuzei_rei:103": {
+      "id": "law:shotokuzei_rei:103",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "103",
+      "title": "所得税法施行令 棚卸資産の取得価額",
+      "law_version": "2026-05-22",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_103",
+      "score": 330.25,
+      "text_ranges": [
+        [
+          0,
+          929
+        ]
+      ],
+      "text_deflate_base64": "vVbbctpIEH33V08rdiyQkAg2IsBSQAAXWFjOAglCyPhjelojPfELqZlB4up4N1Xx2xT09OWc02ckplO+6lAF+KqTdPpiOuUhy3o329hMBi2qhOn8VtwPEIJ0UuebPkKQeKtkXt/GJXJNhGdxnAEh4JH9mzyitCJzhPB4nlBWeXApaCH4aJhoWBd7yPoVeR6bImggBNSNxNBBGCM8nl8h16NNI7/1jAzIHCXBD/lX0EIDEGwEAw0LDQMhQKOWNYcIFWSQTGV7VL0md4ngJ84MoYaGtU9uR2R+RvDp9R+Er/Ryl05mRfwuv2Flt19U9TFCUxZiBg8ZMpbOY7oZITQQuodtq7r7cvn1gKpmOjbl2RgiY7rcHpxdtoCvB3zT38YmxXVyvQysdP4JGaSVJb2s0tkaGWRgZQz4aydrRonXlP+q60nJSurf9S+Z902MnW1s6kMyr0taI/tQJ2I6pXZbzSt5l0WDlthMFJt+zqacOmteU/gsxk6OsIvMUGEd1bP31jgIXUWTnz6AxiqdrcX9uCCOeguqmlIzil+dMI8JFFw1KveUWuR1jec2Ll3hp6dTHI1a8tOUGEFDakVJPJ1NaDCT2pUZfb5p74jMOxPtReKMzvqTta94ZEuqbx9p+a/sa/CSsZ4Ul9NPnK/6QK4nD70X6q4k8MNyEngFMAh3aNhoSESTyENoSQ32bWFE29jk6xEPLRkjxb5UMJQRrhEekNm6nHgqIdMCvEb4nAPv81fjZGP+UHpFlUt0kdNNOtXEa2rpUXlBljyTW0aYix+2gluB9SGEhCVZo1Thka0BO5SpNiO+HtHQK7wp96OydpM/3lhNaZ4kSJpGTtcXqeNjUIuwYqqMtSgM1VSyVW1qH4LZNq4hY2/54anllipZ7+YE1ws+/H/dcmHy0EEGoh2Kny09VQZRujDf5Uc+Q8q+pFlV4MTBeMjIXV548lRFLevcZAKxdMl16Gak+xRBg25Gep32D4S6+G6Hxy/Ozg/Tb74ekEeR1MjTmkf9Y7Ho3d4BeBxvH4vIR1BvmXpMEVbqrIpKeOvSVuBBJeyePMdFw/nve+fcWdrvAM03a4/I0ywJ++/ytOt+FxzQ80b3pAVBVfttrRzsGvh/dRsuPidX2/juBBQesh0uka0/hdLNTNwPRGmi1tsRE/+/Kevks+iSiCQEr/ILSLNqWFS1z7fwsIGCsPc3tWofDnIWLwfJ43Poi0Ifgv6hW/wC"
+    },
+    "tsutatsu:shotoku:47-15": {
+      "id": "tsutatsu:shotoku:47-15",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "47-15",
+      "variant": 0,
+      "title": "所得税基本通達 （棚卸資産の取得価額に算入する費用）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/02.htm",
+      "law_version": "",
+      "text": "令第103条第1項各号に定める棚卸資産の取得価額に算入する費用の額には、次に掲げるような費用の額が含まれることに留意する。ただし、これらの費用の額の合計額が少額（当該棚卸資産の購入の代価又は製造原価のおおむね3%以内の金額とする。）である場合には、その取得価額に算入しないことができるものとする。（昭57直所3－1、令４課個2-13、課法12-16、課審5-９、令7課個2-10、課法12-5、課審5-10改正）>\n（1） 買入事務若しくは検収のために要した費用の額又は製造後における検査若しくは検定のために要した費用の額その他その棚卸資産の整理、選別、手入れ等に要した費用の額\n（2） 販売所等又は製造所等から販売所等へ移管するために要した運賃、荷造費等の費用の額\n（3） 特別の時期に販売するなどのため長期にわたって保管するために要した費用の額\n（注）\n1 (1)から(3)までに掲げる費用の額の合計額が少額かどうかについては、年分ごとに、かつ、種類等を同じくする棚卸資産（事業所別に異なる評価方法を選定している場合又は工場別に原価計算を行っている場合には、事業所又は工場ごとの種類等を同じくする棚卸資産とする。）ごとに判定することができる。\n2 棚卸資産を保管するために要した費用（保険料を含む。）のうち(3)に掲げるもの以外のものの額は、その取得価額に算入しないことができる。",
+      "score": 239.9,
+      "text_ranges": [
+        [
+          0,
+          592
+        ]
+      ]
+    },
+    "law:shotokuzei_rei:104": {
+      "id": "law:shotokuzei_rei:104",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "104",
+      "title": "所得税法施行令 棚卸資産の取得価額の特例",
+      "law_version": "2026-05-22",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_104",
+      "text": "居住者の有する棚卸資産につき次に掲げる事実が生じた場合には、その事実の生じた日の属する年以後の各年における当該資産の第九十九条第一項（棚卸資産の評価の方法）又は第九十九条の二第一項（棚卸資産の特別な評価の方法）の規定による評価額の計算については、その年十二月三十一日における当該資産の価額をもつて、前条第一項に規定する取得価額とすることができる。一　当該資産が災害により著しく損傷したこと。\n二　当該資産が著しく陳腐化したこと。\n三　前二号に準ずる特別の事実",
+      "score": 215.3,
+      "text_ranges": [
+        [
+          0,
+          229
+        ]
+      ]
+    },
+    "tsutatsu:shohi:12-7-1": {
+      "id": "tsutatsu:shohi:12-7-1",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "12-7-1",
+      "variant": 0,
+      "title": "消費税法基本通達 （課税事業者となった場合の棚卸資産の取得価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/06.htm",
+      "law_version": "",
+      "text": "法第36条第1項《納税義務の免除を受けないこととなった場合等の棚卸資産に係る消費税額の調整》の規定により、課税事業者となった課税期間の課税仕入れ等の税額とみなされる消費税額は、当該課税期間の初日の前日において有する棚卸資産（以下12－7－1において「期末棚卸資産」という。）のうち免税事業者であった課税期間において取得したものについて、令第54条第1項《納税義務の免除を受けないこととなった場合等の棚卸資産の取得価額》の規定により、個々の期末棚卸資産の課税仕入れ（特定課税仕入れを除く。以下12－7－1において同じ。）に係る支払対価の額の合計額により算出する。この場合において、事業者が当該個々の期末棚卸資産の課税仕入れに係る支払対価の額について、所法第47条又は法法第29条《棚卸資産の売上原価等の計算及びその評価の方法》の規定に基づく評価の方法（所法令第99条第1項第2号又は法法令第28条第1項第2号《低価法》に規定する低価法を除く。）により評価した金額としているときは、これを認める。（平27課消1-17、令2課消2-9により改正）>",
+      "score": 270.99,
+      "text_ranges": [
+        [
+          0,
+          471
+        ]
+      ]
+    },
+    "tsutatsu:shohi:12-7-2": {
+      "id": "tsutatsu:shohi:12-7-2",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "12-7-2",
+      "variant": 0,
+      "title": "消費税法基本通達 （課税仕入れ等により取得した棚卸資産の取得価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/06.htm",
+      "law_version": "",
+      "text": "令第54条第1項第1号又は第2号《棚卸資産の取得価額》に規定する国内で譲り受けた課税仕入れに係る棚卸資産又は保税地域から引き取った課税貨物に係る棚卸資産の取得価額の算出に当たり、当該課税仕入れ又は課税貨物の引き取りに係る次に掲げる費用については、その費用の額が少額であるものとしてその取得価額に含めないこととしているときは、それによる。（令2課消2-9により改正）>\n(1) 買入事務、検収、整理、選別、手入れ等に要した費用の額\n(2) 販売所等から販売所等へ移管するために要した運賃、荷造費等の費用の額\n(3) 特別の時期に販売するなどのため、長期にわたって保管するために要した費用の額",
+      "score": 260.56,
+      "text_ranges": [
+        [
+          0,
+          294
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "kind": "taxanswer",
+      "no": "2210",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 90.33,
+      "text_ranges": [
+        [
+          0,
+          2533
+        ]
+      ],
+      "text_deflate_base64": "7VnrUiq5Fn4Vf87+MVWDbmef8yynzrt0Amg3zVW5iOAAcrEVbVSUzd132ekk3b98hVMrSd+ALU7NVJ0/U2Updicr6/qtb4X/OIsePcv+i85evrKmnmC1Pi+sadNi44qz6PEH478HdLR2nzrcyvOGzQyNrmvcyrMBdgfImZus/yAfEg050xw1K7zcVU9QhmCdoLHXKPlPbO+05HVyBJ+5ls7tGkF1gk1nmiHohmiIvqXdAeKvWfd5QdCQ2zWa7sMrlCPYVHvRiGiI3XdCabCgTjR88L7UE+9Lg38v0EKepvv++yEdrelbU55Gu8/ONEPzLWfdIeiKINtZVOWHzY34DLTGJkEtghFo1Hhh+b47QATVCGq5zwtetkCRTg4OP3xfGlISnb3A8nKLoAux8JZ2n8EqcJPm6vfc7vDiibBTqcD6D9SsC1/YUcFxp9jSKayOWbMVf2URdLfhpqgyEA+UImhA8Ss16yDqek7tS2mK3PW+1LfeDiGK2ADhKMWmDWfdoakWzb2IQ+8Iug0VxpggTHCGoLUMiXCIHx6CevACZzY0Y+URMyoEdQlq0fYLLeqwB+ONZbv0HgiTQDNxtg1mh1vsjYQSDpLKNQg+BwkaOvC0k7gSodBPaJPd1Aabf1IV5ZtzWKTOs4mW/TB2u07VciIHwvI4Eg63oVIXE4LP4Cg0I2jA5hqkNKqr8+BVSvys45UUNSBxyJr6EWCEWHYT9QHTi3xoxrQBeywl6nC/KPVaCRzS1pygvrI5/d1ZnfNLiAl/HTiLi4gtOZpv0UY7yH5nblK7BQ6qz0X5/USlo/0q+YWUpUWdF0+EAgKTwO8Kk0KZbGyxVMGZm147/RMcE+jjRzi6Xtjfk9ZGAyisyog82YA4ak+cuRkHi9EuOIhmexYgVjOd+RzOF3ATzS2CRs5UkznDyiN6Ogfbw4OsKEI50w6rzsR2E35wQZyVFfVvSpUATcR2r3rtaV1fq1imiTCo2Pl1k90AETDaWZtg9rzm6jVn9crLlrMqUBtc57zFjuQ3LW7lafrevXsGg+2JO06CSx9fPHRO0wY/eQqg631p+KW3qalN0AlBnV11a6ry1hAtVOmyAkGwLrzss4+HsfyFs4XnPITdTtaZZmQbkZJFaLEEP5VNKMsu8gJyTRCVnVP9JMi4ECJk9sbfBh3PqxdBAs7GvAiFuNsg5XoZCSMOqbazNgnu8XLLtQAsRJYMZT576RxFE1dLR1qp7Q7uWK0QAdUT2nx0Fl0VC+Wk0R501rBEZuHmGkElWqhKP0EGY+yTCssv8pGrJQnSoxJEcMEJIljNFm0+Epyi9oQ+maGX0GVM+/EpL3eh+WstoZDflDCmxSy7uQiqUYSsLdsI+AjOfqQPRYCfXc7i+kTUiuEXnx0wi/AsqWRyQRdzbkAuQR6jCliBTdoA2JcaAid7MKIAADaK02l1QrAWnLKv9yQf/kpsAZOneXec9E5L70vduzpzjWfJDekjputzV0vLNQSNvHoPMjVW/vsTAXKXja33pSGl8/KYljJCsxuZqwLUoihqb2jA8jfi7IA0ZrcIp0XQm5BWidUNSRakJ3nZUrkBSbIUmB5E0KZaSzJHld9+1f9kjU31WwYU4QPr6zHTN/k1PhMN7lL2weAwkQpDZ91QDUfkEyQKPgO0WivSHWRehM22KX6Vmok0sgMeuUXtbcnfgUh/oL3w8fbeIAKsmKO9p/el7r726EMt7AUxKjiMctmfKDnkjSldnau8TVoCE20pPzDEp+N3AlgF4IawF4m8hmSqS4V9bS0pkDcynnYpZpeRgt0Y3iTN7WQBv3czEie8eo/mXiA7FmmpnK+lGpe2tztvNp9V4qEKK96ZaoKR2AGZkzW2t+gbskK4BXVJ09bWrLEjmBv4Q9AoUBfcrBwvcFUw6b1KXAQzJcEpZ1VgjyWl0F5MIEmdrx6hmDTEb0qsWg9HTpQX/3620RyQJKLpe2rW6XlHzosyldxxyh3joK1HWdp+oRytqD0Gd1SvpTiWv+Mr+yBxwI0ZtS+9qz/odLq9DPiLPpFES24BEBAzNxAWObUfR6Z2Z9Gn6yyUgWK9QsquM8Qwl1GRD3NM2edeD2EZIAU0XChCwRfleoG3tk/7Ynz1J8ts1jSU5d1Lmpv6rTW1oYDoY1Jmjq7O3dvnD5QPpuoAPpxF35maRMvKXe71kKPVlo1+oak5aZuGRoxSDHzI8s8EnUUIks1nj+4kE3QT1mx5VeDWEA7oftolnU7fl5dH4n+QShcTr/I9aOHcmAmusIvlArU/2Gpx0pc3EgADj267EPh2BO13tVrbWXcEmil2CynzCZ/JLTTXhpaBTWo8C2TOJn4jyRJJLglekOSYJGUkMorTYlMovnkREZnMWntCpUJu8peyeoLPaHFIsBYIlEgfLhC3OJH7mE13Qqn0qv84NepUZNGeQc2K36HVSPXBeji3qLuWrjwN43R4aaBQWEUg7nFQ/FNluuNYxRxCShSUfAwoIhchu2DEliinSsu6BSah3/KGGGvfrmjaUmypMY7wJBtE6X0JxzFMH1fo2uT394fsqsPv7xNioLfdQSFyfZbZpYgaXFj2VKyUrLMVW7N9M3N4wK6eWK3Pmve0d+M1Tzlafdw7fpGd40sAMDsF/H2NAfz+o9Teh8LoR6kTK9sYsKoU+lG6VnIWXdZ4C4TIYMh7yCBft03fgbLu7Vi4vaBqSMt+4I4dZguSJecubuUVlS9UmfEkwhT2EACO4LKlOgMh4irdj3sr2CUSubjpKZyK9cw/GwmtBHUA+VN2BzfC3jbkGEpF7gIO6PrW1XXlzeyctlo7vSl7lu9Tf+AWYQ7Vth4orkcHDeGlWoTJb4RtLebnEbixk1OBF2nhVU3As3aZ304iDvmk2P9fyH/5ZMC/EK34+Sp231Y00w6AJzwtoM5e9dp5w1/2x1zAtCwopVJU4TgBknex9HQA31NYOi8vIvdahdgXASGHC0euKD32L0A38uifQO0OFGvPmNkOvoNjhsbGlaNvRENfj4mGjhPw63f4Bc++/SZ/IfsQaKuhOYvev3+XH2lr7mmXR99+hS1H3349VH+kLPH067F4yvJ3bFz5miDI/gpTqjBUhWtcAXGwJ+EfIz4cv6/+SICMREJ+22Afidm5d8zKM/bQlYp79RQ1To8O/gc="
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm",
+      "kind": "shitsugi",
+      "no": "33",
+      "title": "死亡した父親が所有していた賃貸用不動産に係る固定資産税の必要経費算入",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm",
+      "text": "私の父は生前不動産賃貸業を営んでおり、賃貸用不動産に係る本年度の固定資産税は、納税通知書の交付を受け、第１期の税額については父が納めています。本年９月に父が死亡したため、その後、賃貸用不動産を相続し、不動産賃貸業を営む私が残りの税額を納めました。 父の準確定申告における不動産所得の金額の計算上、賃貸用不動産に係る本年度の固定資産税を必要経費に算入できますか。 なお、父の不動産所得の金額の計算上、必要経費に算入した固定資産税の額については、私の本年分の確定申告において、不動産所得の金額の計算上、必要経費に算入しません。 あなたの父の準確定申告における不動産所得の金額の計算上、一定の金額を必要経費に算入できます。 業務の用に供される資産に係る固定資産税については、その業務に係る各種所得金額の計算上、必要経費に算入されます（所得税基本通達37-５）。 また、年の中途において死亡した場合、その年分の各種所得の金額の計算上必要経費に算入する国税及び地方税は、その死亡の時までに申告等により納付すべきことが具体的に確定したものと取り扱っています（所得税基本通達37-６）。 ただし、固定資産税のように、賦課課税方式による租税のうち納期が分割して定められているものは、各納期の税額をそれぞれ納期の開始の日又は実際に納付した日の属する年分の必要経費に算入しても差し支えありません（所得税基本通達37-６(3)）。 したがって、ご質問の場合、賃貸用不動産に係る本年度の固定資産税について納税通知書の交付があり、具体的な税額が確定していたことを踏まえると、賃貸用不動産に係る本年度の固定資産税のうち、あなたの父の準確定申告において不動産所得の必要経費として算入する金額は、次のいずれかとなります。 (1) 本年度の固定資産税の全額 (2) あなたの父の死亡の時までに納期が到来した固定資産税の額 (3) あなたの父の死亡の時までに実際に納めた固定資産税の額",
+      "law_version": "",
+      "score": 79.6,
+      "text_ranges": [
+        [
+          0,
+          824
+        ]
+      ]
+    },
+    "law:shohizei_hou:26": {
+      "id": "law:shohizei_hou:26",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "26",
+      "title": "消費税法 外国貨物に係る納税地",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_26",
+      "text": "保税地域から引き取られる外国貨物に係る消費税の納税地は、当該保税地域の所在地とする。",
+      "score": 143.39,
+      "text_ranges": [
+        [
+          0,
+          42
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+      "kind": "taxanswer",
+      "no": "1522",
+      "title": "先物取引に係る雑所得等の課税の特例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 34.05,
+      "text_ranges": [
+        [
+          0,
+          1989
+        ]
+      ],
+      "text_deflate_base64": "tVjNcuJGEH4VH5NLUtjrbHxNpXLJJfdU3kUjgS3xJ4xtWIx3bWwMwhjZC2SN+NuHac2MdPIrpHpGEgKEF+9uqlxlJPX079ffzPTf7qRJy/lfqTN8wy70FKvecnNOLyw2OHMnTd4z/tmhD3PvY4NbRV63maHQeZVbRdZSvRahHzPuzPSUDJA5kEsgD7Q+o4cZIF1Gyq6T4edpVpl5Vg/UMrswgNRAzfnvP8QW5kEh7kih9jkQm2Z0bnSoWaHTM3x8sv2jY94z2McxG+nPU13+iMx5jbw7+wyqCqQKxATywE7n7CYdf+P1+mzUAGLzJ5O3H4G00Q1FfZ4aoJaF2CW9GtKSDqQL5AEUAuT9mjNd97MKas4d59htT+YBFCKVB48kC6oOZODXj+Wb56nuTm7dUU7oPAE1D6owquQTlUcLec8AgrH7jQIoBSAWkLT4my+cR2+b4mVLuu1OKkDs0BmL5sdUPxQBtkAhUe1S+6AdgzYFdQLaADRduFkB0qUXj6zicKu4LoH+IAaKR2hX1UHN8dMBPc5S/dCvX3t3fW4VhZ93oGYjP3ewZgPreWpQZ8D00u4+dYZAcqAaEnq7B+LFXJTFpqU0dYbCa5tfj6l9Lo2IWLPxWKNoMNB5x9N1bjhUv43eP0/1oIyhQno5ZuNKJICpJfbuT6mEWNWyO/sXSB1IK3BAm/BhwZ28kxDGYmKs3ZVw8ZFkRSkwuANp253c0nle+p3oq3AFGyHRxdSai4s8K8R/1/ca9RWFAmMbtK3piuraXs5rgOZEj4FYX5ehHZ90+KklSSWMI/dy36OLD2la72/TNCESbW447jyHbfQNFgOw3SN/iLVZEUx7ge4U4kXJ07NDekLiWtEdbF07Iq8Aj4mSYVPJryhmVgVtVYHkvUYeVFPQR5TYIA7BdDaoZb/WBFKIE8TOi25ZsdC6XqdPZyeyckFOkBqXKGcH1Oa6OtwoRtl16gZyCKQREbt083mqBxrkWkPBhfY5qAQNC7hGuGMVhw2wzHR+AuRGkliwfKTSq2GcFJYyhGSbFo+HSFPmHB2Lu6cQbs79o2NZGfoht/JVWmH5I3b2mPgJ1DvQqqA+gdYGbbD6FYO6XMpGkrwokdZ7Kafjqn8VCIB2BNodaCXQDkG9Aa3y5VyX8gtVS4kLW7tZwQ17JaeIQ0MwWRpI+5syu/wpMaGbUimFpYlkGcFXCTHGM3nbw0OGWub1ETNyrOII4FcDxJDDMFcGtvKubGX/6Nj7UNi+oV+SD9s6LvPdmvtLjn5Viy8pDeGI61umgJdYL7HyekQuKV9rYtzN1gXUsl/J4RFSmBZnxi05Iy1rLNl70XNYOLWJv+SZJPULdYap4Pgb7tXdAB8KCYTwjMxOHda7oQaCwLOmVB/FMxQ6ZWAt8ZySBjXHLgx33giEV9oh9ilAe89YptEwrJhkYi+ImLReLKa31Bm+3RzTRGO9axlIkPJl/tkUTkTc66tEPyzIwVfOvb61GpGoMNU7ie+9D4WNRCkCNPFXIkAT9qBEvgkzmswoWu8l5YKMN4Eez9Ah3Nl5lZpP3uCIn95EVxWpGV2yatHZ5YUGf2UXLTF6cpttzes0o7NRYymNVm3l5Uu0bdW2JGx+f++OFG7ZCWmXzB1mj9cmfr4f5LBz6VeutyX1PXGe74qKTUEzQHsArRNdfNjASsnLlNeweHMM5EzmhFkdqnew0cUdU4qKHWL9thl6uckOahEXRallL3AtsJ2IOX5/v8veN/j9fcq/yuC/A2o+bcMyQZpfAELIt2FZgohXgIas0axEjwm7xSInK8kK0Zb9vtveziJ9mwEzQjs3fdo+9axq5IgERjAKiBVws54ufZgHW04wQOj6tdLSVeYVd3jcL3RuVxH3CmGlAm1+BJLnp5dA3kUDiJ2tBgNKIVFvpCvUHsksZgOv128hn5UKvI796ivn3K7imMd88LRZcA+SN9cvqY3gFM4nEkxE+oVmWfg6qCfryV6/sAUmo+C58+h9yrJi2681/8+8hk3jtYg7+YR9M8rJFuSf89QZys13jzpDv3Ii8GgiWahZ7jwiMD9lEYzhzCn2UnQluRTjkdcXDpunRMetiBrjvkbHJNkcaP0bEkSfbCBVscoMOzkfq6DoFa8ziJpObB8DSZOp/d29NeOvqy76pZapqfJMO4gVzVxhCkkajTMjxz+dAynIUYXsTJmE7aCxNItbjN2WRlTIj+JwvDxLjMuw+gjfv8pimGj2rsiHj6w++uGv3//4ef/twZ+//SgjZ08TMXapir39WMDmMTZ2CTsomNdldMyroXizNLeKNFfjsz67cljuKhr6suIdG5y9SeG46A0oRP7aR+Yq3rmT5u4vODnbk89ey0wdALF/jaZbXr/Br8dscJbaiwZU0bt9IPbBzn8="
+    },
+    "tsutatsu:shohi:5-6-3": {
+      "id": "tsutatsu:shohi:5-6-3",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "5-6-3",
+      "variant": 0,
+      "title": "消費税法基本通達 （無体財産権の伴う外国貨物に係る課税標準）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/05/06.htm",
+      "law_version": "",
+      "text": "特許権等の無体財産権の使用の対価を支払う外国貨物を保税地域から引き取る場合には、その外国貨物のみが課税の対象となり、この場合の課税標準は、当該外国貨物に対する関税の課税価格に消費税以外の消費税等（通則法第2条第3号《定義》に規定する消費税等をいう。）の額（通則法第2条第4号《定義》に規定する附帯税に相当する額を除く。）及び関税額（関税法第2条第1項第4号の2《定義》に規定する附帯税の額に相当する額を除く。）を加算した金額となる。この場合において、当該特許権等の無体財産権（複製権を除く。）の使用に伴う対価の支払が当該外国貨物の輸入取引の条件となっているときは、当該対価の額は、関税の課税価格に含めることに留意する。（平11課消2－5により改正）>\n(注) 保税地域から引き取られる外国貨物が消費税の課税の対象となり、外国から特許権等の無体財産権の譲受け又は貸付けを併せて受ける場合であっても、輸入取引の条件となっていないときは、その無体財産権は、保税地域から引き取る外国貨物には該当しないことから、消費税の課税の対象とはならない。",
+      "score": 180.22,
+      "text_ranges": [
+        [
+          0,
+          467
+        ]
+      ]
+    },
+    "law:shohizei_hou:5": {
+      "id": "law:shohizei_hou:5",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "5",
+      "title": "消費税法 納税義務者",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_5",
+      "text": "事業者は、国内において行つた課税資産の譲渡等（特定資産の譲渡等に該当するものを除く。第三十条第二項及び第三十二条を除き、以下同じ。）及び特定課税仕入れ（課税仕入れのうち特定仕入れに該当するものをいう。以下同じ。）につき、この法律により、消費税を納める義務がある。\n２　外国貨物を保税地域から引き取る者は、課税貨物につき、この法律により、消費税を納める義務がある。",
+      "score": 196.37,
+      "text_ranges": [
+        [
+          0,
+          181
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+      "kind": "taxanswer",
+      "no": "2010",
+      "title": "納税義務者となる個人",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 162.62,
+      "text_ranges": [
+        [
+          0,
+          891
+        ]
+      ],
+      "text_deflate_base64": "rVZZctpAEL0KR4hTSSV3SeUu6jEQCYklOJiw2JgYg2wcEYwrZTblMK0ZiS9fIdUtCUks9kfyxww93f1ev37wyVsOZN36KOeP71RXP1HNG7/qyq6tZg1vOfB/Gp9zcuIG075vV/yOowxNuk3frqihCIaQHGcNhBHCBLXkEsHxH8v00L2VZivQCijqclrw1lX6rMHm4jJ9lMWC7Kyp8mJBx8F5cgTnHcIAwUHxC0/HeLrC0ybCWOpFhK8IQ4QLFBbCJQorXZVKOm0UwDF5BBehhZrIIdwhlKjfqMKIb/L+wJWdaxT54KFPH2DkLa+Dvs3t532n79eKHG+p6YLyCoMLc3ZhohDUZchElNmWNQvhOwodoUhNV89RlJQxRVHlt0lPZwxxxviMLaW7NIJNvQozYQ/sDJkwZrbyCMPg7l59ryA0kzKpOCe4e6D58cxoYJO87Dyk80ZQmjeqey87a1mk7N66qgwNwUIQBBpMzt5DmIT64eNIrhoIZf93O2zlRM4fveWN91SS00L6vdRMIkrUOe7QkFIdUTuoWZuLS/XrKbz0ljdycI7gpORUpt6zYXwZSsbM8P680k+eV8bLKV8pmNI+guV/69HEoSevHkOkWwbpVbFAz0VdNqqkAWgTJrhg5bQQ5iwnJ842lhOXBzgMp4XQSLfvPWmBfu+38zz2CcKSoIszhNtYUFMSlJgjjIPbB7k+y8jheaW/3UGfYS3WQFo2LOT+FpM/LfMw7xCqDMUk/WmwgYqsLE/ehINn7Tib8zOE8RFBRSKK9CHqqmuEyFkWPdXt8XNH1vTA1hGs97GmTN6WF9WURZXxKjawcTCskllAi7J01jzi0XaUYfDzSg+/UouamhnxpbGVRDw1myjbi0QY7UAngfN6qG8TZTQiTyASIzJ24jcabL58jTXQiw3nFZHksv7wyt4n+o65zD63D1C7uwpHUB6ms1jYoZOAtmoI10cBhU7Cgvrh/REo6kHf5kou6x/YmGx13+cViLyXjbOU8sIQIDjSWki9KJ22796+TM7LRhDVI6xt7tdMbV0rkWe8QwezBVohh6fL3OEtidaCkh0JPGLC5T0HzqaK35eYrlm8AgeGt29TaRz7TkGC2CVmjEKkidnDQq6yawH0Ex0HHnCXpNXjP1r/w2MisrK7vWcBGR7/0QXiYZgojIMWkF7BY4u8v2rqaq7Mq+3fPWVoatZ4ixq8Rw0+5P4C"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm",
+      "kind": "taxanswer",
+      "no": "6133",
+      "title": "輸入する貨物の納税義務者",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6133.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目消費税概要輸入する貨物については、その貨物を保税地域から引き取る時に消費税が課税されます。 輸入する貨物についての消費税の納税義務者は、その貨物を保税地域から引き取る者です。そして、この貨物を保税地域から引き取る者とは、輸入申告者のことです。 したがって、通関業務を通関業者に委託して輸入貨物を引き取る場合の納税義務者は、その通関業者ではなく、通関業務を委託した者となります。 納税義務者輸入取引の場合の納税義務者は、国内取引の場合のように事業者に限定されず、また、事業者免税点制度などの規定も設けられていません。 したがって、事業者だけでなく給与所得者等も、外国貨物を輸入すれば消費税の納税義務者となります。 また、輸入とは、外国から我が国に到着した貨物または輸出の許可を受けた貨物を我が国に引き取ることをいいます。したがって、一般的な貿易により輸入される貨物のほか、海外旅行からの帰国の際におみやげなどとして持ち帰ったものも課税の対象になります。ただし、海外旅行から帰国したときに課税される輸入関税がいわゆる携帯品免税として免除されるものについては、消費税も免除になります。 なお、輸入する貨物についても地方消費税が課税されますから、保税地域から引き取る場合には、消費税と併せて地方消費税も税関長に納付する必要があります。 根拠法令等消法4、5、28、47、50、輸徴法13、消基通5-6-1 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 299.54,
+      "text_ranges": [
+        [
+          0,
+          619
+        ]
+      ]
+    },
+    "law:shohizei_hou:28": {
+      "id": "law:shohizei_hou:28",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "28",
+      "title": "消費税法 課税標準",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_28",
+      "text": "課税資産の譲渡等に係る消費税の課税標準は、課税資産の譲渡等の対価の額（対価として収受し、又は収受すべき一切の金銭又は金銭以外の物若しくは権利その他経済的な利益の額とし、課税資産の譲渡等につき課されるべき消費税額及び当該消費税額を課税標準として課されるべき地方消費税額に相当する額を含まないものとする。以下この項及び第三項において同じ。）とする。ただし、法人が資産を第四条第五項第二号に規定する役員に譲渡した場合において、その対価の額が当該譲渡の時における当該資産の価額に比し著しく低いときは、その価額に相当する金額をその対価の額とみなす。\n２　特定課税仕入れに係る消費税の課税標準は、特定課税仕入れに係る支払対価の額（対価として支払い、又は支払うべき一切の金銭又は金銭以外の物若しくは権利その他経済的な利益の額をいう。）とする。\n３　第四条第五項各号に掲げる行為に該当するものについては、次の各号に掲げる行為の区分に応じ当該各号に定める金額をその対価の額とみなす。一　第四条第五項第一号に掲げる消費又は使用当該消費又は使用の時における当該消費し、又は使用した資産の価額に相当する金額\n二　第四条第五項第二号に掲げる贈与当該贈与の時における当該贈与をした資産の価額に相当する金額\n４　保税地域から引き取られる課税貨物に係る消費税の課税標準は、当該課税貨物につき関税定率法（明治四十三年法律第五十四号）第四条から第四条の九まで（課税価格の計算方法）の規定に準じて算出した価格に当該課税貨物の保税地域からの引取りに係る消費税以外の消費税等（国税通則法第二条第三号（定義）に規定する消費税等をいう。）の額（附帯税の額に相当する額を除く。）及び関税の額（関税法第二条第一項第四号の二に規定する附帯税の額に相当する額を除く。）に相当する金額を加算した金額とする。\n５　第三項に定めるもののほか、第一項、第二項又は前項に規定する課税標準の額の計算の細目に関し必要な事項は、政令で定める。",
+      "score": 162.03,
+      "text_ranges": [
+        [
+          0,
+          836
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6301.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6301.htm",
+      "kind": "taxanswer",
+      "no": "6301",
+      "title": "課税標準",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6301.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 231.7,
+      "text_ranges": [
+        [
+          0,
+          1040
+        ]
+      ],
+      "text_deflate_base64": "rVZtctpIEL2KL5Aqkzip/N+qrdozbO1d1BOwBRLfBgI4hbXGIGAtvOBkAYF8l23NSPziCls9I4SESTbZ2ip+IGnmzevXr7vnV9/t85r5ni+fLsSNnhGt+6Ds8RtbzBu+2w8e8r+d8akX/mkFdinoOuKLHs7cwC6JAQsHED8iOIFd2lpFhClqEI5ntMZui1UTYUJ7S1fIaqLURagiDEJbD5wWQgvBQ2ijxs4Q6ghOeqedhAvnV8H1Ha15mImFFTzkERw+9XzPQnDk2RNkOjJDQtny10BmIgwQsoeTvg438Z8ZMiMZVpLQf974Y2FoQERhjKyMYNHG9JbUm9nCdz+SqCzLN0tutBEcUa74XpfkgL6MfMDLLYQqLzeRGdurqhTLQ+ghTJOfEJYIxf2CYSoz+7cUCf0vPCAMU5sZQ3AQJtt2BVleCt+JF/vuPe83ySf5EbKssEdcHyF8QnB8txl8NsVCDzpZro+CbmGfzzHCCDXYq2NLwwzSjNuS9ICOjgiYvDKh8IjAwV1jhIKU9qTNxsiMYy/JUOOUBt0F39TlpwLZDOb85lE0l6cWTNMMusjqu7Uu5vZunSc28cNZkF9yp6Po+G6D5+6Rmbu1/rfm0trvM9ZJkHgvaqa4nop8I22y4j7uQqQSmN+Aip2kTuSbejianV7MaqFlItwh9PyVIe4fQi1HTeCpSCJ5I+lRMxzPTlQnpW9IqkvCCuRlWg6Sy9pTwtP2g7mTGYjxKQ/KDC3pfcVy8CMdxpGpv0SYZDLnZ1y/RHAy5+dnyGr+soXwEWFA2Snc7FscseLPuXAAJB3ZsHwUILkherxUFbhb5/eBmKpGJH8vmXr5NZ1B5SxlndPOilsq7274ZU7KWYhaRHfD+81ExgxkeVVqJJZmxp94pYpQ3XZd8djaah3/2aKqvbaP+492KBXUTMXnxBpWkwSyx6MgVvqb+fmuAuGbur8yQi23bdYRhqKky8Da6VnRemG2EwXiewaCjvBISfzDQpiI0gyhRlm+feIV/dA5/rASbdN8YeMXictQ2mjwrlZUIFfjoO/xxiWvQ9QJSSkyA4lYp6PDJ91flCI7M2pvYVVN1bK/KSFkfc9SrTyaHCpGyXO37ii09EGOaDPfs4jPa+LDNcNfrRK2IBHCq7G0vhnORvxuFpk8TZU7X/iKZoS/eQ6u7ZikytRJJimEJJM3xMR374L8iK9BLHQpRQoh9TW6CNBZws1F9Nhn5bytVSTMC8KMHMVq/qovyt1jzOhlhMbLTe5FtomtqEju1rpazP+ijFP4iSG1N8ZUhRlZgtV44XZ/C+rtfSKF0uAILe4PX4MSpeG23X8BlfKYFPH5U2CX+M0j7/WiEl83EIqSqJzZzIiKbWbTqP63AvvfAaMbRvN32qK6l2eJ2zV1CFZGdonM+OmXn/cvJzFOfMPgmsH1+yR+cmor5LgOTwyPdGJ4RQ9tPXUhCkdzVWSKK7I5fljjh/y7t+/eoGaG6wXP3ZNb1g3V4HiZBbmhur3Ibbc0+yBLYOJ2KYzb+L5Nlp03LlCD1+/V9cN3+xdv1V/eW221Tub8VeZV5uwf"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm",
+      "kind": "shitsugi",
+      "no": "04",
+      "title": "輸入物品について海外の購入先から受ける割戻し",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm",
+      "text": "輸入した商品について、後日、海外の購入先から当該商品の取引に係る割戻しの送金を受けましたが、この割戻額は消費税法上どのように取り扱われるのでしょうか。 なお、当該割戻しは、契約書等により明らかにされていたものではなく、輸入後に決定し、支払の通知を受けたもので、輸入通関時の課税標準からは控除されません（関税定率法基本通達4－2の2）。 また、既に納付した関税額については、この割戻しにより修正を行うことはありません。 商品の取引に係る割戻しは輸入した商品の支払対価の返還に該当し、契約内容等を勘案して個別に判断する必要がありますが、照会の割戻しは輸入貨物に係る価格の調整として支払われるものとは認められないので、これによって引取り時の課税標準が修正されるものではありません。 したがって、この割戻しによって引取りに係る消費税額を調整する必要もないことから、消費税の課税関係は生じないことになります。",
+      "law_version": "令和7年8月1日現在の法令・通達等",
+      "score": 197.82,
+      "text_ranges": [
+        [
+          0,
+          399
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+      "kind": "taxanswer",
+      "no": "1520",
+      "title": "金融類似商品と税金",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 35.45,
+      "text_ranges": [
+        [
+          0,
+          989
+        ]
+      ],
+      "text_deflate_base64": "hVZbdtpIEN0KG8icQGwns5Y5sxdVY0BCvG3ABhxMzEOALScIYyMRvJeUqiV9eQtzulsIvzL5a/Wprrp161aV/vG9ITVKX2i9POA9Pc3bo6C6pZ7FnabvDYMb498U3W7DH4PAqgRdmxsabduBVeFjFo4hKtTDr+Vo8NXfbKiZpxNAsKlaCbpFhDnCEOEYYYxwixr4DxptzczHvz6lDzFbx+wGmYdZB7P600ZPPKcP3zFADaj3nbfWgVV5+9hAsAW+SkFEZToyk7s17hik56Put3C2CKwKQimCaXBqITSRlVCD2Ga7pGoF4RKhjjBRxlHrm//IEErBHfPdPEIbYYtwjhpLCbCO9bQxaO1wvZY5pPUSwURmKDIzf9N6+bTRf2mehLZFmAhaase0XpKef8sMbaehrgfGmvRRwgOyxv4Mlv/zDqGLMA5OHaoXMesFy7Lvnb2AhjBDKAquk7KSOw6sCukrfrrmN1c7goRRdLYIB93XYcEm4y60bvyHMYKDMH8f3Z5xmzZN/8FEaIjYTEdwFIm8149aJ8LAW0XNe4RSOCghqyr2FUTBle+NaFtCmL+oj0xKcC1xk1FGsOKzMLYEq7/JgapFBOd3uKmmh5ae6IWGBu8uRSGACV5E3C4ygVuFSADIuJNXwhFiGZQRbOHTbvPWmjvN526D0z7C2d6txoQqNJb6pXmpP9bJVNzJ0PZLWi1R7RiwrD7lc2Sv31O+rXp498b8376dIUyVLvn1AME+kmqdxEHSKbI7vNcPpuWoUBcyuBv73ll41RNyZidRoZ7KpKKiFg5K3GkG19cZfjEIrq8PosuciDKqB8tjQVDfRRghVN9x8CklhoXdeW6vZMtPb7nRjEXETF68o58nobUh/UEY61MOt6mDVLhYRoU6/fi6S8emqwXXPYQ2vxj43sr3zuhqES7u1augW/S3JoKO8F2oqlDnxWboFKh6Re4ksVHe9hMgJYLYnWhQDp0N5UbI7pGtMZvH7GUCmaot2rZln/aFfe+7II41wpsFfxioe7pcUk2Xk0EQH9xXhUp31VPqfdrovmvy0Y36RMbk2yrCbdStx5dCDH2EW2qtSJ8iawRdO+gcy8q3xfRYnQerjryZxwSwhmhLuJLj6BiZiWCFszIyQGbITpwhHD9HqJDvUBnvSPEwRcNWuLDIc6PLWri4lVoRvYNwIejMZXnvGsEifUo3NWQN2X2GmKNwhgxE8fcA+oL+/XQvUj6fZOp7LeFQhkOY82o3sBXb41gskEdQ/ZLMljhTZUz39qv6K2+vJBAwl3cflXEshCOhU37OuNGMhsVQA//xIjp3kR0n97xWJtuJ72MxThJ1h2PwvZUY9a4m0zmXZbVFRjKQKLp8q7o+uDEQSodqaMqha+8e7Oh411oUeZUT+TFz92DyxtQm/YK3R2qZxUEon0OYh5Mr2YWKvf4rkGJ0n9eeC0D0xn4Z7bggzfRdl9aiN1Xwp42u2l9dBvdVOUxLL8sfVyv45pLdUZbJWHgbWOlMGUQtkybm24QmyosSiDKSG+ZPiTJGtbkItltQQuz+QzG0ztIqytF+4f/uP0gKdtevFtX0RLAqw3jDCy2Y9JgLxyC300z0umggWWkNuLESohvPeLu6U9Y8nC7o54l6i2BSbSxhNUgfSsWpewuhnGxChSQq1CX1piSdRedDeX6WJr9cc/My+THkhsadZvrzAWqQ/nyIGmQ+/o1gZ5LTJwlSo74baZ3054MPwpRXZtxpHqQR7PRH9R1pnd131lOnDOV+fEgnv0bhYhB8c7nTzHxJdn5ydyiCHqX+Aw=="
+    },
+    "tsutatsu:sochi_shotoku:40の3の3-11": {
+      "id": "tsutatsu:sochi_shotoku:40の3の3-11",
+      "kind": "tsutatsu",
+      "circular": "sochi_shotoku",
+      "no": "40の3の3-11",
+      "variant": 0,
+      "title": "租税特別措置法に係る所得税の取扱いについて （原価基準法における取得原価の額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/shotoku/sochiho/801226/sinkoku/57/40/01.htm",
+      "law_version": "",
+      "text": "原価基準法により独立企業間価格を算定する場合において、内部取引に係る棚卸資産をその売手である非居住者の恒久的施設又はその事業場等が、例えば、当該非居住者と措置法第40条の3の3第2項第1号イに規定する特殊の関係にある者（以下「特殊の関係にある者」という。）から通常の取引価格に満たない価格で購入しているためその購入価格をその算定の基礎とすることが相当でないと認められるときは、当該購入価格を通常の取引価格に引き直して当該内部取引に係る独立企業間価格を算定するものとする（平28課個2－5、課法11－9、課審5－3追加）。\r\n\r\n （注） この取扱いを適用する場合の「通常の取引価格」は、独立企業間価格の算定方法に準じて計算する。",
+      "score": 168.54,
+      "text_ranges": [
+        [
+          0,
+          314
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm",
+      "kind": "taxanswer",
+      "no": "1140",
+      "title": "生命保険料控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 10.14,
+      "text_ranges": [
+        [
+          0,
+          2515
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:shohi:14-1-12": {
+      "id": "tsutatsu:shohi:14-1-12",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "14-1-12",
+      "variant": 0,
+      "title": "消費税法基本通達 （免税事業者であった課税期間において行った特定課税仕入れに係る対価の返還等）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/14/01/03.htm",
+      "law_version": "",
+      "text": "免税事業者であった課税期間において行った特定課税仕入れにつき課税事業者となった課税期間において法第38条の2第1項《特定課税仕入れに係る対価の返還等を受けた場合の消費税額の控除》に規定する特定課税仕入れに係る対価の返還等（以下14－1－14までにおいて「特定課税仕入れに係る対価の返還等」という。）を受けた場合には、当該対価の返還等の金額について同項の規定の適用はないことに留意する。（平27課消1-17により追加）>\n(注) 課税売上割合が100分の95以上である課税期間（簡易課税制度の適用がない課税期間に限る。）及び簡易課税制度が適用される課税期間については、所得税法等の一部を改正する法律（平成27年法律第9号）附則第42条《特定課税仕入れに関する経過措置》及び第44条第2項《中小事業者の仕入れに係る消費税額の控除の特例に関する経過措置》の規定により、当分の間、特定課税仕入れはなかったものとされるので、これらの課税期間において行った特定課税仕入れに係る支払対価について、その後の課税期間に対価の返還等を受けた場合についても同様である。",
+      "score": 196.33,
+      "text_ranges": [
+        [
+          0,
+          473
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "kind": "taxanswer",
+      "no": "2080",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 45.4,
+      "text_ranges": [
+        [
+          0,
+          1613
+        ]
+      ],
+      "text_deflate_base64": "xVjLcuJKEv0VL2ciZmHc7rj3XybmX5RlwBIIBNi8bHcDjQ1qCIRtuG6wMPzLpKokrfiFiazSC9zt6MWNmA0BUlVW5snMk6f4t+fe84b5J18vz8WdnhPtB9/a8jtbLJqee+/PjP+c8Pk2eBr4dtW/dYSh8W3bt6tixIIRCL2OYPLbN4T0FcIcNfCXFd+uBloBwQwuJ8gM2rVoIkz59gphiDBSW8LLejioINi+XaUvrCFmQ4Q2ghXYuu+0EdrKGkIXWRnBRsgjFP3rBa+X1Cuuv/DXEe2tDpRxuWZLWzR2kuPrZdi62m/0XBQmQhmZkTsTd/on9XuLMEZw5DIDYepf9xA6CL0DN3/qnXQk9q6HDBCmCgZuVXnhId6b57tCMAL/LzN4dhGmYeub2kUOEFQOt1p800Rw/NKLWACyRmB3+GpBJ2ognexJs2rZ1NssEfLe253Qa9KrHrISt9oIdW61JBL0RL0St6tw8BVZw9t94bOOfDhCKCFYyjEEE4HJ9TFy4ZdGYDyrCGU2pwj3EtuRitBbady5QXCCEXjuC7IGZ10EHaHHVwv/cZecqp57bgehjhoEdic0n1VgsUMSQaYjFMkmA2QGMvMgm2BSdXXfjrzi820UD2PKOF8t4qrIq7PUKdFDMAN7Rp68P0JjJwnS/rdX7tyok8TtivJv1fjlq/KV95e8pifZ9n9YHybc4cUCd9YqqwFVWZqW/UbnVlVcz3mxENgLOgsmCN9lMTrihyuBM+NETeltNlH7jS4W9n5jqJY+5+ul5z7wrXnYm1OZb5k+DcTDjJe7VEY7hqwc3tbVSoryzjgMcSzr7wsFsV7Sp1FBrcDXS64X6YhfmaKazkACZu5fp6en3uqSF4sExEuBioWVRWuNYP423HENymz/P3HPVholIbffGHHPSp+jjY7sLArTW1V4uelfDyOENPBey+JhFgMmKw/m/OlJfG0nKCbbo2SfHZ3jvZbDfoEPn71VCaGhgjhGXwPPbfLCA1U8y7/nIWXkAOCUbCjx4k6XXAXqIF7Q8cJVNum7rA/PbRGB3a6EobLq8FrFHz+iBokbKeElDsd2yLcLN0md2uLPDGIQSSgI00waD/NATPB2JQEcZikK4V59Zjj2Wk6SMa0hsKwDt2p6YOtxzToIO2QNeZgt6X0Ue6A4X2Ktgf84EJ0rhIloreWsG2cclbVK3JZHuJJHy1p6P6ziSMj1wxFpitnQ//YqAVCzZ4xQSTiTLGogmks//yIPKCPci07V/zqTh2XL8R3Rv6fIuJpj1KOCirk6aYlxWprs/m8obryYfcAm6dK/j5I+/YqQ0lb7KQjirhe2rohRCf9FBF5/KQzNW5UCu/OP3D+R3VO+vj/LuuzGvktxoGyyfDIiPyc6JUsrIXz3r+1IS2UHG0x57xXhQbVqVgUknZKd1n/E1o0EONWf3ptF0Nw9Issn6Upila9segtTKq5aUdVzdmj/sqxSHC5mv8LBt7aUin4tvKyr5vRnRtj65u3YMTIfOB6lmzWCgSmb4Tfdb8uVdSkCHiW7G/JJ0qY2QvOnEmFCmf8d98mETPhTwXuzAq1AdAamwiZbqZKI2we5TFQfzLnVDvvK414wLYsnsk+s2u/QCKPJlfDvlaR40rHSAYl3PO+Cywn/8SThy+jGdIsTuz2OuqvYlWui3iMeo+/ztP3UAtbgtSlRZYyRmqEyGYMEqKj9rLa0Q0IaYS6MppzyKUOE/VrwPFfrw35NDoZ0Pd8k66fhze0haCpbvchP4u38QebeMdhELc029Ud64lBGqFaT8qvJnZv4p3FC7fZRZqGnCoBk2j2NzMSS57oib6WWqPjF06tk/J9bEsMbXlkFAzs7glUa1e4PK4xb+gfl5S8r/AqiUtMAWckvvRyWXdxq6YEn/9XcEyVFPyeMnFV3sWaXsmPn0GRT9zlqDbqbJSJDqplUo8SseXSLyUsvytGVR7Uuy8c86GRNJZwYp9GkqVUB6aScZlkjUXAm3TLL3WCyEz03q6NFqSSsQVJ1R1eCd5Kli7BGqCRKK4krEr0bS9pJLzShdsNXq2DyHB3ByrzU9x2S8/uNHkKVP9bV3uQ56af84OihakZuPCv3PuNFHS82yFy8WOCFnjRe7vTdG5OX+uFlJXEgw4yJGJYcorGTeDQ56i8CZHk1viT6jt/sirzls7VM8/FdEjUzSVis+01FxgpWuctJ45Tfw8uKqE78NyeL5n7ztN8U95sBahVJAdfBaCy5o09hQP7wznR0iQXHW5WpxG9dPqspsSW+96jo3nb+tX3YQpmqjKVAzKCJ9nD9Ifg30UWUHGIskn5xjcRbjmTW1HOHSpDEqJup7Pt4Qon+WpT7yV85wtDEopk7O0UNcud/ogZnn86UxgxG1vkfCM4nenV6lkSuPIt4cdGkF+eoweeT/wE="
+    },
+    "law:shohizei_hou:36": {
+      "id": "law:shohizei_hou:36",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "36",
+      "title": "消費税法 納税義務の免除を受けないこととなつた場合等の棚卸資産に係る消費税額の調整",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_36",
+      "score": 285.89,
+      "text_ranges": [
+        [
+          0,
+          1509
+        ]
+      ],
+      "text_deflate_base64": "5VfbcuI4EH3PV6uVkBhsA+EahjAOm0BMDM4MyaYYA+Fj2pLME7+wpYvBXDJJpobZrdoqXpClo+7Tpy8Sw2H8o8M7XTEcxhOyvMnx6yFvXCCESb/Ewi8IAVILaYG/WMl4Kvwi0op4dpECUlu8DpjdQnBYzl227hDqSB2kdhzZvDdKSA7BQQKs7CxvchnMcAkDUfORVlipiXCJ8IBwhlBF8NXvAeEOwWM3z6xsSRugoDb0kQBCByH8+cHkYSz8Ir/2lo2q3Gx1eLO3mlliOGQuZP1FAnoxnpDsOitZCI/mU+SYT1Ft2xFDjnifxl9w+fGDzirX8nJb3uXNXpauT0QN+uqIp0mLJyOEgLXn7DyXBUxGY6SF1B7Dczyts1xPgQTxgiK1+e0X5k6SpwtRu9VMsnk1GYzTiGjASymVRUf4RXb9jXkego1UOTKrs1IDaWENqC9Kxr7IDxDus/gIQTIYs3kVoYXURkoRwtXMkkRJNUrArf20wooe75R5o6VobEq/bufx/NpQQcDYPI0Sf5Ty4+2ClAOkBAmNp714Yqu4hLzTzdLFyg7CFRIqA0Qr/Dqvr5Nfqa1ud3WgNT+f5XOblnRzGvRl113NLMP8hxBCVmqw16aktA/KVE9C1Xwp4K67povXFvH0DuFealuJanlxqTYEovXKXGDWOUIYT07xdMpywdqMjziI4MTThswdWUCkJDZ6m875pM0eX5PvXWO5ORImozGfdMUov8bUSkC4R5B/dWa97btzADzVWxZhnZvS01ygPWW5EZ5O48hh7baOdfyjKUMPfRE22UWkyTQs0YqSxzkSqipGXhWcAsJTpsi8qaJfKIAHCM+IRLLnWyJsSlgvEndFA5Xm3fq4ojdMT/kIC3VjCwk9Wc0qSAjLu9slUjKV7Qf70lFAVaTuup6mDSNIQVoHc2BHu/yqKJ6/Ia0k/tXSGWvGeXuy7H6V8Vh02OhKLUrKdmKpBZHuCfWe924MFNeqLSkQU+LTK5BQBA/hRq4QEDBn4ZMOntQ3PZPlg1ZUvsn9kqXT3IaErEky6qq6mUg7SpSuOmjrkJtPtGIObjjPlG9/xq+KmpmUAd1mpEqWrbKqufdr+09Ws6oMKrHjKFoj6kZ63MGBVtR6yageHNGeiJcNbPJXoFfiKJLVRSnmdw8vgWLETm0I9SdZyPML8dLK8qj1wZ/qv90ejblPCCtb8fzvLCF65Yg2fIaQxO6pvyVZbq1zlh9vlK3+/kfs3JkuTWfIqMtk/ja9+96lVzv/25lLlp5ZHcFVDJ+pwnf0AWdd79isru4tZkZsb6dwZZNUuqwO6kCbS1WID0nXkSNAOm7Ls9+/at//lU5bQ0LUqODsN9u9Drz39KD2T3nZtDUeNVRDa+lcOlnN6kjIzuvuSK3gg6/B99+Wh6AOvg8PvqCMuMz64bAfKXG3jfwT6fvn3ydmklZD8M7LXHeG9OH9RpR1Xu6N5ruqyLzWdEPYw9md5Q6F4EjJHUjb4FXBqrnLvFs2ifcP"
+    },
+    "tsutatsu:shohi:12-7-5": {
+      "id": "tsutatsu:shohi:12-7-5",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "12-7-5",
+      "variant": 0,
+      "title": "消費税法基本通達 （金銭出資により設立した法人が課税事業者となる場合の棚卸資産に係る消費税額の調整）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/06.htm",
+      "law_version": "",
+      "text": "法第36条第1項《納税義務の免除を受けないこととなった場合等の棚卸資産に係る消費税額の調整》の規定は、法第12条第7項第3号《分割等の意義》に該当する分割等により設立された新設分割子法人が、同条第1項《分割等があった場合の納税義務の免除の特例》の規定により法第9条第1項本文《小規模事業者に係る納税義務の免除》の規定の適用を受けないこととなった日の前日において、消費税を納める義務が免除されていた期間中に国内において譲り受けた課税仕入れに係る棚卸資産又は当該期間における保税地域からの引取りに係る課税貨物で棚卸資産に該当するもの（これらの棚卸資産を原材料として製作され、又は建設された棚卸資産を含む。）を有している場合にも適用がある。 （平13課消1－5により追加、平22課消1－9、平25課消１-34、令2課消2-9により改正） >\n(注) 法第12条第7項第3号に該当する分割等により設立された新設分割子法人は、法第9条第4項《課税事業者の選択》の規定の適用を受ける場合又は法第12条の2第1項《新設法人の納税義務の免除の特例》若しくは第12条の3第1項《特定新規設立法人の納税義務の免除の特例》の規定の適用がある場合を除き、その設立の日から法第12条第7項第3号の契約に基づく金銭以外の資産の譲渡が行われた日の前日までの間は、消費税の納税義務が免除される。\n\n このページの先頭へ",
+      "score": 254.44,
+      "text_ranges": [
+        [
+          0,
+          593
+        ]
+      ]
+    },
+    "tsutatsu:shohi:12-7-4": {
+      "id": "tsutatsu:shohi:12-7-4",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "12-7-4",
+      "variant": 0,
+      "title": "消費税法基本通達 （免税事業者となる場合の棚卸資産に係る消費税額の調整規定の不適用の場合）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/06.htm",
+      "law_version": "",
+      "text": "法第36条第5項《納税義務の免除を受けることとなった場合等の棚卸資産に係る消費税額の調整》の規定は、事業者が、免税事業者となる課税期間の前課税期間において、簡易課税制度の適用を受ける場合には適用されないことに留意する。（令2課消2-9により改正）>",
+      "score": 246.83,
+      "text_ranges": [
+        [
+          0,
+          124
+        ]
+      ]
+    },
+    "tsutatsu:shotoku:10-28": {
+      "id": "tsutatsu:shotoku:10-28",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "10-28",
+      "variant": 0,
+      "title": "所得税基本通達 （非課税貯蓄みなし廃止通知書等の書式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/02/06.htm",
+      "law_version": "",
+      "text": "削除（昭60直法6-8、直所3-12追加、昭63直法6-7、直所3-8、平元直所3-14、直法6-9、直資3-8、平10課法8-2、課所4-5改正、平13課法8-2、課個2-7、平27課個2-11、課法10-16、課審5-7、平28課法10-5、課審5-15、令元課個2-22、課法11-3、課審5-12改正、令8課個2-8、課法12-7、課審5-3削除）p>\r\n\r\n\r\n\r\n\r\nこのページの先頭へ",
+      "score": 67.03,
+      "text_ranges": [
+        [
+          0,
+          199
+        ]
+      ]
+    },
+    "law:shotokuzei_hou:225": {
+      "id": "law:shotokuzei_hou:225",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "225",
+      "title": "所得税法 支払調書及び支払通知書",
+      "law_version": "2026-10-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_225",
+      "score": 62.99,
+      "text_ranges": [
+        [
+          0,
+          3218
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_rei:352_4": {
+      "id": "law:shotokuzei_rei:352_4",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "352_4",
+      "title": "所得税法施行令 支払通知書に記載すべき事項の電磁的方法による提供の承諾等",
+      "law_version": "2026-05-22",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_352_4",
+      "text": "法第二百二十五条第三項（支払通知書）に規定する支払をする者は、同項本文の規定により同項に規定する通知書に記載すべき事項を同項に規定する支払を受ける者に対し提供しようとするときは、財務省令で定めるところにより、あらかじめ、当該支払を受ける者に対し、その用いる電磁的方法（同項に規定する電磁的方法をいう。以下この条、次条及び第三百五十六条（給与等、退職手当等又は公的年金等の支払明細書に記載すべき事項の電磁的方法による提供の承諾等）において同じ。）の種類及び内容を示し、書面又は電磁的方法による承諾を得なければならない。\n２　前項の規定による承諾を得た同項の支払をする者は、同項の支払を受ける者から書面又は電磁的方法により法第二百二十五条第三項本文の規定による電磁的方法による提供を受けない旨の申出があつたときは、当該支払を受ける者に対し、同項に規定する通知書に記載すべき事項の提供を電磁的方法によつてしてはならない。ただし、当該支払を受ける者が再び前項の規定による承諾をした場合は、この限りでない。",
+      "score": 63.68,
+      "text_ranges": [
+        [
+          0,
+          448
+        ]
+      ]
+    },
+    "tsutatsu:shohi:21-1-1": {
+      "id": "tsutatsu:shohi:21-1-1",
+      "kind": "tsutatsu",
+      "circular": "shohi",
+      "no": "21-1-1",
+      "variant": 0,
+      "title": "消費税法基本通達 （免税事業者に係る適格請求書発行事業者の登録申請に関する経過措置）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/21/01.htm",
+      "law_version": "",
+      "text": "28年改正法附則第44条第４項《適格請求書発行事業者の登録等に関する経過措置》の規定により、適格請求書発行事業者の登録開始日（同条第３項に規定する「登録開始日」をいう。以下21－1－1において同じ。）が令和５年10月１日から令和11年９月30日までの日の属する課税期間中である適格請求書発行事業者の登録がされた場合には、当該登録開始日から当該課税期間の末日までの間における課税資産の譲渡等及び特定課税仕入れについては、法第９条第１項本文《小規模事業者に係る納税義務の免除》の規定は適用されないのであるから、当該課税期間において免税事業者である事業者が適格請求書発行事業者の登録を受けようとする場合には、登録申請書のみを提出すればよく、課税事業者選択届出書の提出を要しないことに留意する。（令５課消２－９により追加）p>\r\n(注) 28年改正法附則第44条第４項の規定の適用を受け、令和５年10月１日から令和11年９月30日までの日の属する課税期間中に適格請求書発行事業者の登録を受けた事業者は、当該登録を受けた課税期間の翌課税期間以後の課税期間についても法第９条第１項本文の規定の適用はないこととなる。\n\r\n なお、当該事業者（適格請求書発行事業者の登録を受けていないとすれば、同項本文の規定の適用がある事業者に限る。）は、登録開始日の属する課税期間が令和５年10月１日を含む場合、法第57条の２第10項第１号《適格請求書発行事業者の登録の取消しを求める場合の届出》に規定する適格請求書発行事業者の登録の取消しを求める旨の届出書を提出し、当該登録の取消しを受けることで、法第９条第１項本文の規定が適用されるが、登録開始日の属する課税期間が令和５年10月１日を含まない場合、登録開始日の属する課税期間の翌課税期間から登録開始日以後２年を経過する日の属する課税期間までの各課税期間については、同項本文の規定は適用されない。",
+      "score": 413.12,
+      "text_ranges": [
+        [
+          0,
+          809
+        ]
+      ]
+    },
+    "law:shohizei_hou:57_2": {
+      "id": "law:shohizei_hou:57_2",
+      "kind": "law",
+      "key": "shohizei_hou",
+      "no": "57_2",
+      "title": "消費税法 適格請求書発行事業者の登録等",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_57_2",
+      "score": 369.74,
+      "text_ranges": [
+        [
+          0,
+          3201
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm:af964da78688d1a1": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm",
+      "title": "輸入取引",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6563.htm"
+    },
+    "tsutatsu:shohi:5-6-2:9c0c50d1be8e58eb": {
+      "id": "tsutatsu:shohi:5-6-2",
+      "title": "消費税法基本通達 （無償による貨物の輸入等）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/05/06.htm"
+    },
+    "law:shohizei_hou:4:fb41e583346b14c0": {
+      "id": "law:shohizei_hou:4",
+      "title": "消費税法 課税の対象",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_4"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm:23acd5b029eaa491": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm",
+      "title": "輸入取引に係る輸入手続を委託した場合の仕入税額控除の取扱いについて",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/16/26.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm:fd43a05e1575decb": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm",
+      "title": "国外事業者から商品の通関手配等を受託した場合の仕入税額控除の取扱いについて",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/16/27.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm:0fef0b111f5513dd": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm",
+      "title": "事業者が商品購入時にポイントを使用した場合の消費税の仕入税額控除の考え方",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6480.htm"
+    },
+    "law:shohizei_hou:51:643f554e9f79873c": {
+      "id": "law:shohizei_hou:51",
+      "title": "消費税法 引取りに係る課税貨物についての納期限の延長",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_51"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm:977587202f288ca1": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm",
+      "title": "リース会計基準に基づき会計処理を行う場合の資産の譲渡等の時期の特例（経過措置）の適用について",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/12/06.htm"
+    },
+    "law:shohizei_hou:47:49bead5dfc9c513b": {
+      "id": "law:shohizei_hou:47",
+      "title": "消費税法 引取りに係る課税貨物についての課税標準額及び税額の申告等",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_47"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm:976cc86602eb5628": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm",
+      "title": "適格請求書等保存方式（インボイス制度）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm:762c12b0e078cdaa": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm",
+      "title": "納税義務の免除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm:a0e12853823b8d20": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm",
+      "title": "固定資産税、登録免許税又は不動産取得税を支払った場合",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2215.htm"
+    },
+    "tsutatsu:shohi:12-7-1:5f5a0129fe1a959c": {
+      "id": "tsutatsu:shohi:12-7-1",
+      "title": "消費税法基本通達 （課税事業者となった場合の棚卸資産の取得価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/06.htm"
+    },
+    "tsutatsu:shohi:12-7-2:a2dcd52ac6c7de95": {
+      "id": "tsutatsu:shohi:12-7-2",
+      "title": "消費税法基本通達 （課税仕入れ等により取得した棚卸資産の取得価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/06.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm:1e08d43eb8d6da80": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm",
+      "title": "免税事業者が課税事業者となった場合等の棚卸資産に係る仕入控除税額の調整",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6491.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm:25b5f60ab1ca2e59": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm",
+      "title": "死亡した父親が所有していた賃貸用不動産に係る固定資産税の必要経費算入",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/33.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm:57d8e149dba1db73": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+      "title": "金融類似商品と税金",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm"
+    },
+    "tsutatsu:sochi_shotoku:40の3の3-11:423c6362e549ab1e": {
+      "id": "tsutatsu:sochi_shotoku:40の3の3-11",
+      "title": "租税特別措置法に係る所得税の取扱いについて （原価基準法における取得原価の額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/shotoku/sochiho/801226/sinkoku/57/40/01.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm:fd17b04e72ebd2ae": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm",
+      "title": "生命保険料控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1140.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm:972cb226f05a5ed4": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+      "title": "個人事業者の納税地等に異動があった場合の届出関係",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm"
+    },
+    "tsutatsu:shohi:12-1-8:fbcdd3ad1b2acab8": {
+      "id": "tsutatsu:shohi:12-1-8",
+      "title": "消費税法基本通達 （免税事業者であった課税期間において行った課税仕入れについて対価の返還等を受けた場合）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/12/01/01.htm"
+    },
+    "tsutatsu:shohi:14-1-12:82cfe631cd8d23b1": {
+      "id": "tsutatsu:shohi:14-1-12",
+      "title": "消費税法基本通達 （免税事業者であった課税期間において行った特定課税仕入れに係る対価の返還等）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/14/01/03.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+    },
+    "law:shohizei_hou:28:ca022d162781a984": {
+      "id": "law:shohizei_hou:28",
+      "title": "消費税法 課税標準",
+      "url": "https://laws.e-gov.go.jp/law/363AC0000000108#Mp-At_28"
+    },
+    "tsutatsu:shotoku:10-28:3be20faca17a8c54": {
+      "id": "tsutatsu:shotoku:10-28",
+      "title": "所得税基本通達 （非課税貯蓄みなし廃止通知書等の書式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/02/06.htm"
+    },
+    "law:shotokuzei_hou:225:ee3de3d5c7c85210": {
+      "id": "law:shotokuzei_hou:225",
+      "title": "所得税法 支払調書及び支払通知書",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_225"
+    },
+    "law:shotokuzei_rei:352_4:b960ab7762aeeb03": {
+      "id": "law:shotokuzei_rei:352_4",
+      "title": "所得税法施行令 支払通知書に記載すべき事項の電磁的方法による提供の承諾等",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_352_4"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm:8d10251943693cde": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm",
+      "title": "輸入物品について海外の購入先から受ける割戻し",
+      "url": "https://www.nta.go.jp/law/shitsugi/shohi/15/04.htm"
+    }
+  }
+}
