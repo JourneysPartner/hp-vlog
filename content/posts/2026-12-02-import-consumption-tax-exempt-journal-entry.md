@@ -55,21 +55,22 @@ tax_risk_score: 3
 recommendation: "publish"
 review_warning: "出典: 出典は消費税のページです（記事の税目: bookkeeping_expenses）。個人事業者向けの記述として妥当か確認してください / 補助出典の確信度が低い論点: 免税事業者（0.78） / 計画: 資料が見つからない制度 仕入税額控除の対象となる輸入物品・仕入税額控除の適用要件・仕入税額控除が受けられない場合の処理・輸入品に係る消費税の納付"
 summary: "免税事業者が輸入時に支払った消費税は仕入税額控除できず、仕入や消耗品費など取得原価に含めます。仮払消費税・租税公課を使わない理由と仕訳例を整理します。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ 論点別ルールが未反映: individual_vs_corporate_treatment（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: specified_period（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: small_depreciable_assets（表の該当行が現行の制度に合うか確認してください） / 論点別ルールが未反映: invoice_registration_cancel（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: invoice_tax_reform_2026（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: small_depreciable_assets_2026（表の該当行が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-02T16:00:23.582+09:00"
+publish_at: "2026-12-03T11:06:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-02T00:06:28.808Z"
-updated_at: "2026-12-02T00:06:28.808Z"
+updated_at: "2026-12-02T16:00:23.582+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件・候補の外の資料で裏付け 2 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 海外の仕入先から商品が届き、税関から送られてきた輸入許可通知書を見ると、関税のほかに消費税の欄にも金額が入っている。消費税の申告はしていないのに、なぜこのお金を払うのか。この金額を帳簿のどこに載せればいいのか分からない、という声はよく聞きます。
