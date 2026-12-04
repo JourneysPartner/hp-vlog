@@ -283,8 +283,12 @@ console.log('\n=== Test 9: C-14・C-15の出典・金額・期間 ===');
     assert(record.source_document_id === (tier <= 2
       ? 'EGOV-SPECIAL-TAX-MEASURES' : 'EGOV-INCOME-TAX-ACT'),
     record.record_id + 'の出典は大綱から条文へ差し替える');
-    assert(!record.source_document_id.startsWith('MOF-') && record.legal_status === 'enacted',
-      record.record_id + 'は大綱を参照せず施行前のまま');
+    const expectedStatus = record.record_id.startsWith('BD-R8-') ? 'effective' : 'enacted';
+    assert(!record.source_document_id.startsWith('MOF-') && record.legal_status === expectedStatus,
+      record.record_id + 'は大綱を参照せず' + (expectedStatus === 'effective' ? '施行済み' : '施行前のまま'));
+    if (expectedStatus === 'effective') {
+      assert(record.as_of_date === '2026-12-04', record.record_id + 'は2026-12-04に施行を確認');
+    }
   }
   for (const records of [basic.r8.records, basic.r9.records]) {
     assert(yen(records[0].deduction_amount) === 620000n + 420000n, '第1段は62万＋42万＝104万円');

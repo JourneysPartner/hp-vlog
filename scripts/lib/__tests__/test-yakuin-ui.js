@@ -724,7 +724,7 @@ async function main() {
       assert.strictEqual(state.screen, 'result', JSON.stringify(state.errors));
       assert.strictEqual(rowAmount(state.viewModel.personalRows, 'personal_net_cash'), BigInt(c.expected.personal_net_cash));
       assert.strictEqual(rowAmount(state.viewModel.corporateRows, 'corporate_retained_cash'), BigInt(c.expected.corporate_retained_cash));
-      assert.strictEqual(state.result.resultStatus, 'partial');
+      assert.strictEqual(state.result.resultStatus, 'complete');
       process.stdout.write('  ✓ R14: 年を指定しない④の画面の流れで個人4,686,000円・法人3,881,600円\n');
       passed++;
     } finally {

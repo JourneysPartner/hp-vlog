@@ -4,11 +4,13 @@ Orca の自動化「C-1 段6 施行確認と切替」が、毎年 12/1〜12/7 �
 
 作業の中身は `docs/codex-tasks/r8-switch/06-enforce-r8.md`。実装は OpenCode に任せ、Claude はコードも試験も書かない（全体の CLAUDE.md）。
 
+> **2026-12-04 追記**: Orca の自動化「C-1 段6 施行確認と切替」は 2026-11-27〜11-30 の間に削除され、12/1〜12/7 には動かなかった。段 6 は 2026-12-04 に、人が見ている会話で手で行った（この手順書の 1〜6 章に沿って。7 章の自動化を止める手順は使わない）。プロジェクトのフォルダーは 2026-11-22 に `C:\Users\ko-ch\Desktop\仕事\HP・LP作成` へ、go-launch は `C:/Users/ko-ch/orca/projects/エージェント設定/output/go-launch/` へ移った（下の場所は直してある）。
+
 ## 0. 見ている人がいないので、許可の確認を出さない
 
 2026-11-13 の試運転で、一時フォルダ（プロジェクトの外）のファイルを Grep で読もうとして「作業フォルダの外を読んでよいか」の確認が出て、そこで止まった。次を守る。
 
-- ファイルの道具（Read・Grep・Glob・Write・Edit）は `C:\Users\ko-ch\HP・LP作成` の中だけで使う。`%TEMP%`・`%LOCALAPPDATA%` など外のファイルは、道具でもコマンドでも読まない・書かない。
+- ファイルの道具（Read・Grep・Glob・Write・Edit）は `C:\Users\ko-ch\Desktop\仕事\HP・LP作成` の中だけで使う。`%TEMP%`・`%LOCALAPPDATA%` など外のファイルは、道具でもコマンドでも読まない・書かない。
 - 一時ファイルは `hp-vlog/.tmp-r8s6-*`（作業フォルダを作った後はその中の `.tmp-r8s6-*`）に置く。消すときは `rm -f <そのファイル>` を単独のコマンドで。
 - バックグラウンドのコマンドの出力は、`> .tmp-r8s6-<名前>.log 2>&1` でプロジェクトの中に書き、Bash の `tail` で読む。完了の通知に出る出力ファイル（`%TEMP%` の中）は開かない。go-job のログの置き場所（`%LOCALAPPDATA%\go-job\logs`）も開かない。
 - ほかの端末・セッションに入力を送らない。
@@ -34,7 +36,7 @@ Orca の自動化「C-1 段6 施行確認と切替」が、毎年 12/1〜12/7 �
 
 1. 依頼文を `hp-vlog/.tmp-r8s6-stage6-request.md`（作業フォルダの外・プロジェクトの中。UTF-8）に Write で書く。中身: 「指示書 `docs/codex-tasks/r8-switch/06-enforce-r8.md` のとおりに作業する。確認日は YYYY-MM-DD。コミット・push・インストールをしない。試験は `sbx` を通す。最後の報告は指示書の『確かめること』1〜5 と、直した試験の名前と理由」。
 2. 起動（Bash のバックグラウンドで。完了の通知を待つ）:
-   `node "C:/Users/ko-ch/orca/projects/機能調査/output/go-launch/go-job.mjs" --project <worktree の絶対パス> --prompt <依頼文の絶対パス> --timeout-min 90 --title r8-stage6 > ../.tmp-r8s6-gojob.log 2>&1`
+   `node "C:/Users/ko-ch/orca/projects/エージェント設定/output/go-launch/go-job.mjs" --project <worktree の絶対パス> --prompt <依頼文の絶対パス> --timeout-min 90 --title r8-stage6 --model opencode-go/deepseek-v4.1-flash > ../.tmp-r8s6-gojob.log 2>&1`
    （worktree の中で動かすので、出力は一つ上の `hp-vlog/.tmp-r8s6-gojob.log` に書く。worktree の中に置くと OpenCode の変更の一覧に混ざる）
 3. `tail -80 ../.tmp-r8s6-gojob.log` で要約を読む。終了コード 0 以外（拒否が 1〜2 件だけで報告が「完了」なら続けてよい）、「自動で動く設定」の変化がある、拒否が多いときは、受け入れに進まずに理由を調べる（`C:\Users\ko-ch\AI_AGENT_LESSONS\notes` は外なので Bash の `grep` で検索する）。直せなければ 7 章へ（途中の状態を報告）。
 
@@ -42,7 +44,7 @@ Orca の自動化「C-1 段6 施行確認と切替」が、毎年 12/1〜12/7 �
 
 1. 差分を読む。`git diff --stat` に、指示書に無いファイルが無いこと。
 2. マスターの差分: `git diff -U0 -- data/tax-simulator/masters/data` の `+`・`-` の行に、`legal_status`・`as_of_date`・`support_status`・`_status`・`_caveat`・`_action_after_enforcement` 以外が無いこと（grep で確かめる）。`enacted` → `effective` の行がちょうど 27 件。
-3. 試験は先に `sbx` で（`"/c/Users/ko-ch/orca/projects/機能調査/output/go-launch/bin/sbx" npm run masters:validate` など）。差分を読んだ後に、隔離の外で `npm run masters:test > ../.tmp-r8s6-test.log 2>&1`（10 分以上かかる。バックグラウンドで。結果は `tail` で読む）・`npm run masters:gate`。試験が書き換えた `assets/js/tax-simulator-boot.js` などは `git show HEAD:<file> > <file>` で戻す（改行だけの差のことが多い）。
+3. 試験は先に `sbx` で（`"/c/Users/ko-ch/orca/projects/エージェント設定/output/go-launch/bin/sbx" npm run masters:validate` など）。差分を読んだ後に、隔離の外で `npm run masters:test > ../.tmp-r8s6-test.log 2>&1`（10 分以上かかる。バックグラウンドで。結果は `tail` で読む）・`npm run masters:gate`。試験が書き換えた `assets/js/tax-simulator-boot.js` などは `git show HEAD:<file> > <file>` で戻す（改行だけの差のことが多い）。
 4. 金額が 1 件でも変わっていたら、直さずに 7 章へ（不具合として報告）。
 
 ## 5. レビュー
@@ -64,7 +66,9 @@ Orca の自動化「C-1 段6 施行確認と切替」が、毎年 12/1〜12/7 �
 
 ## 7. 止める・知らせる
 
-1. 自動化を止める（1 章で済みだったとき、6 章まで終わったとき、2 章で 12/7 のとき、作業が途中で止まったとき）: `orca automations list --json` で名前「C-1 段6 施行確認と切替」の id を探し、`orca automations edit <id> --disabled`。Orca の CLI は `C:\Users\ko-ch\AppData\Local\Programs\orca\resources\bin\orca.exe`。
+> **使わない（2026-12-04）**: 自動化は 2026-11 末に削除されたので、1 の「自動化を止める」はもう当てはまらない。2・3（知らせる・マージしない）はそのまま守る。
+
+1. （廃止）自動化を止める（1 章で済みだったとき、6 章まで終わったとき、2 章で 12/7 のとき、作業が途中で止まったとき）: `orca automations list --json` で名前「C-1 段6 施行確認と切替」の id を探し、`orca automations edit <id> --disabled`。Orca の CLI は `C:\Users\ko-ch\AppData\Local\Programs\orca\resources\bin\orca.exe`。
    - 2 章で未施行・確認できなかった日（12/7 より前）は止めない。
 2. 利用者に知らせる。使えれば `PushNotification`（短く: 「段 6 の下書き PR #… ができました。マージはご指示で」など）。最後の報告にも同じことを書く。
 3. **マージしない。** 本番への反映は、利用者の指示でマージした後に `/tools/simulator-status.json` で確かめる。

@@ -122,8 +122,8 @@
       "jurisdiction": {
         "country": "JP"
       },
-      "as_of_date": "2026-10-29",
-      "legal_status": "enacted",
+      "as_of_date": "2026-12-04",
+      "legal_status": "effective",
       "data_review_status": "approved",
       "master_name": "income_deduction_master",
       "tax_or_insurance_type": "income_tax",
@@ -165,8 +165,8 @@
       "jurisdiction": {
         "country": "JP"
       },
-      "as_of_date": "2026-10-29",
-      "legal_status": "enacted",
+      "as_of_date": "2026-12-04",
+      "legal_status": "effective",
       "data_review_status": "approved",
       "master_name": "income_deduction_master",
       "tax_or_insurance_type": "income_tax",

@@ -218,8 +218,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-INCOME-TAX-APDX5",
         "source_locator": "別表第五（一） 691,000円未満の行（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -247,8 +247,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-SPECIAL-TAX-MEASURES",
         "source_locator": "租税特別措置法29条の4第2項第1号（令和8年12月1日施行の版 332AC0000000026_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -276,8 +276,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-SPECIAL-TAX-MEASURES",
         "source_locator": "租税特別措置法29条の4第2項第2号（令和8年12月1日施行の版 332AC0000000026_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -305,8 +305,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-SPECIAL-TAX-MEASURES",
         "source_locator": "租税特別措置法29条の4第2項第3号（令和8年12月1日施行の版 332AC0000000026_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -334,8 +334,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-SPECIAL-TAX-MEASURES",
         "source_locator": "租税特別措置法29条の4第2項第4号（令和8年12月1日施行の版 332AC0000000026_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -363,8 +363,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-SPECIAL-TAX-MEASURES",
         "source_locator": "租税特別措置法29条の4第2項第5号（令和8年12月1日施行の版 332AC0000000026_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -393,8 +393,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-INCOME-TAX-APDX5",
         "source_locator": "別表第五（一）〜（八） 2,200,000〜6,600,000 の帯表（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -423,8 +423,8 @@
         "rounding_rule_id": "R-TRUNC-1-YEN",
         "source_document_id": "EGOV-INCOME-TAX-APDX5",
         "source_locator": "別表第五（八） 6,600,000〜8,500,000 の行と備考（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       },
       {
@@ -452,8 +452,8 @@
         "rounding_rule_id": "R-NONE",
         "source_document_id": "EGOV-INCOME-TAX-APDX5",
         "source_locator": "別表第五（八） 8,500,000〜20,000,000 の行（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved"
       }
     ]
