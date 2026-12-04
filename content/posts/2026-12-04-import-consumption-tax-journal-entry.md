@@ -16,15 +16,15 @@ reader_problem: "自社の経理方式や消費税の課税区分に合った輸
 success_outcome: "輸入消費税は、税込経理・税抜経理や事業者の課税区分によってどのように仕訳が変わりますかがわかり、自分のケースで判断できる"
 primary_question: "輸入消費税は、税込経理・税抜経理や事業者の課税区分によってどのように仕訳が変わりますか？"
 summary: "輸入消費税は、税込経理なら商品の原価、税抜経理なら仮払消費税等に計上します。簡易課税は控除額をみなし仕入率で計算し実額を使わず、免税事業者は原価に含めて控除も還付もありません。"
-review_status: "draft"
+review_status: "approved"
 review_comment: ""
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-04T12:59:12.763+09:00"
+publish_at: "2026-12-05T11:15:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-04T00:06:42.172Z"
-updated_at: "2026-12-04T03:54:32.839Z"
+updated_at: "2026-12-04T12:59:12.763+09:00"
 source_bundle: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm;https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm;https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm;https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm;消費税法30条;消費税法37条;消費税法施行令56条;消費税法施行令57条の2;消費税法施行規則17条;消費税法施行令70条の13"
 tax_terms: "税込経理 税抜経理 簡易課税 仕入税額控除"
 fact_plan_status: "ok"
@@ -66,6 +66,7 @@ fact_check_summary: "主張 50 件: 裏付けあり 46・修正 0（食い違い
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 海外の仕入先から商品を取り寄せ、国内のAmazonやECモール、自社サイトで販売していると、税関に支払う輸入消費税の仕訳で迷います。関税とまとめて引き落とされるので、どこまでを商品の原価にして、どこを消費税として分ければよいのか分かりにくいという声をよく聞きます。
