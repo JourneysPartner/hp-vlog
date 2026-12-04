@@ -9,17 +9,16 @@
   "shokai_yoshi": "下の図のような場合に、被相続人は相続開始直前においてB土地に居住していたことから小規模宅地等の特例の適用があるものと考えますが、私道であるA土地の共有持分についてもこの特例の対象になりますか。 なお、私道Aは、B、C及びD土地の所有者の共有であり、同人らの通行の用に供されていました。",
   "kaitou_yoshi": "私道A土地は、被相続人の居住用宅地等であるB土地の維持・効用を果たすために必要不可欠なものですから、この土地の共有持分についても被相続人の居住用宅地として小規模宅地等の特例の対象となります。",
   "kankei_hourei": "租税特別措置法第69条の4第1項租税特別措置法施行令第40条の2第4項",
-  "law_version": "令和７年８月１日現在の法令・通達等",
+  "law_version": "令和８年８月１日現在の法令・通達等",
   "body_combined": "下の図のような場合に、被相続人は相続開始直前においてB土地に居住していたことから小規模宅地等の特例の適用があるものと考えますが、私道であるA土地の共有持分についてもこの特例の対象になりますか。 なお、私道Aは、B、C及びD土地の所有者の共有であり、同人らの通行の用に供されていました。 私道A土地は、被相続人の居住用宅地等であるB土地の維持・効用を果たすために必要不可欠なものですから、この土地の共有持分についても被相続人の居住用宅地として小規模宅地等の特例の対象となります。",
   "char_count_body": 238,
-  "fetched_at": "2026-06-22T07:04:50.649Z",
-  "last_checked_at": "2026-11-17T11:48:23.318Z",
-  "html_hash": "ade142bc63086a5abacd162f609ebd7268d0368f2bfb38626f5633311ed23fb1",
-  "byte_size": 4802,
+  "fetched_at": "2026-12-02T13:24:55.165Z",
+  "last_checked_at": "2026-12-02T13:24:54.166Z",
+  "html_hash": "19634abc2fa6e7aaed1419feee5ae4f3fddecc24572c0f0ddd9323d55e0f15d3",
+  "byte_size": 4677,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:08 GMT",
-  "etag": "\"12c2-645080529a470\"",
-  "figures_checked_at": "2026-09-06T09:50:38.720Z",
+  "last_modified": "Thu, 26 Nov 2026 01:00:09 GMT",
+  "etag": "\"1245-66123770d9b50\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/sozoku/10/img/02_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 1091,
       "sha256": "c93a99bf5fcaae0fbed81dc2ab578df529adcb9b609d48d19877419fa18463d9",
-      "page_html_hash": "ade142bc63086a5abacd162f609ebd7268d0368f2bfb38626f5633311ed23fb1"
+      "page_html_hash": "19634abc2fa6e7aaed1419feee5ae4f3fddecc24572c0f0ddd9323d55e0f15d3"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:11:27.054Z"
+  "first_fetched_at": "2026-06-21T14:11:27.054Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:24:55.165Z"
 }

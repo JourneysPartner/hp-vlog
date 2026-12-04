@@ -9,17 +9,16 @@
   "shokai_yoshi": "甲は、A及びBの土地を所有していました(Bは袋地であるAへの通路として使用していました。)。 Aが収用事業のために買収されましたが、Bについても残地買収に該当するものとして買収されました。起業者は、Aについては当該収用事業の用に供するが、Bについては、当該収用事業の用には供されません。 下記の場合、Bの残地買収につき租税特別措置法関係通達33-17により収用特例を適用することができますか。",
   "kaitou_yoshi": "収用特例を適用して差し支えありません。 Bの買収が、Bを従来利用していた目的に供することが著しく困難となったために行われたものであるならば、BがAと同様に当該収用事業の用に供されていない場合であっても、収用特例の適用は認められます。",
   "kankei_hourei": "租税特別措置法関係通達33-17",
-  "law_version": "令和７年８月１日現在の法令・通達等",
+  "law_version": "令和８年８月１日現在の法令・通達等",
   "body_combined": "甲は、A及びBの土地を所有していました(Bは袋地であるAへの通路として使用していました。)。 Aが収用事業のために買収されましたが、Bについても残地買収に該当するものとして買収されました。起業者は、Aについては当該収用事業の用に供するが、Bについては、当該収用事業の用には供されません。 下記の場合、Bの残地買収につき租税特別措置法関係通達33-17により収用特例を適用することができますか。 収用特例を適用して差し支えありません。 Bの買収が、Bを従来利用していた目的に供することが著しく困難となったために行われたものであるならば、BがAと同様に当該収用事業の用に供されていない場合であっても、収用特例の適用は認められます。",
   "char_count_body": 313,
-  "fetched_at": "2026-06-22T07:01:58.203Z",
-  "last_checked_at": "2026-11-17T11:45:14.264Z",
-  "html_hash": "18c3aedcbf648a7fb32b06d4d68d81e1a51d551a1a1e2130ec3ceb8d5b1ed8f3",
-  "byte_size": 4967,
+  "fetched_at": "2026-12-02T13:18:08.080Z",
+  "last_checked_at": "2026-12-02T13:18:07.080Z",
+  "html_hash": "07aad22e9a6d5e4c8fbbebb4afbc0326c18383e175d501df83b0d5c8c1bdfb83",
+  "byte_size": 4841,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:15 GMT",
-  "etag": "\"1367-64508058cf638\"",
-  "figures_checked_at": "2026-09-06T09:17:07.114Z",
+  "last_modified": "Thu, 26 Nov 2026 01:00:42 GMT",
+  "etag": "\"12e9-66123790a26d0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/joto/14/img/30_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 922,
       "sha256": "fd430e01e2f97911605a0ae48f1f92ae9cd0029b32957bc1f93b684dcc30a3ed",
-      "page_html_hash": "18c3aedcbf648a7fb32b06d4d68d81e1a51d551a1a1e2130ec3ceb8d5b1ed8f3"
+      "page_html_hash": "07aad22e9a6d5e4c8fbbebb4afbc0326c18383e175d501df83b0d5c8c1bdfb83"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:08:18.071Z"
+  "first_fetched_at": "2026-06-21T14:08:18.071Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:18:08.080Z"
 }

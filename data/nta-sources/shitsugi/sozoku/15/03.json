@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の財産は、特定障害者扶養信託契約の信託財産に該当しますか。",
   "kaitou_yoshi": "金銭の信託利益が居住用財産の維持管理費用と当該信託の報酬との合計額を超えるものであれば、特定障害者扶養信託契約の信託財産に該当します。 （注） 特定障害者扶養信託契約に基づく信託の受益者である特定障害者の居住の用に供する不動産は、金銭、有価証券、金銭債権、立木及び当該立木の生立する土地（当該立木とともに信託されるものに限ります。）、継続的に相当の対価を得て他人に使用させる不動産のいずれかとともに信託されるものに限ります。",
   "kankei_hourei": "相続税法第21条の4 相続税法施行令第4条の11第6号",
-  "law_version": "令和７年８月１日現在の法令・通達等",
+  "law_version": "令和８年８月１日現在の法令・通達等",
   "body_combined": "次の財産は、特定障害者扶養信託契約の信託財産に該当しますか。 金銭の信託利益が居住用財産の維持管理費用と当該信託の報酬との合計額を超えるものであれば、特定障害者扶養信託契約の信託財産に該当します。 （注） 特定障害者扶養信託契約に基づく信託の受益者である特定障害者の居住の用に供する不動産は、金銭、有価証券、金銭債権、立木及び当該立木の生立する土地（当該立木とともに信託されるものに限ります。）、継続的に相当の対価を得て他人に使用させる不動産のいずれかとともに信託されるものに限ります。",
   "char_count_body": 243,
-  "fetched_at": "2026-06-22T07:05:22.885Z",
-  "last_checked_at": "2026-11-17T11:48:53.328Z",
-  "html_hash": "4d35fb9946f573ef55dcba1a8bacfe1efc9d375bfde00090c1bd5047fa5ac44e",
-  "byte_size": 4820,
+  "fetched_at": "2026-12-02T13:25:58.176Z",
+  "last_checked_at": "2026-12-02T13:25:57.175Z",
+  "html_hash": "1fb675bcbfb0cb9c69c0a346402949fa42c5c1e3102c00241d83ac687e6675a4",
+  "byte_size": 4696,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:07 GMT",
-  "etag": "\"12d4-645080517d9c0\"",
-  "figures_checked_at": "2026-09-06T09:51:16.732Z",
+  "last_modified": "Thu, 26 Nov 2026 01:00:07 GMT",
+  "etag": "\"1258-6612376f65648\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/sozoku/15/img/03_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 943,
       "sha256": "faf9db080fb23f52baec576b96e28d449084912e2eac7874919ac164baa81eea",
-      "page_html_hash": "4d35fb9946f573ef55dcba1a8bacfe1efc9d375bfde00090c1bd5047fa5ac44e"
+      "page_html_hash": "1fb675bcbfb0cb9c69c0a346402949fa42c5c1e3102c00241d83ac687e6675a4"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:11:57.056Z"
+  "first_fetched_at": "2026-06-21T14:11:57.056Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:25:58.176Z"
 }

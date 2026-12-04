@@ -9,17 +9,16 @@
   "shokai_yoshi": "甲、乙、丙及び丁は次の図のような土地の上に共同ビルを建築しています。 この場合のA、B、C及びD土地の価額はどのように評価するのでしょうか。",
   "kaitou_yoshi": "A、B、C及びD土地全体を1画地の宅地として評価した価額に、各土地の価額の比を乗じた金額により評価します。 この場合、価額の比は次の算式によって計算して差し支えありません。 ただし、1画地の宅地として評価した価額に基づき、各土地の地積の割合により価額を算出しても差し支えありません。 (説明) 共同ビルの敷地のように個々の宅地が他の筆の宅地と一体となって利用されているのであれば、他の筆の宅地をも併せた、利用の単位となっている1画地の宅地の価額を評価した上で、個々の宅地を評価するのが合理的です。",
   "kankei_hourei": "財産評価基本通達7-2",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "甲、乙、丙及び丁は次の図のような土地の上に共同ビルを建築しています。 この場合のA、B、C及びD土地の価額はどのように評価するのでしょうか。 A、B、C及びD土地全体を1画地の宅地として評価した価額に、各土地の価額の比を乗じた金額により評価します。 この場合、価額の比は次の算式によって計算して差し支えありません。 ただし、1画地の宅地として評価した価額に基づき、各土地の地積の割合により価額を算出しても差し支えありません。 (説明) 共同ビルの敷地のように個々の宅地が他の筆の宅地と一体となって利用されているのであれば、他の筆の宅地をも併せた、利用の単位となっている1画地の宅地の価額を評価した上で、個々の宅地を評価するのが合理的です。",
   "char_count_body": 319,
-  "fetched_at": "2026-06-22T06:57:06.768Z",
-  "last_checked_at": "2026-11-17T11:50:02.329Z",
-  "html_hash": "556e1d470259c83cf13a185eebd997dfc2c210f91f973028293486b7fb960a2c",
+  "fetched_at": "2026-12-02T13:28:33.183Z",
+  "last_checked_at": "2026-12-02T13:28:32.182Z",
+  "html_hash": "3ef5f2ce5bd68bc6417d5e351c5fd11a5bf70d1f65337be9148fab8a2120db35",
   "byte_size": 4916,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"1334-6450806467e50\"",
-  "figures_checked_at": "2026-09-06T09:09:01.138Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"1334-661237a92ed98\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/13_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 2496,
       "sha256": "41132f7a68aaf37d7138016438db0ba36272ac11d99843a46f65681ed045068e",
-      "page_html_hash": "556e1d470259c83cf13a185eebd997dfc2c210f91f973028293486b7fb960a2c"
+      "page_html_hash": "3ef5f2ce5bd68bc6417d5e351c5fd11a5bf70d1f65337be9148fab8a2120db35"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/img/13_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 2108,
       "sha256": "0ab30d35bac5f44b1dda74befe289fc517448677ddfce827346c71aac2909575",
-      "page_html_hash": "556e1d470259c83cf13a185eebd997dfc2c210f91f973028293486b7fb960a2c"
+      "page_html_hash": "3ef5f2ce5bd68bc6417d5e351c5fd11a5bf70d1f65337be9148fab8a2120db35"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:06.050Z"
+  "first_fetched_at": "2026-06-21T14:13:06.050Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:28:33.183Z"
 }

@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のように南東を向いているがけ地部分を有する宅地のがけ地補正率はどのようにして求めるのでしょうか。",
   "kaitou_yoshi": "「がけ地補正率表」に定められた方位の中間を向いているがけ地は、それぞれの方位のがけ地補正率を平均して求めます。 なお、「北北西」のような場合には、「北」のみの方位によることとしても差し支えありません。",
   "kankei_hourei": "財産評価基本通達20-5",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のように南東を向いているがけ地部分を有する宅地のがけ地補正率はどのようにして求めるのでしょうか。 「がけ地補正率表」に定められた方位の中間を向いているがけ地は、それぞれの方位のがけ地補正率を平均して求めます。 なお、「北北西」のような場合には、「北」のみの方位によることとしても差し支えありません。",
   "char_count_body": 152,
-  "fetched_at": "2026-06-22T06:57:27.944Z",
-  "last_checked_at": "2026-11-17T11:50:34.347Z",
-  "html_hash": "112d8423de6ff65826b9e515bd82fff7af45a5697cef7e1c35703ddf9ce705f8",
+  "fetched_at": "2026-12-02T13:31:06.185Z",
+  "last_checked_at": "2026-12-02T13:31:05.185Z",
+  "html_hash": "25370c334833c83080862ebe47769a31fe657402a0f4b4989ba36975926ac128",
   "byte_size": 4683,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:26 GMT",
-  "etag": "\"124b-645080639c480\"",
-  "figures_checked_at": "2026-09-06T09:10:17.143Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"124b-661237a84a558\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/21_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 6518,
       "sha256": "92765cee57e522386c9228030d3e851d19425ab88cc4d7687b587a040d71530b",
-      "page_html_hash": "112d8423de6ff65826b9e515bd82fff7af45a5697cef7e1c35703ddf9ce705f8"
+      "page_html_hash": "25370c334833c83080862ebe47769a31fe657402a0f4b4989ba36975926ac128"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/21_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 2743,
       "sha256": "d56e4e78e490345289cf4ba647ae2b2a83a5a2ae841651b7de30502feb82889c",
-      "page_html_hash": "112d8423de6ff65826b9e515bd82fff7af45a5697cef7e1c35703ddf9ce705f8"
+      "page_html_hash": "25370c334833c83080862ebe47769a31fe657402a0f4b4989ba36975926ac128"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:38.046Z"
+  "first_fetched_at": "2026-06-21T14:13:38.046Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:31:06.185Z"
 }

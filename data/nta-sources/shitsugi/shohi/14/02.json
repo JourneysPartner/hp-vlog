@@ -9,17 +9,16 @@
   "shokai_yoshi": "1 消費税法施行令第2条第1項第2号《資産の譲渡等の範囲》に規定する現物出資の場合の消費税法施行令第45条第2項第3号《金銭以外の資産の出資》に規定する課税標準の額は、当該出資により取得する株式の時価となるのでしょうか、額面額となるのでしょうか。 2 次の資産と負債を合わせて現物出資する場合の消費税の課税標準の額はいくらになりますか。 土地（時価）100 建物（時価） 60 &rarr;取得有価証券の時価100 借入金 △60",
   "kaitou_yoshi": "1 現物出資により取得する株式の時価が課税標準となります。 2 課税標準の計算",
   "kankei_hourei": "消費税法施行令第2条第1項第2号、第45条第2項第3号",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "1 消費税法施行令第2条第1項第2号《資産の譲渡等の範囲》に規定する現物出資の場合の消費税法施行令第45条第2項第3号《金銭以外の資産の出資》に規定する課税標準の額は、当該出資により取得する株式の時価となるのでしょうか、額面額となるのでしょうか。 2 次の資産と負債を合わせて現物出資する場合の消費税の課税標準の額はいくらになりますか。 土地（時価）100 建物（時価） 60 &rarr;取得有価証券の時価100 借入金 △60 1 現物出資により取得する株式の時価が課税標準となります。 2 課税標準の計算",
   "char_count_body": 255,
-  "fetched_at": "2026-06-21T14:22:57.165Z",
-  "last_checked_at": "2026-11-17T11:59:53.477Z",
-  "html_hash": "f5b6b5ce38228d51550849add192db444eeef98ce3a2046b0952edfa3bfbb11d",
-  "byte_size": 4872,
+  "fetched_at": "2026-12-02T13:53:18.367Z",
+  "last_checked_at": "2026-12-02T13:53:17.366Z",
+  "html_hash": "b122c84c6e2e62f6fd8bf42c5bd0499e07b210b83a970aa5c7659f7105c22a14",
+  "byte_size": 4743,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:38 GMT",
-  "etag": "\"1308-6450806f16450\"",
-  "figures_checked_at": "2026-09-06T09:42:00.726Z",
+  "last_modified": "Thu, 26 Nov 2026 01:00:31 GMT",
+  "etag": "\"1287-661237864d298\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/shohi/14/img/02_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 6884,
       "sha256": "da04cc510fe0e1d55b4976330991f96f661e24b9b61753d56c367b156cd3bfe2",
-      "page_html_hash": "f5b6b5ce38228d51550849add192db444eeef98ce3a2046b0952edfa3bfbb11d"
+      "page_html_hash": "b122c84c6e2e62f6fd8bf42c5bd0499e07b210b83a970aa5c7659f7105c22a14"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:22:57.165Z"
+  "first_fetched_at": "2026-06-21T14:22:57.165Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:53:18.367Z"
 }

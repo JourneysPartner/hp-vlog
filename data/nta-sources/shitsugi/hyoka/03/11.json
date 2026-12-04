@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような不整形地の奥行距離はどのようにして求めるのでしょうか。",
   "kaitou_yoshi": "奥行距離が一様でないものは平均的な奥行距離によります。具体的には、不整形地にかかる想定整形地の奥行距離を限度として、その不整形地の面積をその間口距離で除して得た数値とします。 上の図のような不整形地にかかる想定整形地は次のとおりとなります。したがって、この不整形地の奥行距離は17.1m(600 &divide;35m=17.1<20)となります。 一般に不整形地について、その奥行距離を図示すれば次のようになります。",
   "kankei_hourei": "財産評価基本通達20",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような不整形地の奥行距離はどのようにして求めるのでしょうか。 奥行距離が一様でないものは平均的な奥行距離によります。具体的には、不整形地にかかる想定整形地の奥行距離を限度として、その不整形地の面積をその間口距離で除して得た数値とします。 上の図のような不整形地にかかる想定整形地は次のとおりとなります。したがって、この不整形地の奥行距離は17.1m(600 &divide;35m=17.1<20)となります。 一般に不整形地について、その奥行距離を図示すれば次のようになります。",
   "char_count_body": 244,
-  "fetched_at": "2026-06-22T06:57:17.840Z",
-  "last_checked_at": "2026-11-17T11:50:23.340Z",
-  "html_hash": "f042abe2dd42f129ce6df6d24f0ef34241da9175113b89e72a71aeb3a6d187a4",
+  "fetched_at": "2026-12-02T13:30:05.190Z",
+  "last_checked_at": "2026-12-02T13:30:04.190Z",
+  "html_hash": "f2f4f9a3cae91bec94704dfd748b4a923c06be91acb99a89f6e1d59548822eb7",
   "byte_size": 5116,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"13fc-64508063fbbd8\"",
-  "figures_checked_at": "2026-09-06T09:09:32.142Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"13fc-661237a8b5c18\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/11_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 1551,
       "sha256": "61cbbdebf865502d41149a2088d04be1578b8b8ca16f9255bc5ade6523a62863",
-      "page_html_hash": "f042abe2dd42f129ce6df6d24f0ef34241da9175113b89e72a71aeb3a6d187a4"
+      "page_html_hash": "f2f4f9a3cae91bec94704dfd748b4a923c06be91acb99a89f6e1d59548822eb7"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/11_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 1964,
       "sha256": "930eef7e9032d09ae0615ba96ca025bcb97dcc2d28f000f056535bbd9ba6525b",
-      "page_html_hash": "f042abe2dd42f129ce6df6d24f0ef34241da9175113b89e72a71aeb3a6d187a4"
+      "page_html_hash": "f2f4f9a3cae91bec94704dfd748b4a923c06be91acb99a89f6e1d59548822eb7"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/11_03.gif",
@@ -52,7 +51,7 @@
       "media_type": "image/gif",
       "bytes": 3432,
       "sha256": "6dc1839d7f4613515a665fbcf09ef21f60e34fb0ff1114be2282164bcac132f9",
-      "page_html_hash": "f042abe2dd42f129ce6df6d24f0ef34241da9175113b89e72a71aeb3a6d187a4"
+      "page_html_hash": "f2f4f9a3cae91bec94704dfd748b4a923c06be91acb99a89f6e1d59548822eb7"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/11_04.gif",
@@ -63,8 +62,11 @@
       "media_type": "image/gif",
       "bytes": 3204,
       "sha256": "c59d5d1f28233e8be918f6ad92abda3a71833b529b77121cfd8241fabc474a61",
-      "page_html_hash": "f042abe2dd42f129ce6df6d24f0ef34241da9175113b89e72a71aeb3a6d187a4"
+      "page_html_hash": "f2f4f9a3cae91bec94704dfd748b4a923c06be91acb99a89f6e1d59548822eb7"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:27.047Z"
+  "first_fetched_at": "2026-06-21T14:13:27.047Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:30:05.190Z"
 }

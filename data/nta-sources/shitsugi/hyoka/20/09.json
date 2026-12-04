@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような宅地（地積4,000 、三大都市圏以外の地域に所在）の価額はどのように評価するのでしょうか（用途地域以外の地積規模の大きな宅地の評価における要件は満たしています。）。",
   "kaitou_yoshi": "1 用途地域の判定評価対象となる宅地が2以上の用途地域にわたる場合には、その宅地の全部がその宅地の過半の属する用途地域に所在するものと判定します。 上図の宅地については、敷地の過半（3,000 ）が工業地域に属していることから、その宅地の全部が工業地域内に所在するものと判定します。 したがって、上図の宅地は、その全部が「地積規模の大きな宅地の評価」の適用対象となります。 2 規模格差補正率の計算（小数点以下第2位未満切捨て） 3 評価額",
   "kankei_hourei": "財産評価基本通達20-2",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような宅地（地積4,000 、三大都市圏以外の地域に所在）の価額はどのように評価するのでしょうか（用途地域以外の地積規模の大きな宅地の評価における要件は満たしています。）。 1 用途地域の判定評価対象となる宅地が2以上の用途地域にわたる場合には、その宅地の全部がその宅地の過半の属する用途地域に所在するものと判定します。 上図の宅地については、敷地の過半（3,000 ）が工業地域に属していることから、その宅地の全部が工業地域内に所在するものと判定します。 したがって、上図の宅地は、その全部が「地積規模の大きな宅地の評価」の適用対象となります。 2 規模格差補正率の計算（小数点以下第2位未満切捨て） 3 評価額",
   "char_count_body": 311,
-  "fetched_at": "2026-06-22T06:59:33.066Z",
-  "last_checked_at": "2026-11-17T11:50:45.347Z",
-  "html_hash": "9c72eee38483cf2c74e16e150f92f04fd3162e05a2fb632d3c642b96c9bf6ca6",
+  "fetched_at": "2026-12-02T13:31:39.186Z",
+  "last_checked_at": "2026-12-02T13:31:38.186Z",
+  "html_hash": "893f93440234d2ef78056f2b3e2a7343311588e406765175f29439e247400ab4",
   "byte_size": 5463,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:21 GMT",
-  "etag": "\"1557-6450805e979d0\"",
-  "figures_checked_at": "2026-09-06T09:13:53.139Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:00 GMT",
+  "etag": "\"1557-661237a20ee00\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/09_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 4301,
       "sha256": "68cf1f384654d32546b34ed17672a7864306cf9bb8d69e482c01492962a010f1",
-      "page_html_hash": "9c72eee38483cf2c74e16e150f92f04fd3162e05a2fb632d3c642b96c9bf6ca6"
+      "page_html_hash": "893f93440234d2ef78056f2b3e2a7343311588e406765175f29439e247400ab4"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/09_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 1718,
       "sha256": "359d7376d76d2be75e381a6147104246ed70cbafc7d50b9d48bc1fa1281424e6",
-      "page_html_hash": "9c72eee38483cf2c74e16e150f92f04fd3162e05a2fb632d3c642b96c9bf6ca6"
+      "page_html_hash": "893f93440234d2ef78056f2b3e2a7343311588e406765175f29439e247400ab4"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/09_03.gif",
@@ -52,8 +51,11 @@
       "media_type": "image/gif",
       "bytes": 2383,
       "sha256": "89eb54aba3fe9989198b8ddb03c0a70290bd262b23021d3cc11d84181e583d4f",
-      "page_html_hash": "9c72eee38483cf2c74e16e150f92f04fd3162e05a2fb632d3c642b96c9bf6ca6"
+      "page_html_hash": "893f93440234d2ef78056f2b3e2a7343311588e406765175f29439e247400ab4"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:49.050Z"
+  "first_fetched_at": "2026-06-21T14:13:49.050Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:31:39.186Z"
 }

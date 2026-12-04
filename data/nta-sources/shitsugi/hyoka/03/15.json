@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような不整形地はどのように評価するのでしょうか。",
   "kaitou_yoshi": "不整形地に近似する整形地を求め、その近似整形地を基として求めた価額に不整形地補正率を乗じて評価します。 (注意事項) 1 近似整形地は、近似整形地からはみ出す不整形地の部分の地積と近似整形地に含まれる不整形地以外の部分の地積がおおむね等しく、かつ、その合計地積ができるだけ小さくなるように求めます。 2 近似整形地の屈折角は90度とします。 3 近似整形地と想定整形地の地積は必ずしも同一ではありません。 （計算例） 1 近似整形地の奥行価格補正後の1平方メートル当たりの価額（不整形地の奥行価格補正後の1平方メートル当たりの価額） 2 不整形地補正率 3 評価額 (注) 財産評価基本通達20-2の「地積規模の大きな宅地の評価」については、考慮しないこととして計算しています。",
   "kankei_hourei": "財産評価基本通達20",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような不整形地はどのように評価するのでしょうか。 不整形地に近似する整形地を求め、その近似整形地を基として求めた価額に不整形地補正率を乗じて評価します。 (注意事項) 1 近似整形地は、近似整形地からはみ出す不整形地の部分の地積と近似整形地に含まれる不整形地以外の部分の地積がおおむね等しく、かつ、その合計地積ができるだけ小さくなるように求めます。 2 近似整形地の屈折角は90度とします。 3 近似整形地と想定整形地の地積は必ずしも同一ではありません。 （計算例） 1 近似整形地の奥行価格補正後の1平方メートル当たりの価額（不整形地の奥行価格補正後の1平方メートル当たりの価額） 2 不整形地補正率 3 評価額 (注) 財産評価基本通達20-2の「地積規模の大きな宅地の評価」については、考慮しないこととして計算しています。",
   "char_count_body": 368,
-  "fetched_at": "2026-06-22T06:57:21.886Z",
-  "last_checked_at": "2026-11-17T11:50:27.342Z",
-  "html_hash": "2309ba287a76a585865077bdea8ab81b2f1daf153872997e24486e3be2401de3",
+  "fetched_at": "2026-12-02T13:30:25.184Z",
+  "last_checked_at": "2026-12-02T13:30:24.185Z",
+  "html_hash": "8ce8618845526f1c9bbb95c8c9fe2c3ab8c66f9b71b37003c00b34ad4b868d0f",
   "byte_size": 5597,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"15dd-64508063d6a18\"",
-  "figures_checked_at": "2026-09-06T09:09:48.146Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"15dd-661237a88b468\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/15_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 13434,
       "sha256": "18e9a19f97d83eed5a6bb94dcdcbdbc3d1fc6870b2a28821e313f2acee0550d3",
-      "page_html_hash": "2309ba287a76a585865077bdea8ab81b2f1daf153872997e24486e3be2401de3"
+      "page_html_hash": "8ce8618845526f1c9bbb95c8c9fe2c3ab8c66f9b71b37003c00b34ad4b868d0f"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/15_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 948,
       "sha256": "24dc1a928745fab96d2d14e10764d724a50f8e55eca88ca38fcc92ae77bdb424",
-      "page_html_hash": "2309ba287a76a585865077bdea8ab81b2f1daf153872997e24486e3be2401de3"
+      "page_html_hash": "8ce8618845526f1c9bbb95c8c9fe2c3ab8c66f9b71b37003c00b34ad4b868d0f"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/15_03.gif",
@@ -52,7 +51,7 @@
       "media_type": "image/gif",
       "bytes": 2207,
       "sha256": "755366e1af5c418e7430abd6b5696cb182fba2de336a81e680514fb3422165ab",
-      "page_html_hash": "2309ba287a76a585865077bdea8ab81b2f1daf153872997e24486e3be2401de3"
+      "page_html_hash": "8ce8618845526f1c9bbb95c8c9fe2c3ab8c66f9b71b37003c00b34ad4b868d0f"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/15_04.gif",
@@ -63,8 +62,11 @@
       "media_type": "image/gif",
       "bytes": 1095,
       "sha256": "d7faa148adb274aecc2fcccf44212f7e67223f08438d9afd7c3545edf3ef2579",
-      "page_html_hash": "2309ba287a76a585865077bdea8ab81b2f1daf153872997e24486e3be2401de3"
+      "page_html_hash": "8ce8618845526f1c9bbb95c8c9fe2c3ab8c66f9b71b37003c00b34ad4b868d0f"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:31.047Z"
+  "first_fetched_at": "2026-06-21T14:13:31.047Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:30:25.184Z"
 }

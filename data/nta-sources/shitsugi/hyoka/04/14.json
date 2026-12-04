@@ -9,17 +9,16 @@
   "shokai_yoshi": "農地を評価する場合には、どのような基準によりどのように分類するのでしょうか。",
   "kaitou_yoshi": "農地は、農地法及び都市計画法等との関係によって、次の「評価上の分類」のいずれかに分類して評価します。",
   "kankei_hourei": "財産評価基本通達34、36、36-2、36-3、36-4",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "農地を評価する場合には、どのような基準によりどのように分類するのでしょうか。 農地は、農地法及び都市計画法等との関係によって、次の「評価上の分類」のいずれかに分類して評価します。",
   "char_count_body": 89,
-  "fetched_at": "2026-06-22T06:57:52.217Z",
-  "last_checked_at": "2026-11-17T11:51:22.364Z",
-  "html_hash": "d2aded65be77aa1c4bdf7839fddab0666cdec05a88782efafcdd0b5b57651fce",
+  "fetched_at": "2026-12-02T13:33:44.207Z",
+  "last_checked_at": "2026-12-02T13:33:43.206Z",
+  "html_hash": "c74e1f9eec324d763bee723246c92281d8a7d58b4c2fb52671dfbedaf9887bec",
   "byte_size": 3033,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:25 GMT",
-  "etag": "\"bd9-64508062b7858\"",
-  "figures_checked_at": "2026-09-06T09:11:22.153Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:06 GMT",
+  "etag": "\"bd9-661237a737eb8\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/14_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 14986,
       "sha256": "48a1c94b7d22f8953da0c9b48257903167ba54fce31d7fef035df06ff21ed95e",
-      "page_html_hash": "d2aded65be77aa1c4bdf7839fddab0666cdec05a88782efafcdd0b5b57651fce"
+      "page_html_hash": "c74e1f9eec324d763bee723246c92281d8a7d58b4c2fb52671dfbedaf9887bec"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:14:26.051Z"
+  "first_fetched_at": "2026-06-21T14:14:26.051Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:33:44.207Z"
 }

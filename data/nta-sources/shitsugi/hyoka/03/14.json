@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような不整形地はどのように評価するのでしょうか。",
   "kaitou_yoshi": "不整形地の地積を間口距離で除して算出した計算上の奥行距離を基として求めた整形地としての価額に、不整形地補正率を乗じて評価します。",
   "kankei_hourei": "財産評価基本通達20",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような不整形地はどのように評価するのでしょうか。 不整形地の地積を間口距離で除して算出した計算上の奥行距離を基として求めた整形地としての価額に、不整形地補正率を乗じて評価します。",
   "char_count_body": 93,
-  "fetched_at": "2026-06-22T06:57:20.871Z",
-  "last_checked_at": "2026-11-17T11:50:26.342Z",
-  "html_hash": "0efd637820959c00876595248028478ee306d8dc31c5763160b345e24d9591c0",
+  "fetched_at": "2026-12-02T13:30:21.185Z",
+  "last_checked_at": "2026-12-02T13:30:20.185Z",
+  "html_hash": "6ad6d2a0fe43a1097d321f236407baf7db8d12a3bf9ce71ad7746a2467adf7eb",
   "byte_size": 4592,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"11f0-64508063e0270\"",
-  "figures_checked_at": "2026-09-06T09:09:45.145Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
+  "etag": "\"11f0-661237a895878\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/14_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 11025,
       "sha256": "e01414e45fa23e635261a1ea3b1b35ff1e50f7aaefbd816bd34275ab05514cba",
-      "page_html_hash": "0efd637820959c00876595248028478ee306d8dc31c5763160b345e24d9591c0"
+      "page_html_hash": "6ad6d2a0fe43a1097d321f236407baf7db8d12a3bf9ce71ad7746a2467adf7eb"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/14_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 5414,
       "sha256": "3b5c5e391a62d7ceefe758b2cdaf92ea02a6cbac4b9a9b46c0603b02cc3904c1",
-      "page_html_hash": "0efd637820959c00876595248028478ee306d8dc31c5763160b345e24d9591c0"
+      "page_html_hash": "6ad6d2a0fe43a1097d321f236407baf7db8d12a3bf9ce71ad7746a2467adf7eb"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:30.047Z"
+  "first_fetched_at": "2026-06-21T14:13:30.047Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:30:21.185Z"
 }

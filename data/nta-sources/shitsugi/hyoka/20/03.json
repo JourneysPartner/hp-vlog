@@ -9,17 +9,16 @@
   "shokai_yoshi": "評価対象となる宅地が指定容積率の異なる2以上の地域にわたる場合には、その宅地の容積率はどのように判定するのでしょうか。",
   "kaitou_yoshi": "評価対象となる宅地が指定容積率（建築基準法第52条第1項）の異なる2以上の地域にわたる場合には、各地域の指定容積率に、その宅地の当該地域内にある各部分の面積の敷地面積に対する割合を乗じて得たものの合計により容積率を判定します。 《例》 次の図のような宅地（地積1,400 、三大都市圏以外の地域に所在）の指定容積率は、 となります。",
   "kankei_hourei": "財産評価基本通達20-2 建築基準法第52条第1項",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "評価対象となる宅地が指定容積率の異なる2以上の地域にわたる場合には、その宅地の容積率はどのように判定するのでしょうか。 評価対象となる宅地が指定容積率（建築基準法第52条第1項）の異なる2以上の地域にわたる場合には、各地域の指定容積率に、その宅地の当該地域内にある各部分の面積の敷地面積に対する割合を乗じて得たものの合計により容積率を判定します。 《例》 次の図のような宅地（地積1,400 、三大都市圏以外の地域に所在）の指定容積率は、 となります。",
   "char_count_body": 226,
-  "fetched_at": "2026-06-22T06:59:27.016Z",
-  "last_checked_at": "2026-11-17T11:50:39.347Z",
-  "html_hash": "2bcc582c267b2028ed5082555ef9622bdcde9afe1b3c97b91b64eac04722fdbb",
+  "fetched_at": "2026-12-02T13:31:22.179Z",
+  "last_checked_at": "2026-12-02T13:31:21.180Z",
+  "html_hash": "cd5293c0a24b0e2562c67d1f0d422520bb1ca4589fd3db3297dbba1fc46c1cc2",
   "byte_size": 4937,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:21 GMT",
-  "etag": "\"1349-6450805ecc590\"",
-  "figures_checked_at": "2026-09-06T09:13:42.141Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:01 GMT",
+  "etag": "\"1349-661237a261268\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/03_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 1825,
       "sha256": "45a28d3c5af897e3fde773728ab228bc37a87d1764b2896dd0a40c15576afca4",
-      "page_html_hash": "2bcc582c267b2028ed5082555ef9622bdcde9afe1b3c97b91b64eac04722fdbb"
+      "page_html_hash": "cd5293c0a24b0e2562c67d1f0d422520bb1ca4589fd3db3297dbba1fc46c1cc2"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/03_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 5344,
       "sha256": "4d1e2ab798496dc7edbe8c4b13ffdd98fc26feed0f392bf24098ca5b2d91a644",
-      "page_html_hash": "2bcc582c267b2028ed5082555ef9622bdcde9afe1b3c97b91b64eac04722fdbb"
+      "page_html_hash": "cd5293c0a24b0e2562c67d1f0d422520bb1ca4589fd3db3297dbba1fc46c1cc2"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:43.048Z"
+  "first_fetched_at": "2026-06-21T14:13:43.048Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:31:22.179Z"
 }

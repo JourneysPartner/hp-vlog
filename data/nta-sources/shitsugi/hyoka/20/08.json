@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような宅地（地積750 、三大都市圏に所在）の価額はどのように評価するのでしょうか（地積規模の大きな宅地の評価における要件は満たしています。）。",
   "kaitou_yoshi": "1 規模格差補正率の計算（小数点以下第2位未満切捨て） 2 評価額",
   "kankei_hourei": "財産評価基本通達20-2",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような宅地（地積750 、三大都市圏に所在）の価額はどのように評価するのでしょうか（地積規模の大きな宅地の評価における要件は満たしています。）。 1 規模格差補正率の計算（小数点以下第2位未満切捨て） 2 評価額",
   "char_count_body": 110,
-  "fetched_at": "2026-06-22T06:59:32.058Z",
-  "last_checked_at": "2026-11-17T11:50:44.347Z",
-  "html_hash": "88dff482498deba328d7d8ebe1ac71eff4590a06dfd9f655975d225d1f1bb16f",
+  "fetched_at": "2026-12-02T13:31:34.184Z",
+  "last_checked_at": "2026-12-02T13:31:33.184Z",
+  "html_hash": "b7f6eb3bd407dc6c024ffc42102e5f56b7d0d368fa972b0b9a9d07cb4b6657d7",
   "byte_size": 4844,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:21 GMT",
-  "etag": "\"12ec-6450805ea0288\"",
-  "figures_checked_at": "2026-09-06T09:13:49.140Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:01 GMT",
+  "etag": "\"12ec-661237a21d860\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/08_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 6499,
       "sha256": "2b31d0cbd4978fdd59b43685ee0eea8bcff8a3ad2986b143a982c7d651d48d6b",
-      "page_html_hash": "88dff482498deba328d7d8ebe1ac71eff4590a06dfd9f655975d225d1f1bb16f"
+      "page_html_hash": "b7f6eb3bd407dc6c024ffc42102e5f56b7d0d368fa972b0b9a9d07cb4b6657d7"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/08_02.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 1628,
       "sha256": "6b987865b9d579c2ffce35ecff464d0f5e1a7b4fea6da7d5d83ed1a2cac6f5d4",
-      "page_html_hash": "88dff482498deba328d7d8ebe1ac71eff4590a06dfd9f655975d225d1f1bb16f"
+      "page_html_hash": "b7f6eb3bd407dc6c024ffc42102e5f56b7d0d368fa972b0b9a9d07cb4b6657d7"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/img/08_03.gif",
@@ -52,8 +51,11 @@
       "media_type": "image/gif",
       "bytes": 2365,
       "sha256": "4610a8f24d03518c6051bf0a38266481d10bdada870948e62c1a4d026201e9c9",
-      "page_html_hash": "88dff482498deba328d7d8ebe1ac71eff4590a06dfd9f655975d225d1f1bb16f"
+      "page_html_hash": "b7f6eb3bd407dc6c024ffc42102e5f56b7d0d368fa972b0b9a9d07cb4b6657d7"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:48.050Z"
+  "first_fetched_at": "2026-06-21T14:13:48.050Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:31:34.184Z"
 }

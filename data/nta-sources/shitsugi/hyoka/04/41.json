@@ -9,17 +9,16 @@
   "shokai_yoshi": "甲は、次の図のように、宅地と雑種地を乙に貸し付けています。この場合の甲の所有する宅地及び雑種地の価額はどのように評価するのですか。 ※ B土地には、乙が構築物を設置して駐車場として利用しています。 また、賃貸借契約の残存期間は5年です。",
   "kaitou_yoshi": "A、B土地を一団の土地として評価した価額を、各々の地積の割合に応じてあん分し、A土地については借地権の価額を、B土地については賃借権の価額をそれぞれ控除して評価します。 図の場合において、B土地の賃借権の割合を5％とすると、具体的にはそれぞれ次のように評価します。 A土地とB土地とを一体として評価した価額 A土地の評価額（貸宅地の評価額） B土地の評価額（貸し付けられている雑種地の評価額） （説明） A、B土地に設定された権利は異なります（借地権及び賃借権）が、権利者が同一であり一体として利用していることから、その貸宅地（底地）等についても「1画地の宅地」として一体で評価します。",
   "kankei_hourei": "財産評価基本通達7、25(1)、27、86、87",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "甲は、次の図のように、宅地と雑種地を乙に貸し付けています。この場合の甲の所有する宅地及び雑種地の価額はどのように評価するのですか。 ※ B土地には、乙が構築物を設置して駐車場として利用しています。 また、賃貸借契約の残存期間は5年です。 A、B土地を一団の土地として評価した価額を、各々の地積の割合に応じてあん分し、A土地については借地権の価額を、B土地については賃借権の価額をそれぞれ控除して評価します。 図の場合において、B土地の賃借権の割合を5％とすると、具体的にはそれぞれ次のように評価します。 A土地とB土地とを一体として評価した価額 A土地の評価額（貸宅地の評価額） B土地の評価額（貸し付けられている雑種地の評価額） （説明） A、B土地に設定された権利は異なります（借地権及び賃借権）が、権利者が同一であり一体として利用していることから、その貸宅地（底地）等についても「1画地の宅地」として一体で評価します。",
   "char_count_body": 412,
-  "fetched_at": "2026-06-22T06:58:19.446Z",
-  "last_checked_at": "2026-11-17T11:51:13.357Z",
-  "html_hash": "932eb601db8511d92697069ebd13d3b1a3443672534beada3183023ee2844dfe",
+  "fetched_at": "2026-12-02T13:33:11.202Z",
+  "last_checked_at": "2026-12-02T13:33:10.201Z",
+  "html_hash": "69c0cc9e37b70cfb990bf67db67f960ad088615d2fe3cbec8c05ab0c9902ea7a",
   "byte_size": 6044,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:24 GMT",
-  "etag": "\"179c-64508061aea10\"",
-  "figures_checked_at": "2026-09-06T09:12:02.146Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:05 GMT",
+  "etag": "\"179c-661237a5f6248\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/41-1.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 6185,
       "sha256": "101c34884ac71016801e103b3e0e91a1d77b82f096121756283efc2e5bd6ada9",
-      "page_html_hash": "932eb601db8511d92697069ebd13d3b1a3443672534beada3183023ee2844dfe"
+      "page_html_hash": "69c0cc9e37b70cfb990bf67db67f960ad088615d2fe3cbec8c05ab0c9902ea7a"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/41-2.gif",
@@ -41,7 +40,7 @@
       "media_type": "image/gif",
       "bytes": 2359,
       "sha256": "f61954f83c1d352c844cfc83557cc51011e52ea35083024ade997846ccf31e3a",
-      "page_html_hash": "932eb601db8511d92697069ebd13d3b1a3443672534beada3183023ee2844dfe"
+      "page_html_hash": "69c0cc9e37b70cfb990bf67db67f960ad088615d2fe3cbec8c05ab0c9902ea7a"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/41-3.gif",
@@ -52,7 +51,7 @@
       "media_type": "image/gif",
       "bytes": 1858,
       "sha256": "6a912c9e55fbab51eb543594bfefbf64358646b7e6c6507255f231aab0405656",
-      "page_html_hash": "932eb601db8511d92697069ebd13d3b1a3443672534beada3183023ee2844dfe"
+      "page_html_hash": "69c0cc9e37b70cfb990bf67db67f960ad088615d2fe3cbec8c05ab0c9902ea7a"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/41-4.gif",
@@ -63,8 +62,11 @@
       "media_type": "image/gif",
       "bytes": 1879,
       "sha256": "c9aaf6f2333bb64b3d8ad75570b477ced6796f3b88713ee41c30442ff730f947",
-      "page_html_hash": "932eb601db8511d92697069ebd13d3b1a3443672534beada3183023ee2844dfe"
+      "page_html_hash": "69c0cc9e37b70cfb990bf67db67f960ad088615d2fe3cbec8c05ab0c9902ea7a"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:14:17.051Z"
+  "first_fetched_at": "2026-06-21T14:14:17.051Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:33:11.202Z"
 }

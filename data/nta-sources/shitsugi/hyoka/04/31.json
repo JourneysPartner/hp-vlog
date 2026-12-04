@@ -9,17 +9,16 @@
   "shokai_yoshi": "特別高圧架空電線の架設を目的とする地役権が設定されている次の図のような宅地の価額はどのように評価するのでしょうか。",
   "kaitou_yoshi": "地役権が設定されている宅地の価額は、承役地である部分も含め全体を1画地の宅地として評価した価額から、その承役地である部分を1画地として計算した自用地価額を基に、土地利用制限率を基に評価した区分地上権に準ずる地役権の価額を控除して評価します。この場合、区分地上権に準ずる地役権の価額は、その承役地である宅地についての建築制限の内容により、自用地価額に次の割合を乗じた金額によって評価することができます。 (1) 家屋の建築が全くできない場合&hellip;&hellip;&hellip;&hellip;&hellip;50%と承役地に適用される借地権割合とのいずれか高い割合 (2) 家屋の構造、用途等に制限を受ける場合&hellip;30% 図の場合において、区分地上権に準ずる地役権の割合を30%とすると、次のように評価します。",
   "kankei_hourei": "財産評価基本通達25(5)、27-5",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "特別高圧架空電線の架設を目的とする地役権が設定されている次の図のような宅地の価額はどのように評価するのでしょうか。 地役権が設定されている宅地の価額は、承役地である部分も含め全体を1画地の宅地として評価した価額から、その承役地である部分を1画地として計算した自用地価額を基に、土地利用制限率を基に評価した区分地上権に準ずる地役権の価額を控除して評価します。この場合、区分地上権に準ずる地役権の価額は、その承役地である宅地についての建築制限の内容により、自用地価額に次の割合を乗じた金額によって評価することができます。 (1) 家屋の建築が全くできない場合&hellip;&hellip;&hellip;&hellip;&hellip;50%と承役地に適用される借地権割合とのいずれか高い割合 (2) 家屋の構造、用途等に制限を受ける場合&hellip;30% 図の場合において、区分地上権に準ずる地役権の割合を30%とすると、次のように評価します。",
   "char_count_body": 424,
-  "fetched_at": "2026-06-22T06:58:09.369Z",
-  "last_checked_at": "2026-11-17T11:51:15.360Z",
-  "html_hash": "573b49e41a937b8ecbb3041309ccd81ddf6d7cc1bbf3530b787cafda094eacb4",
+  "fetched_at": "2026-12-02T13:33:22.199Z",
+  "last_checked_at": "2026-12-02T13:33:21.198Z",
+  "html_hash": "d636f638700c59e897848699bbc8969b272a34861ec30ab04c5d8b3a23666ba1",
   "byte_size": 5291,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:25 GMT",
-  "etag": "\"14ab-6450806213f28\"",
-  "figures_checked_at": "2026-09-06T09:11:47.141Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:05 GMT",
+  "etag": "\"14ab-661237a6722a8\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/31_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 6180,
       "sha256": "f5b8d9c0362cce61e176f96170451ce06682d7222427c41f118b9b2a1c1a95db",
-      "page_html_hash": "573b49e41a937b8ecbb3041309ccd81ddf6d7cc1bbf3530b787cafda094eacb4"
+      "page_html_hash": "d636f638700c59e897848699bbc8969b272a34861ec30ab04c5d8b3a23666ba1"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/img/31_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 7591,
       "sha256": "17fca1525dfc2350f50f15f3b70e7c0e390b62581950bc84cc397f30f1ac051c",
-      "page_html_hash": "573b49e41a937b8ecbb3041309ccd81ddf6d7cc1bbf3530b787cafda094eacb4"
+      "page_html_hash": "d636f638700c59e897848699bbc8969b272a34861ec30ab04c5d8b3a23666ba1"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:14:19.053Z"
+  "first_fetched_at": "2026-06-21T14:14:19.053Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:33:22.199Z"
 }

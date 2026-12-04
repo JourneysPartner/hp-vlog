@@ -9,17 +9,16 @@
   "shokai_yoshi": "次に図示する場合、Aに相続が開始したときに、Dは養子Bの代襲相続人となりますか。",
   "kaitou_yoshi": "Dは、被相続人Aの実子Cを通じて被相続人の直系卑属になりますから、養子Bの代襲相続人となります。",
   "kankei_hourei": "民法第887条第2項",
-  "law_version": "令和７年８月１日現在の法令・通達等",
+  "law_version": "令和８年８月１日現在の法令・通達等",
   "body_combined": "次に図示する場合、Aに相続が開始したときに、Dは養子Bの代襲相続人となりますか。 Dは、被相続人Aの実子Cを通じて被相続人の直系卑属になりますから、養子Bの代襲相続人となります。",
   "char_count_body": 89,
-  "fetched_at": "2026-06-22T07:04:34.521Z",
-  "last_checked_at": "2026-11-17T11:48:04.311Z",
-  "html_hash": "53d0cb8121633add2cd064b38660019d0b8b570478b2596a80ad72fcce3d2865",
-  "byte_size": 4398,
+  "fetched_at": "2026-12-02T13:24:10.153Z",
+  "last_checked_at": "2026-12-02T13:24:09.152Z",
+  "html_hash": "2f01bf3aa57a9f1c5fa92bcf583d0f916becf6d38572c09cd0a88f7f7e040ca0",
+  "byte_size": 4275,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:09 GMT",
-  "etag": "\"112e-645080532d018\"",
-  "figures_checked_at": "2026-09-06T09:50:15.714Z",
+  "last_modified": "Thu, 26 Nov 2026 01:00:10 GMT",
+  "etag": "\"10b3-661237718f978\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/sozoku/06/img/02_01.gif",
@@ -30,8 +29,11 @@
       "media_type": "image/gif",
       "bytes": 2602,
       "sha256": "ded5fe5065f84268c6cdc7ae3cb4cb93f44089edae08e1cbacfa98bb22196b60",
-      "page_html_hash": "53d0cb8121633add2cd064b38660019d0b8b570478b2596a80ad72fcce3d2865"
+      "page_html_hash": "2f01bf3aa57a9f1c5fa92bcf583d0f916becf6d38572c09cd0a88f7f7e040ca0"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:11:08.052Z"
+  "first_fetched_at": "2026-06-21T14:11:08.052Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:24:10.153Z"
 }

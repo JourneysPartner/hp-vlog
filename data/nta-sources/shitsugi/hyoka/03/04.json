@@ -9,17 +9,16 @@
   "shokai_yoshi": "次の図のような間口が狭小である宅地の評価額はどのように計算するのでしょうか。",
   "kaitou_yoshi": "正面路線に面する間口が狭小である宅地が、側方路線等(正面路線以外の路線をいう。)にも接する場合には、側方路線影響加算又は二方路線影響加算をして計算した1 当たりの価額に、間口狭小補正率、奥行長大補正率及び宅地の地積を乗じて評価額の計算をします。 したがって、事例の場合の評価額は次のとおりとなります。 3,092,360円 &times; 140 ＝ 432,930,400円",
   "kankei_hourei": "財産評価基本通達16、17、20－4",
-  "law_version": "令和7年8月1日現在の法令・通達等",
+  "law_version": "令和8年8月1日現在の法令・通達等",
   "body_combined": "次の図のような間口が狭小である宅地の評価額はどのように計算するのでしょうか。 正面路線に面する間口が狭小である宅地が、側方路線等(正面路線以外の路線をいう。)にも接する場合には、側方路線影響加算又は二方路線影響加算をして計算した1 当たりの価額に、間口狭小補正率、奥行長大補正率及び宅地の地積を乗じて評価額の計算をします。 したがって、事例の場合の評価額は次のとおりとなります。 3,092,360円 &times; 140 ＝ 432,930,400円",
   "char_count_body": 227,
-  "fetched_at": "2026-06-22T06:57:10.787Z",
-  "last_checked_at": "2026-11-17T11:50:10.335Z",
-  "html_hash": "84c861e7c8dc0e99f03c583a1c6c933921a9189db672bf8654f22fc287b9c0f9",
+  "fetched_at": "2026-12-02T13:29:10.190Z",
+  "last_checked_at": "2026-12-02T13:29:09.188Z",
+  "html_hash": "c89ea42b40939ce5516f43eefbc6c210624baaa12b4688e5ffe0614b1c82da75",
   "byte_size": 4977,
   "encoding": "shift_jis",
-  "last_modified": "Wed, 03 Dec 2025 08:30:27 GMT",
-  "etag": "\"1371-645080643fdb0\"",
-  "figures_checked_at": "2026-09-06T09:09:13.136Z",
+  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
+  "etag": "\"1371-661237a9051a0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/04_01.gif",
@@ -30,7 +29,7 @@
       "media_type": "image/gif",
       "bytes": 2289,
       "sha256": "ae6511c8883cec043674b9e11a1922e633182bc64d734a967b5a6ec2d5315002",
-      "page_html_hash": "84c861e7c8dc0e99f03c583a1c6c933921a9189db672bf8654f22fc287b9c0f9"
+      "page_html_hash": "c89ea42b40939ce5516f43eefbc6c210624baaa12b4688e5ffe0614b1c82da75"
     },
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/04_02.gif",
@@ -41,8 +40,11 @@
       "media_type": "image/gif",
       "bytes": 3285,
       "sha256": "ec9688412c2f3e18dff4c6f54c9f33127f86a9869b25ff255ba40405215707dd",
-      "page_html_hash": "84c861e7c8dc0e99f03c583a1c6c933921a9189db672bf8654f22fc287b9c0f9"
+      "page_html_hash": "c89ea42b40939ce5516f43eefbc6c210624baaa12b4688e5ffe0614b1c82da75"
     }
   ],
-  "first_fetched_at": "2026-06-21T14:13:14.049Z"
+  "first_fetched_at": "2026-06-21T14:13:14.049Z",
+  "content_changed_at": null,
+  "content_change_kind": null,
+  "as_of_changed_at": "2026-12-02T13:29:10.190Z"
 }

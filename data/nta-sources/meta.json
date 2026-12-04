@@ -1,40 +1,64 @@
 {
   "version": 1,
-  "last_crawl_started_at": "2026-11-17T11:24:54.189Z",
-  "last_crawl_finished_at": "2026-11-17T12:02:23.270Z",
-  "last_crawl_duration_seconds": 2249,
+  "last_crawl_started_at": "2026-12-02T12:48:10.434Z",
+  "last_crawl_finished_at": "2026-12-02T13:58:46.044Z",
+  "last_crawl_duration_seconds": 4236,
   "crawl_results": {
-    "fetched": 0,
-    "skipped": 2226,
-    "deleted": 2,
+    "fetched": 1560,
+    "skipped": 669,
+    "deleted": 5,
     "deleted_still": 1,
     "deletion_held": 0,
     "restored": 0,
     "gone_unrecorded": 12,
-    "unlisted": 2,
-    "unlisted_deleted_before": 0,
+    "unlisted": 5,
+    "unlisted_deleted_before": 2,
     "errors_count": 0
   },
   "by_type": {
-    "shitsugi": 1550,
+    "shitsugi": 1558,
     "taxanswer": 679
   },
-  "total_entries_processed": 2229,
+  "total_entries_processed": 2235,
   "max_deletions": 20,
   "deleted_entries": [
     {
-      "type": "taxanswer",
-      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2882.htm",
-      "title": "恒久的施設（PE）（平成29年から平成30年分）",
-      "file_path": "taxanswer/gensen/2882.json",
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/12.htm",
+      "title": "退職金を手形で支払った場合の源泉徴収をすべき日",
+      "file_path": "shitsugi/gensen/01/12.json",
       "reason": "nta_error_page",
       "unlisted": true
     },
     {
-      "type": "taxanswer",
-      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6555.htm",
-      "title": "海外旅行者が出国に際して携帯する物品の輸出免税",
-      "file_path": "taxanswer/shohi/6555.json",
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/gensen/06/26.htm",
+      "title": "輸入取立手形のユーザンス金利",
+      "file_path": "shitsugi/gensen/06/26.json",
+      "reason": "nta_error_page",
+      "unlisted": true
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/hojin/27/09.htm",
+      "title": "産業集積事業とその他の事業とに共通して使用される機械及び装置を取得した場合の震災特例法第17条の2の適用の可否",
+      "file_path": "shitsugi/hojin/27/09.json",
+      "reason": "nta_error_page",
+      "unlisted": true
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/joto/22/08.htm",
+      "title": "国外発行のディスカウント債を譲渡した場合",
+      "file_path": "shitsugi/joto/22/08.json",
+      "reason": "nta_error_page",
+      "unlisted": true
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/06/31.htm",
+      "title": "債務を承継した場合",
+      "file_path": "shitsugi/shotoku/06/31.json",
       "reason": "nta_error_page",
       "unlisted": true
     }
@@ -59,20 +83,58 @@
   "unlisted_check_limit": 100,
   "unlisted_entries": [
     {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/12.htm",
+      "title": "退職金を手形で支払った場合の源泉徴収をすべき日",
+      "file_path": "shitsugi/gensen/01/12.json",
+      "outcome": "deleted",
+      "reason": "nta_error_page"
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/gensen/06/26.htm",
+      "title": "輸入取立手形のユーザンス金利",
+      "file_path": "shitsugi/gensen/06/26.json",
+      "outcome": "deleted",
+      "reason": "nta_error_page"
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/hojin/27/09.htm",
+      "title": "産業集積事業とその他の事業とに共通して使用される機械及び装置を取得した場合の震災特例法第17条の2の適用の可否",
+      "file_path": "shitsugi/hojin/27/09.json",
+      "outcome": "deleted",
+      "reason": "nta_error_page"
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/joto/22/08.htm",
+      "title": "国外発行のディスカウント債を譲渡した場合",
+      "file_path": "shitsugi/joto/22/08.json",
+      "outcome": "deleted",
+      "reason": "nta_error_page"
+    },
+    {
+      "type": "shitsugi",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/06/31.htm",
+      "title": "債務を承継した場合",
+      "file_path": "shitsugi/shotoku/06/31.json",
+      "outcome": "deleted",
+      "reason": "nta_error_page"
+    },
+    {
       "type": "taxanswer",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2882.htm",
       "title": "恒久的施設（PE）（平成29年から平成30年分）",
       "file_path": "taxanswer/gensen/2882.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     },
     {
       "type": "taxanswer",
       "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6555.htm",
       "title": "海外旅行者が出国に際して携帯する物品の輸出免税",
       "file_path": "taxanswer/shohi/6555.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     }
   ],
   "errors_sample": [],
