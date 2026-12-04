@@ -361,6 +361,138 @@ function quoteExists(quote, ref) {
   return parts.length > 0 && parts.length <= 2 && parts.every(part => normalizedQuote(part) && evidenceTexts(ref).some(text => normalizedQuote(text).includes(normalizedQuote(part))));
 }
 
+const BOUNDARY_UNITS = { 億: 100000000, 万: 10000, 千: 1000 };
+const BOUNDARY_WORDS = new Map([
+  ['超', ['lower', false]], ['超え', ['lower', false]], ['超える', ['lower', false]],
+  ['超えて', ['lower', false]], ['超過', ['lower', false]], ['以上', ['lower', true]],
+  ['以下', ['upper', true]], ['未満', ['upper', false]],
+]);
+
+/** 比べるための正規化。元の文字の位置を保ち、金額の数字の間のカンマだけを落とす。 */
+function boundarySource(text) {
+  const original = String(text || '');
+  // 全角・半角を揃えた後の文字で、カンマが数字の間にあるかを判定する。
+  const parts = [];
+  for (let i = 0; i < original.length; i++) parts.push(original[i].normalize('NFKC'));
+  let normalized = '';
+  const positions = [];
+  for (let i = 0; i < parts.length; i++) {
+    const part = parts[i];
+    // 数字の間のカンマだけを無視する（文章の読点は残す）。
+    if (part === ',' && /\d$/.test(normalized) && /^\d/.test(parts[i + 1] || '')) continue;
+    normalized += part;
+    for (let j = 0; j < part.length; j++) positions.push([i, i + 1]);
+  }
+  return { original, text: normalized, positions };
+}
+
+/** 金額の直後の境目の語（超・以上・以下・未満・から〜まで）を読む。 */
+function boundaryMarks(text) {
+  // 全角・半角を揃え、数字の間のカンマだけを無視する（文章の読点は残す）。
+  const { original, text: source, positions } = boundarySource(text);
+  const found = [];
+  for (const match of source.matchAll(/(\d+(?:\.\d+)?)(億|万|千)?円/g)) {
+    const before = source.slice(0, match.index);
+    // 「1億2,000万円」「1万5,000円」のような 2 段の書き方や、数字の途中からは読まない。
+    // 読点として書いた「，」「,」は数字の間のカンマと違って残るので、直後の金額は読む。
+    if (/[\d.億万千]$/.test(before)) continue;
+    const value = Math.round(Number(match[1]) * (BOUNDARY_UNITS[match[2]] || 1));
+    if (!Number.isSafeInteger(value)) continue;
+    const rest = source.slice(match.index + match[0].length);
+    const mark = rest.match(/^\s*(を|より)?\s*(超過|超え|超える|超えて|超|以上|以下|未満|まで|から)/);
+    if (!mark) continue;
+    // correct に出す金額は、記事の文に書かれた元の文字（カンマを含む）を使う。
+    const token = original.slice(positions[match.index][0], positions[match.index + match[0].length - 1][1]);
+    found.push({ value, token, word: mark[2], joiner: mark[1] || '',
+      phrase: `${token}${mark[1] || ''}${mark[2]}`, index: match.index,
+      end: match.index + match[0].length + mark[0].length });
+  }
+  const marks = [];
+  let pendingFrom = null;
+  for (const mark of found) {
+    if (mark.word === 'から') { pendingFrom = mark; continue; }
+    if (mark.word === 'まで') {
+      // 「から」と「まで」の間に空白以外があるときは組にしない（離れた「まで」を単独で扱う）。
+      if (pendingFrom && /^\s*$/.test(source.slice(pendingFrom.end, mark.index))) {
+        marks.push({ value: pendingFrom.value, side: 'lower', inclusive: true, token: pendingFrom.token,
+          phrase: pendingFrom.phrase, start: pendingFrom.index, end: pendingFrom.end });
+        marks.push({ value: mark.value, side: 'upper', inclusive: true, token: mark.token,
+          phrase: mark.phrase, start: mark.index, end: mark.end });
+      } else {
+        marks.push({ value: mark.value, side: 'upper', inclusive: true, token: mark.token,
+          phrase: mark.phrase, start: mark.index, end: mark.end });
+      }
+      pendingFrom = null;
+      continue;
+    }
+    pendingFrom = null;
+    const [side, inclusive] = BOUNDARY_WORDS.get(mark.word);
+    marks.push({ value: mark.value, side, inclusive, token: mark.token, phrase: mark.phrase,
+      start: mark.index, end: mark.end });
+  }
+  // 「〜の部分」「〜の金額」と書いた境目は、所得税法 89 条のような区切られた部分の言い方。
+  // 記事の側だけで印を付け、比べない（引用には伝えない）。後ろの境目から前へ伝える。
+  // 語の並びで「超え」が先に当たるので、`超える部分`・`超えた部分` の先頭の 1 文字は許す。
+  // ただし「…以下の金額の場合」「…以下の人の税率」は、その金額の人についての主張なので印を付けない。
+  marks.forEach(mark => { mark.partPhrase = /^\s*[るた]?の?(部分|金額)(?!\s*(?:の場合|の人|の方|となる|である|なら|であれば))/.test(source.slice(mark.end)); });
+  for (let i = marks.length - 2; i >= 0; i--) {
+    if (!marks[i + 1].partPhrase) continue;
+    // 語の並びで「超え」が先に当たるので、「超えて」の残りの「て」1 文字だけは間として許す。
+    // 「195万円超～330万円以下」の波ダッシュ（`~`・`〜`）も間として許す。
+    if (/^て?[\s、,~〜]*$/.test(source.slice(marks[i].end, marks[i + 1].start))) marks[i].partPhrase = true;
+  }
+  return marks;
+}
+
+/** 引用の境目に、表の「A円から B円まで」を言い換えた端を足す（元の境目も残す）。 */
+function quoteBoundaryMarks(text) {
+  const parts = quoteParts(text);
+  const source = parts.length ? parts : [String(text || '')];
+  const marks = source.flatMap(part => {
+    const own = boundaryMarks(part);
+    const added = [];
+    for (const mark of own) {
+      // 2,200,001円から は「2,200,000円超」と同じ（1 万円の倍数 + 1 の下の端）。
+      if (mark.side === 'lower' && mark.inclusive && mark.value % 10000 === 1) {
+        added.push({ value: mark.value - 1, side: 'lower', inclusive: false, token: mark.token, phrase: `${mark.token}超` });
+      }
+    }
+    const lowers = own.filter(mark => mark.side === 'lower' && mark.inclusive);
+    for (const mark of own) {
+      if (mark.side !== 'upper' || !mark.inclusive) continue;
+      const lower = lowers.find(candidate => candidate.value - mark.value === 1 || candidate.value - mark.value === 1000);
+      // 3,299,000円まで の上は、次の 3,300,000円から があれば「3,300,000円未満」。
+      if (lower && lower.value % 10000 === 0) {
+        added.push({ value: lower.value, side: 'upper', inclusive: false, token: lower.token, phrase: `${lower.token}未満` });
+      }
+    }
+    return [...own, ...added];
+  });
+  return marks;
+}
+
+/** 記事の文の境目と引用の境目を比べ、食い違う境目だけを返す。 */
+function boundaryMismatch(sentence, quote) {
+  const article = boundaryMarks(sentence);
+  if (!article.length) return null;
+  const source = quoteBoundaryMarks(quote);
+  const items = [];
+  for (const mark of article) {
+    // 「〜の部分」「〜の金額」と書いた境目は、資料の表と含み方が違っても正しい。
+    if (mark.partPhrase) continue;
+    const same = source.filter(candidate => candidate.value === mark.value && candidate.side === mark.side);
+    if (!same.length) continue;
+    if (same.some(candidate => candidate.inclusive === mark.inclusive)) continue;
+    // 引用側は記事と逆の含み方で 1 通りに決まっている。向きの語もその含み方から作る。
+    const inclusive = !mark.inclusive;
+    const word = mark.side === 'lower' ? (inclusive ? '以上' : '超') : (inclusive ? '以下' : '未満');
+    items.push({ article: mark.phrase, source: `${mark.token}${word}` });
+  }
+  if (!items.length) return null;
+  const correct = `資料の区切りは${items.map(item => `「${item.source}」`).join('')}です（記事の${items.map(item => `「${item.article}」`).join('')}は資料と合いません）。`;
+  return { items, correct };
+}
+
 // 型だけで数字の事実にしない。読めない数や漢数字の条文・通達番号は止める側に残す。
 function isNumericClaim(c) {
   return NUMERIC_TYPES.has(c.type) && (normalizedNumbers(c.sentence).length > 0 ||
@@ -659,10 +791,17 @@ function claimKey(c) {
 }
 
 // 照合の作り（抜き出しの重複除去・判定の指示文など）を変えたら上げる。版の違う記録は差し戻しで使い回さない。
-const LOGIC_VERSION = 'plan2-s11';
+const LOGIC_VERSION = 'plan2-s12';
 
 const AI_SUPPORTED_NUMBERS_REVIEW = 'AI は裏付けあり（数字は機械で確かめられなかった）';
+const AI_CONTRADICTION_REVIEW = 'AI は食い違いと答えた（確かめで採らなかった）';
 const REVERTED_FIX_REVIEW = '自動修正を元の文に戻した（修正案を確かめる）';
+// quoteExists が偽のときに付く理由。引用が資料の原文に無いことを画面で断る。
+const QUOTE_NOT_IN_SOURCE_REASON = '引用が資料に無い';
+
+function aiRejectedContradiction(c) {
+  return c.status === '資料なし' && ['食い違い', '期限の書き漏れ'].includes(c.rejected_answer?.status);
+}
 
 function aiSupportedUnverifiedNumbers(c) {
   return c.status === '資料なし' && c.reject_reason === '引用が短い・数字が引用の近くに無い' &&
@@ -838,7 +977,7 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
   const stageTally = options[STAGE_TALLY] || (ownTally ? { answers: new Map(), deadlineSubjects: new Set() } : null);
   const deadlineSubjects = stageTally?.deadlineSubjects || new Set();
   const tally = { declared: 0, rejected: 0, missing: 0, total: 0, samples: [] };
-  const instruction = `主張を添付した原文だけで照合してください。evidence の中の、各主張の evidence_ids の資料を優先して根拠にしてください。要件・判定・手続の主張で、evidence_ids の資料に根拠が無く、この資料表の別の資料に根拠があるときは、その資料の番号を evidence_id に書いてかまいません。金額・割合・期限・適用年・番号の主張は evidence_ids の資料だけを根拠にしてください。判断できなければ資料なしにする。記憶で補わない。括弧書き・ただし書きの対象を取り違えない。${LAW_SCOPE_RULE} 出力は [{id,status,evidence_id,basis,correct}] の形のJSON配列だけです（correct は食い違い・期限の書き漏れのときだけ、資料なしでは evidence_id・basis も書かない）。statusは裏付けあり／食い違い／資料なし／期限の書き漏れ。裏付けあり・食い違い・期限の書き漏れでは basis に根拠の文の番号（連続4つまで）を書き（金額・期限・割合・適用年・番号の主張は連続2つまで）、evidence_id にその資料の番号を書いてください。食い違いには correct に原文に基づく正しい内容を書く。制度の適用期限が原文にあるのに番号付きの本文のどこにも書かれていない場合、制度ごとに1件だけ期限の書き漏れとし、correctに期限を書いてください。設例の額を制度の上限と混同しないでください。その主張の数字・期間そのものが、原文で適用時期によって段階的に変わるのに、番号付きの本文のどこにも段階や対象の時期が書かれていない場合に限り、食い違いとし、correct に段階を書いてください。特定の年分の値として正しく書いている場合は裏付けありとしてください。主張が制度の控除額・上限額を「最高」「最大」「上限」などとして述べているのに、原文の注・ただし書きでは条件によって別の額（より高い額など）になると書かれていて、その文にも前後の文にもその条件と額が書かれていない場合は、食い違いとし、correct に条件と額を書いてください。数字の根拠が同じ資料の離れた2か所にあるときに限り、basis に範囲を2つまで "12-13,30" の形で書いてください。`;
+  const instruction = `主張を添付した原文だけで照合してください。evidence の中の、各主張の evidence_ids の資料を優先して根拠にしてください。要件・判定・手続の主張で、evidence_ids の資料に根拠が無く、この資料表の別の資料に根拠があるときは、その資料の番号を evidence_id に書いてかまいません。金額・割合・期限・適用年・番号の主張は evidence_ids の資料だけを根拠にしてください。要件・判定・手続の主張は、根拠にする原文が、その結論そのもの（必要か不要か・対象か対象外か・できるかできないか・使うか使わないか）を述べているときだけ裏付けありにしてください。定義・計算方法・金額の表・別の制度や別の取引についての記述から推し量れるだけのときは資料なしにしてください。「〜には使わない」「〜は不要」「〜には当たらない」のような否定の主張は、原文がその否定を述べているか、原文が要件や対象を並べて挙げていて、その事項が含まれないことが原文だけで分かるときに限り、裏付けありにしてください。判断できなければ資料なしにする。記憶で補わない。括弧書き・ただし書きの対象を取り違えない。${LAW_SCOPE_RULE} 出力は [{id,status,evidence_id,basis,correct}] の形のJSON配列だけです（correct は食い違い・期限の書き漏れのときだけ、資料なしでは evidence_id・basis も書かない）。statusは裏付けあり／食い違い／資料なし／期限の書き漏れ。裏付けあり・食い違い・期限の書き漏れでは basis に根拠の文の番号（連続4つまで）を書き（金額・期限・割合・適用年・番号の主張は連続2つまで）、evidence_id にその資料の番号を書いてください。食い違いには correct に原文に基づく正しい内容を書く。制度の適用期限が原文にあるのに番号付きの本文のどこにも書かれていない場合、制度ごとに1件だけ期限の書き漏れとし、correctに期限を書いてください。設例の額を制度の上限と混同しないでください。その主張の数字・期間そのものが、原文で適用時期によって段階的に変わるのに、番号付きの本文のどこにも段階や対象の時期が書かれていない場合に限り、食い違いとし、correct に段階を書いてください。特定の年分の値として正しく書いている場合は裏付けありとしてください。主張が制度の控除額・上限額を「最高」「最大」「上限」などとして述べているのに、原文の注・ただし書きでは条件によって別の額（より高い額など）になると書かれていて、その文にも前後の文にもその条件と額が書かれていない場合は、食い違いとし、correct に条件と額を書いてください。数字の根拠が同じ資料の離れた2か所にあるときに限り、basis に範囲を2つまで "12-13,30" の形で書いてください。`;
   const example = '\n例: [{"id":"c1","status":"裏付けあり","evidence_id":3,"basis":"12-13"}]';
   const cache = options.pageCache;
   const batching = options.batch && !options.batch.disabled;
@@ -912,7 +1051,7 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
       // 答えが無い・形が不正なものは資料なし。確認で落とした理由は記録に残す（全部落ちる不具合を見逃さないため）。
       let reason = !r ? (rows.length > 1 ? '同じ主張の答えが複数' : '答えが無い') : !STATUSES.includes(r.status) ? '状態が不正' : '';
       // correct は空の代わりに null で返ることがある。文字列でも空でもないものだけを不正とする。
-      const correct = typeof r?.correct === 'string' ? r.correct : r?.correct == null ? '' : null;
+      let correct = typeof r?.correct === 'string' ? r.correct : r?.correct == null ? '' : null;
       if (correct === null) { status = '資料なし'; reason ||= '正しい内容が文字列でない'; }
       const candidates = (evidence[c.id] || []).map(e => byId.get(e.id).ref);
       const evidenceNo = unitNumber(r?.evidence_id);
@@ -955,7 +1094,7 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
       if (status !== '資料なし') {
         const rejected = !evidenceNo ? '資料の番号が読めない' : !page ? '資料の番号がこの主張の候補でない' : !quote ? '根拠の文の番号が読めない・範囲外'
           : tooMany ? '数字の主張の根拠が2文を超える'
-          : !quoteExists(quote, ref) ? '引用が資料に無い'
+          : !quoteExists(quote, ref) ? QUOTE_NOT_IN_SOURCE_REASON
             : !sufficientQuote(c, grounded, ref, status, sumSupport) ? '引用が短い・数字が引用の近くに無い'
               : ['食い違い', '期限の書き漏れ'].includes(status) && !correct.trim() ? '正しい内容が空' : '';
         if (inCandidates && status === '裏付けあり' && ['金額', '割合', '期限', '適用年'].includes(c.type) && rejected === '引用が短い・数字が引用の近くに無い') {
@@ -974,6 +1113,13 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
           status = '資料なし'; reason = '同じ制度の期限の書き漏れは記録済み';
         } else deadlineSubjects.add(c.subject);
       }
+      // 記事の文と資料の境目（超・以上・以下・未満）が食い違うときだけ、裏付けありを食い違いにする。
+      // 候補の外の資料の裏付けには当てない（食い違いは候補の外の資料では採らない今の決まりを保つ）。
+      let boundary = null;
+      if (status === '裏付けあり' && inCandidates) {
+        boundary = boundaryMismatch(c.sentence, quote);
+        if (boundary) { status = '食い違い'; correct = boundary.correct; }
+      }
       // 提示済み資料でも、引用と数字などの確認を通った場合だけ候補末尾へ加える。
       const outsideCandidates = status !== '資料なし' && page && !inCandidates;
       if (outsideCandidates) candidates.push(page.ref);
@@ -981,6 +1127,24 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
       const cutoff = new Date(options.now || new Date());
       cutoff.setUTCMonth(cutoff.getUTCMonth() - 18);
       const notes = ['食い違い', '期限の書き漏れ'].includes(status) ? quoteNotes(page, citations) : '';
+      // 採らなかった AI の答えを、承認画面で読める形にする（表示のための欄だけ。行の状態は変えない）。
+      const rejectedAnswer = reason && r && STATUSES.includes(r.status) && r.status !== '資料なし' ? (() => {
+        const answer = { status: r.status, evidence: citedPage?.id || r.evidence_id,
+          basis: String(r.basis ?? '').slice(0, 40), quote };
+        const answerCorrect = ['食い違い', '期限の書き漏れ'].includes(r.status) && typeof correct === 'string'
+          ? correct.replace(/\s+/g, ' ').trim().slice(0, 300) : '';
+        if (answerCorrect) answer.correct = answerCorrect;
+        if (citedPage?.ref?.title) answer.title = citedPage.ref.title;
+        if (citedPage?.ref?.url) answer.url = citedPage.ref.url;
+        // 候補の外の資料でも、指した資料と basis から引用を作り、原文にあるときだけ残す。
+        if (!answer.quote && citedPage && ranges) {
+          const maxUnits = ranges.length === 2 && NUMERIC_TYPES.has(c.type) ? 2 : 4;
+          const built = ranges.map(basis => rangeText(citedPage.source, citedPage.units, basis, maxUnits));
+          const joined = built.every(Boolean) ? built.map(part => part.text).join('\n…\n') : '';
+          if (joined && quoteExists(joined, citedPage.ref)) answer.quote = joined;
+        }
+        return answer;
+      })() : null;
       // 数字の不足と区別し、採用した原文全体の不正な割合による却下は人への振り分けで緩めない。
       const invalidRatio = reason === '引用が短い・数字が引用の近くに無い' && ['金額', '割合', '期限', '適用年'].includes(c.type) &&
         [c.claim, c.sentence, ...evidenceTexts(ref)].some(text => normalizedNumbers(text).includes(null));
@@ -995,10 +1159,8 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
         ...(sumSupport.length ? { sum_support: sumSupport } : {}),
         ...(reason ? { reject_reason: reason } : {}),
         ...(invalidRatio ? { invalid_ratio: true } : {}),
-        ...(reason && r && STATUSES.includes(r.status) && r.status !== '資料なし' ? { rejected_answer: {
-          status: r.status, evidence: pages.find(p => p.number === evidenceNo)?.id || r.evidence_id,
-          basis: String(r.basis ?? '').slice(0, 40), quote,
-        } } : {}),
+        ...(rejectedAnswer ? { rejected_answer: rejectedAnswer } : {}),
+        ...(boundary ? { boundary_mismatch: boundary.items } : {}),
         ...(status === '裏付けあり' && date && date <= cutoff ? { warning: '注意: 根拠の基準日が古い' } : {}),
       });
       if (stageTally) stageTally.answers.set(c.id, { total: 1,
@@ -1006,7 +1168,7 @@ async function judgeClaims(claims, evidence, body, callLLM, options = {}) {
         missing: tally.missing - beforeTally.missing, samples: tally.samples.slice(beforeTally.samples) });
     }
     if (ownWriter.length && !options[JUDGE_RETRIED]) {
-      const eligible = new Set(['引用が資料に無い', '引用が短い・数字が引用の近くに無い', '根拠の文の番号が読めない・範囲外', '数字の主張の根拠が2文を超える', '正しい内容が空']);
+      const eligible = new Set([QUOTE_NOT_IN_SOURCE_REASON, '引用が短い・数字が引用の近くに無い', '根拠の文の番号が読めない・範囲外', '数字の主張の根拠が2文を超える', '正しい内容が空']);
       const rejected = batch.filter(c => eligible.has(results.get(c.id)?.reject_reason) && results.get(c.id)?.rejected_answer);
       const pack = { pages, block: pages.map(p => p.block).join('\n\n') };
       for (let i = 0; i < rejected.length; i += 10) {
@@ -1618,7 +1780,7 @@ async function checkFacts(body, options = {}) {
           { ...options, pageCache: cache, batch: stage === 'B' ? null : batch, loadEvidenceText: loadText,
             [STAGE_TALLY]: { answers: answerTally, deadlineSubjects } });
         await checkConditions(result, call, addReviewItem, options, fullBody, stage, evidence);
-        for (const c of result) if (['食い違い', '期限の書き漏れ'].includes(c.status) &&
+        for (const c of result) if (['食い違い', '期限の書き漏れ'].includes(c.status) && !c.boundary_mismatch &&
             (stage !== 'A' || canFinalizeStageA(c, evidence[c.id])) && unrelatedCorrect(c, c.correct)) {
           // 判定と引用の検証結果は保ち、話題の違う修正案だけを人へ回す。
           c.correct_requires_review = true;
@@ -2113,10 +2275,15 @@ async function checkFacts(body, options = {}) {
     const consistencyBlocks = Boolean(record.consistency && (record.consistency.failed || record.consistency.findings.length > 0));
     // 数字の未照合と、種類を問わない食い違い・期限の書き漏れは引き続き止める。
     record.status = record.remaining.length || uncheckedNumeric || consistencyBlocks ? 'revise' : 'ok';
+    // AI が食い違いと答えて機械が採らなかった行だけ、承認画面で目立たせる名前へ付け替える。
+    record.review_items = record.review_items.map(c =>
+      c.status === '資料なし' && aiRejectedContradiction(c) ? { ...c, status: AI_CONTRADICTION_REVIEW } : c);
     const repaired = record.corrections.filter(c => c.resolved).length;
     record.summary = `主張 ${record.claims.length} 件: 裏付けあり ${record.claims.filter(c => c.status === '裏付けあり').length}・修正 ${repaired}（食い違い ${record.corrections.filter(c => c.resolved && c.status === '食い違い').length}・期限 ${record.corrections.filter(c => c.resolved && c.status === '期限の書き漏れ').length}・具体を外した ${record.corrections.filter(c => c.resolved && c.generalized).length}）・残った食い違い ${mismatches}・未解決 ${record.remaining.length}・上限で未照合 ${record.dropped}${record.repair_retry?.reverted ? `・元の文に戻した ${record.repair_retry.reverted}` : ''}`;
     record.summary += `・捨てた主張 ${record.discarded}`;
     record.summary += `・人が確かめる箇所 ${record.review_items.length} 件`;
+    const aiContradictions = record.review_items.filter(c => c.status === AI_CONTRADICTION_REVIEW).length;
+    if (aiContradictions) record.summary += `・AI が食い違いと答えて採らなかった ${aiContradictions} 件`;
     if (record.consistency?.findings?.length) record.summary += `・直した内容と食い違う箇所 ${record.consistency.findings.length} 件`;
     if (record.consistency?.failed) record.summary += '・直した内容との食い違いを確かめられませんでした';
     if (aiSupportedNumbers.length) record.summary += `・AI 裏付けあり・数字未確認 ${aiSupportedNumbers.length} 件`;
@@ -2334,4 +2501,5 @@ module.exports = { extractClaims, judgeClaims, searchEvidence, repairBody, repai
   articleEvidenceOptions,
   applyFactResult, updateMeta, recordPath, changedText, preservesOtherText, normalizedQuote, sourceDate, config, inheritFactMetadata, secondReplacement,
   normalizeBody, bodyHash, compactRecord, evidenceRefs, outsideCandidateClaims, normalizedNumbers, sufficientQuote, quoteParts, correctionPairs, supportNumbersFromSiblings, WARNING_RE,
-  REVERTED_FIX_REVIEW };
+  LOGIC_VERSION, AI_CONTRADICTION_REVIEW, aiRejectedContradiction, boundaryMarks, boundaryMismatch,
+  quoteBoundaryMarks, QUOTE_NOT_IN_SOURCE_REASON, REVERTED_FIX_REVIEW };

@@ -98,7 +98,7 @@ function renderFactRemaining(record) {
   const remaining = record?.remaining || [];
   const contradictions = remaining.filter(c => c.status === '食い違い' || c.status === '期限の書き漏れ');
   return `<h3 class="h6 text-danger">残った食い違い</h3>${contradictions.length ? contradictions.map(c => `<div class="alert alert-danger">${factSentence(c.sentence)}<div>${factSentence(c.correct || c.status)}</div>${renderFactEvidence(record, c)}</div>`).join('') : '<p class="text-muted">該当なし</p>'}
-    ${remaining.some(c => c.status === '資料なし') ? `<div class="alert alert-warning">資料なしの記述が未解決です。${remaining.filter(c => c.status === '資料なし').map(c => `<p>${factSentence(c.sentence)}</p>`).join('')}</div>` : ''}`;
+    ${remaining.some(c => c.status === '資料なし') ? `<div class="alert alert-warning">資料なしの記述が未解決です。${remaining.filter(c => c.status === '資料なし').map(c => `<p>${factSentence(c.sentence)}</p>${typeof c.rejected_answer?.correct === 'string' && c.rejected_answer.correct ? `<div class="small">AI の指摘: ${escapeHtml(c.rejected_answer.correct)}</div>` : ''}`).join('')}</div>` : ''}`;
 }
 
 function renderFactConsistency(record, detail = false) {
@@ -124,7 +124,10 @@ function renderFactConsistency(record, detail = false) {
 }
 
 const AI_SUPPORTED_NUMBERS_REVIEW = 'AI は裏付けあり（数字は機械で確かめられなかった）';
+const AI_CONTRADICTION_REVIEW = 'AI は食い違いと答えた（確かめで採らなかった）';
 const REVERTED_FIX_REVIEW = '自動修正を元の文に戻した（修正案を確かめる）';
+// fact-check.js の QUOTE_NOT_IN_SOURCE_REASON と同じ文字。引用が原文に無い理由の行に断りを出す。
+const QUOTE_NOT_IN_SOURCE_REASON = '引用が資料に無い';
 // 200 字ちょうどの引用は、記録の時点で切れている可能性があるため、その旨を添える。
 const QUOTE_TRUNCATED_NOTE = '<div class="small text-muted">この引用は 200 字ちょうどのため、記録の時点で切れている可能性があります（2026-11-13 より前の記録は先頭 200 字だけを残していました）。続きは資料のリンク先で確かめてください。</div>';
 function quoteTruncatedNote(answer) {
@@ -137,6 +140,36 @@ function renderAiSupportedNumberEvidence(record, item) {
   return `${renderFactEvidence(record, { ...item, evidence, quote: '', evidence_id: '' }, true)}<blockquote>${escapeHtml(String(answer.quote || ''))}</blockquote>${quoteTruncatedNote(answer)}`;
 }
 
+function renderAiContradictions(record, items) {
+  const rows = (Array.isArray(items) ? items : []).filter(item => item && item.status === AI_CONTRADICTION_REVIEW);
+  if (!rows.length) return '';
+  const ordered = rows.map((item, index) => ({ item, index })).sort((a, b) =>
+    (Number.isFinite(a.item.s) ? a.item.s : a.index) - (Number.isFinite(b.item.s) ? b.item.s : b.index)).map(row => row.item);
+  const residentTax = item => /住民税/.test(`${item.sentence || ''} ${item.subject || ''} ${item.claim || ''}`);
+  const renderRow = item => {
+    const answer = item.rejected_answer || {};
+    const ref = evidenceRefs(record || {}, item).find(e => e.id === answer.evidence) || record?.evidence?.[answer.evidence];
+    const url = answer.url || ref?.url || '';
+    const title = answer.title || ref?.title || '';
+    const source = /^https:\/\//.test(String(url))
+      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener">${escapeHtml(title || url)}</a>`
+      : escapeHtml(title || String(answer.evidence || ''));
+    const label = answer.status === '期限の書き漏れ' ? '期限の書き漏れ' : '食い違い';
+    const accusation = typeof answer.correct === 'string' && answer.correct
+      ? `AI の指摘（${label}）: ${escapeHtml(answer.correct)}` : `AI の指摘（${label}）: 記録なし`;
+    const quoteNote = item.reject_reason === QUOTE_NOT_IN_SOURCE_REASON
+      ? '<div class="small">資料の原文と一致しなかった引用です（AI が指した番号の文を機械が切り出したもの）</div>' : '';
+    return `<div class="border rounded p-3 mb-2 bg-white">${item.heading ? `<div class="small">${escapeHtml(item.heading)}</div>` : ''}<div>${factSentence(item.sentence)}</div>
+      <div class="small">${accusation}</div>
+      <div class="small">機械が採らなかった理由: ${escapeHtml(item.reject_reason || '')}</div>
+      <div class="small">AI が見た資料: ${source}</div>
+      ${answer.quote ? `${quoteNote}<blockquote>${escapeHtml(String(answer.quote))}</blockquote>${quoteTruncatedNote(answer)}` : ''}</div>`;
+  };
+  const main = ordered.filter(item => !residentTax(item));
+  const resident = ordered.filter(residentTax);
+  return `<div class="alert alert-warning" data-ai-contradictions><h3 class="h6">AI は食い違いと答えたが、機械の確かめで採らなかった文 ${rows.length} 件（承認は止めていません。公開前に内容を確かめてください）</h3>${main.map(renderRow).join('')}${resident.length ? `<div class="small mt-2">住民税に関する指摘（国税の資料では確かめられないことがあります）</div>${resident.map(renderRow).join('')}` : ''}</div>`;
+}
+
 function factReviewGroups(items) {
   const groups = new Map();
   for (const item of items) {
@@ -144,7 +177,7 @@ function factReviewGroups(items) {
     if (!groups.has(status)) groups.set(status, []);
     groups.get(status).push(item);
   }
-  const priority = [REVERTED_FIX_REVIEW, AI_SUPPORTED_NUMBERS_REVIEW, '資料なし', '上限で未照合', '照合で文を特定できなかった'];
+  const priority = [REVERTED_FIX_REVIEW, AI_CONTRADICTION_REVIEW, AI_SUPPORTED_NUMBERS_REVIEW, '資料なし', '上限で未照合', '照合で文を特定できなかった'];
   const order = [...priority, ...[...groups.keys()].filter(status => !priority.includes(status))];
   return order.filter(status => groups.has(status)).map(status => ({ status, items: groups.get(status) }));
 }
@@ -162,8 +195,11 @@ function renderRevertedFixReview(record, item) {
 
 function renderFactReviewItems(items, record) {
   if (!items.length) return '';
+  // AI の食い違いは畳まずに別の警告枠へ出す。残りの行だけで件数と内訳を数える。
+  const rest = items.filter(item => item.status !== AI_CONTRADICTION_REVIEW);
+  if (!rest.length) return '';
   const labels = { '資料なし': '資料が見つからなかった記述', '上限で未照合': '件数の上限で照合しなかった記述' };
-  const groups = factReviewGroups(items).map(group => {
+  const groups = factReviewGroups(rest).map(group => {
     const headings = new Map();
     // 位置が無い記録は元の順番を使い、同じ見出しを一度だけ表示する。
     const ordered = group.items.map((item, index) => ({ item, position: Number.isFinite(item.s) ? item.s : index }));
@@ -175,7 +211,7 @@ function renderFactReviewItems(items, record) {
     }
     return `<h4 class="h6">${escapeHtml(Object.hasOwn(labels, group.status) ? labels[group.status] : group.status)}</h4>${[...headings].map(([heading, rows]) => `<h5 class="h6">${escapeHtml(heading)}</h5>${rows.map(c => `<div class="border rounded p-3 mb-2"><div>${factSentence(c.sentence)}</div>${c.status === REVERTED_FIX_REVIEW ? renderRevertedFixReview(record, c) : ''}${c.status === '照合で文を特定できなかった' && c.pointed_sentence ? `<div class="small">AI が指した文: ${factSentence(c.pointed_sentence)}</div>` : ''}<div class="small">種類: ${escapeHtml(c.type)} / 制度名: ${escapeHtml(c.subject)}</div>${typeof c.stage_a_answer?.correct === 'string' && c.stage_a_answer.correct ? `<div class="small">段Aの修正案（要約）: ${escapeHtml(c.stage_a_answer.correct.slice(0, 200))}</div>` : ''}${renderConditionDifferences(c)}${c.status === AI_SUPPORTED_NUMBERS_REVIEW ? renderAiSupportedNumberEvidence(record, c) : renderFactEvidence(record, c, true)}</div>`).join('')}`).join('')}`;
   }).join('');
-  return `<details><summary>人が確かめる箇所 ${items.length} 件（${factReviewCounts(items)}）。承認を止める理由ではありません</summary>
+  return `<details><summary>人が確かめる箇所 ${rest.length} 件（${factReviewCounts(rest)}）。承認を止める理由ではありません</summary>
     <h3 class="h6 mt-3">人が確かめる箇所（資料が見つからなかった記述・照合しなかった記述）</h3>
     <p>この一覧は承認を止める理由ではなく、他に承認を止める理由がなければ承認できます。</p>${groups}</details>`;
 }
@@ -220,7 +256,8 @@ function renderGeneralizedAnswer(record, correction) {
   const ref = evidenceRefs(record, original).find(e => e.id === answer.evidence) || record.evidence?.[answer.evidence];
   const source = ref?.title || ref?.url || '';
   const message = `AI の答え: ${answer.status}${source ? `（${source}）` : ''}／機械が採らなかった理由: ${original.reject_reason || ''}`;
-  return `<div class="small mt-2">${escapeHtml(message)}</div><blockquote>${escapeHtml(String(answer.quote || ''))}</blockquote>${quoteTruncatedNote(answer)}`;
+  const accusation = typeof answer.correct === 'string' && answer.correct ? `<div class="small">AI の指摘: ${escapeHtml(answer.correct)}</div>` : '';
+  return `<div class="small mt-2">${escapeHtml(message)}</div>${accusation}<blockquote>${escapeHtml(String(answer.quote || ''))}</blockquote>${quoteTruncatedNote(answer)}`;
 }
 
 function renderFactCheckSummary(meta, record, body) {
@@ -242,6 +279,7 @@ function renderFactCheckSummary(meta, record, body) {
     ${usable ? `<p>本文の変更: 直した ${corrections.filter(c => c.resolved && !c.generalized).length} 件・資料が無く案内に変えた ${corrections.filter(c => c.resolved && c.generalized).length} 件${rejectedSupported ? `（うち AI は裏付けありと答えた ${rejectedSupported} 件）` : ''}${unresolvedCorrections ? `・採れなかった直し ${unresolvedCorrections} 件` : ''}</p>
     ${items.length ? `<p>人が確かめる箇所 ${items.length} 件（${factReviewCounts(items)}）</p>` : ''}
     ${aiSupportedNumbers.length ? `<div class="alert alert-warning"><h3 class="h6">AI は裏付けありと答えたが、数字を機械で確かめられなかった文 ${aiSupportedNumbers.length} 件（公開前に数字を確かめてください）</h3>${aiSupportedNumbers.map(c => `<div class="border rounded p-3 mb-2"><div>${factSentence(c.sentence)}</div>${renderAiSupportedNumberEvidence(record, c)}</div>`).join('')}</div>` : ''}
+    ${renderAiContradictions(record, items)}
     ${discardedBlocking.length ? `<div class="alert alert-danger">数字を照合できなかった主張 ${discardedBlocking.length} 件で承認が止まっています。${discardedBlocking.map(c => `<p>${factSentence(c.pointed_sentence ?? c.sentence)}／要約: ${escapeHtml(c.claim)}</p>`).join('')}<a href="#factCheck">詳しくは本文の後ろの「捨てた主張」</a></div>` : ''}
     ${!discardedClaims && record.discarded > 0 ? `<p>捨てた主張 ${escapeHtml(record.discarded)} 件（この記録には主張の一覧がありません）</p>` : ''}
     ${outsideCount ? `<p>候補の外の資料で裏付け ${outsideCount} 件</p>` : ''}
@@ -271,6 +309,7 @@ function renderFactCheck(meta, record, body) {
     <h3 class="h6">資料が無く案内に変えた箇所</h3>${pairs((record.corrections || []).filter(c => c.generalized))}
     ${renderFactRemaining(record)}
     ${renderFactConsistency(record, true)}
+    ${renderAiContradictions(record, record.review_items || [])}
     ${renderFactReviewItems(record.review_items || [], record)}
     ${renderFactDiscarded(record, status)}
     ${renderFactOutsideCandidates(record)}` : stale || unreadable ? '' : '<p>照合の記録なし</p>'}
@@ -906,5 +945,7 @@ exports.renderReviewPage = renderReviewPage;
 exports.parseFrontmatter = parseFrontmatter;
 exports.renderFactCheck = renderFactCheck;
 exports.REVERTED_FIX_REVIEW = REVERTED_FIX_REVIEW;
+// fact-check.js の同じ名前の定数と同じ文字（試験で一致を確かめる）。
+exports.QUOTE_NOT_IN_SOURCE_REASON = QUOTE_NOT_IN_SOURCE_REASON;
 exports.renderFactCheckSummary = renderFactCheckSummary;
 exports.fetchFactCheck = fetchFactCheck;
