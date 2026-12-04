@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-02T22:56:54.623Z",
+ "generated_at": "2026-12-03T16:57:37.494Z",
  "laws": [
   {
    "key": "minpo",
@@ -9,7 +9,7 @@
    "article_count": 184,
    "amendment_enforcement_date": "2026-06-24",
    "law_revision_id": "129AC0000000089_20260624_508AC0000000045",
-   "fetched_at": "2026-11-02T22:56:17.114Z"
+   "fetched_at": "2026-12-03T16:57:00.955Z"
   },
   {
    "key": "koseki",
@@ -19,7 +19,7 @@
    "article_count": 171,
    "amendment_enforcement_date": "2026-09-03",
    "law_revision_id": "322AC0000000224_20260903_508AC0000000027",
-   "fetched_at": "2026-11-02T22:56:18.385Z"
+   "fetched_at": "2026-12-03T16:57:02.247Z"
   },
   {
    "key": "fudosan_toki",
@@ -29,7 +29,7 @@
    "article_count": 175,
    "amendment_enforcement_date": "2026-06-24",
    "law_revision_id": "416AC0000000123_20260624_508AC0000000046",
-   "fetched_at": "2026-11-02T22:56:19.689Z"
+   "fetched_at": "2026-12-03T16:57:03.523Z"
   },
   {
    "key": "fudosan_toki_kisoku",
@@ -39,7 +39,7 @@
    "article_count": 2,
    "amendment_enforcement_date": "2026-10-05",
    "law_revision_id": "417M60000010018_20261005_508M60000010023",
-   "fetched_at": "2026-11-02T22:56:20.996Z"
+   "fetched_at": "2026-12-03T16:57:04.821Z"
   },
   {
    "key": "sozokuzei",
@@ -49,7 +49,7 @@
    "article_count": 110,
    "amendment_enforcement_date": "2026-04-01",
    "law_revision_id": "325AC0000000073_20260401_506AC0000000008",
-   "fetched_at": "2026-11-02T22:56:22.281Z"
+   "fetched_at": "2026-12-03T16:57:06.120Z"
   },
   {
    "key": "kaji",
@@ -59,7 +59,7 @@
    "article_count": 325,
    "amendment_enforcement_date": "2026-06-24",
    "law_revision_id": "423AC0000000052_20260624_508AC0000000045",
-   "fetched_at": "2026-11-02T22:56:23.599Z"
+   "fetched_at": "2026-12-03T16:57:07.427Z"
   },
   {
    "key": "bochi",
@@ -69,7 +69,7 @@
    "article_count": 21,
    "amendment_enforcement_date": "2025-06-01",
    "law_revision_id": "323AC0000000048_20250601_504AC0000000068",
-   "fetched_at": "2026-11-02T22:56:24.907Z"
+   "fetched_at": "2026-12-03T16:57:08.685Z"
   },
   {
    "key": "shotokuzei_hou",
@@ -77,9 +77,9 @@
    "title": "所得税法",
    "law_num": "昭和四十年法律第三十三号",
    "article_count": 302,
-   "amendment_enforcement_date": "2026-10-01",
-   "law_revision_id": "340AC0000000033_20261001_507AC0000000070",
-   "fetched_at": "2026-11-02T22:56:27.324Z"
+   "amendment_enforcement_date": "2026-12-01",
+   "law_revision_id": "340AC0000000033_20261201_508AC0000000012",
+   "fetched_at": "2026-12-03T16:57:10.907Z"
   },
   {
    "key": "shotokuzei_rei",
@@ -87,9 +87,9 @@
    "title": "所得税法施行令",
    "law_num": "昭和四十年政令第九十六号",
    "article_count": 462,
-   "amendment_enforcement_date": "2026-05-22",
-   "law_revision_id": "340CO0000000096_20260522_508CO0000000093",
-   "fetched_at": "2026-11-02T22:56:28.881Z"
+   "amendment_enforcement_date": "2026-12-01",
+   "law_revision_id": "340CO0000000096_20261201_508CO0000000093",
+   "fetched_at": "2026-12-03T16:57:12.403Z"
   },
   {
    "key": "shotokuzei_ki",
@@ -97,9 +97,9 @@
    "title": "所得税法施行規則",
    "law_num": "昭和四十年大蔵省令第十一号",
    "article_count": 251,
-   "amendment_enforcement_date": "2026-10-01",
-   "law_revision_id": "340M50000040011_20261001_507M60000040018",
-   "fetched_at": "2026-11-02T22:56:30.313Z"
+   "amendment_enforcement_date": "2026-12-01",
+   "law_revision_id": "340M50000040011_20261201_508M60000040017",
+   "fetched_at": "2026-12-03T16:57:13.819Z"
   },
   {
    "key": "hojinzei_hou",
@@ -109,7 +109,7 @@
    "article_count": 262,
    "amendment_enforcement_date": "2026-10-01",
    "law_revision_id": "340AC0000000034_20261001_508AC0000000012",
-   "fetched_at": "2026-11-02T22:56:31.789Z"
+   "fetched_at": "2026-12-03T16:57:15.231Z"
   },
   {
    "key": "hojinzei_rei",
@@ -119,7 +119,7 @@
    "article_count": 465,
    "amendment_enforcement_date": "2026-10-01",
    "law_revision_id": "340CO0000000097_20261001_507CO0000000121",
-   "fetched_at": "2026-11-02T22:56:33.463Z"
+   "fetched_at": "2026-12-03T16:57:16.907Z"
   },
   {
    "key": "hojinzei_ki",
@@ -129,7 +129,7 @@
    "article_count": 295,
    "amendment_enforcement_date": "2026-10-01",
    "law_revision_id": "340M50000040012_20261001_505M60000040013",
-   "fetched_at": "2026-11-02T22:56:35.092Z"
+   "fetched_at": "2026-12-03T16:57:18.471Z"
   },
   {
    "key": "shohizei_hou",
@@ -139,7 +139,7 @@
    "article_count": 85,
    "amendment_enforcement_date": "2026-11-01",
    "law_revision_id": "363AC0000000108_20261101_507AC0000000013",
-   "fetched_at": "2026-11-02T22:56:36.441Z"
+   "fetched_at": "2026-12-03T16:57:19.818Z"
   },
   {
    "key": "shohizei_rei",
@@ -149,7 +149,7 @@
    "article_count": 127,
    "amendment_enforcement_date": "2026-11-01",
    "law_revision_id": "363CO0000000360_20261101_507CO0000000125",
-   "fetched_at": "2026-11-02T22:56:37.751Z"
+   "fetched_at": "2026-12-03T16:57:21.105Z"
   },
   {
    "key": "shohizei_ki",
@@ -159,7 +159,7 @@
    "article_count": 63,
    "amendment_enforcement_date": "2026-11-01",
    "law_revision_id": "363M50000040053_20261101_507M60000040022",
-   "fetched_at": "2026-11-02T22:56:39.073Z"
+   "fetched_at": "2026-12-03T16:57:22.486Z"
   },
   {
    "key": "sozokuzei_rei",
@@ -169,7 +169,7 @@
    "article_count": 91,
    "amendment_enforcement_date": "2026-04-01",
    "law_revision_id": "325CO0000000071_20260401_506CO0000000143",
-   "fetched_at": "2026-11-02T22:56:40.524Z"
+   "fetched_at": "2026-12-03T16:57:23.809Z"
   },
   {
    "key": "tsusoku_hou",
@@ -179,7 +179,7 @@
    "article_count": 194,
    "amendment_enforcement_date": "2026-11-01",
    "law_revision_id": "337AC0000000066_20261101_507AC0000000013",
-   "fetched_at": "2026-11-02T22:56:41.907Z"
+   "fetched_at": "2026-12-03T16:57:25.114Z"
   },
   {
    "key": "denshi_choubo",
@@ -189,27 +189,27 @@
    "article_count": 8,
    "amendment_enforcement_date": "2025-04-01",
    "law_revision_id": "410AC0000000025_20250401_507AC0000000013",
-   "fetched_at": "2026-11-02T22:56:43.170Z"
+   "fetched_at": "2026-12-03T16:57:26.373Z"
   },
   {
    "key": "sozeki_hou",
    "law_id": "332AC0000000026",
    "title": "租税特別措置法",
    "law_num": "昭和三十二年法律第二十六号",
-   "article_count": 378,
-   "amendment_enforcement_date": "2026-11-01",
-   "law_revision_id": "332AC0000000026_20261101_507AC0000000013",
-   "fetched_at": "2026-11-02T22:56:48.522Z"
+   "article_count": 379,
+   "amendment_enforcement_date": "2026-12-01",
+   "law_revision_id": "332AC0000000026_20261201_508AC0000000012",
+   "fetched_at": "2026-12-03T16:57:31.692Z"
   },
   {
    "key": "sozeki_rei",
    "law_id": "332CO0000000043",
    "title": "租税特別措置法施行令",
    "law_num": "昭和三十二年政令第四十三号",
-   "article_count": 419,
-   "amendment_enforcement_date": "2026-11-01",
-   "law_revision_id": "332CO0000000043_20261101_507CO0000000127",
-   "fetched_at": "2026-11-02T22:56:54.343Z"
+   "article_count": 420,
+   "amendment_enforcement_date": "2026-12-01",
+   "law_revision_id": "332CO0000000043_20261201_508CO0000000098",
+   "fetched_at": "2026-12-03T16:57:37.296Z"
   }
  ]
 }

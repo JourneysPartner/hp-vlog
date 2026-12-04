@@ -3,11 +3,11 @@
  "law_id": "340M50000040011",
  "title": "所得税法施行規則",
  "law_num": "昭和四十年大蔵省令第十一号",
- "law_revision_id": "340M50000040011_20261001_507M60000040018",
- "amendment_enforcement_date": "2026-10-01",
- "amendment_law_id": "507M60000040018",
- "updated": "2026-05-11T10:24:14+09:00",
- "fetched_at": "2026-11-02T22:56:30.313Z",
+ "law_revision_id": "340M50000040011_20261201_508M60000040017",
+ "amendment_enforcement_date": "2026-12-01",
+ "amendment_law_id": "508M60000040017",
+ "updated": "2026-05-11T09:19:27+09:00",
+ "fetched_at": "2026-12-03T16:57:13.819Z",
  "elms": [
   "MainProvision"
  ],
