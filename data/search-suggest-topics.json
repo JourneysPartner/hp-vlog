@@ -1969,7 +1969,22 @@
       "primary_question": "簡易課税を適用している事業者は、輸入消費税をどのように仕訳すればよいですか？",
       "reader_problem": "簡易課税の場合に輸入消費税を仕入税額控除として扱えるのか、帳簿上どう処理するのかわからない。",
       "selected_at": "2026-11-22T22:18:08.813Z"
+    },
+    {
+      "slug": "suggest-invoice-menzei-884e54",
+      "seed_id": "invoice-menzei",
+      "phrases": [
+        "免税事業者 インボイス登録 期中",
+        "免税事業者 インボイス登録 いつから課税事業者"
+      ],
+      "persona": "general_individual_proprietor",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "免税事業者が課税期間の途中でインボイス登録した場合、いつから課税事業者になりますか？",
+      "reader_problem": "登録日や課税期間との関係が分からず、消費税の申告義務がいつから発生するのか不安に感じている。",
+      "selected_at": "2026-11-29T22:59:59.674Z"
     }
   ],
-  "updated_at": "2026-11-22T22:18:08.814Z"
+  "updated_at": "2026-11-29T22:59:59.674Z"
 }
