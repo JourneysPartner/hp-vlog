@@ -240,7 +240,7 @@
   "r8": {
     "_applies_to": "令和8年分",
     "_basis": "所得税法28条3項（令和8年法律第12号による改正後。最低額69万円）と租税特別措置法29条の4第1項（令和8年・令和9年は給与収入220万円以下で74万円）。条文は e-Gov の令和8年12月1日施行の版（未施行）で確認した（docs/tax-simulator/r8-switch/appendix5-r8-sources.md）。",
-    "_status": "施行前。令和8年12月1日施行・令和8年分以後に適用（改正法附則1条4号イ・3条1項）。legal_status は enacted。",
+    "_status": "施行済み。令和8年12月1日施行・令和8年分以後に適用（改正法附則1条4号イ・3条1項）。2026-12-04 に e-Gov で施行を確認し、legal_status を effective にした。",
     "_derived_boundary_resolved": "2026-10-28: 第1段階の上限2,200,000円は措法29条の4第1項に「二百二十万円以下」と書かれていることを条文で確かめた。2026-08-24に大綱から導いた値と同じ。",
     "records": [
       {
@@ -265,8 +265,8 @@
         "effective_to": "2026-12-31",
         "source_document_id": "EGOV-SPECIAL-TAX-MEASURES",
         "source_hash": null,
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved",
         "revenue_lower_inclusive": {
           "unit": "JPY",
@@ -309,8 +309,8 @@
         "effective_to": "2026-12-31",
         "source_document_id": "EGOV-INCOME-TAX-ACT",
         "source_hash": null,
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved",
         "revenue_lower_inclusive": {
           "unit": "JPY",
@@ -356,8 +356,8 @@
         "effective_to": "2026-12-31",
         "source_document_id": "EGOV-INCOME-TAX-ACT",
         "source_hash": null,
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved",
         "revenue_lower_inclusive": {
           "unit": "JPY",
@@ -403,8 +403,8 @@
         "effective_to": "2026-12-31",
         "source_document_id": "EGOV-INCOME-TAX-ACT",
         "source_hash": null,
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved",
         "revenue_lower_inclusive": {
           "unit": "JPY",
@@ -450,8 +450,8 @@
         "effective_to": "2026-12-31",
         "source_document_id": "EGOV-INCOME-TAX-ACT",
         "source_hash": null,
-        "as_of_date": "2026-10-28",
-        "legal_status": "enacted",
+        "as_of_date": "2026-12-04",
+        "legal_status": "effective",
         "data_review_status": "approved",
         "revenue_lower_inclusive": {
           "unit": "JPY",

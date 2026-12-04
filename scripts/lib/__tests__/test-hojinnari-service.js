@@ -947,8 +947,10 @@ for (const [label, input, originalContext] of [
   yearInput.individual.nationalHealthInsurance = { kind: 'actual', annualAmount: yen(600000) };
   try {
     const actual = service.simulate(yearInput, yearContext, snapshotInfo);
-    assert(actual.resultStatus === 'partial' && warningCode(actual, 'MASTER_PENDING_LAW_APPLIED'),
-      'R9-10 ①' + label + 'の2026年は施行前注記付きpartial');
+    assert(actual.resultStatus === 'partial' &&
+      !warningCode(actual, 'MASTER_PENDING_LAW_APPLIED') &&
+      actual.excludedItems.some(item => item.code === 'CORP_DEFENSE_SPECIAL_TAX_EXCLUDED'),
+      'R9-10 ①' + label + 'の2026年は単身入力で施行前注記なし（防衛特別法人税の除外でpartial）');
     assert(!warningCode(actual, priorNhiCode) && !actual.assumptions.includes(priorNhiMessage),
       'C-16 ①' + label + 'の2026年の実額入力には前年度代用の警告・前提が付かない');
   } catch (error) {
@@ -1077,6 +1079,20 @@ for (const [municipalityCode, prefectureCode, isDesignatedCity, expectedNhi] of 
     warningCode(outside, 'HJ_NHI_NHI_MUNICIPAL_RATE_NOT_REGISTERED') &&
     !Object.hasOwn(outside, 'breakdown'),
   'C-16 2026年の登録外自治体は理由コード付きblocked・内訳なしを保つ');
+}
+{
+  // 2026年でも住民税の令和9年度分の記録（RT-*-R9、enacted）を使えば施行前注記が付く。
+  const r9Context = context({
+    incomeTaxYear: 2026, residentTaxFiscalYear: 2026,
+    fiscalPeriod: nextYearDates(context().fiscalPeriod), socialInsuranceMonths: ['2026-04'],
+  });
+  const r9Input = nextYearDates(goldenInput());
+  r9Input.individual.nationalHealthInsurance = { kind: 'actual', annualAmount: yen(600000) };
+  r9Input.individual.spouse = { exists: true, ageAtYearEnd: 40, totalIncome: yen(700000) };
+  const result = service.simulate(r9Input, r9Context, snapshotInfo);
+  assert(result.resultStatus === 'partial' && warningCode(result, 'MASTER_PENDING_LAW_APPLIED') &&
+    result.usedMasterRecords.some(record => record.recordId.startsWith('RT-SPOUSE-SP-R9-S01-')),
+  'R9-10 ①2026年の住民税R9記録を使う配偶者特別控除は施行前注記付きpartial');
 }
 assert(!warningCode(complete, 'MASTER_PENDING_LAW_APPLIED') &&
   !warningCode(transition, 'MASTER_PENDING_LAW_APPLIED'),
@@ -1220,10 +1236,10 @@ console.log('\n=== R14: GC-HJ-STEADY-1200-R8 ===');
     yearContext.fiscalPeriod.from === i.corporate_fiscal_period_from && yearContext.fiscalPeriod.to === i.corporate_fiscal_period_to &&
     yearContext.socialInsuranceMonths[0] === i.premium_month && yearContext.jurisdiction.municipalityCode === i.municipality_code,
   `${c.case_id}: 画面と同じ2026暦年・住民税2027年度の文脈`);
-  assert(result.resultStatus === 'partial' && warningCode(result, 'MASTER_PENDING_LAW_APPLIED') &&
+  assert(result.resultStatus === 'partial' && !warningCode(result, 'MASTER_PENDING_LAW_APPLIED') &&
     warningCode(result, priorNhiCode) &&
     !result.excludedItems.some(item => item.code === 'CORP_DEFENSE_SPECIAL_TAX_EXCLUDED'),
-  `${c.case_id}: 施行前・国保代用によるpartialで防衛特別法人税の除外なし`);
+  `${c.case_id}: 国保代用によるpartialで施行前注記なし・防衛特別法人税の除外なし`);
   const data = result.breakdown.data;
   const sole = data.soleProprietor;
   const corporate = data.corporation;

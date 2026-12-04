@@ -542,8 +542,9 @@ for (const input of [
   try {
     const actual = service.simulate(input, r8Context, snapshotInfo);
     assert(actual.resultStatus === 'partial' &&
-      actual.warnings.some(w => w.code === 'MASTER_PENDING_LAW_APPLIED'),
-      'R9-10 ④' + input.mode + 'の2026年は施行前注記付きpartial');
+      !actual.warnings.some(w => w.code === 'MASTER_PENDING_LAW_APPLIED') &&
+      actual.excludedItems.some(item => item.code === 'CORP_DEFENSE_SPECIAL_TAX_EXCLUDED'),
+      'R9-10 ④' + input.mode + 'の2026年は単身入力で施行前注記なし（防衛特別法人税の除外でpartial）');
   } catch (error) {
     assert(false, 'R9-10 ④' + input.mode + 'の2026年は例外にならない');
   }
@@ -615,7 +616,8 @@ console.log('\n=== C-15記録: 住民税の施行前注記はサービスで付�
   input.plan.monthlySegments[0].period = r8Context.fiscalPeriod;
   const actual = service.simulate(input, r8Context, snapshotInfo);
   assert(actual.resultStatus === 'partial' &&
-    actual.warnings.some(w => w.code === 'MASTER_PENDING_LAW_APPLIED'),
+    actual.warnings.some(w => w.code === 'MASTER_PENDING_LAW_APPLIED') &&
+    actual.usedMasterRecords.some(record => record.recordId.startsWith('RT-SPOUSE-SP-R9-S01-')),
   '2026年の住民税の新記録を使った結果にはサービスで施行前注記を付ける');
   for (const recordId of ['RT-SPOUSE-SP-R9-S01-T1', 'RT-SPECREL-R9-T01']) {
     assert(actual.usedMasterRecords.some(record =>
@@ -676,9 +678,9 @@ console.log('\n=== R14: GC-YH-MODE-C-500K-R8 ===');
     yearContext.fiscalPeriod.from === i.fiscal_period_from && yearContext.fiscalPeriod.to === i.fiscal_period_to &&
     yearContext.socialInsuranceMonths[0] === i.premium_month && yearContext.jurisdiction.municipalityCode === i.municipality_code,
   `${c.case_id}: 画面と同じ2026暦年・住民税2027年度の文脈`);
-  assert(result.resultStatus === 'partial' && result.warnings.some(item => item.code === 'MASTER_PENDING_LAW_APPLIED') &&
+  assert(result.resultStatus === 'complete' && !result.warnings.some(item => item.code === 'MASTER_PENDING_LAW_APPLIED') &&
     !result.excludedItems.some(item => item.code === 'CORP_DEFENSE_SPECIAL_TAX_EXCLUDED'),
-  `${c.case_id}: 施行前によるpartialで防衛特別法人税の除外なし`);
+  `${c.case_id}: 施行済み所得税でcomplete・施行前注記なし・防衛特別法人税の除外なし`);
   const candidate = candidateOf(result);
   const actual = {
     salary_income: candidate.salaryIncome,

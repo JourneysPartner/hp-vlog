@@ -272,8 +272,8 @@
       "source_document_id": "EGOV-INCOME-TAX-ACT",
       "source_locator": "所得税法83条の2第1項1号イ（合計所得金額が九十五万円以下である配偶者 三十八万円）。下限は2条1項33号（同一生計配偶者: 六十二万円以下）の次の1円（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
       "source_hash": null,
-      "as_of_date": "2026-10-29",
-      "legal_status": "enacted",
+      "as_of_date": "2026-12-04",
+      "legal_status": "effective",
       "data_review_status": "approved"
     },
     {
@@ -336,8 +336,8 @@
       "source_document_id": "EGOV-INCOME-TAX-ACT",
       "source_locator": "所得税法83条の2第1項2号（1号イの三十八万円の三分の二を1万円未満切り上げ＝26万円）。下限は2条1項33号（同一生計配偶者: 六十二万円以下）の次の1円（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
       "source_hash": null,
-      "as_of_date": "2026-10-29",
-      "legal_status": "enacted",
+      "as_of_date": "2026-12-04",
+      "legal_status": "effective",
       "data_review_status": "approved"
     },
     {
@@ -400,8 +400,8 @@
       "source_document_id": "EGOV-INCOME-TAX-ACT",
       "source_locator": "所得税法83条の2第1項3号（1号イの三十八万円の三分の一を1万円未満切り上げ＝13万円）。下限は2条1項33号（同一生計配偶者: 六十二万円以下）の次の1円（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
       "source_hash": null,
-      "as_of_date": "2026-10-29",
-      "legal_status": "enacted",
+      "as_of_date": "2026-12-04",
+      "legal_status": "effective",
       "data_review_status": "approved"
     },
     {
@@ -2032,8 +2032,8 @@
       "source_document_id": "EGOV-INCOME-TAX-ACT",
       "source_locator": "所得税法83条の2第1項（合計所得金額が千万円以下である当該居住者の配偶者に限る）。本人1,000万円超は適用なし（令和8年12月1日施行の版 340AC0000000033_20261201_508AC0000000012）",
       "source_hash": null,
-      "as_of_date": "2026-10-29",
-      "legal_status": "enacted",
+      "as_of_date": "2026-12-04",
+      "legal_status": "effective",
       "data_review_status": "approved"
     },
     {
