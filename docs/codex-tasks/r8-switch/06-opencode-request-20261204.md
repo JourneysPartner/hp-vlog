@@ -29,6 +29,8 @@ The new `_status` of the BD-R8 block in `basic-deduction/deductions.json` (line 
 施行済み。令和8年12月1日施行・令和8年分以後の所得税に適用（令和8年法律第12号 附則1条4号イ・2条1項）。2026-12-04 に e-Gov で施行を確認し、legal_status を effective にした。値の承認は利用者の承認による §50-1-20 の人による原本照合の例外（台帳 C-14、docs/tax-simulator/r8-switch/c14-c15-sources.md 3 章）。
 ```
 
+> 訂正（2026-12-04、PR #822 のレビューの Medium 1 への直し）: 上の文は送ったときの記録として残す。引用の「附則1条4号イ・2条1項」は誤りで、マスターの文は「（令和8年法律第12号。所得税法86条は附則1条4号イ・9条1項、措法41条の16の2は附則1条4号ロ・45条1項）」に直した。附則の本文と e-Gov の出典は `docs/tax-simulator/r8-switch/c14-c15-sources.md` 3-5 章。
+
 All other note texts: exactly as written in spec R2.2-R2.4, with `<確認日>` replaced by `2026-12-04`.
 
 ## Safety invariants (must all hold; prove them with tests)
