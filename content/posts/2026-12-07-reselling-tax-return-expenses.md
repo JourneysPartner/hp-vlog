@@ -51,21 +51,22 @@ tax_risk_score: 3
 recommendation: "publish"
 review_warning: ""
 summary: "せどりで経費にできるのは仕入代金・送料・販売手数料・梱包資材・業務分の通信費などです。レシートがない支出も、カード明細や注文履歴で金額と目的を示せば経費にできます。"
-review_status: "draft"
+review_status: "approved"
 review_comment: ""
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-08T02:16:32.801+09:00"
+publish_at: "2026-12-09T11:15:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-07T00:07:38.902Z"
-updated_at: "2026-12-07T17:15:21.253Z"
+updated_at: "2026-12-08T02:16:32.801+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 42 件: 裏付けあり 17・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 1・捨てた主張 0・人が確かめる箇所 26 件・候補の外の資料で裏付け 1 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 せどりの確定申告で経費にできるのは、商品の仕入代金、送料、販売手数料、梱包資材、業務に使う通信費や自宅家賃の業務分などです。売上を得るために直接かかった費用と、その年に生じた販売費・一般管理費が対象になります。レシートを失くした支出も、カード明細や注文履歴など取引の記録で金額と目的が示せれば経費にできます。判断に迷いやすいのは、どこまでが業務の分かという線引きと、証拠が残っていない支出の扱いです。
