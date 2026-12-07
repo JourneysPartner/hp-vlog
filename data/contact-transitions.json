@@ -1,17 +1,19 @@
 {
   "note": "どのページから問い合わせページへ進んだか（byFrom）と、送信完了の前にどのページを見ていたか（submittedFrom）の実測（直近90日）。週次で更新。",
-  "updated_at": "2026-11-29T23:52:20.538Z",
+  "updated_at": "2026-12-07T00:01:15.173Z",
   "days": 90,
   "byFrom": {
     "/services.html": 1,
-    "/": 12,
+    "/": 15,
     "/services/ebay-export/": 3,
     "/pricing/": 3,
-    "/about.html": 3
+    "/about.html": 3,
+    "/services/online-seller/": 2
   },
   "submittedFrom": {
     "/services/ebay-export/": 1,
     "/about.html": 1,
-    "/": 4
+    "/": 4,
+    "/services/online-seller/": 1
   }
 }
