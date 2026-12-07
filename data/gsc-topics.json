@@ -116,7 +116,39 @@
       "status": "rejected",
       "rejected_at": "2026-11-29",
       "reject_reason": "既存の一人親方の確定申告記事（suggest-kensetsu-hitori-5cdd76、2026-09-03）が同じ主題を扱う"
+    },
+    {
+      "slug": "gsc-e5a09617",
+      "phrases": [
+        "確定申告 美容室"
+      ],
+      "impressions": 10,
+      "position": 31,
+      "page": "https://mori-zeirishi.net/blog/suggest-salon-biyoushitsu-a6bfe4/",
+      "persona": "beauty_salon_owner",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "basic_explainer",
+      "primary_question": "美容室を経営している場合、確定申告では何を申告すればよい？",
+      "reader_problem": "美容室の売上や所得を確定申告でどう扱えばよいか分からない。",
+      "selected_at": "2026-12-07T01:13:23.686Z"
+    },
+    {
+      "slug": "gsc-741c68e8",
+      "phrases": [
+        "美容院 経費"
+      ],
+      "impressions": 10,
+      "position": 39.7,
+      "page": "https://mori-zeirishi.net/blog/suggest-salon-biyoushitsu-a6bfe4/",
+      "persona": "beauty_salon_owner",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "美容室の経営で、どのような支出を必要経費にできる？",
+      "reader_problem": "仕事に使った支出のうち、何を経費として計上できるのか判断できない。",
+      "selected_at": "2026-12-07T01:13:23.686Z"
     }
   ],
-  "updated_at": "2026-11-23T00:15:33.322Z"
+  "updated_at": "2026-12-07T01:13:23.686Z"
 }
