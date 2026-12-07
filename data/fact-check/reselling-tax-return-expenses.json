@@ -1,0 +1,2047 @@
+{
+  "version": 1,
+  "logic_version": "plan2-s12",
+  "status": "ok",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "extract_model": "claude-opus-5-5",
+  "effort": null,
+  "extract_effort": null,
+  "batch": true,
+  "checked_at": "2026-12-07T00:08:30.257Z",
+  "body_sha256": "d476e03b5ae81caaa856889a6c0fad67dfcabd9654c8ec2f88a4ac9e5f49c820",
+  "claims": [
+    {
+      "id": "c1",
+      "sentence": "領収書・請求書などの書類は5年間の保存が必要です。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "期限",
+      "subject": "書類の保存期間",
+      "claim": "領収書・請求書などの書類は5年間の保存が必要",
+      "s": 43,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+        "law:shotokuzei_ki:102",
+        "law:shotokuzei_rei:96"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "帳簿は法定帳簿が7年、任意帳簿と決算関係書類が5年です。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "期限",
+      "subject": "帳簿の保存期間",
+      "claim": "法定帳簿は7年、任意帳簿と決算関係書類は5年の保存が必要",
+      "s": 44,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "せどりの確定申告で経費にできるのは、商品の仕入代金、送料、販売手数料、梱包資材、業務に使う通信費や自宅家賃の業務分などです。",
+      "heading": "",
+      "type": "要件",
+      "subject": "せどりの必要経費",
+      "claim": "仕入代金、送料、販売手数料、梱包資材、業務分の通信費や自宅家賃などが経費になる",
+      "s": 1,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "売上を得るために直接かかった費用と、その年に生じた販売費・一般管理費が対象になります。",
+      "heading": "",
+      "type": "要件",
+      "subject": "せどりの必要経費",
+      "claim": "売上に直接かかった費用と、その年に生じた販売費・一般管理費が経費の対象",
+      "s": 2,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目所得税概要事業所得、不動産所得および雑所得の金額を計算する上で、必要経費に算入できる金額は、次の金額です。 （1）総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額 （2）その年に生じた販売費、一般管理費その他業務上の費用の額必要経費の算入時期必要経費となる金額は、その年において債務の確定した金額（債務の確定によらない減価償却費などの費用もあります。）です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "売上に対応する売上原価（仕入代金など）と、その年に生じた販売費・一般管理費（送料、手数料、梱包材、通信費など）です。",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "要件",
+      "subject": "必要経費の区分",
+      "claim": "必要経費は売上原価と、その年に生じた販売費・一般管理費に分けて考える",
+      "s": 7,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目所得税概要事業所得、不動産所得および雑所得の金額を計算する上で、必要経費に算入できる金額は、次の金額です。 （1）総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額 （2）その年に生じた販売費、一般管理費その他業務上の費用の額必要経費の算入時期必要経費となる金額は、その年において債務の確定した金額（債務の確定によらない減価償却費などの費用もあります。）です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "どちらも、その年の12月31日までに債務が確定していることが前提です。",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "要件",
+      "subject": "債務の確定",
+      "claim": "どちらの経費も、その年の12月31日までに債務が確定していることが前提",
+      "s": 8,
+      "status": "裏付けあり",
+      "quote": "（1）総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額 （2）その年に生じた販売費、一般管理費その他業務上の費用の額必要経費の算入時期必要経費となる金額は、その年において債務の確定した金額（債務の確定によらない減価償却費などの費用もあります。）です。 つまり、その年に支払った場合でも、その年に債務の確定していないものはその年の必要経費になりませんし、 逆に支払っていない場合でも、その年に債務が確定しているものはその年の必要経費になります。 この場合の「その年において債務が確定している」とは、次の3つの要件をすべて満たす場合をいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "債務の確定とは、12月31日までに債務が成立し、給付すべき原因となる事実が発生し、金額が合理的に算定できる状態をいいます。",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "要件",
+      "subject": "債務の確定",
+      "claim": "債務の成立、給付原因事実の発生、金額の合理的算定の3つを12月31日までに満たす状態",
+      "s": 9,
+      "status": "裏付けあり",
+      "quote": "この場合の「その年において債務が確定している」とは、次の3つの要件をすべて満たす場合をいいます。 （1）その年の12月31日までに債務が成立していること。 （2）その年の12月31日までにその債務に基づいて具体的な給付をすべき原因となる事実が発生していること。 （3）その年の12月31日までに金額が合理的に算定できること。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "売上原価は、期首の在庫＋当年の仕入−期末の在庫で計算します。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "売上原価は期首在庫＋当年仕入−期末在庫で計算する",
+      "s": 27,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:47",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "業務遂行上直接必要だったことが取引の記録などに基づいて明らかに区分できる場合に限られ、その区分できる金額だけが認められます。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "要件",
+      "subject": "家事関連費",
+      "claim": "業務上直接必要と記録等で明らかに区分できる場合に限り、その区分できる金額だけ経費",
+      "s": 31,
+      "status": "裏付けあり",
+      "quote": "（1）家事上の費用は必要経費となりませんが、個人の業務においては一つの支出が家事上と業務上の両方にかかわりがある費用（家事関連費といいます。）となるものがあります。 （例）店舗併用住宅に係る費用（租税公課、家賃、水道光熱費など） この家事関連費のうち必要経費になるのは、取引の記録などに基づいて、業務遂行上直接必要であったことが明らかに区分できる場合のその区分できる金額に限られます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:51",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "記帳と保存は、請求書や領収書だけが対象ではなく、日々の取引の状況を記録し、書類を保存することが求められています。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "要件",
+      "subject": "記帳と保存",
+      "claim": "請求書や領収書に限らず、日々の取引状況を記録し書類を保存することが求められる",
+      "s": 36,
+      "status": "裏付けあり",
+      "quote": "1年間（1月1日から12月31日までの間）に生じた所得金額を正しく計算し申告するためには、収入金額や必要経費に関する日々の取引の状況を記帳し、また、取引に伴い作成したり受け取ったりした書類を保存しておく必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_ki:102",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "電子で受け取った請求書やモールの明細は電子帳簿保存法の対象になるため、保存方法は国税庁のサイトで確認してください。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "要件",
+      "subject": "電子帳簿保存法",
+      "claim": "電子で受け取った請求書やモールの明細は電子帳簿保存法の対象になる",
+      "s": 46,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45",
+        "law:denshi_choubo:8",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "期末在庫を棚卸して売上原価を計算する必要があります。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "期末在庫を棚卸して売上原価を計算する必要がある",
+      "s": 61,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:47",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "所得の区分や金額によって申告の要否が変わります。",
+      "heading": "副業のせどりが20万円以下の場合はどうなりますか？",
+      "type": "要件",
+      "subject": "副業の申告要否",
+      "claim": "所得の区分や金額によって申告の要否が変わる",
+      "s": 87,
+      "status": "裏付けあり",
+      "quote": "対象者または対象物確定申告をする必要がある方その年分の所得金額の合計額が所得控除の合計額を超える場合で、その超える額に対する税額が、配当控除額と年末調整の際に控除を受けた住宅借入金等特別控除額の合計額を超える人は、確定申告をする必要があります（控除しきれなかった外国税額控除の額、源泉徴収税額または予定納税の額がある場合を除きます。なお、この取扱いは確定申告書の提出期限が令和4年1月1日以後となる確定申告書について適用され、当該提出期限が同日前となる場合にはこれらの控除しきれなかった額があったとしても確定申告をしなければならないこととなります。）。 確定申告をする必要がない方給与の収入金額が2,000万円以下、かつ、給与を1か所から受けていて、その給与の全部について源泉徴収される人で給与所得および退職所得以外の所得金額が20万円以下である人等、一定の場合には確定申告をしなくてもよいことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "経費にできるのは、仕入代金、送料、販売手数料、梱包資材、業務分の通信費や家賃などです。",
+      "heading": "まとめ",
+      "type": "要件",
+      "subject": "せどりの必要経費",
+      "claim": "仕入代金、送料、販売手数料、梱包資材、業務分の通信費や家賃などが経費になる",
+      "s": 90,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "レシートを失くした支出も、カード明細や注文履歴など取引の記録で金額と目的が示せれば経費にできます。",
+      "heading": "",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "カード明細や注文履歴で金額と目的を示せれば、レシートを失くした支出も経費にできる",
+      "s": 3,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+        "law:shotokuzei_ki:102",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "支払っていなくても、この3つを満たせば当年の経費になります。",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "債務の確定",
+      "claim": "未払でも債務確定の3要件を満たせば当年の経費になる",
+      "s": 10,
+      "status": "裏付けあり",
+      "quote": "つまり、その年に支払った場合でも、その年に債務の確定していないものはその年の必要経費になりませんし、 逆に支払っていない場合でも、その年に債務が確定しているものはその年の必要経費になります。 この場合の「その年において債務が確定している」とは、次の3つの要件をすべて満たす場合をいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+        "tsutatsu:shotoku:37-2",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "| 商品の仕入代金 | なる（売上原価） | 売れた分が当年、売れ残りは期末在庫 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "商品の仕入代金",
+      "claim": "仕入代金は売上原価として経費になり、売れた分が当年分、売れ残りは期末在庫",
+      "s": 13,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+        "tsutatsu:shotoku:47-22",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "| 発送・仕入の送料 | なる | 販売に直接対応する分 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "送料",
+      "claim": "販売に直接対応する発送・仕入の送料は経費になる",
+      "s": 14,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "| 販売手数料（メルカリ等） | なる | 売上から差し引かれても総額で計上 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "販売手数料は経費になり、売上から差し引かれても総額で計上する",
+      "s": 15,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "| 梱包資材・用紙・インク | なる | 事業用と明示できる分 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "梱包資材",
+      "claim": "梱包資材・用紙・インクは事業用と明示できる分が経費になる",
+      "s": 16,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "| 通信費・スマホ代 | 業務分のみ | 家事按分する |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "通信費",
+      "claim": "通信費・スマホ代は家事按分し、業務分のみ経費になる",
+      "s": 17,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "| 自宅の家賃・電気代 | 業務分のみ | 家事関連費。区分できる金額だけ |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "家事関連費",
+      "claim": "自宅の家賃・電気代は家事関連費で、区分できる業務分の金額だけ経費になる",
+      "s": 18,
+      "status": "裏付けあり",
+      "quote": "（1）家事上の費用は必要経費となりませんが、個人の業務においては一つの支出が家事上と業務上の両方にかかわりがある費用（家事関連費といいます。）となるものがあります。 （例）店舗併用住宅に係る費用（租税公課、家賃、水道光熱費など） この家事関連費のうち必要経費になるのは、取引の記録などに基づいて、業務遂行上直接必要であったことが明らかに区分できる場合のその区分できる金額に限られます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "| 所得税・住民税 | ならない | 経費にできない代表例 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "経費にならない支出",
+      "claim": "所得税・住民税は経費にならない",
+      "s": 19,
+      "status": "裏付けあり",
+      "quote": "ヘ所得税や住民税は必要経費になりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "| 罰金・科料・過料 | ならない | 同じく対象外 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "経費にならない支出",
+      "claim": "罰金・科料・過料は経費にならない",
+      "s": 20,
+      "status": "裏付けあり",
+      "quote": "ト罰金、科料および過料などは必要経費になりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "<strong>送料</strong>は、販売のための発送分も仕入れに伴う分も経費になります。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "送料",
+      "claim": "販売のための発送分も仕入れに伴う送料も経費になる",
+      "s": 22,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "梱包して持ち込んだ交通費も事業用なら含められます。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "交通費",
+      "claim": "梱包品を持ち込んだ交通費も事業用なら経費に含められる",
+      "s": 23,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "<strong>販売手数料</strong>は、売上から差し引かれた入金額だけを売上にすると過少計上になります。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "手数料控除後の入金額だけを売上にすると売上の過少計上になる",
+      "s": 24,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "落札額などの総額を売上に立て、手数料を経費として別に記録するのが基本です。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "落札額などの総額を売上に計上し、手数料は経費として別に記録するのが基本",
+      "s": 25,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "<strong>売れ残った在庫</strong>は経費にできません。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "期末在庫",
+      "claim": "売れ残った在庫は経費にできない",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "期末に残った商品は翌年へ繰り越します。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "期末在庫",
+      "claim": "期末に残った商品は翌年へ繰り越す",
+      "s": 28,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "<strong>自宅で作業している場合</strong>の家賃や電気代は、家事関連費として業務分だけが経費です。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "家事関連費",
+      "claim": "自宅作業の家賃や電気代は家事関連費として業務分だけが経費になる",
+      "s": 30,
+      "status": "裏付けあり",
+      "quote": "（1）家事上の費用は必要経費となりませんが、個人の業務においては一つの支出が家事上と業務上の両方にかかわりがある費用（家事関連費といいます。）となるものがあります。 （例）店舗併用住宅に係る費用（租税公課、家賃、水道光熱費など） この家事関連費のうち必要経費になるのは、取引の記録などに基づいて、業務遂行上直接必要であったことが明らかに区分できる場合のその区分できる金額に限られます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "なお、生計を一にする配偶者や親族に支払う地代家賃・給与は経費になりません（青色事業専従者給与を除く）。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "生計を一にする親族への支払",
+      "claim": "生計を一にする配偶者・親族への地代家賃・給与は経費にならない（専従者給与を除く）",
+      "s": 33,
+      "status": "裏付けあり",
+      "quote": "居住者と生計を一にする配偶者その他の親族がその居住者の営む不動産所得、事業所得又は山林所得を生ずべき事業に従事したことその他の事由により当該事業から対価の支払を受ける場合には、その対価に相当する金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入しないものとし、かつ、その親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_hou:56",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+        "law:shotokuzei_rei:164",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "レシートがなくても、経費にできないわけではありません。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "レシートがなくても経費にできないわけではない",
+      "s": 35,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "保存が不十分だと、税務調査で申告漏れを指摘されたときに加算税が加重されることがあります。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "判定",
+      "subject": "加算税",
+      "claim": "保存が不十分だと、税務調査で申告漏れを指摘された際に加算税が加重されることがある",
+      "s": 45,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:tsusoku_hou:69",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "結果として売上も経費も小さく計上されます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "入金額だけを売上にすると売上も経費も過少に計上される",
+      "s": 56,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "証明できる記録があれば経費にできます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "証明できる記録があれば経費にできる",
+      "s": 58,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+        "law:shotokuzei_ki:102",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "按分の根拠がないと、全額が否認される方向に働きます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "家事関連費",
+      "claim": "按分の根拠がないと、全額が否認される方向に働く",
+      "s": 63,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "売上から差し引かれている場合も、総額を売上にして手数料を経費として計上します。",
+      "heading": "メルカリの販売手数料は経費になりますか？",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "メルカリの手数料は差し引かれていても総額を売上にし、手数料を経費に計上する",
+      "s": 79,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "明細だけで目的まで分かるとは限りません。",
+      "heading": "クレジットカード明細だけで経費として認められますか？",
+      "type": "判定",
+      "subject": "クレジットカード明細",
+      "claim": "カード明細だけで支出の目的まで分かるとは限らない",
+      "s": 81,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "期末在庫として翌年に繰り越し、売れた年に売上原価として計上します。",
+      "heading": "売れ残った商品は経費にできますか？",
+      "type": "判定",
+      "subject": "期末在庫",
+      "claim": "売れ残りは期末在庫として翌年に繰り越し、売れた年に売上原価として計上する",
+      "s": 85,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "tsutatsu:shotoku:47-22",
+        "law:shotokuzei_hou:37",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:57"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "家事上の費用と所得税・住民税などは対象外になります。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "経費にならない支出",
+      "claim": "家事上の費用と所得税・住民税などは経費の対象外",
+      "s": 91,
+      "status": "裏付けあり",
+      "quote": "居住者が支出し又は納付する次に掲げるものの額は、その者の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上、必要経費に算入しない。一　家事上の経費及びこれに関連する経費で政令で定めるもの\n二　所得税（不動産所得、事業所得又は山林所得を生ずべき事業を行う居住者が納付する第百三十一条第三項（確定申告税額の延納に係る利子税）、第百三十六条（延払条件付譲渡に係る所得税額の延納に係る利子税）、第百三十七条の二第十二項（国外転出をする場合の譲渡所得等の特例の適用がある場合の納税猶予に係る利子税）又は第百三十七条の三第十四項（贈与等により非居住者に資産が移転した場合の譲渡所得等の特例の適用がある場合の納税猶予に係る利子税）の規定による利子税で、その事業についてのこれらの所得に係る所得税の額に対応するものとして政令で定めるものを除く。）",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_hou:45",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:56",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "レシートがない支出は、カード明細・注文履歴・発送記録を組み合わせ、金額と業務上の目的を示せる形で残しておくことが要点です。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "カード明細・注文履歴・発送記録で金額と業務目的を示せる形で残すことが要点",
+      "s": 92,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_rei:96",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:57"
+      ]
+    }
+  ],
+  "rechecked": [],
+  "corrections": [],
+  "dropped": 1,
+  "discarded": 0,
+  "discarded_claims": [],
+  "calls": [
+    {
+      "task": "extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 4225,
+      "output_chars": 3496,
+      "wait_seconds": 60,
+      "usage": {
+        "input_tokens": 3674,
+        "output_tokens": 3842,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "judge",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 41136,
+      "output_chars": 1786,
+      "wait_seconds": 120,
+      "usage": {
+        "input_tokens": 35350,
+        "output_tokens": 3730,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "input_chars_total": 45361,
+  "output_chars_total": 5282,
+  "review_items": [
+    {
+      "sentence": "評価方法は、白色申告なら原価法、青色申告者は低価法も選べます。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "手続",
+      "subject": "棚卸資産の評価方法",
+      "claim": "白色申告は原価法、青色申告者は低価法も選択できる",
+      "s": 29,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+        "tsutatsu:shotoku:47-11",
+        "law:shotokuzei_rei:102",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "せどりの確定申告で経費にできるのは、商品の仕入代金、送料、販売手数料、梱包資材、業務に使う通信費や自宅家賃の業務分などです。",
+      "heading": "",
+      "type": "要件",
+      "subject": "せどりの必要経費",
+      "claim": "仕入代金、送料、販売手数料、梱包資材、業務分の通信費や自宅家賃などが経費になる",
+      "s": 1,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm:9e48420b3462b019",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "売上原価は、期首の在庫＋当年の仕入−期末の在庫で計算します。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "売上原価は期首在庫＋当年仕入−期末在庫で計算する",
+      "s": 27,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "電子で受け取った請求書やモールの明細は電子帳簿保存法の対象になるため、保存方法は国税庁のサイトで確認してください。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "要件",
+      "subject": "電子帳簿保存法",
+      "claim": "電子で受け取った請求書やモールの明細は電子帳簿保存法の対象になる",
+      "s": 46,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:denshi_choubo:8:25c5c5d8a2f49258",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "期末在庫を棚卸して売上原価を計算する必要があります。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "期末在庫を棚卸して売上原価を計算する必要がある",
+      "s": 61,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "経費にできるのは、仕入代金、送料、販売手数料、梱包資材、業務分の通信費や家賃などです。",
+      "heading": "まとめ",
+      "type": "要件",
+      "subject": "せどりの必要経費",
+      "claim": "仕入代金、送料、販売手数料、梱包資材、業務分の通信費や家賃などが経費になる",
+      "s": 90,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033",
+        "law:shotokuzei_hou:51:18ecafbff991e82b"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "レシートを失くした支出も、カード明細や注文履歴など取引の記録で金額と目的が示せれば経費にできます。",
+      "heading": "",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "カード明細や注文履歴で金額と目的を示せれば、レシートを失くした支出も経費にできる",
+      "s": 3,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b",
+        "law:shotokuzei_ki:102:afdb6dc1b549e825",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "| 商品の仕入代金 | なる（売上原価） | 売れた分が当年、売れ残りは期末在庫 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "商品の仕入代金",
+      "claim": "仕入代金は売上原価として経費になり、売れた分が当年分、売れ残りは期末在庫",
+      "s": 13,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm:57d8e149dba1db73",
+        "tsutatsu:shotoku:47-22:868bf0508a09d0c5",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "| 発送・仕入の送料 | なる | 販売に直接対応する分 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "送料",
+      "claim": "販売に直接対応する発送・仕入の送料は経費になる",
+      "s": 14,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "| 販売手数料（メルカリ等） | なる | 売上から差し引かれても総額で計上 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "販売手数料は経費になり、売上から差し引かれても総額で計上する",
+      "s": 15,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "| 梱包資材・用紙・インク | なる | 事業用と明示できる分 |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "梱包資材",
+      "claim": "梱包資材・用紙・インクは事業用と明示できる分が経費になる",
+      "s": 16,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "| 通信費・スマホ代 | 業務分のみ | 家事按分する |",
+      "heading": "せどりで経費にできる支出はどこまでか",
+      "type": "判定",
+      "subject": "通信費",
+      "claim": "通信費・スマホ代は家事按分し、業務分のみ経費になる",
+      "s": 17,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "<strong>送料</strong>は、販売のための発送分も仕入れに伴う分も経費になります。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "送料",
+      "claim": "販売のための発送分も仕入れに伴う送料も経費になる",
+      "s": 22,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "梱包して持ち込んだ交通費も事業用なら含められます。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "交通費",
+      "claim": "梱包品を持ち込んだ交通費も事業用なら経費に含められる",
+      "s": 23,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm:1fe5a1e8f79ce0b5",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "<strong>販売手数料</strong>は、売上から差し引かれた入金額だけを売上にすると過少計上になります。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "手数料控除後の入金額だけを売上にすると売上の過少計上になる",
+      "s": 24,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "落札額などの総額を売上に立て、手数料を経費として別に記録するのが基本です。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "落札額などの総額を売上に計上し、手数料は経費として別に記録するのが基本",
+      "s": 25,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "<strong>売れ残った在庫</strong>は経費にできません。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "期末在庫",
+      "claim": "売れ残った在庫は経費にできない",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "期末に残った商品は翌年へ繰り越します。",
+      "heading": "判断に迷いやすい支出と考え方",
+      "type": "判定",
+      "subject": "期末在庫",
+      "claim": "期末に残った商品は翌年へ繰り越す",
+      "s": 28,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "レシートがなくても、経費にできないわけではありません。",
+      "heading": "レシートがない支出はどう証明するか",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "レシートがなくても経費にできないわけではない",
+      "s": 35,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "結果として売上も経費も小さく計上されます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "入金額だけを売上にすると売上も経費も過少に計上される",
+      "s": 56,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "証明できる記録があれば経費にできます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "証明できる記録があれば経費にできる",
+      "s": 58,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b",
+        "law:shotokuzei_ki:102:afdb6dc1b549e825",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "按分の根拠がないと、全額が否認される方向に働きます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "家事関連費",
+      "claim": "按分の根拠がないと、全額が否認される方向に働く",
+      "s": 63,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "売上から差し引かれている場合も、総額を売上にして手数料を経費として計上します。",
+      "heading": "メルカリの販売手数料は経費になりますか？",
+      "type": "判定",
+      "subject": "販売手数料",
+      "claim": "メルカリの手数料は差し引かれていても総額を売上にし、手数料を経費に計上する",
+      "s": 79,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "明細だけで目的まで分かるとは限りません。",
+      "heading": "クレジットカード明細だけで経費として認められますか？",
+      "type": "判定",
+      "subject": "クレジットカード明細",
+      "claim": "カード明細だけで支出の目的まで分かるとは限らない",
+      "s": 81,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "期末在庫として翌年に繰り越し、売れた年に売上原価として計上します。",
+      "heading": "売れ残った商品は経費にできますか？",
+      "type": "判定",
+      "subject": "期末在庫",
+      "claim": "売れ残りは期末在庫として翌年に繰り越し、売れた年に売上原価として計上する",
+      "s": 85,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "tsutatsu:shotoku:47-22:868bf0508a09d0c5",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "レシートがない支出は、カード明細・注文履歴・発送記録を組み合わせ、金額と業務上の目的を示せる形で残しておくことが要点です。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "レシートのない支出",
+      "claim": "カード明細・注文履歴・発送記録で金額と業務目的を示せる形で残すことが要点",
+      "s": 92,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:96:dce51b0b2af8b9bd",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    }
+  ],
+  "summary": "主張 42 件: 裏付けあり 17・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 1・捨てた主張 0・人が確かめる箇所 26 件・候補の外の資料で裏付け 1 件",
+  "remaining": [],
+  "slug": "reselling-tax-return-expenses",
+  "evidence": {
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "kind": "taxanswer",
+      "no": "2210",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 93.17,
+      "text_ranges": [
+        [
+          0,
+          2533
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:45": {
+      "id": "law:shotokuzei_hou:45",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "45",
+      "title": "所得税法 家事関連費等の必要経費不算入等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_45",
+      "score": 143.5,
+      "text_ranges": [
+        [
+          0,
+          2716
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "kind": "taxanswer",
+      "no": "2080",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 133.86,
+      "text_ranges": [
+        [
+          0,
+          1613
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm",
+      "kind": "taxanswer",
+      "no": "1134",
+      "title": "取組を行ったことを明らかにする書類の具体例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 40.33,
+      "text_ranges": [
+        [
+          0,
+          1593
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+      "kind": "taxanswer",
+      "no": "2503",
+      "title": "給与所得者の扶養控除等申告書等の保存期間",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目源泉所得税概要給与所得者が、給与の支払者である源泉徴収義務者を経由して所轄税務署長に提出する扶養控除等申告書などについては、所轄税務署長が提出を求めるまでの間は、その源泉徴収義務者が保存することとされています。 また、その源泉徴収義務者が一定の必要な要件を満たす場合には、書面による申告書等の提出に代えて、申告書等に記載すべき事項等を電子データにより提供することが可能となっています。 その場合において、源泉徴収義務者は書面により提出された各申告書等と同様に給与所得者から提供された電子データを保存します。 保存期間給与所得者の扶養控除等申告書等の提出を受けた源泉徴収義務者は、その申告書等の提出期限の属する年の翌年1月10日の翌日から7年間（令和8年1月1日以後に支払を受けるべき老齢一時金（確定拠出年金法の老齢給付金として支給される一時金をいいます。）にかかる退職所得の受給に関する申告書については、10年間）保存する必要があります。 （注）税務署長から提出を求められた場合には、提出する必要があります。 源泉徴収義務者が保存する申告書 （1） 給与所得者の扶養控除等（異動）申告書 （2） 従たる給与についての扶養控除等（異動）申告書 （3） 給与所得者の配偶者控除等申告書 （4） 給与所得者の特定親族特別控除申告書（令和7年分以降） （5） 給与所得者の基礎控除申告書（令和2年分以降） （6） 給与所得者の保険料控除申告書 （7） 所得金額調整控除申告書（令和2年分以降） （8） 退職所得の受給に関する申告書 （9） 公的年金等の受給者の扶養親族等申告書 （10） 給与所得者の住宅借入金等特別控除申告書根拠法令等所規76の3、77、77の4、措規18の23、18の23の8 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 153.72,
+      "text_ranges": [
+        [
+          0,
+          765
+        ]
+      ]
+    },
+    "law:shotokuzei_ki:102": {
+      "id": "law:shotokuzei_ki:102",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "102",
+      "title": "所得税法施行規則 事業所得等に係る取引に関する帳簿の記録の方法及び帳簿書類の保存",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_102",
+      "score": 137.84,
+      "text_ranges": [
+        [
+          0,
+          1580
+        ]
+      ],
+      "text_deflate_base64": "zVjbVuJIFH33q+tEgwkEg9wRVGhvtJEgSLcQQT7mpCrJE78wqy65QaZpZ6bXmhdXrNTlnF377H0Ce2sFLy++ZwW9T39p0ir4nsWuR3xwSaKhvlsbvldhDxNmEvrZCSYmanU2MBF6qFVCoiO4dPkWvG5ZfxmNbvi/Ws//6CJcBhNztzYRnPDRpu6VXEJnur+xQ6JT20CYRtc3ychubQQvL7Tfj4Y6goNQRjhDeERiJXN4AKSKMBavSkg0ccQUCcgwUKtTrYdgIAGEawQ3gu9Bc8zH7Q7CJY9htaBGCcH1l1VaaQXNO5kdn3x+GY2qSCCbdTJO7TLCG53N2E1nfwlYbHIXfPN4vmMjcDsITwhV1CqoGTxUcERIDdQs1EwEV+2g1YPmLcIVwgqhyh4mtNJDcPytxteKFOhqwf/abbpuiW0PNonnB+82tS+o/pALeKuHjxD8sML5B4ITtb/Ju/C9CodaqyMB9jKSsGcvKxx3I2vOT2mv2FsLwaGfDY48AdZaBGc/+UXwpCoI93ywexHcTAQCcmEH4VlgbiG88mce87PYQTvZretICDtGwf2Y5iNa6QUD8D/uEZ74uAY889cR6zYQnuNYOSfkZHr/FJ7fcQTjyQeJjeXmMqzGfxhWXBZTiTGCwy7mCPXMq/Rsf0mQkOyds5knqCQvrYPw6G8GzKiJ51t2d0Wry3A0lkv8jzZfIrY98T0rv1daUF/NLeFkQRAEZCFTuxMNuzKs0Kmwmcb6SyQQLKq0AfI5IoBaOSj/5M/DLrUv+HgaesJqR+DSSzDarY3w/Jm+z/jMTP65QlBoPqmUSz0xx0UQdaRp4lkIxaYRfp+rCVqd1hzUiFSSk926iYTk5EasyUCj9G63Nv44uDzD9GLluaqkzWo01GntjNrvBZzKZJUUdk5PxVbFYirkgAuxPuHBL00ZvNTl3dqIruuhOQ+ab/SyXGgAXBpqJX97TSfdQwMIf7wHbod1HrhqaKa/PKWrRdRuJHh+OVmemsYFCB7lZfleM97TTGxAhupvbK6Yg9ew8iAQtjl3Z7oclFRW19r+iRqRNpDIq+9VaKXHTJJ1iEIGM6/NNT1lnlDqwZgOXsVuHJxf6yPfDVw6XNCakb8+OAbINOM0dXkdilpHz1XR5vSwhYQcEsL3mrIe4tudJpFlBh3uflolJRy4cRCOuDNRM16bW3R85K8yr1nZ0/3lBImVlNYhIlkaJQSNSS8NVqoC34RXbFyrCd3325+YCrEbp3aqGhBw99xFkThfJH9XHlmgVJwia4Uql3pX5kvt9730xYPJEfiNBP2lqZZ4VrpEnJWeIl79E5B/K4Ccnsol4fMEYcv6W97BpcWTo2MbCckbe6zQnlVEvvK+22t1Zc9cX8e8SctXDL0sB/de9sjOkY5AHfzljiC+2C+0yMV6fqQ/tjJ1U3DivzH4/6eRizklhBFnhv0ZnV+KBvqC2p2s8jOzRc89hI6CelgL51M5ORrWqP6Qs4m1mszzuurngWoJLb0tJGy3sKWIpTJ/E7F/p6odG5g8KX8ZrvBRl84UyrJpDLYWXS24UA8MQdOmnBZsrdR3Y4/MEv+rTllIX0UmrR6OLIQSHS7+nEee7NY9JCRbIvwjZfqp4DCrtHaW14T4ezBjP3stntQ7pe9FQiZfiVYod+5eGyIFI+h9SuOk/X5W+KSMHm6SBB8+z4PxRaJa0ioSFaH9DS3pzKuxN3PvG1D+K7+mU5UXhrEvG8c2KdISh25m0a340OaKv0boJYAwqPsrPbg6Y+1NOJ5kfyv4Elb+kmSxSuLfrY3DmAtMtKRHp+PEoblIbBqqIiXV9tUirVfRMyovPARQciNVqSJ6ZDXsOMJFeKog8/af+LE0WhHSaUrXbDqFpM1MSHZQzNQddj0Sv4eYOajzMCaNTqzl5mHvmeugpTCrYBS8fwE="
+    },
+    "law:shotokuzei_rei:96": {
+      "id": "law:shotokuzei_rei:96",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "96",
+      "title": "所得税法施行令 家事関連費",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_96",
+      "text": "法第四十五条第一項第一号（必要経費とされない家事関連費）に規定する政令で定める経費は、次に掲げる経費以外の経費とする。一　家事上の経費に関連する経費の主たる部分が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の遂行上必要であり、かつ、その必要である部分を明らかに区分することができる場合における当該部分に相当する経費\n二　前号に掲げるもののほか、青色申告書を提出することにつき税務署長の承認を受けている居住者に係る家事上の経費に関連する経費のうち、取引の記録等に基づいて、不動産所得、事業所得又は山林所得を生ずべき業務の遂行上直接必要であつたことが明らかにされる部分の金額に相当する経費",
+      "score": 126.34,
+      "text_ranges": [
+        [
+          0,
+          297
+        ]
+      ]
+    },
+    "law:shotokuzei_hou:57": {
+      "id": "law:shotokuzei_hou:57",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "57",
+      "title": "所得税法 事業に専従する親族がある場合の必要経費の特例等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_57",
+      "score": 58.54,
+      "text_ranges": [
+        [
+          0,
+          1497
+        ]
+      ],
+      "text_deflate_base64": "3VjLdtpIEN37q7s6gBEShgBGsSHGeHgoYAtiE48sA/6YUrekFb8wp7olIfHw5Mxi5pzZJaK6nrfu7Xb8vRUZz2HnRXytyZ6HvCUbTXHpI9wgNxHaCA7CHGGEUA+dK2HehJvn+PpPBFcaH9GsjrwlGjbCV4QJQgm5KX6Wg00jYmUEJ+wMIqeKvBV4TPkht3G5LuBVGXxHcIP3LoIbTWbSbuzWVfG2ijcPog6B35FPL7I/kz5DmCJw5Cad4q34ZoTQQMZ3awNhKpYcuaG95aK7ovuKnAmjLr8PEebRpCHcW51D4Jty/IQwF9t24JtJvZwjuLt1NXgfB54u39VnEWpUHUyQWbFqmvYgllxs2xSO1VWvSgiVNDFLbNrRj+c0lonckI/D+J5ykz0vHt5RVs63iIyvkVtZD2X3Tb5c6/SUTyrtpGV8+TUe1hHccFESvWdRKeezDX9NAu+KwnUW0rjODWsg7leiWVXGC2SQdslNuzSnhCnnhurtLTLQaWQ+09DTpPO1lTBvci21EQayP4i7bfKf/OpKNo1eZqJRQ3jRB2WjGWx75NkxhT/JAqV9c0PHjYd3+kg0aUhneGTjiKYVOm7uS5JVYg9WPLwL1uv8oBEs2VmEvyb6Y1ZXWHuVL5AHp+x8BO8jQpp7ixzIOLGZh+Wp6o9dbIIrFttgO1SQsGkQPU9s2hmMERy1O0BnuZVLaZGVlkfyQefTtOfBB3kTbytRrdCRAt6SXwOvLszrsPOHNJjY2vvBMdCWB99Fo4qwED9/yjv78AiBsBq6duDVxEc5mkD4y4qe36kPri3KYyqW8jeJMRjofE7vS5ptlryuLo2Ylta4EuVxGt1Jxsf4xW7dQsaSTikXwftYbC36b7OUOdXuQucqYzFh1PUGpkB3Y/gRdpz9bvAq7XAaLDeG3GzeVoFnyH414Sl7jLBFmO7W1ZwB0wai/CTtsU5PdpcIA1qSpqXTSKbFW3HXFNNkbQ6Ws4D1oqUKTcwS+JbsE3OJSlmxzxwZnGu9XDZEs555juDPBLWVsnDf9KYd7HngTdTGzk9iUfYH2cJEz0PSiT4c7Ezgm1Qyb6VEpvLXPMhb4UoJTH+ppxZtSkW9mafKZCPM1JgshCX9m9ZvRnynYNFGxrKZ7dbV8PEx8JjqdUEB9nM91JP/p2r9jl7pbE+C75iN/hPWIVJplo4Anew2MpCPVLi8ekZo5eVRrfRQ1XuroGMGmyuEUmLAW0U+cxA+FKpukHGCAWMHnk/wmeWrhszFRx/hG3WJAt0ht/TZbBPSoKM9heXam0Nagp+DWKI817QSeJeiUrnAL0/kiI/y+UWsTGQw6mbMkZ0P/A4hVR8OfOuASP+FkSqeJJwWqJi3EipOdryEMNWTL7Kie6wHhF/eOp32MftdL+lXj9GR2j1ClYiIPk7VjpJg5+PqcBe7dYe45Zx+6PUhHB7drc4jNpOB/bWLV5HXzqBRX/0Gaf2LTGNPhTgUWNEshY57brnSlBRd/J3n39Pq/QZd7NbXyJjiYqNYMEUKH3zh3u6fITl5PK/SprQdrVT/pIl7apjH3YeMXhM/iUBZGoYH4zwEqSqvS+UVBOtkYW6qYtq1mcdLsi8ZvopJfOrqGHcp8XOeUfjJ0PqNp0MXnxknzAoY4SXkaoO2SSMIJl/KmYzk7rimOpsA9gQI9ouff3Zaiv/q2YXPThFEaq4zzvs6UTxV3lbTNvLoyEuqVnDNffHmgR5tZ0Rc9eKH0hGT7KujDL979qSz6h7mGYpimbTHCdl9mkaO/63MGzG39xSzTr4o+fQe+EMEO4HLpS96G+StTy6O+kjBHlx5o0XfDRtb/ZRRS0O9VvO+13d5TQJpl9LcNm15w6X9QIKT5rP/A0CSw55DUhsKejLixW79DRk7eV3VeR9zUDSB4P2V3K2WYc9NkOVbZ97X1J3sBipGhuytktanqiINM3y9za53n0DtiPo1h9iacBBmKZNQC44fj8j4Xw=="
+    },
+    "law:shotokuzei_hou:37": {
+      "id": "law:shotokuzei_hou:37",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "37",
+      "title": "所得税法 必要経費",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_37",
+      "text": "その年分の不動産所得の金額、事業所得の金額又は雑所得の金額（事業所得の金額及び雑所得の金額のうち山林の伐採又は譲渡に係るもの並びに雑所得の金額のうち第三十五条第三項（公的年金等の定義）に規定する公的年金等に係るものを除く。）の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、これらの所得の総収入金額に係る売上原価その他当該総収入金額を得るため直接に要した費用の額及びその年における販売費、一般管理費その他これらの所得を生ずべき業務について生じた費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。\n２　山林につきその年分の事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、その山林の植林費、取得に要した費用、管理費、伐採費その他その山林の育成又は譲渡に要した費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。",
+      "score": 52.59,
+      "text_ranges": [
+        [
+          0,
+          420
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+      "kind": "taxanswer",
+      "no": "2020",
+      "title": "確定申告",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 53.85,
+      "text_ranges": [
+        [
+          0,
+          1649
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:56": {
+      "id": "law:shotokuzei_hou:56",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "56",
+      "title": "所得税法 事業から対価を受ける親族がある場合の必要経費の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_56",
+      "text": "居住者と生計を一にする配偶者その他の親族がその居住者の営む不動産所得、事業所得又は山林所得を生ずべき事業に従事したことその他の事由により当該事業から対価の支払を受ける場合には、その対価に相当する金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入しないものとし、かつ、その親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。この場合において、その親族が支払を受けた対価の額及びその親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、当該各種所得の金額の計算上ないものとみなす。",
+      "score": 100.19,
+      "text_ranges": [
+        [
+          0,
+          341
+        ]
+      ]
+    },
+    "law:shotokuzei_hou:51": {
+      "id": "law:shotokuzei_hou:51",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "51",
+      "title": "所得税法 資産損失の必要経費算入",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_51",
+      "score": 80.64,
+      "text_ranges": [
+        [
+          0,
+          892
+        ]
+      ],
+      "text_deflate_base64": "1VbbctowFHzvV+sooQGMwzU4QBKgXBNAKZB0HEOSjzk+svXEL3Rk2YYAnV4zbV8YI0tHu2d3JdM84z8XQ5ZBEFT/gpz5rk3WRVDryRyjFwcZ+J4lBzPzl4pZhHuaz+WNE0/glaDWRmgiPCHYZjKCCGpjhIn/0kK4QF5AblHLI9EMl2dBrYdwjSD8VR2hqt/CRHp1XYRbyYSRrL36qz7CiEQTOSC3kHMEgTBB6COcIgyRARXryPNRnSKCBqwafbIfkIFcZag/36yz9FwNbxdJZSFLNvXyug7PIrf8ly6xvh53W/S5jLxCpQlyhoxv1rkdqML3rKA2TxbmI+KXCG1dsD9HEOqsrLr2Zp31X69Vw1NnZQ2jZJNYhssOnbb1yB53nkOYqO4NQuMNx2iLsHelafJq2kZ1Mqbsx3QvKuYRlim1cLaQbjddbvRKm6zqnxTr6S7BMAUf78grqtFHKCas75GBgWrsYZ5TplvuzkCbZx7jp6cHA2/fSAngPUftEDmwVroERDjOBsLx3bxW/DUTDiF4LISLFcIkEA5lBnH3GP+wWVeQMXovZ78xX6xlYnoFPOwWfHfrDOot5HnL+CBcuP7q0jxTzpZu91tuSMNA/FGObzX/hUusEqkYzz+Mxw+687+WtoqMBfBMYmmKBi1HtXqhNYhMXUS4l+M71bncJmDHB/IqFzOJoOxq+S9E+c9H8J3FqO3lbM8Xu6qoVvloquRgRlbj8L54c3DptooUK7U9anUQxgh36X2hD/mIkjkPg+mUMjOywfcK8robTKe+y1Qns1lng1pbPmg+ijXJdQ1JhJGuBqfpQWpMlt4RpumRKpNwWNSZixoRz99XTvxNGzH4/esgbaPp266UetArqE4mTqCec3K01Vr0ki3PR6rRP2zdd+4djfBG/77PWWXAb225o5TuDwjV0dvFgHlFwW1kUcf4BGFkohKNtI8aNQnVOM2MJqj5lsgbRuNO/A0TfZ/8Muafze2FPkQTnYzSlLONqHsiHdwdIqGt3YPgJPm58z0rWq71O/LpxvhX"
+    },
+    "law:shotokuzei_hou:47": {
+      "id": "law:shotokuzei_hou:47",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "47",
+      "title": "所得税法 棚卸資産の売上原価等の計算及びその評価の方法",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_47",
+      "text": "居住者の棚卸資産につき第三十七条第一項（必要経費）の規定によりその者の事業所得の金額の計算上必要経費に算入する金額を算定する場合におけるその算定の基礎となるその年十二月三十一日（その者が年の中途において死亡し又は出国をした場合には、その死亡又は出国の時。以下この条から第五十条までにおいて同じ。）において有する棚卸資産（以下この項において「期末棚卸資産」という。）の価額は、棚卸資産の取得価額の平均額をもつてその年十二月三十一日において有する棚卸資産の評価額とする方法その他の政令で定める評価の方法のうちからその者が当該期末棚卸資産について選定した評価の方法により評価した金額（評価の方法を選定しなかつた場合又は選定した評価の方法により評価しなかつた場合には、評価の方法のうち政令で定める方法により評価した金額）とする。\n２　前項の選定をすることができる評価の方法の特例、評価の方法の選定の手続、棚卸資産の評価額の計算の基礎となる棚卸資産の取得価額その他棚卸資産の評価に関し必要な事項は、政令で定める。",
+      "score": 184.53,
+      "text_ranges": [
+        [
+          0,
+          451
+        ]
+      ]
+    },
+    "law:denshi_choubo:8": {
+      "id": "law:denshi_choubo:8",
+      "kind": "law",
+      "key": "denshi_choubo",
+      "no": "8",
+      "title": "電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律 他の国税に関する法律の規定の適用",
+      "law_version": "2025-04-01",
+      "url": "https://laws.e-gov.go.jp/law/410AC0000000025#Mp-At_8",
+      "score": 144.25,
+      "text_ranges": [
+        [
+          0,
+          2811
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+      "kind": "taxanswer",
+      "no": "2107",
+      "title": "資本的支出を行った場合の減価償却",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 39.19,
+      "text_ranges": [
+        [
+          0,
+          1736
+        ]
+      ],
+      "text_deflate_base64": "1VhrctpIEL6KT7AVcLayOcvW3kU9YCOBeAQbSIANZgNYNkFyAvEig/FhWj0Sv7jC1sxISJhHbKdSu/vPSD39+Prrb1r+3Zv1qGr+Ru7kNW/rKd7o++UFtS0+rnmznj8y/jgiZxF86fpWyW/Z3NBo0fCtEh+wYADeXYH3R+HDkYGs6p93EJoILkKR90dU+ICsGnRNhFP6cuLdlwPtBMHmdRfBRA28B9uvnKIG/NwNDAfhTwTbm9XVH1Qp+i0bWZVqZWRl4VkD9Sp0DrZ/biEMvUUL4QOyArXuyG4G45x//glhiNBDyCIM+LlDuTtls8y9W3aLCJeoQWRpe/cP/rlFZSfI3PN2Z1k/E3Fnt8va3wg1hJY4mLFIP0VYIHQQnPjsoktaT9j/1aD8xZa9LXNoIjMRCgjD4Oor3Z8lk1nNdVVXwnKIjCUtESyEIoIjQYgdUq+JkJWQ2pE30YtgnOPtz34zG9VuITRQAyp1yMiFP2GwhvSxfdi4TwgdPm2JGrMdKk6iqi3fspfdj1TOI4wDrSLQcye8diNwqJgI7xHKKvMdx1mV128kjEMq12nRkMl0kDEJQpxbeOrrTFTXLYqsLN23lf1C+NfYEcI1Qj7ZzqXWpOlU8ON2xE3w7a5fOaWynmwblTp+/pZaH2lx9ZQmITiCr25NZhOnGOErCiB3olpODyfBAPxvpjQe+naDTvobSa/mOh9bq7lx5E21QP8saLzhPis4z0zR+hCWS2Rsk+GHeRsS1Vt0FXQb/BRo58P6IqJGpTi7yFMTyaiZjZN0yLwjvR++lcWt5npwNfYnNyFX2Rgzc8wYqeM3b1EzN89fIzNk+7JRkTbpPbKbqMmMy8w/uQyhFnxS2WdRY4LlGjs6QFu6mFBFF2VtEvBZ9ggO/9wVmTEd4VSKyrVELmpk6ojcMdcrqbfkTo55Wz8WQurN+mQUBZEi91uYvmDqbDUtYUdhuHd6BZlYTF1WpfxFNDaDjfrCiNm4oHSyoOhiEPUszAP1CEKnVnMj0peXa4qYZQH2T5SVPaBFLIdOjNsG4NaTAFzN9fRqbviG6y0KyHoH+ZFMdBcow+8y1pvmA+t9CL8SNtmBoVSygpQRI3l7/mdId4pwJkE1hbiJ221L0qWFHTraMaxCYnYmHXJJgw0WRdRSxrzu8nFNNKFzh9BXu4K4dbbCPSo1VEzGqDJEBjuBoxPLu5fJRzXzxiXZzWW3KIOG6qwe+qWcykSkx/Kb6GxJDmZG8RlW5aWu3IOUSmZ3z8YTiHRo7JM0/Rmx1e29z8Z/MMmdpMKkJCL5dbdeRmpxWw7qvH0dUsEuLIfvEaz90yQ78z2BCfVjO6S4Fh/Pi614pALtScimih5Y+h41EkLoTbXtS+7pcvi8wVyvLYos6WPRlzRv62ui+6WcXCVcPvq0hk0MlTrw+nvsegzmHkatd3sEJ/3qFWbeiTWDzTAzxoyepOhm7OcrsJP+9ZD7JVzJCVBL+r6JlTIW7xAa+EKNrsU3S4yaGfkKC4/cFYSA/1AVq7nuzfretICayRuXO8rUiuHWmbjJJDGHhxr3hHVqGIr0zqgi5O7ppcp6zx/8AMNFV8KLGOwIXgeBRe1pITtTmlqmiulNNXIn3nQkauvleO2GWh8Pq8t6bVRh9jnZvwcqKhcPq2oURXy1KonCzCguSUhDA+Gd2qUfQf9SYf3XpFAOSVcMyXMWwvUXxP9DSdcrTmK+XkQ8Z480yFCXBz9BntPJ3TpsHVSHnxlYFb6W0UNUkTBGpx4k8PH3qugFv3B54WL9by9uaN6sl0q/CXUr8ZPcceqtutzU4+WHLBm5FGqQSqv36eNfUundJumjfwA="
+    },
+    "tsutatsu:shotoku:37-2": {
+      "id": "tsutatsu:shotoku:37-2",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "37-2",
+      "variant": 0,
+      "title": "所得税基本通達 （必要経費に算入すべき費用の債務確定の判定）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/05/05.htm",
+      "law_version": "",
+      "text": "法第37条の規定によりその年分の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入すべき償却費以外の費用で、その年において債務が確定しているものとは、別段の定めがあるものを除き、次に掲げる要件の全てに該当するものとする。（昭55直所3－19、直法6－8、昭57直所3－1、平23課個2－33、課法9－9、課審4－46改正）>\n(1) その年12月31日(年の中途において死亡し又は出国をした場合には、その死亡又は出国の時。以下この項において同じ。)までに当該費用に係る債務が成立していること。\n(2) その年12月31日までに当該債務に基づいて具体的な給付をすべき原因となる事実が発生していること。\n(3) その年12月31日までにその金額を合理的に算定することができるものであること。",
+      "score": 159.07,
+      "text_ranges": [
+        [
+          0,
+          361
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+      "kind": "taxanswer",
+      "no": "1520",
+      "title": "金融類似商品と税金",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 33.19,
+      "text_ranges": [
+        [
+          0,
+          989
+        ]
+      ],
+      "text_deflate_base64": "hVZbdtpIEN0KG8icQGwns5Y5sxdVY0BCvG3ABhxMzEOALScIYyMRvJeUqiV9eQtzulsIvzL5a/Wprrp161aV/vG9ITVKX2i9POA9Pc3bo6C6pZ7FnabvDYMb498U3W7DH4PAqgRdmxsabduBVeFjFo4hKtTDr+Vo8NXfbKiZpxNAsKlaCbpFhDnCEOEYYYxwixr4DxptzczHvz6lDzFbx+wGmYdZB7P600ZPPKcP3zFADaj3nbfWgVV5+9hAsAW+SkFEZToyk7s17hik56Put3C2CKwKQimCaXBqITSRlVCD2Ga7pGoF4RKhjjBRxlHrm//IEErBHfPdPEIbYYtwjhpLCbCO9bQxaO1wvZY5pPUSwURmKDIzf9N6+bTRf2mehLZFmAhaase0XpKef8sMbaehrgfGmvRRwgOyxv4Mlv/zDqGLMA5OHaoXMesFy7Lvnb2AhjBDKAquk7KSOw6sCukrfrrmN1c7goRRdLYIB93XYcEm4y60bvyHMYKDMH8f3Z5xmzZN/8FEaIjYTEdwFIm8149aJ8LAW0XNe4RSOCghqyr2FUTBle+NaFtCmL+oj0xKcC1xk1FGsOKzMLYEq7/JgapFBOd3uKmmh5ae6IWGBu8uRSGACV5E3C4ygVuFSADIuJNXwhFiGZQRbOHTbvPWmjvN526D0z7C2d6txoQqNJb6pXmpP9bJVNzJ0PZLWi1R7RiwrD7lc2Sv31O+rXp498b8376dIUyVLvn1AME+kmqdxEHSKbI7vNcPpuWoUBcyuBv73ll41RNyZidRoZ7KpKKiFg5K3GkG19cZfjEIrq8PosuciDKqB8tjQVDfRRghVN9x8CklhoXdeW6vZMtPb7nRjEXETF68o58nobUh/UEY61MOt6mDVLhYRoU6/fi6S8emqwXXPYQ2vxj43sr3zuhqES7u1augW/S3JoKO8F2oqlDnxWboFKh6Re4ksVHe9hMgJYLYnWhQDp0N5UbI7pGtMZvH7GUCmaot2rZln/aFfe+7II41wpsFfxioe7pcUk2Xk0EQH9xXhUp31VPqfdrovmvy0Y36RMbk2yrCbdStx5dCDH2EW2qtSJ8iawRdO+gcy8q3xfRYnQerjryZxwSwhmhLuJLj6BiZiWCFszIyQGbITpwhHD9HqJDvUBnvSPEwRcNWuLDIc6PLWri4lVoRvYNwIejMZXnvGsEifUo3NWQN2X2GmKNwhgxE8fcA+oL+/XQvUj6fZOp7LeFQhkOY82o3sBXb41gskEdQ/ZLMljhTZUz39qv6K2+vJBAwl3cflXEshCOhU37OuNGMhsVQA//xIjp3kR0n97xWJtuJ72MxThJ1h2PwvZUY9a4m0zmXZbVFRjKQKLp8q7o+uDEQSodqaMqha+8e7Oh411oUeZUT+TFz92DyxtQm/YK3R2qZxUEon0OYh5Mr2YWKvf4rkGJ0n9eeC0D0xn4Z7bggzfRdl9aiN1Xwp42u2l9dBvdVOUxLL8sfVyv45pLdUZbJWHgbWOlMGUQtkybm24QmyosSiDKSG+ZPiTJGtbkItltQQuz+QzG0ztIqytF+4f/uP0gKdtevFtX0RLAqw3jDCy2Y9JgLxyC300z0umggWWkNuLESohvPeLu6U9Y8nC7o54l6i2BSbSxhNUgfSsWpewuhnGxChSQq1CX1piSdRedDeX6WJr9cc/My+THkhsadZvrzAWqQ/nyIGmQ+/o1gZ5LTJwlSo74baZ3054MPwpRXZtxpHqQR7PRH9R1pnd131lOnDOV+fEgnv0bhYhB8c7nTzHxJdn5ydyiCHqX+Aw=="
+    },
+    "tsutatsu:shotoku:47-22": {
+      "id": "tsutatsu:shotoku:47-22",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "47-22",
+      "variant": 0,
+      "title": "所得税基本通達 （棚卸資産の著しい陳腐化の例示）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/03.htm",
+      "law_version": "",
+      "text": "令第104条第2号に掲げる「当該資産が著しく陳腐化したこと」とは、棚卸資産そのものには物質的な欠陥がないにもかかわらず、経済的な環境の変化に伴ってその価値が著しく減少し、その価額が今後回復しないと認められる状態にあることをいうのであるから、例えば、商品について次のような事実が生じた場合がこれに該当する。（昭55直所3－19、直法6－8改正）>\n（1）いわゆる季節商品で売れ残ったものについて、今後通常の価額では販売することができないことが既往の実績その他の事情に照らして明らかであること。\n（2）当該商品と用途の面ではおおむね同様のものであるが、型式、性能、品質等が著しく異なる新製品が発売されたことにより、当該商品につき今後通常の方法により販売することができないようになったこと。",
+      "score": 161.81,
+      "text_ranges": [
+        [
+          0,
+          342
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm",
+      "kind": "shitsugi",
+      "no": "20",
+      "title": "患者の世話のための家族の交通費",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm",
+      "text": "子供の通院に親が付き添う場合の親の交通費は、医療費控除の対象になりますか。また、入院している子供の世話をするために親が通院している場合の親の交通費は、医療費控除の対象になりますか。 子供の通院に親が付き添う場合のように、患者の年齢や病状からみて、患者を一人で通院させることが危険な場合には、患者の通院費のほかに付添人の交通費(通院のために通常必要なものに限ります。)も医療費控除の対象となります。 しかし、入院している子供の世話をするために親が通院している場合は、患者である子供自身が通院していないことから、親の交通費は、医療費控除の対象とはなりません。 医療費控除の対象となる通院費は、医師等による診療等を受けるため直接必要なもので、かつ、通常必要なものであることが必要であり(所得税基本通達73-3)、患者自身が通院するに際して必要なものに限られています。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 148.81,
+      "text_ranges": [
+        [
+          0,
+          380
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+      "kind": "taxanswer",
+      "no": "1177",
+      "title": "特定親族特別控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 90.79,
+      "text_ranges": [
+        [
+          0,
+          1307
+        ]
+      ],
+      "text_deflate_base64": "nVfLcuJGFP0VlsMqA/i5TaWyySb7VP5FVzEggXgYYzO2cdl4eMgG5NgwDgjBfMxVd0srfiHV3ZKQMNSkUuUFkm6fe+7r3PYf7qJLGsYJmU8PaFvL0FaP1VakbdLJpbvosrH+Z4q8rLzXDjOr7NaiukJWLWZWaV/1+sCmFWZWPSWPMEQFWPPeMzVUG+5M4W/gGtUymU/95WPmlI4n7qLnzkrZHB1PaPuZ2gqC5fWfaavGxjrCABUgdc0zNenGL577nQqC4c4UYt3IR4FRRrBodeBfdyU5qr/73ZKEQhh6T29keYHQQnhGOPOU/NrRgoOKwfQ5sW4CY6WCYCKcib8VZ6yoa0dHMPgbtUwepqSuiWBeUAHJBMEKuQUZkWQQDFJrIZyjqqNqRIAIF/xRbcRd899aLzy4zSG13zTwLR8FCc4sERVYu/I4RFVDtURHHZ73jolgCcclVEsiwmfxYxeDnYgRg9RR1p0VSaHgvedTJ4fyt8x36ignH6P33Ob0c9ImE9iE74VNEucwsonhZD4ngQ5Co+iDtEpC5TZWcaxMEisbWWXiWJkkVmZjFcfKbgUYGmXjUNlcklZg9IlOzLVznk65s5JnfvH6NdFyov2iac1kg3FFGNKrpdcxEC55k8WNiMaxycqI+pSZVVHprui1vg9PrGkGJ8PCSzja6hGdN7i08a8e3e+qmKenOILkhYoR82r3mVkl2jttzun469rRYr4tcm+zbjXqZeJcurMSQoONdelj7ehr53XtFNZOR4xtiLt2LmlbE5+133/59afs6elvP/NZVSqoNhCa7NH2nisINYQHHhOc8TaW6WykU7HkZWhby32mrR5Pj16R6pXIWzJjFh0vXLsjUnSP8EKKNrldIgxdZ4pQoPYVe7SJdcOaE3JeorczfqRWJ0VbMOMySK/moYTEqqo2whIMECoC/xbVCzGZg2TBP3IOPATVu9/FYrtQOxrIXfT86woqQG+ndPyVS8OwTF/VSC+SbWhtdGdDngfIRY6riRGLZYeOROLMz7i2jWCxlzNy+5Y0M4PGgjveJPMpgiUY5zjltaPFNo8hP7uzsa80EQZhrVofynUdE/QN+p7aWvRabgKL1VZ0ArIggXj2wV28iypdI8xFeociKpFnWIWxDYIc8CHgbaiH6EF8MgxmdVi9IJNBXkth2wTrC2FAbpekwJesu6xRXRGSrSFMyGueP6oN2tZj9rIQphD0sC4cMLlhPmXSKT9fIfDuKXneVN2raB+vHe3I6z+zsS78Wl5HEWUJ/Obi38hgwb99cCCSFyTV/2vpwwWx26xtsPuea5cRyqjqfGurb6g2yKDpma2ol0m+zoa8zmIL11AtoFr2iwYZ1wXsAEHdxMaDyaZTsZ4wP1xFWqI2Z8lDuXRKXk8QjH03lI+uDtIp/67h6W9y0IRDy7XLtDcmf6tkdSEphD7DDlYbvnKD8AWhz68Rdh9VlX3ruzMhMM0Xql/yRMgLhCSbqGeQSna9/JHrQeIgp3woA7262HM1MLaW0Y6w+dCFbBG+c6BwlOR7UquSfE9k8jiOFYn4cSitL5mTk6SFvnb01KejdOq/3+pi0R2nEyLjFZ89e4hg7L1DbZSrtSPTHPIkvaVbfLNKQhKDjfW4zlK7Tid6nH00SJs78+SSjUZZetdho9HaOfcf8mw0yh0gWIek9g8PMRBZLlSB491jZW2TE51NW3zOuVg7Qg4UkLTIakpq1XC4dsZ7yvejmH8hqVyaRFEledln+8OXnXLG1TM/YjdnvNeK5+JSb5Fai33r/whhGImhJLAvnx9CD/r0/4ceoHOv4QaQ//DoT1uVOzmgd1z9s1uV2l2Lqzl9mNPyQ/SfFNUVOrnMogInBwKFN5TiLrrZzDGClUv9Cw=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "kind": "taxanswer",
+      "no": "2075",
+      "title": "青色事業専従者給与と事業専従者控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 221.94,
+      "text_ranges": [
+        [
+          0,
+          1713
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+      "kind": "shitsugi",
+      "no": "10",
+      "title": "年の中途で事業に従事した親族に係る青色事業専従者給与",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+      "text": "会社勤務をしていたAは8月に退職し、父Bの経営する個人事業(青色申告)に専従者として従事しました。その年中におけるAの専従期間は6か月未満ですが、この間に支払ったAに対する青色事業専従者給与は、Bの事業所得の金額の計算上必要経費に算入できますか。 必要経費に算入して差し支えありません。 青色事業専従者の判定に当たって、事業に従事する者が相当の理由により事業主と生計を一にする親族としてその事業に従事することができなかった期間がある場合には、従事可能期間の2分の1を超える期間専ら事業に従事していれば足りるものとされています(所得税法施行令第165条第1項第2号)。この「相当の理由」には就職や退職も含むと解されます。 したがって、照会については、退職したときから年末までを「従事可能期間」とし、その2分の1を超える期間専ら事業に従事している場合には、その間に支払った給与は青色事業専従者給与として必要経費に算入されます。 (注) Bは、Aを青色事業専従者とした日から2か月以内に青色事業専従者に関する届出(変更届出)書を提出しなければなりません(所得税法第57条第2項、所得税法施行規則第36条の4第3項)。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 221.33,
+      "text_ranges": [
+        [
+          0,
+          505
+        ]
+      ]
+    },
+    "law:shotokuzei_rei:164": {
+      "id": "law:shotokuzei_rei:164",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "164",
+      "title": "所得税法施行令 青色事業専従者給与の判定基準等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_164",
+      "text": "法第五十七条第一項（事業に専従する親族がある場合の必要経費の特例等）に規定する政令で定める状況は、次に掲げる状況とする。一　法第五十七条第一項に規定する青色事業専従者の労務に従事した期間、労務の性質及びその提供の程度\n二　その事業に従事する他の使用人が支払を受ける給与の状況及びその事業と同種の事業でその規模が類似するものに従事する者が支払を受ける給与の状況\n三　その事業の種類及び規模並びにその収益の状況\n２　法第五十七条第二項に規定する書類を提出した居住者は、当該書類に記載した事項を変更する場合には、財務省令で定めるところにより、その旨その他必要な事項を記載した書類を納税地の所轄税務署長に提出しなければならない。",
+      "score": 197.74,
+      "text_ranges": [
+        [
+          0,
+          310
+        ]
+      ]
+    },
+    "law:tsusoku_hou:69": {
+      "id": "law:tsusoku_hou:69",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "69",
+      "title": "国税通則法 加算税の税目",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_69",
+      "text": "過少申告加算税、無申告加算税、不納付加算税及び重加算税（以下「加算税」という。）は、その額の計算の基礎となる税額の属する税目の国税とする。",
+      "score": 133.72,
+      "text_ranges": [
+        [
+          0,
+          69
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
+    },
+    "law:shotokuzei_hou:45:07924c9b853e8fe9": {
+      "id": "law:shotokuzei_hou:45",
+      "title": "所得税法 家事関連費等の必要経費不算入等",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_45"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+      "title": "災害や盗難などで資産に損害を受けたとき(雑損控除)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm"
+    },
+    "tsutatsu:shotoku:47-11": {
+      "id": "tsutatsu:shotoku:47-11",
+      "title": "所得税基本通達 （前年末において低価法により評価している場合の棚卸資産の取得価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/01.htm"
+    },
+    "law:shotokuzei_rei:102": {
+      "id": "law:shotokuzei_rei:102",
+      "title": "所得税法施行令 棚卸資産の法定評価方法",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_102"
+    },
+    "law:shotokuzei_rei:96:dce51b0b2af8b9bd": {
+      "id": "law:shotokuzei_rei:96",
+      "title": "所得税法施行令 家事関連費",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_96"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm:9e48420b3462b019": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm",
+      "title": "確定申告",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2020.htm"
+    },
+    "law:shotokuzei_hou:57:58d8069ea5925b01": {
+      "id": "law:shotokuzei_hou:57",
+      "title": "所得税法 事業に専従する親族がある場合の必要経費の特例等",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_57"
+    },
+    "law:shotokuzei_hou:37:33fc1caaadcc33a0": {
+      "id": "law:shotokuzei_hou:37",
+      "title": "所得税法 必要経費",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_37"
+    },
+    "law:shotokuzei_hou:56:b7f5b803d4b46033": {
+      "id": "law:shotokuzei_hou:56",
+      "title": "所得税法 事業から対価を受ける親族がある場合の必要経費の特例",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_56"
+    },
+    "law:shotokuzei_hou:47:f4b5260ccdf18187": {
+      "id": "law:shotokuzei_hou:47",
+      "title": "所得税法 棚卸資産の売上原価等の計算及びその評価の方法",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_47"
+    },
+    "law:denshi_choubo:8:25c5c5d8a2f49258": {
+      "id": "law:denshi_choubo:8",
+      "title": "電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律 他の国税に関する法律の規定の適用",
+      "url": "https://laws.e-gov.go.jp/law/410AC0000000025#Mp-At_8"
+    },
+    "law:shotokuzei_hou:51:18ecafbff991e82b": {
+      "id": "law:shotokuzei_hou:51",
+      "title": "所得税法 資産損失の必要経費算入",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_51"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+      "title": "資本的支出を行った場合の減価償却",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm"
+    },
+    "law:shotokuzei_ki:102:afdb6dc1b549e825": {
+      "id": "law:shotokuzei_ki:102",
+      "title": "所得税法施行規則 事業所得等に係る取引に関する帳簿の記録の方法及び帳簿書類の保存",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_102"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm:57d8e149dba1db73": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm",
+      "title": "金融類似商品と税金",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1520.htm"
+    },
+    "tsutatsu:shotoku:47-22:868bf0508a09d0c5": {
+      "id": "tsutatsu:shotoku:47-22",
+      "title": "所得税基本通達 （棚卸資産の著しい陳腐化の例示）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/03.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm:1fe5a1e8f79ce0b5": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm",
+      "title": "患者の世話のための家族の交通費",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/05/20.htm"
+    }
+  }
+}
