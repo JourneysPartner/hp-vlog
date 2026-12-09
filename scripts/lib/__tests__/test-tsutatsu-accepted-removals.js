@@ -23,11 +23,19 @@ async function test(label, fn) {
 // --- 偽のページ ---------------------------------------------------------
 
 const sectionUrl = key => `https://www.nta.go.jp/law/tsutatsu/kihon/${key}/08/02.htm`;
-const indexHtml = key => '<html><body><a href="' + sectionUrl(key) + '">第8章</a></body></html>';
+// 評価・措置法の目次は /kihon/<税目>/<通達>/ の下に節ページが並ぶ。
+const extendedSectionUrl = key => new URL('section.htm', C.CIRCULARS[key].index).href;
+const fetchUrlFor = key => (key === 'hyoka' || key.startsWith('sochi_') ? extendedSectionUrl(key) : sectionUrl(key));
+const indexHtml = key => '<html><body><a href="' + fetchUrlFor(key) + '">第8章</a></body></html>';
 const markup = items => items
   .map(p => `<h2>（試験の見出し）</h2><p><strong>${p.no}</strong>試験の本文です。</p>`).join('');
 const pageHtml = items => '<html><head><title>試験の通達｜国税庁</title></head><body>'
   + `<main class="imp-cnt-tsutatsu"><h1>試験の通達</h1>${markup(items)}</main></body></html>`;
+
+// 評価通達は同じ番号の別項目を配列で持つ。本文を項目ごとに変えて2件にする。
+const hyokaPageHtml = items => '<html><head><title>試験の通達｜国税庁</title></head><body>'
+  + `<main class="imp-cnt-tsutatsu"><h1>試験の通達</h1>${items
+    .map(p => `<h2>（試験の見出し）</h2><p><strong>${p.no}</strong>${p.body}</p>`).join('')}</main></body></html>`;
 
 // 前回のカタログの1項目。
 const item = (no, body = '試験の本文です。') =>
@@ -47,7 +55,7 @@ const acceptedItem = (no, overrides = {}) => ({
 // --- main() を通す試験の共通処理 ----------------------------------------
 
 async function runCase({
-  key, previous, next, acceptedRemovals, success, lost = [], acceptedLogs = [], commentRemoved,
+  key, previous, next, nextHtml, acceptedRemovals, success, lost = [], acceptedLogs = [], commentRemoved,
 }) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'tsutatsu-accepted-'));
   const saved = { argv: process.argv, code: process.exitCode, output: process.env.GITHUB_OUTPUT,
@@ -70,12 +78,12 @@ async function runCase({
     process.env.GITHUB_OUTPUT = outFile;
     console.log = console.warn = console.error = (...args) => logs.push(args.join(' '));
 
-    const section = sectionUrl(key);
+    const section = fetchUrlFor(key);
     const fetchPage = async url => {
       requests.push(url);
       if (url === C.CIRCULARS[key].index) return indexHtml(key);
       assert.equal(url, section, `予期しない取得: ${url}`);
-      return pageHtml(next);
+      return nextHtml === undefined ? pageHtml(next) : nextHtml;
     };
     await C.main({
       outDir: dir, fetchPage, pause: async () => {},
@@ -148,8 +156,6 @@ async function main() {
   await test('T1 実物の一覧を読み、4件だけを受け入れられる', () => {
     const map = A.loadAcceptedRemovals({ knownCatalogs: KNOWN });
     assert.ok(map instanceof Map);
-    assert.ok(Object.isFrozen(map) && Object.isFrozen(map.get('shohi')), '一覧は凍結されている');
-    assert.throws(() => map.set('shohi', new Map()), /変更できません/);
     assert.deepEqual([...map.keys()].sort(), ['hojin', 'shohi']);
     assert.deepEqual([...map.get('shohi').keys()].sort(), ['8-2-9', '8-3-5']);
     assert.deepEqual([...map.get('hojin').keys()].sort(), ['18-2-5の7', '20-10-1']);
@@ -353,6 +359,74 @@ async function main() {
     });
     assert.ok(result.logs.some(log => log.includes('コメントの中だった番号: 8-2-9（1 件）')));
     assert.ok(!result.logs.some(log => log.includes('受け入れ一覧で認めた番号の消失: 8-2-9')));
+  });
+
+  // --- T15 二重計上をしないこと（hyoka の件数で区別できる形） -----------
+  // 前回は 11:1 + 12:2 + 13:1 = 4 件。11 は受け入れ一覧にある。
+  const hyokaPrevious = ({ comment11 }) => ({
+    '11': item('11', comment11 ? '古い本文です。<!--旧注記-->' : '古い本文です。'),
+    '12': [item('12', '旧本文A'), item('12', '旧本文B')],
+    '13': item('13', '旧本文13'),
+  });
+  const hyokaNext = keep12Both => (keep12Both
+    ? [{ no: '12', body: '新本文A' }, { no: '12', body: '新本文B' }, { no: '13', body: '新本文13' }]
+    : [{ no: '12', body: '新本文A' }, { no: '13', body: '新本文13' }]);
+  const accepted11 = { removals: { hyoka: [acceptedItem('11')] } };
+
+  await test('T15a hyoka: コメント分と一覧分を二重に数えない（12 の減少を隠さない）', async () => {
+    const next = hyokaNext(false);
+    const parsed = P.classifyTsutatsuPage(hyokaPageHtml(next), { circular: 'hyoka' });
+    assert.equal(parsed.type, 'provisions');
+    assert.equal(parsed.provisions.length, next.length);
+    // 11 はコメント分（1件）だけを差し引く。二重に数えると 12 の 2→1 の減少が通ってしまう。
+    const result = await runCase({
+      key: 'hyoka',
+      previous: hyokaPrevious({ comment11: true }),
+      next,
+      nextHtml: hyokaPageHtml(next),
+      acceptedRemovals: accepted11,
+      success: false,
+      lost: ['11'],
+    });
+    // 件数の判定（4 → 2 で未満）で止まったことを確かめる。
+    assert.ok(result.logs.some(log => log.includes('番号の消失または項目の減少（4 → 2）')));
+  });
+
+  await test('T15b hyoka: 一覧で受け入れた番号があっても、別の番号の項目の減少は隠さない', async () => {
+    const next = hyokaNext(false);
+    const parsed = P.classifyTsutatsuPage(hyokaPageHtml(next), { circular: 'hyoka' });
+    assert.equal(parsed.type, 'provisions');
+    assert.equal(parsed.provisions.length, next.length);
+    // 11 を受け入れても、12 の減少で全体は 4 → 2 になり止まる。
+    const result = await runCase({
+      key: 'hyoka',
+      previous: hyokaPrevious({ comment11: false }),
+      next,
+      nextHtml: hyokaPageHtml(next),
+      acceptedRemovals: accepted11,
+      success: false,
+      lost: ['11'],
+    });
+    assert.ok(result.logs.some(log => log.includes('番号の消失または項目の減少（4 → 2）')));
+  });
+
+  await test('T15c hyoka: コメントの中だった番号を1回だけ数えて取り込む', async () => {
+    const next = hyokaNext(true);
+    const parsed = P.classifyTsutatsuPage(hyokaPageHtml(next), { circular: 'hyoka' });
+    assert.equal(parsed.type, 'provisions');
+    assert.equal(parsed.provisions.length, next.length);
+    const result = await runCase({
+      key: 'hyoka',
+      previous: hyokaPrevious({ comment11: true }),
+      next,
+      nextHtml: hyokaPageHtml(next),
+      acceptedRemovals: accepted11,
+      success: true,
+      commentRemoved: 1,
+      lost: ['11'],
+    });
+    assert.ok(!result.logs.some(log => log.includes('受け入れ一覧で認めた番号の消失: 11')),
+      'コメントとして1回だけ数え、受け入れ一覧の分としても数えない');
   });
 
   // --- T14 ワークフローの通知条件 --------------------------------------

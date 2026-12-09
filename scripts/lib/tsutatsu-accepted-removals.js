@@ -44,18 +44,12 @@ function fail(message) {
   throw new Error(message);
 }
 
-/** 中身を後から書き換えられない Map にする（凍結）。 */
-function frozenMap(map) {
-  const refuse = () => { throw new Error('受け入れ一覧は変更できません'); };
-  for (const method of ['set', 'delete', 'clear']) {
-    Object.defineProperty(map, method, { value: refuse });
-  }
-  return Object.freeze(map);
-}
-
 /**
  * 受け入れ一覧を検査し、Map<通達のキー, Map<番号, 項目>> にして返す。
  * どこか1つでも形が崩れていれば Error を投げる（受け入れない）。
+ *
+ * 返す Map は普通の Map。main() の中で1回だけ作り、外に渡さないため、
+ * 書き換えを防ぐ仕組みは持たない（項目の写しだけは凍結する）。
  *
  * @param {unknown} raw  JSON.parse した後の値
  * @param {string[]} knownCatalogs  既知の通達のキー（CIRCULARS のキー）
@@ -124,9 +118,9 @@ function parseAcceptedRemovals(raw, knownCatalogs) {
       if (byNo.has(no)) fail(`removals.${circular} で no が重複しています: ${no}`);
       byNo.set(no, Object.freeze({ ...item }));
     });
-    result.set(circular, frozenMap(byNo));
+    result.set(circular, byNo);
   }
-  return frozenMap(result);
+  return result;
 }
 
 /**
