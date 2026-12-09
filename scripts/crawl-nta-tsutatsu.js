@@ -26,6 +26,7 @@ const { searchIndex } = require('./lib/catalog-search-index');
 const {
   classifyTsutatsuPage, parseIndexPage, normalizeProvisionNo,
 } = require('./lib/tsutatsu-parser');
+const { loadAcceptedRemovals, parseAcceptedRemovals } = require('./lib/tsutatsu-accepted-removals');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_DIR = path.join(ROOT, 'data', 'nta-tsutatsu');
@@ -193,7 +194,13 @@ function provisionsByNumber(provisions, key) {
   return byNo;
 }
 
-async function main({ outDir = OUT_DIR, fetchPage, pause } = {}) {
+async function main({ outDir = OUT_DIR, fetchPage, pause, acceptedRemovals } = {}) {
+  // 一覧の形が崩れていたら、取得も出力もしないうちに失敗させる（安全側）。
+  // 試験からだけ、JSON を読んだ後のオブジェクトを直接渡せる。
+  const acceptedByCircular = acceptedRemovals === undefined
+    ? loadAcceptedRemovals({ knownCatalogs: Object.keys(CIRCULARS) })
+    : parseAcceptedRemovals(acceptedRemovals, Object.keys(CIRCULARS));
+
   const only = getArg('--only');
   const limit = Number(getArg('--limit')) || 0;
   const targets = Object.entries(CIRCULARS).filter(([k]) => !only || k === only);
@@ -224,7 +231,9 @@ async function main({ outDir = OUT_DIR, fetchPage, pause } = {}) {
     // 本文は通達ごとに1ファイル。条番号で引ける形にする。
     const bodyPath = path.join(outDir, `${key}.json`);
     const byNo = provisionsByNumber(r.provisions, key);
+    const acceptedForCircular = acceptedByCircular.get(key) || new Map();
     let removedComments = [];
+    let acceptedLost = [];
     if (fs.existsSync(bodyPath)) {
       try {
         const previous = JSON.parse(fs.readFileSync(bodyPath, 'utf8')).provisions;
@@ -239,12 +248,19 @@ async function main({ outDir = OUT_DIR, fetchPage, pause } = {}) {
           const removed = entries.length - nextCount;
           return removed > 0 && entries.some(p => /<!--|-->/.test(p.body)) ? [{ no, removed }] : [];
         });
-        const acceptedCount = removedComments.reduce((sum, entry) => sum + entry.removed, 0);
-        const unexpectedLost = lost.filter(no => !removedComments.some(entry => entry.no === no));
+        const removedCommentNos = new Set(removedComments.map(entry => entry.no));
+        // 受け入れ一覧にある番号で、コメントの中だった番号ではないものだけを受け入れる。
+        // 照合はその通達の一覧との完全一致（Map.prototype.has）だけ。
+        acceptedLost = lost.filter(no => acceptedForCircular.has(no) && !removedCommentNos.has(no));
+        // 受け入れた番号の分は、前回の項目数（配列なら長さ、そうでなければ 1）だけ差し引く。
+        const acceptedLostCount = acceptedLost.reduce(
+          (sum, no) => sum + (Array.isArray(previous[no]) ? previous[no].length : 1), 0);
+        const acceptedCount = removedComments.reduce((sum, entry) => sum + entry.removed, 0) + acceptedLostCount;
+        const unexpectedLost = lost.filter(no => !removedCommentNos.has(no) && !acceptedForCircular.has(no));
         if (count(byNo) < count(previous) - acceptedCount || unexpectedLost.length) {
           totalErrors++;
-          console.error(`  ${key}: 項目の減少（${count(previous)} → ${count(byNo)}）のため既存のカタログを保持します`);
-          lost.forEach(no => console.error(`    消えた番号: ${no}`));
+          console.error(`  ${key}: 番号の消失または項目の減少（${count(previous)} → ${count(byNo)}）のため既存のカタログを保持します`);
+          lost.forEach(no => console.error(`    消えた番号: ${no}${acceptedForCircular.has(no) ? '（受け入れ一覧にあり）' : ''}`));
           continue;
         }
       } catch (error) {
@@ -268,6 +284,9 @@ async function main({ outDir = OUT_DIR, fetchPage, pause } = {}) {
     for (const { no, removed } of removedComments) {
       console.log(`    コメントの中だった番号: ${no}（${removed} 件）`);
       commentRemoved += removed;
+    }
+    for (const no of acceptedLost) {
+      console.log(`    受け入れ一覧で認めた番号の消失: ${no}（${acceptedForCircular.get(no).amended_by}）`);
     }
     const searchEntries = Object.entries(byNo).flatMap(([no, entry]) => (Array.isArray(entry) ? entry : [entry]).map((p, i) => ({
       id: `tsutatsu:${key}:${no}${i ? ':' + (i + 1) : ''}`, kind: 'tsutatsu', circular: key, no, variant: i,
