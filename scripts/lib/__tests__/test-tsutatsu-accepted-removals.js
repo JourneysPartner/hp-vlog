@@ -52,6 +52,14 @@ const acceptedItem = (no, overrides = {}) => ({
   ...overrides,
 });
 
+// #829 の実物の一覧と同じ番号（#830 で実物からは外した）。一覧の番号が効くことを確かめる試験で使う。
+const FORMER_ACCEPTED = {
+  removals: {
+    shohi: [acceptedItem('8-2-9'), acceptedItem('8-3-5')],
+    hojin: [acceptedItem('18-2-5の7'), acceptedItem('20-10-1')],
+  },
+};
+
 // --- main() を通す試験の共通処理 ----------------------------------------
 
 async function runCase({
@@ -153,24 +161,31 @@ async function rejectsBeforeFetch(raw) {
 
 async function main() {
   // --- T1 実物の一覧 ---------------------------------------------------
-  await test('T1 実物の一覧を読み、4件だけを受け入れられる', () => {
+  await test('T1 実物の一覧を読み、受け入れる番号はどの通達も 0 件', () => {
     const map = A.loadAcceptedRemovals({ knownCatalogs: KNOWN });
     assert.ok(map instanceof Map);
-    assert.deepEqual([...map.keys()].sort(), ['hojin', 'shohi']);
-    assert.deepEqual([...map.get('shohi').keys()].sort(), ['8-2-9', '8-3-5']);
-    assert.deepEqual([...map.get('hojin').keys()].sort(), ['18-2-5の7', '20-10-1']);
-    let total = 0;
-    for (const byNo of map.values()) {
-      for (const entry of byNo.values()) {
-        total++;
-        assert.equal(typeof entry.amended_by, 'string');
-        assert.ok(entry.amended_by.trim().length > 0);
-        for (const field of ['page_url', 'amendment_url']) {
-          assert.ok(entry[field].startsWith('https://www.nta.go.jp/'), `${field} は国税庁の https URL`);
-        }
-      }
+
+    // 返った Map のキーは既知の通達だけ。
+    for (const key of map.keys()) {
+      assert.ok(KNOWN.includes(key), `知らない通達のキー: ${key}`);
     }
-    assert.equal(total, 4);
+
+    // どの通達にも番号が 1 件も入っていない。失敗時は残っている通達:番号を並べる。
+    const remaining = [...map].flatMap(([key, byNo]) => [...byNo.keys()].map(no => `${key}:${no}`));
+    let total = 0;
+    for (const byNo of map.values()) total += byNo.size;
+    assert.equal(total, 0, `受け入れ一覧に残っている番号: ${remaining.join(', ')}`);
+
+    for (const key of KNOWN) {
+      assert.equal(map.get(key)?.size ?? 0, 0, `${key} の受け入れ番号は 0 件`);
+    }
+
+    // 旧 4 番号（#830 でカタログから消えた）は、それぞれの通達の一覧に無い。
+    for (const [key, no] of [
+      ['shohi', '8-2-9'], ['shohi', '8-3-5'], ['hojin', '18-2-5の7'], ['hojin', '20-10-1'],
+    ]) {
+      assert.ok(!map.get(key)?.has(no), `${key} の一覧に ${no} が無い`);
+    }
   });
 
   // --- T2 形の検査 -----------------------------------------------------
@@ -271,7 +286,8 @@ async function main() {
     };
     const next = [item('8-2-8'), item('8-3-4'), item('8-3-6')];
     assert.equal(P.classifyTsutatsuPage(pageHtml(next), { circular: 'shohi' }).type, 'provisions');
-    return runCase({ key: 'shohi', previous, next, success: true, lost: ['8-2-9', '8-3-5'],
+    return runCase({ key: 'shohi', previous, next, acceptedRemovals: FORMER_ACCEPTED, success: true,
+      lost: ['8-2-9', '8-3-5'],
       acceptedLogs: ['受け入れ一覧で認めた番号の消失: 8-2-9', '受け入れ一覧で認めた番号の消失: 8-3-5'] });
   });
 
@@ -282,14 +298,16 @@ async function main() {
       '18-1-1': item('18-1-1'), '20-1-1': item('20-1-1'),
     };
     const next = [item('18-1-1'), item('20-1-1'), item('18-2-7の2'), item('20-11-1'), item('18-1-2')];
-    return runCase({ key: 'hojin', previous, next, success: true, lost: ['18-2-5の7', '20-10-1'],
+    return runCase({ key: 'hojin', previous, next, acceptedRemovals: FORMER_ACCEPTED, success: true,
+      lost: ['18-2-5の7', '20-10-1'],
       acceptedLogs: ['受け入れ一覧で認めた番号の消失: 18-2-5の7', '受け入れ一覧で認めた番号の消失: 20-10-1'] });
   });
 
   // --- T6 一覧に無い番号の消失は今までどおり保持 ------------------------
   await test('T6 shohi: 一覧に無い 8-2-7 が消えたら保持する', () => {
     const previous = { '8-2-7': item('8-2-7'), '8-2-8': item('8-2-8') };
-    return runCase({ key: 'shohi', previous, next: [item('8-2-8')], success: false, lost: ['8-2-7'] });
+    return runCase({ key: 'shohi', previous, next: [item('8-2-8')], acceptedRemovals: FORMER_ACCEPTED,
+      success: false, lost: ['8-2-7'] });
   });
 
   // --- T7 一覧の番号と一覧に無い番号が混ざったら保持 --------------------
@@ -297,24 +315,28 @@ async function main() {
     const previous = {
       '8-2-7': item('8-2-7'), '8-2-8': item('8-2-8'), '8-2-9': item('8-2-9'),
     };
-    return runCase({ key: 'shohi', previous, next: [item('8-2-8')], success: false, lost: ['8-2-7', '8-2-9'] });
+    return runCase({ key: 'shohi', previous, next: [item('8-2-8')], acceptedRemovals: FORMER_ACCEPTED,
+      success: false, lost: ['8-2-7', '8-2-9'] });
   });
 
   // --- T8 別の通達の一覧の番号は効かない --------------------------------
   await test('T8 hojin: shohi の一覧にある 8-2-9 が消えても保持する', () => {
     const previous = { '8-2-9': item('8-2-9'), '18-1-1': item('18-1-1') };
-    return runCase({ key: 'hojin', previous, next: [item('18-1-1')], success: false, lost: ['8-2-9'] });
+    return runCase({ key: 'hojin', previous, next: [item('18-1-1')], acceptedRemovals: FORMER_ACCEPTED,
+      success: false, lost: ['8-2-9'] });
   });
   await test('T8 shohi: hojin の一覧にある 20-10-1 が消えても保持する', () => {
     const previous = { '20-10-1': item('20-10-1'), '8-1-1': item('8-1-1') };
-    return runCase({ key: 'shohi', previous, next: [item('8-1-1')], success: false, lost: ['20-10-1'] });
+    return runCase({ key: 'shohi', previous, next: [item('8-1-1')], acceptedRemovals: FORMER_ACCEPTED,
+      success: false, lost: ['20-10-1'] });
   });
 
   // --- T9 完全一致だけ（前方一致・部分一致・全角は効かない） ------------
   for (const no of ['8-2-90', '8-2', '8-2-9の2', '８-2-9']) {
     await test(`T9 shohi: 一覧の 8-2-9 と別の番号 ${no} が消えたら保持する`, () => {
       const previous = { [no]: item(no), '8-2-8': item('8-2-8') };
-      return runCase({ key: 'shohi', previous, next: [item('8-2-8')], success: false, lost: [no] });
+      return runCase({ key: 'shohi', previous, next: [item('8-2-8')], acceptedRemovals: FORMER_ACCEPTED,
+        success: false, lost: [no] });
     });
   }
 
@@ -353,6 +375,7 @@ async function main() {
       key: 'shohi',
       previous: { '8-2-9': item('8-2-9', '古い条文です。<!--旧注記-->'), '8-2-8': item('8-2-8') },
       next: [item('8-2-8')],
+      acceptedRemovals: FORMER_ACCEPTED,
       success: true,
       commentRemoved: 1,
       lost: ['8-2-9'],
@@ -428,6 +451,66 @@ async function main() {
     assert.ok(!result.logs.some(log => log.includes('受け入れ一覧で認めた番号の消失: 11')),
       'コメントとして1回だけ数え、受け入れ一覧の分としても数えない');
   });
+
+  // --- T16 実物の一覧（空）では旧 4 番号の消失も止まる ------------------
+  // acceptedRemovals を渡さず、main() に実物の一覧ファイル（removals は空）を読ませる。
+  // 一覧の番号は #830 で外したので、旧 4 番号はほかの番号と同じく保持・終了コード 1 になる。
+  async function noAcceptedRun({ key, previous, next, lost }) {
+    const result = await runCase({ key, previous, next, success: false, lost });
+    assert.ok(!result.logs.some(log => log.includes('受け入れ一覧にあり')), 'ログに「受け入れ一覧にあり」を出さない');
+    assert.ok(!result.logs.some(log => log.includes('受け入れ一覧で認めた番号の消失')),
+      'ログに「受け入れ一覧で認めた番号の消失」を出さない');
+    return result;
+  }
+
+  await test('T16 shohi: 実物の一覧（空）では 8-2-9 の消失も保持する', () => noAcceptedRun({
+    key: 'shohi',
+    previous: { '8-2-8': item('8-2-8'), '8-2-9': item('8-2-9') },
+    next: [item('8-2-8')],
+    lost: ['8-2-9'],
+  }));
+
+  await test('T16 shohi: 実物の一覧（空）では 8-3-5 の消失も保持する', () => noAcceptedRun({
+    key: 'shohi',
+    previous: { '8-3-4': item('8-3-4'), '8-3-5': item('8-3-5') },
+    next: [item('8-3-4')],
+    lost: ['8-3-5'],
+  }));
+
+  await test('T16 hojin: 実物の一覧（空）では 18-2-5の7 の消失も保持する', () => noAcceptedRun({
+    key: 'hojin',
+    previous: { '18-1-1': item('18-1-1'), '18-2-5の7': item('18-2-5の7') },
+    next: [item('18-1-1')],
+    lost: ['18-2-5の7'],
+  }));
+
+  await test('T16 hojin: 実物の一覧（空）では 20-10-1 の消失も保持する', () => noAcceptedRun({
+    key: 'hojin',
+    previous: { '20-1-1': item('20-1-1'), '20-10-1': item('20-10-1') },
+    next: [item('20-1-1')],
+    lost: ['20-10-1'],
+  }));
+
+  // T4 と同じ入力でも、実物の一覧（空）では止まる。
+  await test('T16 shohi: T4 と同じ入力でも実物の一覧（空）では保持する', () => noAcceptedRun({
+    key: 'shohi',
+    previous: {
+      '8-2-8': item('8-2-8'), '8-2-9': item('8-2-9'), '8-3-4': item('8-3-4'), '8-3-5': item('8-3-5'),
+    },
+    next: [item('8-2-8'), item('8-3-4'), item('8-3-6')],
+    lost: ['8-2-9', '8-3-5'],
+  }));
+
+  // T5 と同じ入力でも、実物の一覧（空）では止まる。
+  await test('T16 hojin: T5 と同じ入力でも実物の一覧（空）では保持する', () => noAcceptedRun({
+    key: 'hojin',
+    previous: {
+      '18-2-5の7': item('18-2-5の7'), '20-10-1': item('20-10-1'),
+      '18-1-1': item('18-1-1'), '20-1-1': item('20-1-1'),
+    },
+    next: [item('18-1-1'), item('20-1-1'), item('18-2-7の2'), item('20-11-1'), item('18-1-2')],
+    lost: ['18-2-5の7', '20-10-1'],
+  }));
 
   // --- T14 ワークフローの通知条件 --------------------------------------
   await test('T14 通知の条件・環境変数・実行コードが指定どおり', () => {
