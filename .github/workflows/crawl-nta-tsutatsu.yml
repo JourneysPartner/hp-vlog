@@ -86,7 +86,7 @@ jobs:
             --body-file /tmp/pr-body.md
 
       - name: Notify
-        if: steps.changes.outputs.changed == 'true' || steps.crawl.outputs.errors != '0'
+        if: ${{ !cancelled() && (failure() || steps.changes.outputs.changed == 'true' || steps.crawl.outputs.errors != '0') }}
         env:
           CRAWL_PROVISIONS: ${{ steps.crawl.outputs.provisions }}
           CRAWL_ERRORS: ${{ steps.crawl.outputs.errors }}
