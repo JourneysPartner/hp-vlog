@@ -6,10 +6,10 @@
     "index_url": "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/01.htm",
     "file": "hojin.json",
     "search_index": "hojin.index.json",
-    "section_pages": 257,
-    "provision_count": 1340,
+    "section_pages": 258,
+    "provision_count": 1346,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:18:11.580Z"
+    "fetched_at": "2026-12-09T10:14:40.922Z"
   },
   {
     "circular": "hyoka",
@@ -21,7 +21,7 @@
     "section_pages": 38,
     "provision_count": 310,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:19:44.468Z"
+    "fetched_at": "2026-12-09T10:16:16.724Z"
   },
   {
     "circular": "shohi",
@@ -31,9 +31,9 @@
     "file": "shohi.json",
     "search_index": "shohi.index.json",
     "section_pages": 100,
-    "provision_count": 645,
+    "provision_count": 644,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:12:50.260Z"
+    "fetched_at": "2026-12-09T10:09:07.835Z"
   },
   {
     "circular": "shotoku",
@@ -45,7 +45,7 @@
     "section_pages": 134,
     "provision_count": 1236,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:10:44.734Z"
+    "fetched_at": "2026-12-09T10:06:58.528Z"
   },
   {
     "circular": "sochi_hojin",
@@ -57,7 +57,7 @@
     "section_pages": 136,
     "provision_count": 937,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:26:13.399Z"
+    "fetched_at": "2026-12-09T10:23:01.137Z"
   },
   {
     "circular": "sochi_joto",
@@ -69,7 +69,7 @@
     "section_pages": 53,
     "provision_count": 419,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:23:21.613Z"
+    "fetched_at": "2026-12-09T10:20:02.364Z"
   },
   {
     "circular": "sochi_shotoku",
@@ -81,7 +81,7 @@
     "section_pages": 58,
     "provision_count": 344,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:22:14.139Z"
+    "fetched_at": "2026-12-09T10:18:51.080Z"
   },
   {
     "circular": "sochi_sozoku",
@@ -93,7 +93,7 @@
     "section_pages": 58,
     "provision_count": 977,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:20:59.226Z"
+    "fetched_at": "2026-12-09T10:17:32.723Z"
   },
   {
     "circular": "sozoku",
@@ -105,6 +105,6 @@
     "section_pages": 35,
     "provision_count": 438,
     "errors": 0,
-    "fetched_at": "2026-10-17T07:18:56.242Z"
+    "fetched_at": "2026-12-09T10:15:27.303Z"
   }
 ]
