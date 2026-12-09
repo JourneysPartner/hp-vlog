@@ -47,21 +47,22 @@ tax_risk_score: 4
 recommendation: "publish"
 review_warning: "計画: 資料が見つからない制度 相続税の納付期限"
 summary: "相続税の申告・納税期限は死亡を知った日の翌日から10か月です。過ぎると無申告加算税や延滞税がかかる場合がありますが、期限後でも申告はでき、延納・物納も申告書を出す日まで申請できます。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ 論点別ルールが未反映: expired_education_fund_gift（該当箇所が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-09T16:36:18.098+09:00"
+publish_at: "2026-12-10T11:30:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-09T00:07:42.516Z"
-updated_at: "2026-12-09T00:07:42.516Z"
+updated_at: "2026-12-09T16:36:18.098+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 57 件: 裏付けあり 53・修正 1（食い違い 0・期限 0・具体を外した 1）・残った食い違い 0・未解決 0・上限で未照合 10・捨てた主張 0・人が確かめる箇所 13 件・候補の外の資料で裏付け 1 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 親が亡くなってから、葬儀や各種の届出、家族での話し合いが続くなかで、気づけば相続税の申告期限が過ぎていた。そうした相談は珍しくありません。まだ整理が終わっていないのに期限だけが過ぎていく状況では、次のことが気になるはずです。
