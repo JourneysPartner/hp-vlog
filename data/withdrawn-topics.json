@@ -231,6 +231,16 @@
       "target_query": "メルカリ 売上 税金 グッズ",
       "date": "2026-11-30",
       "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/46326789218"
+    },
+    {
+      "topic_id": "suggest-zouyo-seizen-ec71e6",
+      "stage": "pregen-dedup",
+      "similar_to": "suggest-zouyo-seizen-684441",
+      "reason": "既存の「土地・家を生前贈与するには？手続きと税金、相続との有利不利を解説」と、不動産（土地・家・マンション）の生前贈与における手続きと税金という同一論点・同一の読者疑問を扱っており、personaや記事タイプが違っても読者には同じ記事と感じられるため。",
+      "url_slug": "real-estate-lifetime-gift-procedure",
+      "target_query": "不動産 生前贈与 やり方",
+      "date": "2026-12-09",
+      "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/48192767633"
     }
   ]
 }
