@@ -1,0 +1,2569 @@
+{
+  "version": 1,
+  "logic_version": "plan2-s12",
+  "status": "ok",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "extract_model": "claude-opus-5-5",
+  "effort": null,
+  "extract_effort": null,
+  "batch": true,
+  "checked_at": "2026-12-09T00:09:00.999Z",
+  "body_sha256": "c77087ef56e333609964af1c7ea390b438fb42ad5093b598e4da4c895f7dcbef",
+  "claims": [
+    {
+      "id": "c1",
+      "sentence": "基礎控除額は「3,000万円 ＋ 600万円 × 法定相続人の数」で計算します。",
+      "heading": "申告が必要ないケースなら、あわてる必要はない",
+      "type": "金額",
+      "subject": "遺産に係る基礎控除額",
+      "claim": "基礎控除額は3,000万円＋600万円×法定相続人の数で計算する",
+      "s": 48,
+      "status": "裏付けあり",
+      "quote": "課税価格の合計額 － 基礎控除額（3,000万円 ＋ 600万円 × 法定相続人の数） ＝ 課税遺産総額 （注1） 法定相続人の数は、相続の放棄をした人がいても、その放棄がなかったものとした場合の相続人の数をいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+        "law:sozokuzei:21_11_2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+        "tsutatsu:sozoku:15-1",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:15"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "| 主な条件 | 延納税額と利子税に相当する担保を提供する。延納税額が100万円以下で延納期間が3年以下なら担保は不要 | 物納に充てられる財産と順位などの要件を満たす |",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "金額",
+      "subject": "延納",
+      "claim": "延納税額100万円以下かつ延納期間3年以下なら担保は不要",
+      "s": 82,
+      "status": "裏付けあり",
+      "quote": "ただし、延納税額が100万円以下で、かつ、延納期間が3年以下である場合には担保を提供する必要はありません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:48_2",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "相続税の申告期限は、被相続人が死亡したことを知った日（通常は死亡の日）の翌日から10か月以内です。",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "相続税の申告期限",
+      "claim": "死亡を知った日の翌日から10か月以内に申告する",
+      "s": 12,
+      "status": "裏付けあり",
+      "quote": "申告の期限と方法相続税の申告は、被相続人が死亡したことを知った日（通常の場合は、被相続人の死亡の日）の翌日から10か月以内に行うことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:19の2-16",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sochi_sozoku:69の5-7",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "たとえば1月6日に死亡した場合、その年の11月6日が申告期限になります。",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "相続税の申告期限",
+      "claim": "1月6日に死亡した場合、その年の11月6日が申告期限となる",
+      "s": 13,
+      "status": "裏付けあり",
+      "quote": "例えば、1月6日に死亡した場合にはその年の11月6日が申告期限になります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:70の6の3-4",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "この日が土曜日、日曜日、祝日などに当たるときは、これらの日の翌日が期限とみなされます。",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "相続税の申告期限",
+      "claim": "期限日が土日祝日に当たるときはこれらの日の翌日が期限となる",
+      "s": 14,
+      "status": "裏付けあり",
+      "quote": "なお、この期限が土曜日、日曜日、祝日などに当たるときは、これらの日の翌日が期限とみなされます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:70の6の3-4",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "| 相続税の申告 | 死亡を知った日の翌日から10か月以内 |",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "相続税の申告期限",
+      "claim": "相続税の申告は死亡を知った日の翌日から10か月以内",
+      "s": 18,
+      "status": "裏付けあり",
+      "quote": "申告の期限と方法相続税の申告は、被相続人が死亡したことを知った日（通常の場合は、被相続人の死亡の日）の翌日から10か月以内に行うことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:19の2-16",
+        "tsutatsu:sozoku:51-4",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "| 相続税の納税 | 申告期限まで |",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "相続税の納税",
+      "claim": "相続税の納税期限は申告期限までである",
+      "s": 19,
+      "status": "裏付けあり",
+      "quote": "納税の期限と方法相続税の納税は、上記の申告期限までに行うことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sochi_sozoku:70の6-19",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "| 延納・物納の申請 | 納期限または納付すべき日まで（期限後申告の場合は申告書の提出日） |",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "延納・物納の申請期限",
+      "claim": "納期限または納付すべき日まで、期限後申告は申告書の提出日まで",
+      "s": 20,
+      "status": "裏付けあり",
+      "quote": "相続税又は贈与税の延納申請書は、延納を求めようとする相続税又は贈与税の納期限までに又は納付すべき日に提出しなければならないのであるが、この場合の提出期限は具体的には次に掲げる期限又は日となるのであるから留意する。\n…\n（2） 期限後申告書又は修正申告書（法第31条第2項の規定による修正申告書を除く。）の提出により通則法第35条第2項第1号の規定により納付する相続税額又は贈与税額 これらの申告書の提出の日",
+      "correct": "",
+      "evidence_id": "tsutatsu:sozoku:39-1",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:41",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:42-1",
+        "tsutatsu:sozoku:39-1",
+        "tsutatsu:sozoku:51-4"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "| 準確定申告（死亡した人の所得税） | 相続の開始を知った日の翌日から4か月以内 |",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "期限",
+      "subject": "準確定申告",
+      "claim": "相続の開始を知った日の翌日から4か月以内に申告する",
+      "s": 21,
+      "status": "裏付けあり",
+      "quote": "しかし、年の中途で死亡した人の場合は、相続人（包括受遺者を含みます。以下「相続人等」といいます。）が、1月1日から死亡した日までに確定した所得金額および税額を計算して、相続の開始があったことを知った日の翌日から4か月以内に申告と納税をしなければなりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_16",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "延納も物納も、納期限または納付すべき日までに申請書を提出して許可を受ける必要があります。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "期限",
+      "subject": "延納・物納",
+      "claim": "納期限または納付すべき日までに申請書を提出し許可を受ける必要がある",
+      "s": 60,
+      "status": "裏付けあり",
+      "quote": "なお、この延納、物納を希望する方は、申告書の提出期限までに税務署に申請書などを提出して許可を受ける必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:41",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei_rei:25_2",
+        "law:tsusoku_hou:66"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "期限後申告や修正申告をする場合は、その申告書の提出日が申請期限になります。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "期限",
+      "subject": "延納・物納",
+      "claim": "期限後申告や修正申告の場合は申告書の提出日が申請期限となる",
+      "s": 62,
+      "status": "裏付けあり",
+      "quote": "（2） 期限後申告書又は修正申告書（法第31条第2項の規定による修正申告書を除く。）の提出により通則法第35条第2項第1号の規定により納付する相続税額又は贈与税額 これらの申告書の提出の日",
+      "correct": "",
+      "evidence_id": "tsutatsu:sozoku:39-1",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:41",
+        "law:sozokuzei:38",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sozoku:42-1",
+        "tsutatsu:sozoku:39-1"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "亡くなった人が所得税の確定申告をしなければならない人だった場合、相続人が相続の開始を知った日の翌日から4か月以内に、1月1日から死亡した日までの所得と税額を申告して納税します。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "期限",
+      "subject": "準確定申告",
+      "claim": "相続人が相続開始を知った日の翌日から4か月以内に申告・納税する",
+      "s": 65,
+      "status": "裏付けあり",
+      "quote": "しかし、年の中途で死亡した人の場合は、相続人（包括受遺者を含みます。以下「相続人等」といいます。）が、1月1日から死亡した日までに確定した所得金額および税額を計算して、相続の開始があったことを知った日の翌日から4か月以内に申告と納税をしなければなりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_16",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "| 申請期限 | 納期限または納付すべき日まで（期限後申告なら申告書の提出日） | 同じ |",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "期限",
+      "subject": "延納・物納",
+      "claim": "申請期限は納期限等まで、期限後申告なら申告書の提出日",
+      "s": 81,
+      "status": "裏付けあり",
+      "quote": "相続税又は贈与税の延納申請書は、延納を求めようとする相続税又は贈与税の納期限までに又は納付すべき日に提出しなければならないのであるが、この場合の提出期限は具体的には次に掲げる期限又は日となるのであるから留意する。\n…\n（2） 期限後申告書又は修正申告書（法第31条第2項の規定による修正申告書を除く。）の提出により通則法第35条第2項第1号の規定により納付する相続税額又は贈与税額 これらの申告書の提出の日",
+      "correct": "",
+      "evidence_id": "tsutatsu:sozoku:39-1",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:41",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sozoku:42-1",
+        "tsutatsu:sozoku:39-1"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "いずれも申告書の提出期限までに申請書を提出して許可を受ける必要があるため、納付が難しそうだと感じたら、期限前の相談が分かれ目になります。",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "期限",
+      "subject": "延納・物納",
+      "claim": "申告書の提出期限までに申請書を提出し許可を受ける必要がある",
+      "s": 86,
+      "status": "裏付けあり",
+      "quote": "なお、この延納、物納を希望する方は、申告書の提出期限までに税務署に申請書などを提出して許可を受ける必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:41",
+        "law:sozokuzei:38",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sozoku:51-1",
+        "law:tsusoku_hou:66"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "延納申請期限は納期限などと同じ日です。",
+      "heading": "つまずきやすいポイント",
+      "type": "期限",
+      "subject": "延納",
+      "claim": "延納申請期限は納期限などと同じ日である",
+      "s": 93,
+      "status": "裏付けあり",
+      "quote": "（4） 延納申請に係る相続税の納期限または納付すべき日（延納申請期限）までに、延納申請書に担保提供関係書類を添付して税務署長に提出すること。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:44-3",
+        "tsutatsu:sozoku:45-3",
+        "tsutatsu:sozoku:51-4"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "期限後申告をするならその提出日が申請期限になるので、申告と延納をひとつの流れとして進める必要があります。",
+      "heading": "つまずきやすいポイント",
+      "type": "期限",
+      "subject": "延納",
+      "claim": "期限後申告をするならその提出日が延納の申請期限となる",
+      "s": 94,
+      "status": "裏付けあり",
+      "quote": "したがって、期限内申告の場合は申告期限、更正または決定の場合は当該通知が発せられた日の翌日から起算して１か月を経過する日、期限後申告または修正申告の場合は申告書の提出の日が延納申請期限となります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sozoku:39-1",
+        "law:tsusoku_hou:66"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "相続税の10か月に意識が向き、亡くなった人の所得税の4か月を落としてしまう例があります。",
+      "heading": "つまずきやすいポイント",
+      "type": "期限",
+      "subject": "準確定申告",
+      "claim": "亡くなった人の所得税の申告期限は4か月である",
+      "s": 102,
+      "status": "裏付けあり",
+      "quote": "しかし、年の中途で死亡した人の場合は、相続人（包括受遺者を含みます。以下「相続人等」といいます。）が、1月1日から死亡した日までに確定した所得金額および税額を計算して、相続の開始があったことを知った日の翌日から4か月以内に申告と納税をしなければなりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "相続の開始を知った日の翌日から4か月以内に、亡くなった人の所得と税額を相続人が申告して納税します。",
+      "heading": "亡くなった人の所得税の申告も期限がありますか？",
+      "type": "期限",
+      "subject": "準確定申告",
+      "claim": "相続開始を知った日の翌日から4か月以内に相続人が申告・納税する",
+      "s": 139,
+      "status": "裏付けあり",
+      "quote": "しかし、年の中途で死亡した人の場合は、相続人（包括受遺者を含みます。以下「相続人等」といいます。）が、1月1日から死亡した日までに確定した所得金額および税額を計算して、相続の開始があったことを知った日の翌日から4か月以内に申告と納税をしなければなりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_16",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "相続税の申告期限は、死亡を知った日の翌日から10か月以内です。",
+      "heading": "まとめ",
+      "type": "期限",
+      "subject": "相続税の申告期限",
+      "claim": "死亡を知った日の翌日から10か月以内",
+      "s": 142,
+      "status": "裏付けあり",
+      "quote": "申告の期限と方法相続税の申告は、被相続人が死亡したことを知った日（通常の場合は、被相続人の死亡の日）の翌日から10か月以内に行うことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:19の2-16",
+        "tsutatsu:sozoku:51-4",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "延納・物納は納期限などが申請期限で、期限後申告をする場合は申告書の提出日が申請期限になります。",
+      "heading": "まとめ",
+      "type": "期限",
+      "subject": "延納・物納",
+      "claim": "申請期限は納期限等で、期限後申告なら申告書の提出日となる",
+      "s": 144,
+      "status": "裏付けあり",
+      "quote": "相続税又は贈与税の延納申請書は、延納を求めようとする相続税又は贈与税の納期限までに又は納付すべき日に提出しなければならないのであるが、この場合の提出期限は具体的には次に掲げる期限又は日となるのであるから留意する。\n…\n（2） 期限後申告書又は修正申告書（法第31条第2項の規定による修正申告書を除く。）の提出により通則法第35条第2項第1号の規定により納付する相続税額又は贈与税額 これらの申告書の提出の日",
+      "correct": "",
+      "evidence_id": "tsutatsu:sozoku:39-1",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:41",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sozoku:42-1",
+        "tsutatsu:sozoku:39-1"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "| 50万円以下の部分 | 15% |",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "割合",
+      "subject": "無申告加算税",
+      "claim": "納税額50万円以下の部分の無申告加算税の割合は15%",
+      "s": 31,
+      "status": "裏付けあり",
+      "quote": "一　五十万円以下の部分に相当する税額百分の十五の割合",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "| 50万円超から300万円以下の部分 | 20% |",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "割合",
+      "subject": "無申告加算税",
+      "claim": "50万円超300万円以下の部分の無申告加算税の割合は20%",
+      "s": 32,
+      "status": "裏付けあり",
+      "quote": "二　五十万円を超え三百万円以下の部分に相当する税額百分の二十の割合",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "| 300万円超の部分 | 30% |",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "割合",
+      "subject": "無申告加算税",
+      "claim": "300万円超の部分の無申告加算税の割合は30%",
+      "s": 33,
+      "status": "裏付けあり",
+      "quote": "三　三百万円を超える部分に相当する税額百分の三十の割合",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "さらに、前年と前々年に相続税の無申告加算税などを課されたことがある場合には、通常の加算税に加えて10%の割合を乗じた金額が加算される取扱いがあります。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "割合",
+      "subject": "無申告加算税の加重",
+      "claim": "前年・前々年に無申告加算税等を課された場合は10%が加算される",
+      "s": 38,
+      "status": "裏付けあり",
+      "quote": "６　第一項の規定に該当する場合において、次の各号のいずれかに該当するときは、同項の無申告加算税の額は、同項から第三項までの規定にかかわらず、これらの規定により計算した金額に、第一項に規定する納付すべき税額に百分の十の割合を乗じて計算した金額を加算した金額とする。\n…\n二　その期限後申告書若しくは第一項第二号の修正申告書の提出（その申告に係る国税についての調査があつたことにより当該国税について更正又は決定があるべきことを予知してされたものでない場合において、その申告に係る国税についての調査通知がある前に行われたものを除く。）又は更正若しくは決定に係る国税の課税期間の初日の属する年の前年及び前々年に課税期間が開始した当該国税（課税期間のない当該国税については、当該国税の納税義務が成立した日の属する年の前年及び前々年に納税義務が成立した当該国税）の属する税目について、無申告加算税（第八項の規定の適用があるものを除く。）若しくは第六十八条第二項の重加算税（以下この号及び同条第四項第二号において「特定無申告加算税等」という。）を課されたことがあり、又は特定無申告加算税等に係る賦課決定をすべきと認める場合",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "law:tsusoku_hou:68",
+        "tsutatsu:sozoku:51-4"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "無申告加算税は、納税額が50万円以下の部分は15%、50万円超から300万円以下の部分は20%、300万円超の部分は30%です。",
+      "heading": "期限後に申告すると、どのくらい多く払うことになりますか？",
+      "type": "割合",
+      "subject": "無申告加算税",
+      "claim": "50万円以下15%、50万円超300万円以下20%、300万円超30%",
+      "s": 128,
+      "status": "裏付けあり",
+      "quote": "次の各号のいずれかに該当する場合には、当該納税者に対し、当該各号に規定する申告、更正又は決定に基づき第三十五条第二項（申告納税方式による国税等の納付）の規定により納付すべき税額に百分の十五の割合（期限後申告書又は第二号の修正申告書の提出が、その申告に係る国税についての調査があつたことにより当該国税について更正又は決定があるべきことを予知してされたものでないときは、百分の十の割合）を乗じて計算した金額に相当する無申告加算税を課する。\n…\n二　五十万円を超え三百万円以下の部分に相当する税額百分の二十の割合\n三　三百万円を超える部分に相当する税額百分の三十の割合",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "この割合は、令和6年1月1日以後に法定申告期限が到来する国税に適用されます。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "適用年",
+      "subject": "無申告加算税",
+      "claim": "令和6年1月1日以後に法定申告期限が到来する国税に適用される",
+      "s": 34,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "割合や計算方法は国税庁タックスアンサー No.9205「延滞税について」で確認できます。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "番号",
+      "subject": "延滞税",
+      "claim": "延滞税の割合や計算はタックスアンサーNo.9205で確認できる",
+      "s": 42,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告しても、税金を期限までに納めなかったときは利息にあたる延滞税がかかる場合があります（詳しくは、コード9205「延滞税について」をご覧ください）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:60",
+        "law:sozokuzei:51",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "ただし本来の税金に加えて無申告加算税や延滞税がかかる場合があり、延納・物納のように期限内の手続きが前提になる制度もあります。",
+      "heading": "",
+      "type": "要件",
+      "subject": "延納・物納",
+      "claim": "延納・物納は期限内の手続きが前提となる制度である",
+      "s": 9,
+      "status": "裏付けあり",
+      "quote": "なお、この延納、物納を希望する方は、申告書の提出期限までに税務署に申請書などを提出して許可を受ける必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:41",
+        "law:sozokuzei:38",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:sozokuzei:51"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合があります。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "要件",
+      "subject": "加算税・延滞税",
+      "claim": "無申告や過少申告の場合、本来の税金のほか加算税や延滞税がかかりうる",
+      "s": 27,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合がありますのでご注意ください。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "相続税は課税期間の定めがない国税ですが、同じ取扱いの対象になります。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "要件",
+      "subject": "無申告加算税",
+      "claim": "課税期間の定めがない相続税も同じ取扱いの対象になる",
+      "s": 35,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "納付が遅れた分には、利息にあたる延滞税がかかる場合があります。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "要件",
+      "subject": "延滞税",
+      "claim": "納付が遅れた分には利息にあたる延滞税がかかる場合がある",
+      "s": 40,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告しても、税金を期限までに納めなかったときは利息にあたる延滞税がかかる場合があります（詳しくは、コード9205「延滞税について」をご覧ください）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:51",
+        "law:tsusoku_hou:60",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "申告期限までに申告しても、税金を期限までに納めなかったときは同じです。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "要件",
+      "subject": "延滞税",
+      "claim": "期限内申告でも期限までに納付しなければ延滞税がかかりうる",
+      "s": 41,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告しても、税金を期限までに納めなかったときは利息にあたる延滞税がかかる場合があります（詳しくは、コード9205「延滞税について」をご覧ください）。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:51",
+        "law:tsusoku_hou:60",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "相続税の申告と納税が必要になるのは、相続や遺贈で取得した財産の価額の合計額が、遺産に係る基礎控除額を超える場合です。",
+      "heading": "申告が必要ないケースなら、あわてる必要はない",
+      "type": "要件",
+      "subject": "相続税の申告義務",
+      "claim": "取得財産の価額合計が遺産に係る基礎控除額を超える場合に申告が必要",
+      "s": 47,
+      "status": "裏付けあり",
+      "quote": "申告および納税が必要な場合相続税の申告と納税は、相続や遺贈によって取得した財産および相続時精算課税の適用を受けて贈与により取得した財産（「相続時精算課税適用財産」といいます。）の価額（注1）の合計額（注2）（債務などの金額を控除し、加算対象期間内（被相続人の相続開始日が令和8年12月31日以前の場合は、加算対象期間は相続開始前3年以内となります。詳しくは、コード4161「贈与財産の加算と税額控除（暦年課税）」をご覧ください。）に被相続人から暦年課税に係る贈与により取得した財産の価額を加算します。）が遺産に係る基礎控除額を超える場合に必要です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:27",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4301.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "相続人の中に養子がいる場合、実子がいれば養子のうち1人まで、実子がいなければ養子のうち2人までを法定相続人の数に含めます。",
+      "heading": "申告が必要ないケースなら、あわてる必要はない",
+      "type": "要件",
+      "subject": "法定相続人の数",
+      "claim": "養子は実子がいれば1人まで、いなければ2人まで含める",
+      "s": 51,
+      "status": "裏付けあり",
+      "quote": "（1） 被相続人に実子がいる場合は、養子のうち1人までを法定相続人に含めます。 （2） 被相続人に実子がいない場合は、養子のうち2人までを法定相続人に含めます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/06/01.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "亡くなった人が所得税の確定申告をしなければならない人だった場合、相続人が相続の開始を知った日の翌日から4か月以内に、1月1日から死亡した日までの所得と税額を申告して納税します。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "要件",
+      "subject": "準確定申告",
+      "claim": "1月1日から死亡日までの所得と税額を申告する",
+      "s": 65,
+      "status": "裏付けあり",
+      "quote": "しかし、年の中途で死亡した人の場合は、相続人（包括受遺者を含みます。以下「相続人等」といいます。）が、1月1日から死亡した日までに確定した所得金額および税額を計算して、相続の開始があったことを知った日の翌日から4か月以内に申告と納税をしなければなりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_16",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "| 使える場面 | 相続税額が10万円を超え、金銭で納付することを困難とする事由がある | 延納によっても金銭で納付することを困難とする事由がある |",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "要件",
+      "subject": "延納",
+      "claim": "相続税額10万円超で金銭納付困難な事由がある場合に使える",
+      "s": 80,
+      "status": "裏付けあり",
+      "quote": "（1） 相続税額が10万円を超えること。 （2） 金銭で納付することを困難とする事由があり、かつ、その納付を困難とする金額の範囲内であること。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "| 使える場面 | 相続税額が10万円を超え、金銭で納付することを困難とする事由がある | 延納によっても金銭で納付することを困難とする事由がある |",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "要件",
+      "subject": "物納",
+      "claim": "延納によっても金銭納付困難な事由がある場合に使える",
+      "s": 80,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目相続税概要国税は、金銭で納付することが原則ですが、相続税に限っては、延納によっても金銭で納付することを困難とする事由がある場合には、納税者の申請により、その納付を困難とする金額を限度として一定の相続財産による納付（物納）ができます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:41",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "| 主な条件 | 延納税額と利子税に相当する担保を提供する。延納税額が100万円以下で延納期間が3年以下なら担保は不要 | 物納に充てられる財産と順位などの要件を満たす |",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "要件",
+      "subject": "延納",
+      "claim": "延納税額と利子税に相当する担保の提供が必要",
+      "s": 82,
+      "status": "裏付けあり",
+      "quote": "（3） 延納税額および利子税の額に相当する担保を提供すること。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:48_2",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "| 主な条件 | 延納税額と利子税に相当する担保を提供する。延納税額が100万円以下で延納期間が3年以下なら担保は不要 | 物納に充てられる財産と順位などの要件を満たす |",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "要件",
+      "subject": "物納",
+      "claim": "物納に充てられる財産と順位などの要件を満たす必要がある",
+      "s": 82,
+      "status": "裏付けあり",
+      "quote": "（2） 物納申請財産は、納付すべき相続税額の課税価格計算の基礎となった相続財産のうち、日本国内に所在する次に掲げる財産であり、かつ次の順位（1から5の順）によること。 ＜第1順位＞ 1 不動産、船舶、国債証券、地方債証券、上場株式等（特別の法律により法人の発行する債券および出資証券を含みますが、短期社債等は除かれます。） 2 不動産および上場株式のうち物納劣後財産に該当するもの ＜第2順位＞ 3 非上場株式等（特別の法律により法人の発行する債券および出資証券を含みますが、短期社債等は除かれます。） 4 非上場株式のうち物納劣後財産に該当するもの ＜第3順位＞ 5 動産 （注1） 後順位の財産は、税務署長が特別の事情があると認める場合および先順位の財産に適当な価額のものがない場合に限って物納に充てることができます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:41",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:48_2",
+        "law:sozokuzei:38"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "延納は何年かに分けて金銭で納める方法で、延納期間中は利子税の納付が必要です。",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "要件",
+      "subject": "延納",
+      "claim": "延納期間中は利子税の納付が必要",
+      "s": 83,
+      "status": "裏付けあり",
+      "quote": "これを延納といいますが、この延納期間中は利子税の納付が必要となります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:52",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "物納は相続などで取得した財産そのもので納める方法で、延納によっても納めきれない場合に検討します。",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "要件",
+      "subject": "物納",
+      "claim": "相続等で取得した財産そのもので納める方法である",
+      "s": 85,
+      "status": "裏付けあり",
+      "quote": "延納は何年かに分けて金銭で納めるもので、物納は相続などで取得した財産そのもので納めるものです。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:41",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "結論から言うと、相続税の申告期限を過ぎても申告そのものはできます。",
+      "heading": "",
+      "type": "判定",
+      "subject": "期限後申告",
+      "claim": "相続税の申告期限を過ぎても申告そのものはできる",
+      "s": 8,
+      "status": "裏付けあり",
+      "quote": "期限内申告書を提出すべきであつた者（所得税法第百二十三条第一項（確定損失申告）、第百二十五条第三項（年の中途で死亡した場合の確定損失申告）又は第百二十七条第三項（年の中途で出国をする場合の確定損失申告）（これらの規定を同法第百六十六条（非居住者に対する準用）において準用する場合を含む。）の規定による申告書を提出することができる者でその提出期限内に当該申告書を提出しなかつたもの及びこれらの者の相続人その他これらの者の財産に属する権利義務を包括して承継した者（法人が分割をした場合にあつては、第七条の二第四項（信託に係る国税の納付義務の承継）の規定により当該分割をした法人の国税を納める義務を承継した法人に限る。）を含む。）は、その提出期限後においても、第二十五条（決定）の規定による決定があるまでは、納税申告書を税務署長に提出することができる。",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:18",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:30",
+        "law:tsusoku_hou:18",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c43",
+      "sentence": "ただし本来の税金に加えて無申告加算税や延滞税がかかる場合があり、延納・物納のように期限内の手続きが前提になる制度もあります。",
+      "heading": "",
+      "type": "判定",
+      "subject": "期限後申告",
+      "claim": "期限後は本来の税金に加え無申告加算税や延滞税がかかる場合がある",
+      "s": 9,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合がありますのでご注意ください。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:30",
+        "law:tsusoku_hou:18",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c44",
+      "sentence": "ひとつは加算税や延滞税という追加の負担が生じうること。",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "判定",
+      "subject": "期限後の負担",
+      "claim": "期限を過ぎると加算税や延滞税の追加負担が生じうる",
+      "s": 23,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合がありますのでご注意ください。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4426.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sochi_sozoku:70の2-15"
+      ]
+    },
+    {
+      "id": "c45",
+      "sentence": "もうひとつは、期限を前提にした手続きが使いにくくなることです。",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "判定",
+      "subject": "期限後の手続",
+      "claim": "期限を過ぎると期限を前提とした手続きが使いにくくなる",
+      "s": 24,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:sozokuzei:30"
+      ]
+    },
+    {
+      "id": "c46",
+      "sentence": "注意したいのは、期限後申告書の提出が、更正や決定があるべきことを予知してされたものでない場合など、一定の場合には上の表とは異なる割合になることです。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "判定",
+      "subject": "無申告加算税",
+      "claim": "更正・決定を予知しない期限後申告など一定の場合は異なる割合になる",
+      "s": 36,
+      "status": "裏付けあり",
+      "quote": "次の各号のいずれかに該当する場合には、当該納税者に対し、当該各号に規定する申告、更正又は決定に基づき第三十五条第二項（申告納税方式による国税等の納付）の規定により納付すべき税額に百分の十五の割合（期限後申告書又は第二号の修正申告書の提出が、その申告に係る国税についての調査があつたことにより当該国税について更正又は決定があるべきことを予知してされたものでないときは、百分の十の割合）を乗じて計算した金額に相当する無申告加算税を課する。",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "law:tsusoku_hou:65",
+        "tsutatsu:sozoku:51-4"
+      ]
+    },
+    {
+      "id": "c47",
+      "sentence": "自主的に期限後申告をするのと、指摘を受けてから申告するのとでは、結果が変わります。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "判定",
+      "subject": "無申告加算税",
+      "claim": "自主的な期限後申告と指摘後の申告では結果が変わる",
+      "s": 37,
+      "status": "裏付けあり",
+      "quote": "次の各号のいずれかに該当する場合には、当該納税者に対し、当該各号に規定する申告、更正又は決定に基づき第三十五条第二項（申告納税方式による国税等の納付）の規定により納付すべき税額に百分の十五の割合（期限後申告書又は第二号の修正申告書の提出が、その申告に係る国税についての調査があつたことにより当該国税について更正又は決定があるべきことを予知してされたものでないときは、百分の十の割合）を乗じて計算した金額に相当する無申告加算税を課する。",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    },
+    {
+      "id": "c48",
+      "sentence": "相続税は課税期間がないため、納税義務が成立した日の属する年の前年・前々年で判定します。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "判定",
+      "subject": "無申告加算税の加重",
+      "claim": "相続税は納税義務成立日の属する年の前年・前々年で判定する",
+      "s": 39,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "law:tsusoku_hou:68",
+        "tsutatsu:sozoku:51-4"
+      ]
+    },
+    {
+      "id": "c49",
+      "sentence": "一方で、期限内申告のあとに他の相続人が隠していた財産が見つかった場合など、納税者の責めに帰すべき事由がないと認められる事情があるときは、加算税の計算上その事情が考慮されます。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "判定",
+      "subject": "加算税",
+      "claim": "納税者の責めに帰すべき事由がない事情は加算税の計算上考慮される",
+      "s": 43,
+      "status": "裏付けあり",
+      "quote": "３　第一項の規定に該当する場合において、加算後累積納付税額（当該加算後累積納付税額の計算の基礎となつた事実のうちに同項各号に規定する申告、更正又は決定前の税額（還付金の額に相当する税額を含む。）の計算の基礎とされていなかつたことについて当該納税者の責めに帰すべき事由がないと認められるものがあるときは、その事実に基づく税額として政令で定めるところにより計算した金額を控除した税額）が三百万円を超えるときは、同項の無申告加算税の額は、前二項の規定にかかわらず、",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:21_15",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/18/18.htm",
+        "law:tsusoku_hou:69"
+      ]
+    },
+    {
+      "id": "c50",
+      "sentence": "この範囲内であれば申告も納税も必要ありません。",
+      "heading": "申告が必要ないケースなら、あわてる必要はない",
+      "type": "判定",
+      "subject": "相続税の申告義務",
+      "claim": "基礎控除額の範囲内なら申告も納税も不要",
+      "s": 49,
+      "status": "裏付けあり",
+      "quote": "その取得した財産の価額の合計額が遺産に係る基礎控除額の範囲内であれば申告も納税も必要ありません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4301.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c51",
+      "sentence": "法定相続人の数は、相続の放棄をした人がいても、その放棄がなかったものとして数えます。",
+      "heading": "申告が必要ないケースなら、あわてる必要はない",
+      "type": "判定",
+      "subject": "法定相続人の数",
+      "claim": "相続放棄をした人がいても放棄がなかったものとして数える",
+      "s": 50,
+      "status": "裏付けあり",
+      "quote": "課税価格の合計額 － 基礎控除額（3,000万円 ＋ 600万円 × 法定相続人の数） ＝ 課税遺産総額 （注1） 法定相続人の数は、相続の放棄をした人がいても、その放棄がなかったものとした場合の相続人の数をいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/06/01.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:66"
+      ]
+    },
+    {
+      "id": "c52",
+      "sentence": "つまり、期限後申告と同時に延納申請をすれば、申請自体は間に合うということです。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "判定",
+      "subject": "延納",
+      "claim": "期限後申告と同時に延納申請をすれば申請自体は間に合う",
+      "s": 63,
+      "status": "裏付けあり",
+      "quote": "（4） 延納申請に係る相続税の納期限または納付すべき日（延納申請期限）までに、延納申請書に担保提供関係書類を添付して税務署長に提出すること。 したがって、期限内申告の場合は申告期限、更正または決定の場合は当該通知が発せられた日の翌日から起算して１か月を経過する日、期限後申告または修正申告の場合は申告書の提出の日が延納申請期限となります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "tsutatsu:sozoku:52-3",
+        "law:sozokuzei:40"
+      ]
+    },
+    {
+      "id": "c53",
+      "sentence": "延納できる期間は、相続税額の計算の基礎となった財産のうち不動産などが占める割合によって変わります。",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "判定",
+      "subject": "延納",
+      "claim": "延納期間は課税財産に占める不動産等の割合によって変わる",
+      "s": 84,
+      "status": "裏付けあり",
+      "quote": "延納期間および延納利子税延納のできる期間と延納にかかる利子税の割合については、その人の相続税額の計算の基礎となった財産の価額の合計額のうちに占める不動産等の価額の割合によって、おおむね下記「相続税の延納期間および延納に係る利子」の表のようになります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:38",
+        "law:sozokuzei:19",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei_rei:14",
+        "law:sozokuzei:21_15"
+      ]
+    },
+    {
+      "id": "c54",
+      "sentence": "期限後申告はできますが、加算税や延滞税がかかる場合があります。",
+      "heading": "つまずきやすいポイント",
+      "type": "判定",
+      "subject": "期限後申告",
+      "claim": "期限後申告でも加算税や延滞税がかかる場合がある",
+      "s": 96,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合がありますのでご注意ください。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:30",
+        "law:tsusoku_hou:18",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c55",
+      "sentence": "ただし自主的な期限後申告は取扱いが異なるため、指摘を受ける前の行動が重要です。",
+      "heading": "つまずきやすいポイント",
+      "type": "判定",
+      "subject": "期限後申告",
+      "claim": "自主的な期限後申告は加算税の取扱いが異なる",
+      "s": 97,
+      "status": "裏付けあり",
+      "quote": "次の各号のいずれかに該当する場合には、当該納税者に対し、当該各号に規定する申告、更正又は決定に基づき第三十五条第二項（申告納税方式による国税等の納付）の規定により納付すべき税額に百分の十五の割合（期限後申告書又は第二号の修正申告書の提出が、その申告に係る国税についての調査があつたことにより当該国税について更正又は決定があるべきことを予知してされたものでないときは、百分の十の割合）を乗じて計算した金額に相当する無申告加算税を課する。",
+      "correct": "",
+      "evidence_id": "law:tsusoku_hou:66",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:30",
+        "law:tsusoku_hou:18",
+        "law:sozokuzei:21_16",
+        "law:tsusoku_hou:66"
+      ]
+    },
+    {
+      "id": "c56",
+      "sentence": "ただし加算税や延滞税がかかる場合があるため、気づいた時点で早めに動くことが大切です。",
+      "heading": "相続税の申告期限を過ぎたら、もう申告できないのですか？",
+      "type": "判定",
+      "subject": "期限後申告",
+      "claim": "期限後申告には加算税や延滞税がかかる場合がある",
+      "s": 126,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合がありますのでご注意ください。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:30",
+        "law:tsusoku_hou:18",
+        "law:sozokuzei:21_16"
+      ]
+    },
+    {
+      "id": "c57",
+      "sentence": "これとは別に延滞税がかかる場合があります。",
+      "heading": "期限後に申告すると、どのくらい多く払うことになりますか？",
+      "type": "判定",
+      "subject": "延滞税",
+      "claim": "無申告加算税とは別に延滞税がかかる場合がある",
+      "s": 129,
+      "status": "裏付けあり",
+      "quote": "申告期限までに申告をしなかった場合や、実際に取得した財産の額より少ない額で申告をした場合には、本来の税金のほかに加算税や延滞税がかかる場合がありますのでご注意ください。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "tsutatsu:sozoku:51-4",
+        "law:sozokuzei:51",
+        "law:tsusoku_hou:60",
+        "law:sozokuzei:21_16"
+      ]
+    }
+  ],
+  "rechecked": [],
+  "corrections": [
+    {
+      "id": "c26",
+      "sentence": "この割合は、令和6年1月1日以後に法定申告期限が到来する国税に適用されます。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "適用年",
+      "subject": "無申告加算税",
+      "claim": "令和6年1月1日以後に法定申告期限が到来する国税に適用される",
+      "s": 34,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "keep": [],
+      "before": "この割合は、令和6年1月1日以後に法定申告期限が到来する国税に適用されます。",
+      "after": "この割合がどの申告から適用されるかは、国税庁の無申告加算税に関する案内で確認してください。",
+      "generalized": true,
+      "resolved": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+        "law:sozokuzei:19",
+        "law:sozokuzei:21_15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+        "law:tsusoku_hou:66",
+        "tsutatsu:sozoku:51-4",
+        "law:tsusoku_hou:65"
+      ]
+    }
+  ],
+  "dropped": 10,
+  "discarded": 0,
+  "discarded_claims": [],
+  "calls": [
+    {
+      "task": "extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 6643,
+      "output_chars": 5214,
+      "wait_seconds": 121,
+      "usage": {
+        "input_tokens": 5715,
+        "output_tokens": 5177,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "judge",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 73224,
+      "output_chars": 3273,
+      "wait_seconds": 90,
+      "usage": {
+        "input_tokens": 63021,
+        "output_tokens": 5279,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "repair",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 655,
+      "output_chars": 76,
+      "wait_seconds": 90,
+      "usage": {
+        "input_tokens": 530,
+        "output_tokens": 153,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "recheck_extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 491,
+      "output_chars": 2,
+      "wait_seconds": 121,
+      "usage": {
+        "input_tokens": 426,
+        "output_tokens": 330,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "input_chars_total": 81013,
+  "output_chars_total": 8565,
+  "review_items": [
+    {
+      "sentence": "10か月を過ぎても申告書を提出することはできます。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "手続",
+      "subject": "期限後申告",
+      "claim": "10か月を過ぎても申告書を提出することはできる",
+      "s": 57,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:sozokuzei:30:504e028fe33c2e8e",
+        "law:tsusoku_hou:18:1bf01876afd1c9a7",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7"
+      ]
+    },
+    {
+      "sentence": "相続税法には、申告期限の後に新たに申告すべき要件に該当することとなった者が期限後申告書を提出できる旨の規定もあり、遺産分割が後から確定した場合などがこれに当たります。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "手続",
+      "subject": "期限後申告",
+      "claim": "期限後に新たに申告要件に該当した者は期限後申告書を提出できる",
+      "s": 58,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "law:sozokuzei:21_16:38f575a0ab515f59",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:sozokuzei:30:504e028fe33c2e8e",
+        "law:tsusoku_hou:18:1bf01876afd1c9a7",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7"
+      ]
+    },
+    {
+      "sentence": "相続人や包括受遺者が2人以上いる場合は連署で提出します。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "手続",
+      "subject": "準確定申告",
+      "claim": "相続人や包括受遺者が2人以上いる場合は連署で提出する",
+      "s": 66,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:21_16:38f575a0ab515f59",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm:b2f3b61846b497a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm:bd729cbd0b8c6d2b",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm:05029ac7f274b2b1",
+        "law:sozokuzei:19:986a8f6e0ae78ee3"
+      ]
+    },
+    {
+      "sentence": "なお相続税の申告書には、死亡の時における財産と債務の明細を記載した明細書を添付する必要があります。",
+      "heading": "期限を過ぎても間に合う手続き",
+      "type": "手続",
+      "subject": "相続税の申告書",
+      "claim": "死亡時の財産と債務の明細書を添付する必要がある",
+      "s": 71,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "tsutatsu:sozoku:51-1:ce79a27c63574e27",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7",
+        "law:sozokuzei:21_16:38f575a0ab515f59"
+      ]
+    },
+    {
+      "sentence": "税金は金銭で一度に納めるのが原則ですが、相続税には延納と物納という特別な納税方法があります。",
+      "heading": "納付が難しいときの延納と物納",
+      "type": "手続",
+      "subject": "延納・物納",
+      "claim": "金銭一時納付が原則だが、相続税には延納と物納がある",
+      "s": 77,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:41:2cd9f8724578d71f",
+        "law:sozokuzei:38:0346fbe88a27db95",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm:e2d38312cf523b7d",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:tsusoku_hou:66:d50636e4b91f3b1c",
+        "law:sozokuzei:19:986a8f6e0ae78ee3"
+      ]
+    },
+    {
+      "sentence": "提出先は、被相続人の死亡の時における住所が日本国内にある場合は、被相続人の住所地を所轄する税務署です。",
+      "heading": "つまずきやすいポイント",
+      "type": "手続",
+      "subject": "相続税の申告書の提出先",
+      "claim": "被相続人の住所が国内なら被相続人の住所地の所轄税務署に提出する",
+      "s": 89,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:21_16:38f575a0ab515f59",
+        "tsutatsu:sozoku:27-3",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7"
+      ]
+    },
+    {
+      "sentence": "相続人の住所地ではありません。",
+      "heading": "つまずきやすいポイント",
+      "type": "手続",
+      "subject": "相続税の申告書の提出先",
+      "claim": "提出先は相続人の住所地の税務署ではない",
+      "s": 90,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:21_16:38f575a0ab515f59",
+        "tsutatsu:sozoku:27-3",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "tsutatsu:sozoku:51-1:ce79a27c63574e27",
+        "law:sozokuzei:19:986a8f6e0ae78ee3"
+      ]
+    },
+    {
+      "sentence": "申告書には財産と債務の明細を添付します。",
+      "heading": "つまずきやすいポイント",
+      "type": "手続",
+      "subject": "相続税の申告書",
+      "claim": "申告書には財産と債務の明細を添付する",
+      "s": 99,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "tsutatsu:sozoku:51-1:ce79a27c63574e27",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7",
+        "law:sozokuzei:21_16:38f575a0ab515f59"
+      ]
+    },
+    {
+      "sentence": "期限を過ぎた申告を期限後申告といい、申告書を提出すること自体は可能です。",
+      "heading": "相続税の申告期限を過ぎたら、もう申告できないのですか？",
+      "type": "手続",
+      "subject": "期限後申告",
+      "claim": "期限を過ぎた申告を期限後申告といい、提出は可能",
+      "s": 125,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:27:0fa11df4df99bf22",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:sozokuzei:30:504e028fe33c2e8e",
+        "law:tsusoku_hou:18:1bf01876afd1c9a7",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7"
+      ]
+    },
+    {
+      "sentence": "過ぎてしまっても申告はできますが、無申告加算税や延滞税がかかる場合があります。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "期限後申告",
+      "claim": "期限後も申告できるが、無申告加算税や延滞税がかかる場合がある",
+      "s": 143,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:sozokuzei:30:504e028fe33c2e8e",
+        "law:tsusoku_hou:18:1bf01876afd1c9a7",
+        "law:sozokuzei:21_16:38f575a0ab515f59"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "相続税は課税期間の定めがない国税ですが、同じ取扱いの対象になります。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "要件",
+      "subject": "無申告加算税",
+      "claim": "課税期間の定めがない相続税も同じ取扱いの対象になる",
+      "s": 35,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm:38c0c0b7295a17e6",
+        "law:tsusoku_hou:66:d50636e4b91f3b1c",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:tsusoku_hou:65:e729835345941d9c"
+      ]
+    },
+    {
+      "id": "c45",
+      "sentence": "もうひとつは、期限を前提にした手続きが使いにくくなることです。",
+      "heading": "相続手続きの期限を過ぎたらどうなるか",
+      "type": "判定",
+      "subject": "期限後の手続",
+      "claim": "期限を過ぎると期限を前提とした手続きが使いにくくなる",
+      "s": 24,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm:3fed50446d63a22d",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7",
+        "law:tsusoku_hou:66:d50636e4b91f3b1c",
+        "law:sozokuzei:30:504e028fe33c2e8e"
+      ]
+    },
+    {
+      "id": "c48",
+      "sentence": "相続税は課税期間がないため、納税義務が成立した日の属する年の前年・前々年で判定します。",
+      "heading": "期限を過ぎるとかかるお金",
+      "type": "判定",
+      "subject": "無申告加算税の加重",
+      "claim": "相続税は納税義務成立日の属する年の前年・前々年で判定する",
+      "s": 39,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2",
+        "law:sozokuzei:19:986a8f6e0ae78ee3",
+        "law:sozokuzei:21_15:0c6e36cadbffc6e7",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm:38c0c0b7295a17e6",
+        "law:tsusoku_hou:66:d50636e4b91f3b1c",
+        "law:tsusoku_hou:68:4da2dce0f22c3402",
+        "tsutatsu:sozoku:51-4:01033646a6a42bf7"
+      ]
+    }
+  ],
+  "summary": "主張 57 件: 裏付けあり 53・修正 1（食い違い 0・期限 0・具体を外した 1）・残った食い違い 0・未解決 0・上限で未照合 10・捨てた主張 0・人が確かめる箇所 13 件・候補の外の資料で裏付け 1 件",
+  "remaining": [],
+  "slug": "inheritance-procedure-deadline-missed",
+  "evidence": {
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "kind": "taxanswer",
+      "no": "4205",
+      "title": "相続税の申告と納税",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 114.52,
+      "text_ranges": [
+        [
+          0,
+          2512
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "kind": "taxanswer",
+      "no": "4152",
+      "title": "相続税の計算",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 98.61,
+      "text_ranges": [
+        [
+          0,
+          1930
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:sozokuzei:21_11_2": {
+      "id": "law:sozokuzei:21_11_2",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "21_11_2",
+      "title": "相続税法 相続時精算課税に係る贈与税の基礎控除",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_21_11_2",
+      "text": "相続時精算課税適用者がその年中において特定贈与者からの贈与により取得した財産に係るその年分の贈与税については、贈与税の課税価格から六十万円を控除する。\n２　前項の相続時精算課税適用者に係る特定贈与者が二人以上ある場合における各特定贈与者から贈与により取得した財産に係る課税価格から控除する金額の計算については、政令で定める。",
+      "score": 96.12,
+      "text_ranges": [
+        [
+          0,
+          162
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+      "kind": "taxanswer",
+      "no": "4176",
+      "title": "遺言書の内容と異なる遺産分割をした場合の相続税と贈与税",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税、贈与税概要特定の相続人に全部の遺産を与える旨の遺言書がある場合に、相続人全員で遺言書の内容と異なった遺産分割をしたときには、受遺者である相続人が遺贈を事実上放棄し、共同相続人間で遺産分割が行われたとみるのが相当です。したがって、各人の相続税の課税価格は、相続人全員で行われた分割協議の内容によることとなります。 なお、受遺者である相続人から他の相続人に対して贈与があったものとして贈与税が課されることにはなりません。 根拠法令等相法11の2、民法907 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 55.15,
+      "text_ranges": [
+        [
+          0,
+          251
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:15-1": {
+      "id": "tsutatsu:sozoku:15-1",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "15-1",
+      "variant": 0,
+      "title": "相続税法基本通達 （相続人の数が零である場合の遺産に係る基礎控除額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/02/04.htm",
+      "law_version": "",
+      "text": "法第15条第2項に規定する相続人の数が零である場合における同条第1項に規定する遺産に係る基礎控除額は、3,000万円となるのであるから留意する。（昭38直審（資）4、昭39直審（資）30、昭41直審（資）5、昭50直資2－257、平元直資2－207、平4課資2－158、平6課資2－114、平26課資2-12、課審7-17、徴管6-25改正）25改正）",
+      "score": 239.62,
+      "text_ranges": [
+        [
+          0,
+          176
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:51-4": {
+      "id": "tsutatsu:sozoku:51-4",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "51-4",
+      "variant": 0,
+      "title": "相続税法基本通達 （贈与税の期限後申告の特則等により申告があった場合の延滞税）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/07/01.htm",
+      "law_version": "",
+      "text": "法第51条第2項の延滞税の額の計算の基礎となるべき日数の計算の規定は、相続税の申告書の提出期限後において、法第30条第2項若しくは第31条第4項の規定により贈与税の期限後申告書若しくは修正申告書の提出があった場合、又は法第35条第4項の規定により税務署長において更正若しくは決定をした場合において、当該申告書の提出により納付すべき贈与税額又は更正若しくは決定に係る贈与税の延滞税の額の計算の基礎となるべき日数の計算について準用することに取り扱うものとする。この場合において、法第51条第2項の規定中「相続税」とあるのは「贈与税」と、「相続又は遺贈により財産を取得した者」とあるのは「贈与により財産を取得した者」と、「次に掲げる事由」とあるのは「次のハに掲げる事由」と、「納付すべき相続税額」とあるのは「納付すべき贈与税額」と読み替えて取り扱うものとする。（平16課資2－6追加）>",
+      "score": 153.31,
+      "text_ranges": [
+        [
+          0,
+          390
+        ]
+      ]
+    },
+    "law:sozokuzei:15": {
+      "id": "law:sozokuzei:15",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "15",
+      "title": "相続税法 遺産に係る基礎控除",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_15",
+      "text": "相続税の総額を計算する場合においては、同一の被相続人から相続又は遺贈により財産を取得した全ての者に係る相続税の課税価格（第十九条の規定の適用がある場合には、同条の規定により相続税の課税価格とみなされた金額。次条から第十八条まで及び第十九条の二において同じ。）の合計額から、三千万円と六百万円に当該被相続人の相続人の数を乗じて算出した金額との合計額（以下「遺産に係る基礎控除額」という。）を控除する。\n２　前項の相続人の数は、同項に規定する被相続人の民法第五編第二章（相続人）の規定による相続人の数（当該被相続人に養子がある場合の当該相続人の数に算入する当該被相続人の養子の数は、次の各号に掲げる場合の区分に応じ当該各号に定める養子の数に限るものとし、相続の放棄があつた場合には、その放棄がなかつたものとした場合における相続人の数とする。）とする。一　当該被相続人に実子がある場合又は当該被相続人に実子がなく、養子の数が一人である場合一人\n二　当該被相続人に実子がなく、養子の数が二人以上である場合二人\n３　前項の規定の適用については、次に掲げる者は実子とみなす。一　民法第八百十七条の二第一項（特別養子縁組の成立）に規定する特別養子縁組による養子となつた者、当該被相続人の配偶者の実子で当該被相続人の養子となつた者その他これらに準ずる者として政令で定める者\n二　実子若しくは養子又はその直系卑属が相続開始以前に死亡し、又は相続権を失つたため民法第五編第二章の規定による相続人（相続の放棄があつた場合には、その放棄がなかつたものとした場合における相続人）となつたその者の直系卑属",
+      "score": 150.71,
+      "text_ranges": [
+        [
+          0,
+          688
+        ]
+      ]
+    },
+    "law:sozokuzei:38": {
+      "id": "law:sozokuzei:38",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "38",
+      "title": "相続税法 延納の要件",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_38",
+      "score": 128.56,
+      "text_ranges": [
+        [
+          0,
+          1046
+        ]
+      ],
+      "text_deflate_base64": "7VbbcuI4EH3PV6u9gdjYhoTrEsICNQQ88YzJEFcWjEM+pi3LfuIXtlrCYIOZyexM1b7sCyVkqfvo9OkjCafOzb54W6advxEWyEB8+RKtDG5DtDLi4YQ3dIQFH7wJp56ye27cxC+d45qgHQ8n9Dew0nFlF+qi/cLvasK3hVOPu2seNhBc1HTUTBVEfDUQPOHb0ebPXUjjZNbg3n22rKY+IfQR1gi2GKzE6z1ln9gIlgR2w6tV1JrJawVBRwYIJsKUwMu8YvuZm/2EVSgmTBGuEWbCt+OHUdq/RdgizOkTA3W6k4xx7xHBTW/u0tpXhPnxq2YitBAc1Jp88JwOPtFYzkeBKdrfECwEjU469vmtLrPXVPY9t6fwPNF+SVzzcHZ5luGBn/NEhIp4cBB6CLO4/R5tpghzIlADWjCxUWum/VsezA7LkFGl+NqPNo+8KsskWVXHTyFIfP2AgTe6fNuTG0fJciLanyj+Wyv5vCzWwkscXXg9BI+PAjGty3RPkvARahqCh+BF24lazG/1xNHTib0L9WjzGK1MZFbytCRCZNgsV7aFqWNeI1SRaUoqNIYJghutbG52aD0D4Zrxg6N4izbdc05OI18Ac4ipJHoZhsXtsYrMjaUsNMmS61XaFbRlwJrUmCY14yDYSgDlKcDliy1/f1AlLpJ8udB/OCpjtvIodWpYu1DxfZxMXdGmi+AdIxQynsYpBpFdkJWDr/3kZcY3r8JXevjGGwvUmoVmoaaYEwNyo5z0ShqEgYpz6HTCnzX7LtS/J5UyYRQZ/rmS5eDJtu1vi2CM+OEpDlhpiVWnfJwTMqVua783z4DWPHodzNP+VClB9uYo7jzvQl1VM+48y4OzDJUn3IWctM7hEQDNQq0ZrdhZQV0xWPG3lprka5+CHGz2HDw1+zUy7WoXNpExbtjpuHJu6Je4+I4I+NrnxlJWrowX+Tcjrgx0jq/MpIg15Z7/rZhOzvIRR8jM9KNecNnU3OhdQlIY8m1fYnNOuVmcpfiF+C63Ahm2l5OmcTQ1ksqQJuEv+ev9cumNvOivdmELGRO/9RH0wxdN4uvRqv7/i+Y3vmj+3V10tQvbl8vP0nFlX/hyYzM/YGyLw/mLt1tBubFZid6HRM3WR+hIX72Ten+mMTXE3mnpZQXj/FV+cmnSVSXFtO9OmOfFlN+S9ZBFIpY87tcX6p1dGeCRzjTlansw/wA="
+    },
+    "law:sozokuzei:19": {
+      "id": "law:sozokuzei:19",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "19",
+      "title": "相続税法 相続開始前七年以内に贈与があつた場合の相続税額",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_19",
+      "score": 96.41,
+      "text_ranges": [
+        [
+          0,
+          919
+        ]
+      ],
+      "text_deflate_base64": "pVbbdtpIEHzPV6snXCQkcY8JdhxMgo1s2fKacLxCYPwxPaPLE7+wp2c0QgJMNrsvHCFNT1dXV9dMchUmr5eiYyI8ZxClSxPBR2Yia6WLaTL8iawvOhdiO0IYIUxSo47giLdBer9IZCxCkF3YYm4Ly+XhZ7Fa8vWtaNQR/Ooyn78zZHb6w1dveBQh2MisdGnysH0+L8IAwUNwEGgTcbMUXQkVWgg1hDuEZzQA4RohkCB9hFn5kwJzkKtSmsy725jJ4yOPHOECD434eooQ8Mihl6GR3dQVZvnXkn+3CHM04ERUaIlOC+HX8SdxdUU47zoiuNyDkQg1pCAe3dLKl+8IYyp5tRRmg6JkCYnXpueHReK1+XYa32xSz0wCChSTKJlRjUkwEvVbhC/IHGQ2MoYQUIHWSgSXap+C7Ww8Q+igwXYbC8HPxl0KMRhf3/LQlvwH8fW0VNGwqEgVKNnYd0R0HYSvasPdxizvc7ASDUe0bgjt8zZ9mVaAGa7sew2hobEFfDvNpu5uY34YBQGth+nHQrUqQj2SAX2aXRDD+YY+CY8UVZWTTqcgEfldM/VM+Sx1Mt7ysCkaDWT9uD2XJFOWOLBlCRayvoJ33FACJgtUIXmKc+s9hHeEB1ovBUkNioZScgRGWK58loot5Mf6GdwnQ09muSM+m5HKmDV7v+VZU6fGzU0fFghXyCySHExKWs0nV4J0yxyqLDnCCqvaMUqCT7y2gnRipur+0UzZinNhuUWsBED8iPVrvP5O2xogzHvx1FXPGbTFX71k+Ev0Wqpw9T6pTQ9eqlnImu5+GZC5ibeBmtk84+Fw5VTHw3e+nhFy6gJocgbI3L0Z5kO9b8eBkHSPSEhywKVEtRMmS5evvxIYWCG4hXI0D2M14592mz4ahrBcNZmaRFnDsVlQ5PNJyxP1p5JRVvYR95divo6/TbKLAYKjAtUQ8rAlFUnNzuqugFfl4OSGmsrjY6OwwgMDra4MShs65TkXXecEyJc6f+skQ4+HrrC/JMOf+dHY7GWtJ4R5/CjL7NZE528EP24vEPrlA6mMWRluYUaF4j8OD4QTSZf3xfs36Z6HIYVWss8erWT9whx5aFATK+fc6aOaEq2W9Gu5uQ9aUnPqqICJxjPfO90ZVk+crPafHGO5d/xOTsVsB7lh0RVhhNCTplwrzEV39vB81WOT16h9pzKxitVPPHL+kMryTeR/kHhe5fpGE49+EO7/zpe6x83lWVFTrO02pjakeSGyQtbFdWC3sY741fsXHp/r3ssnrbisGfCvesNsfd3zCCGzz7TqHw=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "kind": "taxanswer",
+      "no": "4211",
+      "title": "相続税の延納",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4211.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 185.71,
+      "text_ranges": [
+        [
+          0,
+          2696
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:sozokuzei:48_2": {
+      "id": "law:sozokuzei:48_2",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "48_2",
+      "title": "相続税法 特定の延納税額に係る物納",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_48_2",
+      "score": 148.17,
+      "text_ranges": [
+        [
+          0,
+          1268
+        ]
+      ],
+      "text_deflate_base64": "rVfRWuI8EL33qTsRlEILCAgisthdxWq1KiKyoPIw0yTtla/wf5O0paWg7u5/R0uSMzlzzsxUunVe68u3SXT8gnCPBsjb22Bucht42RNDRz0a0XmZNyoI9/L2lg8G9O9gkP0XwQ/HDe6fInjIKshqfDmTU5veu4+8cY+sxRs9hCOEUWiUaRlcIJQQxp+AfrxWtiAuLIXoIVT1CWLRlR0XoU+451PerBBc00NmoME+Xk0EX8cj3Xrk2Ag1ZCbCEMGXU1ucjaJ+E8HilQcxvEToUVRQotMqB+tdrCXqV1H/Qi0YCb8WOfbHayVYXgbzGkIbwRdDJxsYGpY0f3P/VJrXcmrz+/fw0YlPM2wEVy07iINkrZSH4Pcw4YEe/18q8pmq8gtTDKYIx8gsutfQCZazQh7VI6VsjIxFh0dR9Q7hSk7tYHmi4RQDLsENHqLBL3U7eh8sarLziGDJzgjhBGEUB5YlSmlPZ0TJw5edp9CrpUGSSHYxCT5xCE6aUAqpEAbF7GjOKb+iswqWFwhXRAUDWqBSHPWbfDFOlync6w0l5+4LFsIVgk1vDLb38dpCw+CmvdUV+qw/Es0WoRRNRbk5SK+qGCRC+Vs7vJ7kTgMvWDGKZDCXs1Pp1jXX/Kia2MCXK0v0LrVJwucX6fc0F6S831OS6bMVQV1jqZXvigLvsyQZ8Eei0dnijSrCk87rdlXlEbPMiEem8ppjJlEMHRgsu7R+4lAFPIMNNQSLGmWQtUL3JCTOyfNalGIwR/A0ojBrcnYadX8GKyYG88j5QdAvS3XBntJ0m3zFWrqO8LMHyrhphG8lmSu+nmg0+eFCAd2onFoID/SbStUNCUDJq42GIQtle6fg1hH7CYCFwJSVdxox1o3aGxplnYbsy1RGMU2Zcl7sCcF8rLLoUQEr331SsdIKF8yNXPN5t4T/rMPIlD0SqHrsqEetwjUD4fWEv7UTndV4c0xbwA9vVmK0pNQ6lqI1KTz6PXh8tEC4JE8nVBSpU7rfaZVgboozMjk/oMtupe6vhOvzshvtu7obEzn7bpb8TwwfThzZ+YXQUWd621ZmKxxpV6Pkg/e5PaXKlVZBJcoOiXKdmH9WYV6CaRf4O8ri7vBFLimF4tahGzZLvKEcWZ8gtPJFzo+6bRWqqklqPCjMD/3NySE3ZqwNlgKlVScF4suZ8nZMcTA3dneV6mZu6Gqqm+sD1Xz1XeMtLG08PXXsxKLO00VWVXAthBEypqh2EVaqXK0D0DIKD6mSbd8eX1xXSupvX7nLEGeVYiPaCxaWFuK3y4yZH6QKt812ybhtrXWTuXPmtlq431u89/F6TBF/ZlifN+p03LujpPRVX0+0IPqEl+yKjYgGo1DgXBt8Sx9RWMn2uK9ruDQeWZ2JJ6ACe6QTUuIXJre62RFP3dPedqYvG+96ezx+5g/PXZa1Umfsmra6ccL/sW1oj+QtEMxNWhDbx8vuTdyR2avGcvWhFMOpz5m7HKKe7ePuWMDdFGO6az9dn7ZSbtpqbEwFGw8BvFnaMXjmtJI2jKwtlDhoIN1ekFflcAwIN6JqhE5bnpbCmzsxWCFUNHpxotYZ6unKlUS2LnaJI3yEJd12c5bzou5PhF4KnMwaO8H+Aw=="
+    },
+    "law:sozokuzei:21_15": {
+      "id": "law:sozokuzei:21_15",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "21_15",
+      "title": "相続税法 ",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_21_15",
+      "score": 73.6,
+      "text_ranges": [
+        [
+          0,
+          1337
+        ]
+      ],
+      "text_deflate_base64": "7VfbctowEH3vV2s1oTFgcwsNJTQBWgIkTpyGMCkYQj5mLct+yi90JNlGNiKXaTqTh7yBvNo9e/YqXl4y7ySaW8GiFpESQhVpmfcW/P6E1S2Emxj8aG4huEgtpJVoNuTtX0hbrH7MNh2EDkJfyYddymcb7nWiyxmf1mK44O2p1OkijBAOEMYIN0iAPRxFFzNuMo3gqZPMom4osQ4TfnUV+DZzIFiQ8HSI4AXLU3G4KMeDklAyrjPvBMFTMCTgDkITaRUpRfCe1pZBiW9LJUQqkVRsdW4QJkjAcGtRNp6zXo/VKwh3hk8OaCBTTyUtqb9e2DkXkrdnCF2kVbacM+trxg+f1sRvSXWwGYaDdTS1uCcusr7PR4JA7nVY6RzhG1I7cxzBjbsN8ZfQp7UgPNgM46Gz9XcHarAgO+QUwFfD2iTujpC2VKRCryp00pbKjV20CC6rDCRgIZ9goC0JciRShcD+u1PFCRL65WndQkKMyfS+eaxiGayOBRqZ1sEjRVrNoUxioGe8x6+uJIllQahMFOYAK7n632B5avgrc6uQQ+q8mN87NaYbzcIWLK6R2IaKIo7kVLgjU+TGKKaQRD9d5XLg+wj23lL02zJR3BSqCNhOmCbKKBvMWcMS2SZrIG/i5b7AGnbq5sv1n3OZgPBUGd1PxT9WBdvYUtWRrEPpSx7DFr9vZ2FKMKiiNaHSBT5D879Dw3q9zwr6sGHSm2qh3WnTwlhE21mC0EcYCEIIFLgyzouwS2XjrajGa2I+CUewINH4kl9L5EMSdupJ4ETT7qexc/X1aDeCuXjphIPLbjbs8UeSIek8kkN9KuXHYfsxWI0QJoJbCvo2UBgcgmTw5IpQkSAvxdc8z2o8FXjOZeYzmbAjtm9Jev1KZ0wGfYZmehTUZ+CpT09rK1lSJZnZrH9rWb3jwipOGi5SkuxtmrPZYqAiwup/lJuBX+Xt2+eAmRh48VZGzgdkQ5+kGQ+p3XTTfUXcP5BrRdjbxfdILL5a69T6SNKSzO+Vt9ZV0iOc6HKG0BNcUFv4vH2IpLuIwOckC2iuDcn+pZjVni/qq/Epxkru3mFQdrK7SYMjwFb34epMqCXArAt23VC/Y6ix303evmPNinpwqHN+MCwcqjYUHzpbMRBJwB6OksaqLNKWeOhAPQ1PTiY+bCqZ5D0kkyM71B83CKfCi7kTrL6Lu7BEcHZ6dxLsvw=="
+    },
+    "tsutatsu:sozoku:19の2-16": {
+      "id": "tsutatsu:sozoku:19の2-16",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "19の2-16",
+      "variant": 0,
+      "title": "相続税法基本通達 （申告期限の翌日から3年を経過する日前4月以内にやむを得ない事情が消滅した場合）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/02/07.htm",
+      "law_version": "",
+      "text": "法第19条の2第1項の相続又は遺贈に係る法第27条第1項の規定による申告書の提出期限の翌日から3年を経過する日前に法施行令第4条の2第1項第1号から第3号までに掲げる事情又は19の2－15の（1）から（3）までに掲げる事情があり、その事情が当該申告書の提出期限の翌日から3年を経過する日前4月以内に消滅し、かつ、当該申告書の提出期限の翌日から3年を経過する日までに遺産の分割が行われていない場合において、それらの事情が消滅した日から4月以内に、当該相続又は遺贈により取得した財産の全部又は一部が共同相続人又は包括受遺者によって分割されたときには、法施行令第4条の2第1項第4号に掲げる場合に該当するものとして取り扱っても差し支えないものとする。（昭47直資2－130追加、昭50直資2－257、昭57直資2－177、平6課資2－114、平8課資2－116改正）>",
+      "score": 193.06,
+      "text_ranges": [
+        [
+          0,
+          381
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:69の5-7": {
+      "id": "tsutatsu:sochi_sozoku:69の5-7",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "69の5-7",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （贈与の時から相続税の申告期限までの間に一時的に森林経営計画が存在しない場合の措置法第69条の5第2項第3号ロに規定する特定計画山林相続人等の判定）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/69_5/01.htm",
+      "law_version": "",
+      "score": 164.24,
+      "text_ranges": [
+        [
+          0,
+          880
+        ]
+      ],
+      "text_deflate_base64": "nVXdUuJIFL7fqn2HvZy5mKqBdZ3x7XJ6RBMIBpEfQRlkBWRIiMPgMvyJD3NyusMVr7DV3SG4KmvGC6jkpDv9ne/nJPzbFRcTMa4HsxnCDQJDlhPWlPx6eGcGk5PQyJBjItzS/Vn47ceTRwg5ZJa+RXCRmciyeg051fDO5Nc+/1oV/9hUGYc9U5TmdLsMhy0aDvnXKrIiORVaVhGqCM0dR/j8pEd+Pca5XpjJj+DWgxjXZHesSAUXmYEGC+adYJLbP0Dw//rwSQKHLMIhQpcKNsI5Gmy9sBDsx4gSNQRu8CAppAkTpRlvnK7KP8XAQvDDfp78uuq4inCK0FUnNp+/cL0wdwNEw+Zjk88zZOX1cjTyCD319GgD3KfslLIXcQcbhXxeY1qznVwP5sGsFfehSRc9uVeURnSa5ZfNVa2AsFR28VeVMwRXQ5IqGiDfD2110XiMZLsGmrzaea1LvU9v4tXOi12KB1s+Alc4SwQ3OooV+aWFUJMyvFU/XvmO0EToP18vSR2cqz76CId0dUcFM8oOXEvwjKEBLxL8v1F66vNYvadURNy7GhsflXnlPmzZYdch61h43p97vNESnpdaXWUQXFn365oQ7cLQzfEh4xcTcrIIo+c98ovJemG+mT3JAPgIrnQKy0V6sSJ3CnQ80zahpS0l0/Z8hGorwQvMu9JZOqivBmwjwbPgvRA5iaQ5Q+gg5JOrwyv3vDNAVgxbdiS9irQyal6hvUUD+Elf3Pt8VBaet3/AGy3pd+F56dVVRqpFzk/8MniXfi+b6EIwH8vYmG3y68Eku8tKv+KXOCjb5CdjxaebHL9sygsrr0P76uDQH4FVJUc3OZ12jTDBTInwJ0FCliSYzO+80YmyHgUxYl1Pn/++31eDRA8PmSFalBHyClv+6VTd4YgkOYhZSmi97dfnjdY7QjhTpushlJHZkRNZjuwZNZt0JMeAGlq1nel8lK2dvo429pSsXXIqyLLcGiIcrRdmbPNg3haet/dROz0tf9Ltehr5m2kU+STBWQ9q0Kq+YpVZcVVrIzgRePlv0nSU2g/7P8LRcfrDZ5mb6Sj1eVPY04V0alP4FBX2NoXUx6hyEFfkpmDepsyX7SJemvLB9Xph/f7bOz7qvf8jmGTD3rl0plNRbBxqB/7K4IzyrieiGiGaitsVfBOlHoKtvzYboV1RrvFDJxLUYP8C"
+    },
+    "law:sozokuzei:21_16": {
+      "id": "law:sozokuzei:21_16",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "21_16",
+      "title": "相続税法 ",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_21_16",
+      "score": 82.21,
+      "text_ranges": [
+        [
+          0,
+          1292
+        ]
+      ],
+      "text_deflate_base64": "1VZdc9o6EH3vr9ZqwhSD+QjQuISkwb00ECCmQzK9xBDyY9ay7Kf8hc5KsvEXNL3ttHPfQF5Ju+ecPVppPQnvMnqsB5t2xGoITeSWHG3kt0vRqSOsYvCjxzrCAnkdeSNau3LwD/Ke6FyIvYPgIMxpF0wQbvTGcMjlei89J5qv5awdw50czNThCxV2hnCLsEIG4rkf3a1lVQ4Inl5Jr87ceGPSgKlcLgPfFi0INiy8dhG84OmaFjdWPK7RIbcd4V0ieDoNlbmDcI68iZwjeLRyPA1d0euubmJ+UKB95ChPbwx8P9h+EZMLSozWpwgceVOMH0VXgaxg0Zi/7qzK2k3aMEN4UeA7CLeqZCZX7FAy75mSYUjFMv7udddDxoTV0tBkbm0YVhicQOG3C0J0GggPP0T/zffeaJEFL4Sp3itnbUJkVpeek9efJ5dLpRuLdMNA/xW1RfZv8HRd8Re8YGPp5AvrYjSq0FxJ99mrNXPxuBZs7pHZFSpnLUU2FaWIX1WGFTSa4hB9XqTi+wut1V0gZ8g4lTwaqY0HvYmujfARGSet6zIZUHWqkBPll3PTvylJ304hzSSpK22G7Wk8nIi9TVvKtzAQXduQ4tspKeZ2XVRVPtkALYw87BUJGzD9gcYkyZN6tdQLBZtIMv9JZg+lvYHBAix/jBSEPnLb1HKEGi0k0y9/TypZxyh0sUpD226lWg6mTIYOYyKIQYG7SosLhzzXQRVKMNkGGxbdzuW9QtJlodMxQlLOXHhyjikqp58sCLAQq714uTKKTcw2dnW99CaFg5dgO0GYqtcIDh1U8kMiHbx42EXeUEnO6WseZ+2xBZxznXJCA6Ww1L3/s8VViiH7QKTn6FRPpPe/MPCsRZdfvQIv0d1aPPe1NsjBKqvOx5hhoEuuq41RdP7NdmUh/m1wmcErvmiKKV1daB8tvPDhg9irrxfPkWuLq6902nMntBjyXnhlJVPNmR4wlFCbOUwyM1YfGTtuK42fHXROjn4fyCsPlCejT3kYPD6LhEuXmjltUTq8j7yV+iAyTnbJWL7/vWDvqm43A82hXiPNLNYkqSQ+A1bg28fPVbj8mnkj7xnX9Jp0Ju8lk1fSEL6dasSMimpEDfZuON4hLKTniNqXLL2DAr3VU/SvG4shqhXN1wgj6npNtUJX5ZpMHYRowkPOh5WBa3APuzz99XVXrwC3tjj6DlqtdK9xeAZi+y3cfqJjGYj6nbjv6t8xtMXXczl4EOcN0RhLz9Hr8swtLOquj9+3DmFA/Zt2urmR94hO6Jimy8fE7891jGFdUZ4uqqaZaF4QrqmKx1aw/Uh74QmhVXq8DNnfAQ=="
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+      "kind": "shitsugi",
+      "no": "09",
+      "title": "特定同族会社に貸し付けられていた建物が相続税の申告期限までに建て替えられた場合の小規模宅地等の特例",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+      "text": "特定同族会社A(食品製造業)の社宅として有償で貸し付けられていた建物(被相続人所有)及びその敷地を相続により取得した相続人が、当該相続に係る相続税の申告期限までに建替え工事(建替え後の建物は、工場として、当該法人に有償で貸し付けられる。)に着手しました。 この場合、従前の建物に係る賃貸契約は解除され、新たに当該法人と賃貸契約を締結することとなりますが、租税特別措置法関係通達69の4-19((申告期限までに事業用建物等を建て替えた場合))の取扱いを適用して、当該建物の敷地について特定同族会社事業用宅地等である小規模宅地等に該当するとして取り扱うことができますか。 租税特別措置法関係通達69の4-19の取扱いは、特定同族会社事業用宅地等の判定についても準用することとしており、また、A法人との賃貸契約が解除されたといっても、建物建替えに伴う一時的なものであり、実質は更改に当たるものと解されます。 したがって、建替え後の建物がA法人の事業の用に供されると見込まれる場合には、租税特別措置法関係通達69の4-19の取扱いを適用して差し支えありません。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 148.28,
+      "text_ranges": [
+        [
+          0,
+          476
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:70の6の3-4": {
+      "id": "tsutatsu:sochi_sozoku:70の6の3-4",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "70の6の3-4",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （相続税の申告期限までに行われた特定貸付け）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/70_6/03_01.htm",
+      "law_version": "",
+      "text": "措置法第70条の6の3第2項の規定は、同項に規定する相続又は遺贈により取得した農地又は採草放牧地について同項に規定する相続税の申告期限までに特定貸付けを行ったときに限り適用があることに留意する。\n\n したがって、特定貸付けが相続税の申告期限までに行われていない場合には、同項の規定の適用はないこととなる。（平21課資2-9追加、平24課資2-10改正）",
+      "score": 148.28,
+      "text_ranges": [
+        [
+          0,
+          176
+        ]
+      ]
+    },
+    "law:tsusoku_hou:66": {
+      "id": "law:tsusoku_hou:66",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "66",
+      "title": "国税通則法 無申告加算税",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_66",
+      "score": 137.31,
+      "text_ranges": [
+        [
+          0,
+          3520
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:sochi_sozoku:70の6-19": {
+      "id": "tsutatsu:sochi_sozoku:70の6-19",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "70の6-19",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （農地等の贈与者が贈与税の申告期限前に死亡した場合における相続税の納税猶予の適用）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/70_6/01_02.htm",
+      "law_version": "",
+      "score": 116.86,
+      "text_ranges": [
+        [
+          0,
+          1054
+        ]
+      ],
+      "text_deflate_base64": "rVbJUttAEL3zFRztA1XYCaH4O/WAQZstYyAOGAIUCRFe5MR2EW+Yj2mNJJ/4hdQsWrzIiKpcXK7RdPfr7ve6Jxio7rDi2xUExx+Ufbvim8/uWEVwaHcW/LlHsBGaSIxg1qPXv/2Oxj5Z9WCgBkoJwUQF9ncRnM87hYNcLnkr4L7FrSAZ57xPT3Xv+nZ+WaVaGaHldSbu+B6hjnBL7wa0qubzCE6uwH7xsPM2VRkI0L3GEEltfvkDwUKFvE01aqkI3Vwxj9BCoiLRg/SU5vDkn9tIatSqI5wi3PL0GAQEnZ0Qg76cBU+9BHYnRNdyXwkSw28M/ecr7r+F8APhCOERoSsN4wLEX71K039xvP6F327v73o39wjOnt9uF+Z3LEDwaFHnKsYHJgJBoqMCCGdITBZ7OmC+FNgQBqGLCqwL9iU9WFQMYrBgIML/YlVhJw7/T/h/A4nmX1x6RxbCJTtRyNbWNrdyRNvCQnI0EdbsDSGGV7cj6izQpTFkrbCq9GQsqCO495F2pbvixKEzM5HsLRJYn8KKE9kweOCEEjWUZBTmaykjBTAzI4eCy+6r43UeosO3qepOfrpDg6vsy07hYLHI5qofRgulzGEcIRwLocRoSS14BNHBDV1b73Z9yssaStacWl897Q93vsLUNmuTV+kh1HjNbU73clg9gyNX6ahfLATNXtA/Ke4ceOcjr/PwNtW2coX89ooanHepsIjDEYfueCyqT636HMbSXKbKx9KmorBkopyF8j5x5Sn6kgULqI2odoKKIQKyuwXv5j5UqKInCZC8j9AKxct6l5E/zOqpR1/OpGYJ4aK2WVpZey3J7A/K7uQb8wMjhHLaIGRuq6Yow55MrTi/K7EMqfUXD61cjk6evcl3KSieIJ/4YX7pkOGRVs2FSUZq4dgMZ1KuuI4YiaXFBlnGMSmZuDBFss2wj8poUYt8FS1lGi+IlXpvimWmiSQSRrZxO+PTsRUiv+CLKYbN56j+HpgFqWwIR49Lq7ESTIh67fXt/LY71AP7W7yGFEh0W7bwv68h8XZZs+8++gSQk4d3m1o6Qv+DO1w+GIyl+myus4xklNzXG3HozhophIw5luKzG79ViLYOoSMQppiH0ra+ItHlusi2e5fImXldN0NSNXl/xAZ7L4v44cisMudynOEZ5TccuQ7VCRIjelfh4RUeTpEw+LSkzu86CMN/"
+    },
+    "law:sozokuzei:41": {
+      "id": "law:sozokuzei:41",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "41",
+      "title": "相続税法 物納の要件",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_41",
+      "score": 78.25,
+      "text_ranges": [
+        [
+          0,
+          2029
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+      "kind": "taxanswer",
+      "no": "4214",
+      "title": "相続税の物納",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 123.59,
+      "text_ranges": [
+        [
+          0,
+          4525
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:sozoku:42-1": {
+      "id": "tsutatsu:sozoku:42-1",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "42-1",
+      "variant": 0,
+      "title": "相続税法基本通達 （物納の申請期限）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/06/04.htm",
+      "law_version": "",
+      "text": "物納申請書は、物納を求めようとする相続税の納期限までに又は納付すべき日に提出しなければならないのであるが、この場合の提出期限は具体的には次に掲げる期限又は日となるのであるから留意する。（昭46直審（資）6、昭57直資2－177、平7課資2－119・徴管5－5、平18徴管5－14改正）>\n(1) 期限内申告書又は法第31条第2項の規定による修正申告書を提出した場合に法第33条の規定により納付する相続税額 これらの申告書の提出期限\n(2) 期限後申告書又は修正申告書（法第31条第2項の規定による修正申告書を除く。）を提出した場合に通則法第35条第2項第1号の規定により納付する相続税額 これらの申告書の提出の日\n(3) 更正又は決定を行った場合に通則法第35条第2項第2号の規定により納付する相続税額 その更正通知書又は決定通知書が発せられた日の翌日から起算して1月を経過する日",
+      "score": 221.31,
+      "text_ranges": [
+        [
+          0,
+          390
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:39-1": {
+      "id": "tsutatsu:sozoku:39-1",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "39-1",
+      "variant": 0,
+      "title": "相続税法基本通達 （延納の申請期限）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/06/02.htm",
+      "law_version": "",
+      "text": "相続税又は贈与税の延納申請書は、延納を求めようとする相続税又は贈与税の納期限までに又は納付すべき日に提出しなければならないのであるが、この場合の提出期限は具体的には次に掲げる期限又は日となるのであるから留意する。（昭46直審（資）6、昭57直資2－177、平18徴管5－14改正）>\n\n（1） 期限内申告書又は法第31条第2項の規定による修正申告書の提出により法第33条の規定により納付する相続税額又は贈与税額 これらの申告書の提出期限\n（2） 期限後申告書又は修正申告書（法第31条第2項の規定による修正申告書を除く。）の提出により通則法第35条第2項第1号の規定により納付する相続税額又は贈与税額 これらの申告書の提出の日\n（3） 更正又は決定により通則法第35条第2項第2号の規定により納付する相続税額又は贈与税額 その更正通知書又は決定通知書が発せられた日の翌日から起算して1月を経過する日",
+      "score": 220.52,
+      "text_ranges": [
+        [
+          0,
+          399
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "kind": "taxanswer",
+      "no": "2022",
+      "title": "納税者が死亡したときの確定申告(準確定申告)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 216.34,
+      "text_ranges": [
+        [
+          0,
+          1333
+        ]
+      ],
+      "text_deflate_base64": "rVfLdtpIEP0VfiAL/Mhk/mN2c2Yxi/mHWaraEEtIPIwxL5NgHMCyCcIxPo5BPD6m1N3Sil+Y0w8LCePMItlwpKa7q+pW1b2lPwO/T6vOBzp7PGIdM8saA15e0Y7LpheB3+dj668MnazCbz3ulvilxyyDrhrcLbEhCYcQvyJM0AA2KdHZY1ZfhGAjsbIHrGMeqvcVwg2Cl6Wzx6h+jjDitS5CE6GrLkIYIfQRcgjD0DW510BooAEInxC07ej0LOoVEUZ0skJoIbG5WxIrpMq9Bj2diyMw5GuHzh4RPGE++z5251C8Hie9efFkSs8KCC5/LIp4SFVdjnCO4ErH7hC+IAyle9K0QTLSmK28VPaC53Fk1BBu2NgP5j25oRvM5wgevXqkFVNBxS+f+VM7mM83C5M6eWZ/peVGBPPQyCOp0soIYR2bCfxB8Gyj4cSn+NhCoyg9yyUd2iwsBAcNSCch6Usi9hG/nlOvrddT8BaQmAjTGNttOmAYuy/Rs+mNLWwCkfh0NWKkyrsDtSItenztxP4cIdisYwb+gH7Mv4F+QyJ+hsRBuBfPpCD9vkRyjgYRZoiDpMrmdRVGfMkOJpkUauAcBPO5RLQgdhFbpYVWcjv7IuMLXz6I1BMTSWHHDrt8FsbLFVlyr0pFO6uLpItwpYok8OsCi5Qlj92XaUWgHPjN0G0qlGklJ8vGoeYADYHSHmOEyEQWY2Ny/aXSDKDL8/D2YZ/HIuVpNyZvuBdnRxyhH/PUmyGpRkZbJvh1miy5kvufznmVtpEoOnGRrSqRlW6iVl+UGNzympvZLMzsZmFlqOPzFgkf/HiDIihp7E5C42k60lXvJUs+vB7F4SE4rDZh1oWq0/hmuZOIHL5cQleOACJdIMmzMhOeaJTU/d4bYQqGezuQkeh/AomamiTSrBtAAHIgAOH9VbBoB+tPUWvO6i19mwH0vhwOy8ztBQtggzHNf2PPJh9brHQZnZ7F23itS8+We4537qPO6e76r0M7vln1gGSdG10cm4V5KHM9yUWt3Nbbn7a+LX1rRr12fH/K9JEwHeWLFJ5CI69NkxyznqJ+Qb1qn2VlCqMdi+dE4qL6tepPavap194szHB4xxrlqH4drAmSnJIytaguidXQoxUzdM00D3vh0Oa3RSQFPrYku7+O1uPlFZtCzFRhz9kRqTtRdAbsxCQMJBYFJOYg+Vcy4pQqSPB0EOlTm4XJpq501GMdk1oPSjkUwyQ8S1SxPmA4b90rpU7Rk5hWfqOzR2p+FOoh2tJLTCHb+eElNxeSmWLWsWypW0XVjpp+O92oVfmVkraNKpPq/v26pglTFWk8uKQVPCU90l8xOJS61DqVzbCdeeIJRyYhPeS8qV+NF85OjS2xjKRUZQ+paQhVkqhVVAkSFdT5qp+lWP3aseGlZVO5rM/Y9GKPVovSkN7t6vyL+hoQLMvMMtCANG+IBudPbdbNSZBu5TTUpPmBnpv22PKEkPdENOy7H/hNpf270qCUZXnOWkI71OhDO/fi2S1Ru8WXD9HF94TwN+JCDt1muLBUsLF4iw565YnaGaxs2UQCxfD2gS7P8aSNJwskz7Ioa+HwBqEsx5QLUQhJ2tg6TXK7syo44vmqKdyCGUIxIrnAb0pK9fRfpJoMO/C/hD1X8I0cLuhNLfB9TZq6wHSqfoSsFEUxGcFIcNhro0kuliZ44UmArqF06DofDmHvtLYS5WgkP24079HVbWiampm2/+7ph3/e/fH3v3SyoutOkpSkkJ8j9GTT2/J3H/TqHpqXcm0Z4TIXV4QKgF0+R73PfGxl8MRPtqzMyZYRabnwA7930FXQZjaLzs8ncbP4LFyLoReE+CqdvCYpkl3NmH0Vf3Eyy2DTi+x7NODDsfiUOTiSv8cqJ4HfP3h/qJ7DYfnod52q7jwy2h+O32X1kRM/e3D87ijzHw=="
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+      "kind": "shitsugi",
+      "no": "15",
+      "title": "民法上の相続人が不存在の場合の準確定申告の手続",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 206.63,
+      "text_ranges": [
+        [
+          0,
+          1360
+        ]
+      ],
+      "text_deflate_base64": "zVbdctpWEH4VX+K7mjQXfTvticGAxI8xhAB2CcU2EIFIYuqRyUAeZnUk9Bad3SMJCSRSknTSGS40h5V2v5+zu/JTwVnXt1oBwZAvSwTLsee+1kIYu/MvzmqI0EEN3I/X7lPbsSsIlte3veees1ohGI5dlfN38naCMEYQKHT5fikbJdQA4Y6C/1pJq+e1nuR1xS3r3nMPYYEwRbBQlBCKCCZCF4WB8JFPLukv+loHxRUH6KiJs4szt6zJTceb1NyntjebXeR/c++GqFVUiuBfToSajmBup5/l+oY/rgcF9G0UTbfekFcr+j58QLgOUsMHFGU+uVQQznIX52fSKLj6TNY7PqwUSVRghBIWqMFhDD0sS4xDIIwQBgg3CBMUTW/woE7czgPR89XgBx1F+XcE3b0tUdDfhg81rjCIk+UqP2yYGdNdvU0Q+w1cFX6xj+KGmMzls3DF0CtoSurt56HXGpH+pLnl2gXP6ij9VRXxSr8TUVom44dg5g8Nk1eG8cWl8+WdNy+jaMp6hz+ik0gCCMAJFhojVCM3/IBhjgLlJISs+xPUOyXVq0MGXyWuXKMq7z/9Cr5+7QX7qYL8X65TEpSMjQVSIGsywCDEZyJUGPRj1Pv5dSsR/LKUpSIdhsbiF++jF9N7PFjbxzoTY9KIOLGdky8I22I3lGITTD0jWP5bXY71/9BTJxbNuenX5n8f+ZD0yR2Q9Nq9G9KD/75wTurxazcoqpQ4SSqXwkxoxo4Grco6LPZ9LJqyYaLQ9lPmVcI8JxSCSUtWSg1VISCWsjeIRXRRaAH5F80gFTxqFWVRX2s59jzDoollhBtW5CtDGYMJ3vgw9VohnB2QSWzIdBXNHYJ3ZEES4oBRsdcZclF0tEud77UKhEXafTa5Hj3DI1yPN5v98frCvRuSLRiHldqDkvtZ7EYeUO7YFWfdZpuG5BGkeP64fQPxU8tPVzKmSahDMDWY62mwEYIh23V/aKTKwjjFyyGStDp4wvTX3qTmaz1ZvlLVxK4UzbugSQTtR4VTkmWVNonNVOpd7mpfvedu0lmmHKwQHhCq3rLqTWpBsGgGwTwrj9z23QU6Tpdo+sM/3dpkOx75VyW25mMq7XKxUf+G9MYLMGSj5DWKXu8yWugRJlvtDUKJyqDaQp7d2ZA+l5BB9U8jS3LZMDI0VrBjV1U58nbgdxvhOL2Ped5iE0z4vMhaj4OysjQ+aPRG1OjdriA/lhqeqSf5CLgP6zbDujlG2w2Pb8wMrXpsIwvyRoMj4jssg25YbD5n8mvsj3ew1KBRu+6WdCqGiy71+/ju4YPN0JQSu6lEbam+2L5Z7yhWtTKDIzW3T983urG+vqc295zsrSi3HYEs3btlTekTCzV9rcfEB3ZyOw/n3zGw9y+F17d5rQ3w/wM="
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+      "kind": "shitsugi",
+      "no": "01",
+      "title": "被相続人の準確定申告に係る還付金等",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+      "text": "被相続人が8月に死亡したので、相続人は準確定申告書を提出し、7月に納付した予定納税額のうち一部の還付を受けました。 この場合の還付金及び還付加算金は、被相続人の死亡後相続人について発生するものですから、相続財産であるとはいえず、相続税の課税価格に算入されないと考えてよろしいですか。 1 還付金請求権は(本来の)相続財産であり、相続税の課税の対象となります。還付金請求権は、被相続人の死亡後に発生するとしても、被相続人の生存中に潜在的な請求権が被相続人に帰属しており、これが被相続人の死亡により顕在化したものと考えられます。 したがって、これらの請求権に基づいて還付金を取得した場合は、相続税の課税の対象となります。 2 還付加算金は相続人が確定申告書の提出によって原始的に取得するもので、被相続人からの相続によって取得するものとは認められないため、所得税(雑所得)の課税対象となり、相続税の課税価格には算入されません。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 201.02,
+      "text_ranges": [
+        [
+          0,
+          410
+        ]
+      ]
+    },
+    "law:sozokuzei_rei:25_2": {
+      "id": "law:sozokuzei_rei:25_2",
+      "kind": "law",
+      "key": "sozokuzei_rei",
+      "no": "25_2",
+      "title": "相続税法施行令 物納申請の全部又は一部の却下に係る延納の許可限度額等",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325CO0000000071#Mp-At_25_2",
+      "text": "第十二条第一項の規定は、法第四十四条第一項に規定する政令で定める額について準用する。この場合において、第十二条第一項第二号中「前号の相続税額に係る納期限又は納付すべき日」とあるのは、「法第四十四条第一項の規定により延納の許可の申請をする日」と読み替えるものとする。\n２　法第四十四条第二項において法第三十八条第一項及び第三十九条第一項の規定を準用する場合には、これらの規定中「納期限までに、又は納付すべき日」とあるのは、「第四十四条第一項の規定により延納の許可の申請をする日」と読み替えるものとする。\n３　第十三条から第十六条の二までの規定は、法第四十四条第二項において法第三十八条第一項及び第二項並びに第三十九条第六項、第十項、第十三項、第十八項及び第二十二項の規定を準用する場合について準用する。\n４　次の各号に掲げる事由が生じた場合における法第四十四条第一項の規定による延納の許可の申請をその期限までに行うことができない者に係る同項の規定の適用については、当該各号に掲げる事由の区分に応じ当該各号に定めるところによる。一　第十六条の二第一項第一号に掲げる事由法第四十四条第一項中「二十日以内」とあるのは、「二十日に第三十九条第二十二項第二号に規定する政令で定める期間を加算した期間内」とする。\n二　第十九条の四第一項第二号に掲げる事由法第四十四条第一項中「二十日以内」とあるのは、「二十日に同条第二十八項第二号に規定する政令で定める期間を加算した期間内」とする。",
+      "score": 134.28,
+      "text_ranges": [
+        [
+          0,
+          634
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:51-1": {
+      "id": "tsutatsu:sozoku:51-1",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "51-1",
+      "variant": 0,
+      "title": "相続税法基本通達 （申告書の提出期限前に決定した場合等の延滞税）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/07/01.htm",
+      "law_version": "",
+      "text": "法第35条第2項の規定により、期限内申告書の提出期限前に課税価格及び相続税額若しくは贈与税額を決定した場合における当該相続税額若しくは贈与税額又は当該決定に係る相続税額若しくは贈与税額について修正申告書の提出があった場合における当該修正申告書の提出によって増加することとなった相続税額若しくは贈与税額に対する延滞税の額は、法第33条に規定する納期限の翌日を起算日として計算するのであるから留意する。したがって、法第33条に規定する納期限前に、当該決定に係る相続税額若しくは贈与税額を徴収した場合又は当該納期限前に当該決定に係る相続税額若しくは贈与税額について修正申告書の提出があった場合には、延滞税の徴収又は納付を要しないのであるから留意する。（昭46直審（資）6改正）>",
+      "score": 151.21,
+      "text_ranges": [
+        [
+          0,
+          336
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:44-3": {
+      "id": "tsutatsu:sozoku:44-3",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "44-3",
+      "variant": 0,
+      "title": "相続税法基本通達 （法第44条第1項に規定する延納申請期限の延長）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/06/06.htm",
+      "law_version": "",
+      "text": "法第44条第1項に規定する延納申請期限については、通則法第11条の規定の適用があることに留意する。\n また、法施行令第25条の2第4項により読み替える「第39条第22項第2号に規定する政令で定める期間」における法施行令第16条の2第1項第2号の「不服申立て」とは、法第44条第1項に規定する延納申請期限までに行われた不服申立てに限られるのであるから留意する。>",
+      "score": 154.93,
+      "text_ranges": [
+        [
+          0,
+          180
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:45-3": {
+      "id": "tsutatsu:sozoku:45-3",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "45-3",
+      "variant": 0,
+      "title": "相続税法基本通達 （法第45条第1項に規定する延納申請期限の延長）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/06/06.htm",
+      "law_version": "",
+      "text": "法第45条第1項に規定する物納再申請期限については、国税通則法第11条の規定の適用があることに留意する。\n また、法施行令第25条の3第4項により読み替える「同条第28項第2号に規定する政令で定める期間」における法施行令第19条の4第1項第2号の「不服申立て」とは、法第45条第1項に規定する物納再申請期限までに行われた不服申立てに限られるのであるから留意する。>",
+      "score": 154.93,
+      "text_ranges": [
+        [
+          0,
+          182
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+      "kind": "taxanswer",
+      "no": "4157",
+      "title": "相続税額の2割加算",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税概要相続、遺贈や相続時精算課税に係る贈与によって財産を取得した人が、被相続人の一親等の血族（代襲相続人となった孫（直系卑属）を含みます。）および配偶者以外の人である場合には、その人の相続税額にその相続税額の2割に相当する金額が加算されます。 （注1） 被相続人の養子は、一親等の法定血族であることから、相続税額の2割加算の対象とはなりません。ただし、被相続人の養子となっている被相続人の孫は、被相続人の子が相続開始前に死亡したときや相続権を失ったためその孫が代襲して相続人となっているときを除き、相続税額の2割加算の対象になります。 （注2） 相続時精算課税適用者が相続開始の時において被相続人の一親等の血族に該当しない場合であっても、相続時精算課税に係る贈与によって財産を取得した時において被相続人の一親等の血族であったときは、その財産に対応する一定の相続税額については加算の対象になりません。 相続税額の2割加算の対象になる人例えば、以下の方は相続税額の2割加算の対象になります。 （1） 被相続人から相続または遺贈により財産を取得した人で、被相続人の配偶者、父母、子ではない人（例示：被相続人の兄弟姉妹や、おい、めいとして相続人となった人） （2） 被相続人の養子として相続人となった人で、その被相続人の孫でもある人のうち、代襲相続人にはなっていない人計算方法・計算式相続税額の2割加算が行われる場合の加算金額 ＝ 各人の税額控除前の相続税額×0.2 ただし、相続時精算課税に係る贈与を受けている人で、かつ、相続開始の時までに被相続人との続柄に変更（養子縁組の解消等）がある場合は、計算が異なります。 根拠法令等相法18、21の15、21の16、相基通18-5 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 51.91,
+      "text_ranges": [
+        [
+          0,
+          757
+        ]
+      ]
+    },
+    "law:tsusoku_hou:65": {
+      "id": "law:tsusoku_hou:65",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "65",
+      "title": "国税通則法 過少申告加算税",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_65",
+      "score": 154.31,
+      "text_ranges": [
+        [
+          0,
+          3337
+        ]
+      ],
+      "text_deflate_base64": "1VprU+LMEv7ur85EUSIJIOIF0UVWVtFIVKRWCIg/ZjKZ5BN/4VRPzySTkAC+vqdOnaoty5Wkpy9PP30Zwute3Gmywwpvv7OT47A7XS2qsXkQzC8jtxa+mcnfqdliTZeaBjVM/vwcTK34tkKJS8kxJQeU3LOmTcklNczVwqLEDhtNduRTckZNm5Ieu52wZnW1qIZ44tJOJZc8rAunBgmf++FNXxxtiKN7lNxSchF2p6xRpeQFPprdiI+86L7BvCtKvJg88vaQEpsSk5o1SoaUOLotQtvMQcGXF47uNPU8VA9PCbuTcHQnBZKBUEPIJC/UIOzzNHoc84nDh/XIAP+wlyUlF9QglNxQ4unCswJd1vMp+UOJg+5lDgn8tjTZt+PbympRxRdRfng+Y4sGKG9WqVlj3U8+rPORRYnHJ04wvxSmJa7Ax47xI0o6lMzgrGE97juUuLyzZNVDSjzmEPhpjTFeZd4ADyij8FNK3ODLTDQRXh1IrxIvevoKe/Os306F66Ri6Lr1dzMOhwjOhLfFu2Yr8Ku89wc8DKdI/FDTpMSj5IGSJyEkDVBiZuC3NTMtEDW7AACT+2hY5d6FkNmLj06kf7pT9nkKfjNrMamz1xMZxONb7l2AzmYrehrjA9Qw91aLFjUMZjlZRLpgpBKUZAV/fmaV0WbsyqwwW3FnQEmjELvqOFcJgVMKQ75aVFnTxhPLQMkssBwDswG4ZVH/SSIhsBKZeASfvPBHh/2+YB+eBK7ZwgDo0UICKpQQZvkuRb8eXRnyYeC3IQmnR+zwUOjmCbuuBMhqbHBFyYF82GxFfyuUVFOKQTpQHi5GDPHEQZkn03QlNfhnNqhpwaGFz4jMKcRr4sNEsXh/KKCfMXYNDNuRQ4mNkNhFMiVu6BsiuPlUTLiyCJyWTkl6rm5J1CI8iEPTtDzV0jJfYeCY5gFrfIDe9TElLbCkPYyefgF8Dxp8+ahrnzwMLjOJCv8pNZ2EmKlhBlODGsY6fLVqtiUJU27Lwlqn2N3ybXud2bloeKxZjYZVCaAS/t4caWq2wmmXvZ6AgaQLKYpWF1FMMHXCa4e337lbg/DXkPgblLxEwwlgMeuQ8M0HKwwS3ZHwzdefZ9VB+OanxbPeY0f3iDZ+9spqZ8XEBJG1RUJKzyjlBdpkGnibaMVshfUHweA5gEKPIELQ3lQGsvqUMYI6oqOq5UPy7jY1ZJ6sFtZe4NvUMAopMyzqG/+VDk3r/SDNCtrFXCMq/IXYxVQs6UiTvmVjAgjNU22/kw+rRVXDh6flYXlfJEkn5RoViWy/Sl4whbaRHGAotAy2FOXFIOH7WeD7+Du7fg3PZ/pfeHfK/17xYV0m299qNJ7r1bLMnGh4GYFLJSXhvBAfnaiCVlgHii1KWWAbHKk5ADQq68L3M4RTEj7goME5OhkgKgSuFpae9vz5GapKZZS8BSxWGcHUc/OLvVWCzwb27TJkmkCAkJK5Boma1N9sSbeoTlXagrldxPW6evmWqmmjmbyzBHg7REcp9IzdLmt8QP/4G5hOOkeIXS0srOqJBLSaVUboK9m0GwTBzBrHlLxjKHN9Zeifiwzt6E1oboDSu4bQb4bvFltOWKO+iQpFR1NsoJp3yvT/iXowMkxkzspMJ5/Me49+u/AzndoEeh962KkB0VeEzmiX/RfkwLTlxue/peHvZ2xZAya8HLGWjRbBz9kEP5KWTvcRfiJ2FtqLQUmTl3jR/BMOFRqyilMCvGN8LFPbxMPghMYFJSeU9HSxcd/Zo/sjyCXFBTKXhBIJJ7KKi9hi3hVfPhb4cTqKz08RPblwqlC5OatyWZQPcLcLb3W7ejKjkmkDXyLqe4AQ2ShZYHazzh265AL60PQU3aldpu2/RR8SBMpXyHqodmwYEflgs0l8dMJHFn90uFsTXJw0TSJMakTH45IFQWEIUmaE8cdKyAI5QlsufCsJtxTRtDIJjIpqepNUFFEyne9OlLlmQt9WZFrspQ2i8gpYe3S/AcNCtnLmsuWnqSIYYjMEfwqXImbdDIut0cp3E/+jmJWoAZGrwcSlOpycI9KsvR6ywXk07vP2XYb21Yv5SMgeXRD71FD9g7tBVDSpBtP6rqJE8iX7VZlwRY+xyggbALkYFAqHHZOPl9y7iJ7GmcWJZs4/wNMe3e9CvVAN4lq9MNIW3CHfSoW91aINgdKaow2bsvy2K79thZUkm77z16/VohqN+6zW4dckmA8oeUgndLkddONOU/vvMLOm/bwOq03EW/B1w0aX4Mv5nZgx7+PunN8RfnUQDS9je1zyvK0a5HtQOG/CCfwFm/qcNI03g/mfYCracOIlcEjHLDkqlk08SZ8OdqFuSmGZxYFfQwmihblYX1GXJSwQSFa3bGhsXQh0SQa28weUHCZXBEnKhx1TbjkMggTIfJL+/mbINm1Yh4B+gsPlBop8sNP+ujLoKCDAEkdRw9YlFKlXo6YldxoCUegHPlB+wGnSbIVvpsCVBbEG/NTAqLXBTkU/s0PMgRxno2SXogHbi8bPcApx2fRVDx9vvwlPwnKtZEH8khs+dtxF6tyzdTWpT4o7bic1lXbaVstCoHhUifVYz+eDunDdU8JbgV9jXg+yfm15jTckrOez7m3yVjbQ30gcOSgLDgnmf9jgHEIs/rs1R9aOywjH2aJQvrSuLKdyO+hi0755Vro1aagQDPHWJWx/5Qk2vwItwkB24i9c++ZuovQdz1paFeTRjy58tu2RcaOb4RB1U5Kji8x8r0hD/OVJcoXqeWTblpWJsC8VlVaZ3gYMZzelhUj2AEWkj/sAuEjU+B+r23quxUdOdE/E71oNJfdllRfPwk0ha3xsLWfUsLk1Y96VVLIA8B6aWWSgHZ1g+BrB1IG+BGDwkN0yblEYH5OL0A2ByZSE3UKykVa0YOj2K2uz79o/NA/qjeUU51W2luytFmfQB5bck+Q69/J16i53TFr5Xbtj+S8w0H2uiGUqntlSS+pM9v/MwJIKJvhAka7CgULbxjsiLymVOy1k18fzAn20Blajq/TmPrmkH90J+U+8eahaElmIoicn7Y/Sdju37he5tLOQsqIkM3X3a7V/fLe9fgGi3zBsujUrufCSAZ6fSxQSN+7/koDLsus63JOeXIny8Ms7uoPkR/nmMD93o0OKrFOj5I9A5sakrWr0UtCVRO3eanFeMge+bPhOzv/Rt1AKJ9jva67CAI7az6whZzfrVwNaE9+WNwVY3ZePrNbJ7brVEaLns5zYuOK9P3xkYeQSmlfFSOJ1HY5JtUIJ+s0gfskl6eQS9VjFXa/9qA8K2dDsYiZHfVsMJDnP57thReQX8vsIhvkf"
+    },
+    "law:tsusoku_hou:68": {
+      "id": "law:tsusoku_hou:68",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "68",
+      "title": "国税通則法 重加算税",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_68",
+      "score": 156,
+      "text_ranges": [
+        [
+          0,
+          1867
+        ]
+      ],
+      "text_deflate_base64": "7VhdV+JIEH2fX52KMCaEEASUQcYBVoVIIK7IHiGg/phKp5Mn/sKe/gpJAGU9O8d58E06Xd1VdW/drpJOJqQ8JTaEQSu6GtDJJFxoSb+8WRsJ1MjfZ7T1SM4qpNKnfpu6tc3aRPDjoUP8SwQvvpuR5yZCB3WL9OekbmzWRvjqR9NrYRh1Fwh+5NTJaYBQRQ0QrhB88RXBC191Ztt9pm4NwUO4QSghDNkt49eot2JWoPP1HkITwWXbdAP1CnluMgd2bKPuPJpeS0PdQlgi2NJWb4SBQXu3CG1+yznqVXayriP4CCOEMUJJxIJ6I+ncIDio6TxwD6Ei3dOAzm3q1mKtzC9iQSlP/Hg8o24tcjtRcEGnJnEMhHvq1pKBTac8ga5B/TYz6QX0psaDGqeuhoFF/B77WnaTE1eYM1xOmP/JZT9uPTP/NZCfVn58XRYrCBbLg8rzW5tZPl2WFt1G8EgvQLhFsEVcKXzS+ckkDKqMJwtT8cQUPFHZ9mPPih5kohRDGDHEBvE16i6YyWSQ9Mv5fFYL21CzuXslhO8y/3pDEUlgV1Ih2Aj3LEDOhwwuHrl/EbFHrddwdYMwYl7pwFO9jV3QCTXYy3mWxoH9LmoC383akAznP4/GenQYKUFRES8jp+JqCpmj6qIa/aihbnIOjCT55ea0ForpOv5e5er2XhWjKxA5JskqG4x+yekZM9cbUW3EC40tqjSaqTgcAMULV9cIRhrIG6AgeLTzQozvCH64MIXcMUTMmSjzcNlG+IEw3OMeeLS7SFUuObW3PuiNeDwT66jp3zbrBmoaVZJKytOCpNLS4AN6SupVXi09hD5CO+ouYkvol4NwT+pVecvyim9LT/MTuKMtN8VeHCjrOV/kn6XRwpnoIeAOf+n1R/Q6ejwn/qWE8mcv6dQRXnhmvCLKWwHtIlymV+yeQF6qu+ZZ1hXF+vdL827tfOny5+ryPkQ+KMqk2yU2/A5FbqKmEdPOCvEHBFcAsJXagG3I1kPaEL2rv8eL1OfKSk4i9Yb4KZVibu8KTbj6wU8by6vz9U/dGrE69HmWnD9t5fXir+T86YBAWKxgNAgXtjj8q+z/kLLfh8gf0YuRlzlxatnib4ni36nMPWVfqMNoMmA+1UvEeeKAldiDyQCwWB+npETqgmkfd75okYayJPghxHmSE1PGJEeLjP+5gGUZ3PMibzLf9FwvyWlnoe7w9cuD2w7xALxDJtnh7liBP17d9YaIMe+Mm+IaLrQ8rDl//u867+2Ut522SHs7o4P//dBANk3ZNop3vtmWnDl8VqG9W0Uzc/8kIeZxRk41JZ24PNUe02WeqM3aZDuLx+6ibxX2cLmXc3e4ug0XFlc0X1yXlgmpVxmI/KLcW7hzGnHaCGc8+U0JBNspM6wej+0MEbVvOVts/gd7CeJ/nhQlhmHQIss5MRnKfIN4hPzkoqlImxlf3ku7cLLgP/enMPf45OFXyjHa9XOT0L7+lI0Osh/hkSqCKZ1SBFOvRbZL+BYGVdQ0+ep+iHCytz8Q/G54cgj62eN59IlxJWFQYZPlXKDCsu9UEB4ZBlqZr3t582pyYZGRJWo4OwNu1kbhIjnBHZgTs29j6qocTF7uiNVhz6xRp5686z/5/MY5eZ/N9+E3l6wzepcERbwrKS3eOkGBFT8O4/FMIsiqtKOGZTce2+KRFwT6Fw=="
+    },
+    "law:tsusoku_hou:60": {
+      "id": "law:tsusoku_hou:60",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "60",
+      "title": "国税通則法 延滞税",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_60",
+      "score": 171.76,
+      "text_ranges": [
+        [
+          0,
+          856
+        ]
+      ],
+      "text_deflate_base64": "pVbRVuJIEH33q1ONjAkkBAVFRCe4A4gDNCqsGxKEj6lUN3niF/Z0dxKiI86enbdAuqpu1b11O3LpyXFjZ1UR5miBmN4jcGqekv8PAkc4RbhB5iLUESa7xxd6ayF0kdURxgieiaL4VcTf5biB7EIuvSS+Rugg/EQ417FP6pk5+p9TtFgSWmhZ4jZIu036VpXtBZ3XRC9EdiH8Jp1FOjyg/pKaNsIEoaaRjFStt9bu8eUQAjwPmSCzkdVyAF2EFYJHvTcDDOFOHV5cEr+RS89UR9ggPCBMiLty6eWwT7PuLHaSRO4B68YtCu/qQ33aR5gnWy5mPz5vwwLybYS56C3F7Ec5Sk6nSeSSB0nUFnf3+7UtniPiN/u1g8B3I5/4Td5V3bxCdkF+R431yHRUztApcpoSab+6X9sGntR8i6sVrf0iuZmRnKm6ZnyfYTgyWXAR2EEQamShg5ZlKik1nddkMPwtdENsdvjLkqoZ1Vhbi3SSo+wWnaAFSeiZWKr1Je+YP9Mzr/hJfg1hkUJDWH0jkLQ7UMRYTDV/RC+0cREmB1TltqnXQ8tKItsE6OYnyVbNRjgWbTp/qMO20mHUFAuHNkvyDV/vGPz/2ffrC7Sswx4DT+/z5Xa8tF/NLeGzaf9STxG0bIumR4NnJanVk7BjhE4ZccpOk/g6PTvXhdwUGjR40CgZwgAhQGhpfJ8rIX871p2o8wX1u3VI1aGS7/iZ/HlJeKNke6eov32iIFCWxhxaXypd+VfKn5iLrC6dR2qBGtZ8Y9oUr/buJTYboloLFuJlJYOFZDO1S4tLOZ2qlQsr2cqFjlk5Wl/qzLVCCNQIVKyZg4KtxQ/8Q85iD3XF36/ix/APYtaaSOIr0d4m8QDhQVsJlBgsg9H3wC8nRWeIFhPT+7Kt6GYtI4xil6npIlznpbncuipWT9sgKcSay7Gb5c9kypWKrlrqoTMUl0+Ki+2tzgmZvm9/6kAuxw2tnwmtluSBWsFKTNUZVs6xskYWY2WBFVsVdV6U57CLZNVRqWC0G9uSd8xVo5OMs422mJZf39h3WdUUv8qlZwxdOo8GQyYz4ORfiVdbJ3QLGZe8bl7gL53MHaIXpnd/IbiyGyH0MjVCYMaexMMkrGvN87RfTcIRwkIZ0XRK1ZnWnpNrz0r7VXMTUK+nNlcbnTHM7CbInVm6r0lkG9/PcfKyCVDVS7sDzeMxft9Rlk3m4Dvv2E8iV9wqCuTfat+P8/5RjV+QnoQVrMTqxvkzxk/265a6tIoJ6g0sfxqVP3IMIJ2C50k5BZEcNDJLerdaDJmvSIXRf/k6Otmv2+/N+DCDr0vmg+H0/N10pkyrxw87V+r4Xw=="
+    },
+    "law:sozokuzei:51": {
+      "id": "law:sozokuzei:51",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "51",
+      "title": "相続税法 延滞税の特則",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_51",
+      "score": 165.09,
+      "text_ranges": [
+        [
+          0,
+          2251
+        ]
+      ],
+      "text_deflate_base64": "7VnrVvI6EP3vU3dyxK+l5SIifFKx4gXRQj0qKhaUh5mmKb94hbOS9M7NT+UcXev8cUlIJntm9uxMAh0/sWEJwQl6d7Ryi2AgEIQLBIueDmlVRbARigj7SHRmjthTi/XKtFJEeAiGqjcqs14ZwfamBIlOx0/++ESOCCO7CF2EW1QAoY3gxBZmnRKtqAi3sZFZh8NA2EPo0NeD4Pqe5rCRGq00ORKwkBAxuSfNeuMG/5gM2tRwqbqH0BRbHyLR+OA7zZIare5SdY8NSxGwet4sdEOniIFwIv46+cnmKx9RWlT75T8cIjjp+MwaZwhHSPSgW6FOC0ltBtes3pODqBCEA74kk4Uknht9yYWU46ka/sMh6/e9kUZL4Ll1v93hH11jdlqYT1RWf6D7Rem133ihkwrfl6g8s8IXNtC4m8OSN/49n/D/Q/DhtKL8irsALwilKCOCVEQXYSml8efmR5gX6RR6kYAfaX67swBAZ8OSf2zNjqoc59Twm5cIOhKNVrmPa+ZLNubwiOVvCFcIDp/WOOBhvH2j0+MwTZ/g4bIlmarZRMIcgJA2O/NJDRXF7/PocBOVZwTbL98j1NI1LAOdq9KQVdEqwUtAokfOizlZWrN+nxYGtAQ5MsXJW0aUTGqDnsqcJkdrueyiLJy5SW1qM6dJC5ei6m44WoV4IwUVRfoiMzcDNxiqMRGD+w6rn4t6aNC3plhrBUqBc1EBEZwkJp6rs/pdjC0kxJsh68E3R3ILb+r4g/N4EEnNr1TpL1caF+XaW1UJ6bB/mMR8C2KIf5wEBjgRjES7lxCXXHBWSNf2CovLY685jEivgzNbIvdcV2JYjDnPtaDN4mRuQeh7HJZMOmSO4ErSRgREkQHxXtoyStmidUKJjGUuKYBQMsLtuILbSBRUiN/vcDKTi7SG0qqB8BsVIsi5jjOyPiVzVrn5Lh8zdbeU84fiFOkKhDfcskjlgoYKmpEasy7DCXJEITv41+D9Ofbrt+yxi2CwM1cEl8OVQQ8reaTMTgthbnIi8tgVDjuhkfQRmkJT4TWaHDdG3u5IEXYFraSK8I+StnaU86NUgRqsbvG8pbfxXOOjUpBSvw2aUPTNoT84l/b9Oxmwda2SpMqyVVvUhzWbhgfqgnTLuqMFO52b+URdZsTxNZ09tWTJpNMjJ8+UFrMuY7WUq+JBztijUCr95uV8onJ+rBHhZQBScZaRj5vLRBhX7YjQk/GJNnJiMolvM5EMHp9FefI+j5qmf6xya4/GDMqhy8KgKMxdhJaoXN1vXiPs8q8UImJbX8N72UMn07Jlt1qslqj6+7X6u2rdbkbl/pc1suONtMw2L+24v5K7bjgZweLtfoZRTv62ILqIwNaR1NINUtiaR1/RSgNJ0RvpPEjLtE7SLzONaCK/Vmgk0p/M9S+Gl/IoFb781SK4GSBMfXOKoCJ005el2BQt2MJTC+EUoSk4kok4g1fqPLCBRsdPs8NnWUSyQFbiiWiSUbz61BtfIFzlOuQdapoybdQ0M+yIdPYDaWPa9bdNm/To02kbfFXaEjx/lLb55GDNnSn7RrGtO9O2LkmLzbVrSIJu4qKU5+TatF3RizujlaeWHp0wTnjshAUg/A2NiLCEB4iFBLZxmUvz4T+5zEVN79ekNtMG/8gcb7k5/5J8f1Vz/vne+1/thPPEXd/WvLRzva/vNhbPix/dA6XJlPfoz93/8Q3TfFJHRVnC/WVv1BsfnDf9viClrrTm2VykP//Avvpd+uqbvkiT2sJvBFEzJxljnvCeIWs8+9pse6+PCCZCN5omZXhf0Ppv0X5ocbPxDw=="
+    },
+    "law:sozokuzei:27": {
+      "id": "law:sozokuzei:27",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "27",
+      "title": "相続税法 相続税の申告書",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_27",
+      "score": 92.32,
+      "text_ranges": [
+        [
+          0,
+          1403
+        ]
+      ],
+      "text_deflate_base64": "5VdtU+JIEP5+v3p6zmhCwouAICKLuVNhhcsqei6Gtx/TmZnkE3/hqmcSSEBR97aurmqr/ICTmZ6nu5/ufkZ1p+r5QlRthG8JhPGTvZ7bYtGIv06U/oQwilYcuRv/MTIrURgiuMgdhCB+sqNpBWGE3EZeEtWWWLYR2gj9eOKr5p8IAzUeR6EnyhBNmez5CEH00qPFqZNcWWTktiqCC4Qgga+qOUReF9U2wilyFzlHCLYYzHW8Lmoj5AwZj2Y30dRFaCAE2vgIoYRwhHArah7COTK+njsbhCkquiIHlVmiWkJ4NI4XPU2vNiuyw9VkqYJ2fDdRw4oBHDML4RsyeO24CVQDuWciFoWuaj4cxoPQQXhBuKXgkPECBjWs0LoGEC19eTVfz201HlOEX3qy55ts7oddlEF0uwbS61+tEcISYfBKUsBDIAzi6knUbB1ncjnvWnYkde0ttAhDhBXCHcIZnYV+cnKa+GWdpkDU7HhoJ35Z39jTAEJNpDQIoh+q64qsDJLONW3j9fjZQrCL2FIOaIS9Xy+MmafGnbCpsaWANw6mIBkUF4No6ux4l66HnjliiuUnRca4uU1KlnrCr30sZyGiPGZNKUharhi46U641lXToP28rvo3ZkW2b+jIytM/CBX5cmlHsxtxbK3ndo4bnugu6HZ2IZwT+XimxmPVWWr8v8ueb9xJruiUeiqrYUUFvqodR2FoeLvrTnEPuf9QEich8rqu8TvNz4HpGPKyn7Qa4tjSfNCt7PFMLF360VrEvicu7ymni6p0WNqpHizpMOR1eenkDOoI0N/dTvTMRZ+1oONG+TKkKtCPQTFlFMlo1oonvnA76hKi2TU5GFwgB+RuFLrU7Xk9Hp7Hc3NjXzUfxWlJdqeUNR0x7WkgHRYvjuhft6MWk+TsO8JIVmsUwBTqqeb8vcbppOAZ/209ryNjwikXR0tWS7n7MnOm1ZZTEpjJt9kGgdlGGerUhFNGGO3u2Zra5lX+NYtC3zi5V+obzgWbOUFD17OkOxbVNo1hZuWHnCZfU3v01nj7H1XIL1IMyEA2Vzss15sbyMsbym3ykqdEfhptuJpn1BtHgp9VJA1k7COKRss09tlayhgfIMyIVakdR3PF2QyTt427CT+KZucFJQh9CrEx9aNyMtOk7wgBZLAP4D/vcx3ttaGgp2dmmVZ0/pqmye35fDA3e6pjr9uNitp1Q8BAdnjWe7ZxTEuH/y3czgH1q/aeGJ9Uv94B/bz/4jAXSWelnjtpAzYISVseaVRNHdNAnlfU0/2PZdSc1UF757jsThP/CyXi+4wo9V5pnlFqa140ZeT/v46mftvQ5lfnTvo8M1WY1ZZROXLsF7v6dvTIsKW1bI5SuWm1njtb6fwpgurmYZ58aRYPl0L6OPSi0IvCUD8FS3vyevsSeGu4C4t6VbEKvSwFg9eUaE6sZ53yg7NgXzwI60GP8jYF9gOl36LWve2cmdZOA70jrnfhmkRmX+maw1on1yFHWjHo9D+E+vhWWOz0leyt097w+h8="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4301.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4301.htm",
+      "kind": "taxanswer",
+      "no": "4301",
+      "title": "相続時精算課税の選択と相続税の申告義務",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4301.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税、贈与税概要相続時精算課税は、贈与時に、相続時精算課税の適用を受ける贈与財産（「相続時精算課税適用財産」といいます。）に対する贈与税を納め、その贈与者が亡くなった時にその相続時精算課税適用財産の贈与時の価額（令和6年1月1日以後の贈与により取得した相続時精算課税適用財産については、贈与を受けた年分ごとに、相続時精算課税適用財産の贈与時の価額の合計額から相続時精算課税に係る基礎控除額を控除した残額）と相続財産の価額とを合計した金額を基に計算した相続税額から、既に納めたその贈与税相当額を控除することにより、贈与税・相続税を通じた納税を行う制度です。 したがって、相続時精算課税の選択を行った場合で、その贈与者が亡くなったときは、相続時精算課税適用財産を相続財産に加算して相続税の計算を行います。この計算の結果、相続税の基礎控除額以下であれば相続税の申告は必要ありません（注）。 （注） 相続税の申告の必要がない場合でも、相続時精算課税適用財産について既に納めた贈与税がある場合には、相続税の申告をすることにより還付を受けることができます。この還付を受けるための申告書は、相続開始の日の翌日から起算して5年を経過する日まで提出することができます。 根拠法令等相法21の15、21の16、27、33の2、通法74、措法70の2の6、70の2の7、70の2の8、令5改正法附則19、相基通27-8 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 247.89,
+      "text_ranges": [
+        [
+          0,
+          620
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
+      "kind": "taxanswer",
+      "no": "4132",
+      "title": "相続人の範囲と法定相続分",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4132.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税概要相続人の範囲や法定相続分は、民法で次のとおり定められています。 相続人の範囲死亡した人の配偶者は常に相続人となり、配偶者以外の人は、次の順序で配偶者と一緒に相続人になります。 なお、相続を放棄した人は初めから相続人でなかったものとされます。 また、内縁関係の人は、相続人に含まれません。 ＜第1順位＞ 死亡した人の子供その子供が既に死亡しているときは、その子供の直系卑属（子供や孫など）が相続人となります。子供も孫もいるときは、死亡した人により近い世代である子供の方を優先します。 ＜第2順位＞ 死亡した人の直系尊属（父母や祖父母など） 父母も祖父母もいるときは、死亡した人により近い世代である父母の方を優先します。 第2順位の人は、第1順位の人がいないときに相続人になります。 ＜第3順位＞ 死亡した人の兄弟姉妹その兄弟姉妹が既に死亡しているときは、その人の子供が相続人となります。 第3順位の人は、第1順位の人も第2順位の人もいないとき相続人になります。 法定相続分法定相続分は次のとおりです。 なお、子供、直系尊属、兄弟姉妹がそれぞれ2人以上いるときは、原則として均等に分けます。 また、民法に定める法定相続分は、相続人の間で遺産分割の合意ができなかったときの遺産の持分であり、必ずこの相続分で遺産の分割をしなければならないわけではありません。 ＜配偶者と子供が相続人である場合＞ 配偶者2分の1 子供（2人以上のときは全員で）2分の1 ＜配偶者と直系尊属が相続人である場合＞ 配偶者3分の2 直系尊属（2人以上のときは全員で）3分の1 ＜配偶者と兄弟姉妹が相続人である場合＞ 配偶者4分の3 兄弟姉妹（2人以上のときは全員で）4分の1 根拠法令等民法887、889、890、900、907、938、939 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 121.55,
+      "text_ranges": [
+        [
+          0,
+          782
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/06/01.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/06/01.htm",
+      "kind": "shitsugi",
+      "no": "01",
+      "title": "外国人である被相続人の日本人妻と相続税法第15条第2項に規定する法定相続人",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/06/01.htm",
+      "text": "被相続人(A国人)とその妻(日本人)との婚姻関係は、妻(日本人)の戸籍には、被相続人との婚姻届出の記載がありますが、被相続人(A国人)の本国における戸籍には、婚姻届出の記載がありません。 この場合、妻は相続税法第15条第2項に規定する法定相続人に該当しますか。 日本人である妻の戸籍に日本法に基づいてA国籍の被相続人との婚姻の届出の記載がされていますから、その婚姻は有効に成立しており（法の適用に関する通則法24 ）、照会の場合の被相続人の妻は、相続税法第15条第2項に規定する法定相続人に該当します。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 168.72,
+      "text_ranges": [
+        [
+          0,
+          251
+        ]
+      ]
+    },
+    "law:sozokuzei:52": {
+      "id": "law:sozokuzei:52",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "52",
+      "title": "相続税法 延納等に係る利子税",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_52",
+      "score": 135.01,
+      "text_ranges": [
+        [
+          0,
+          1909
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:sozokuzei:30": {
+      "id": "law:sozokuzei:30",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "30",
+      "title": "相続税法 期限後申告の特則",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_30",
+      "text": "第二十七条第一項の規定による申告書の提出期限後において第三十二条第一項第一号から第六号までに規定する事由が生じたため新たに第二十七条第一項に規定する申告書を提出すべき要件に該当することとなつた者は、期限後申告書を提出することができる。\n２　第二十八条第一項の規定による申告書の提出期限後において第三十二条第一項第一号から第六号までに規定する事由が生じたことにより相続又は遺贈による財産の取得をしないこととなつたため新たに第二十八条第一項に規定する申告書を提出すべき要件に該当することとなつた者は、期限後申告書を提出することができる。",
+      "score": 197.94,
+      "text_ranges": [
+        [
+          0,
+          266
+        ]
+      ]
+    },
+    "law:tsusoku_hou:18": {
+      "id": "law:tsusoku_hou:18",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "18",
+      "title": "国税通則法 期限後申告",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_18",
+      "text": "期限内申告書を提出すべきであつた者（所得税法第百二十三条第一項（確定損失申告）、第百二十五条第三項（年の中途で死亡した場合の確定損失申告）又は第百二十七条第三項（年の中途で出国をする場合の確定損失申告）（これらの規定を同法第百六十六条（非居住者に対する準用）において準用する場合を含む。）の規定による申告書を提出することができる者でその提出期限内に当該申告書を提出しなかつたもの及びこれらの者の相続人その他これらの者の財産に属する権利義務を包括して承継した者（法人が分割をした場合にあつては、第七条の二第四項（信託に係る国税の納付義務の承継）の規定により当該分割をした法人の国税を納める義務を承継した法人に限る。）を含む。）は、その提出期限後においても、第二十五条（決定）の規定による決定があるまでは、納税申告書を税務署長に提出することができる。\n２　前項の規定により提出する納税申告書は、期限後申告書という。\n３　期限後申告書には、その申告に係る国税の期限内申告書に記載すべきものとされている事項を記載し、その期限内申告書に添付すべきものとされている書類があるときは当該書類を添付しなければならない。",
+      "score": 190.07,
+      "text_ranges": [
+        [
+          0,
+          501
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4426.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4426.htm",
+      "kind": "taxanswer",
+      "no": "4426",
+      "title": "負担付贈与に対する課税",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/zoyo/4426.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目贈与税概要負担付贈与とは、受贈者に一定の債務を負担させることを条件にした財産の贈与をいいます。 個人から負担付贈与を受けた場合は、贈与財産の価額から負担額を控除した価額に贈与税が課税されることになります。 課税価格この場合の課税価格は、贈与された財産が土地や借地権などである場合および家屋や構築物などである場合には、その贈与の時における通常の取引価額に相当する金額から負担額を控除した価額によることになっています。 また、贈与された財産が上記の財産以外のものである場合は、その財産の相続税評価額から負担額を控除した価額となります。 なお、負担付贈与があった場合においてその負担額が第三者の利益に帰すときは、その第三者は負担額に相当する金額を贈与により取得したことになります。 贈与者は、負担額でその贈与財産を譲渡したことになりますので、譲渡益が生じる場合には、所得税の対象となります。 根拠法令等相法9、相基通9-11、21の2-4、平元直評5外",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 28.44,
+      "text_ranges": [
+        [
+          0,
+          443
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:70の2-15": {
+      "id": "tsutatsu:sochi_sozoku:70の2-15",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "70の2-15",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （期限後申告による「直系尊属から住宅取得等資金の贈与を受けた場合の贈与税の非課税」の適用）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/70_3/04.htm",
+      "law_version": "",
+      "text": "期限後申告(措置法第70条の2第9項又は第11項に規定する個人がこれらの規定により同条第1項の規定の適用を受けようとする場合における期限後申告を除く。)又は決定による贈与税については、同項の規定の適用がないことに留意する。なお、修正申告又は更正による贈与税については、同条第9項、第11項又は第15項に該当する場合にのみ同条第1項の規定の適用があることに留意する。（平21課資2-13追加、平26課資2-12、課審7-17、徴管6-25、平29課資2-14改正）\r\n\r\n目次に戻る",
+      "score": 119.33,
+      "text_ranges": [
+        [
+          0,
+          240
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm",
+      "kind": "taxanswer",
+      "no": "4305",
+      "title": "相続時精算課税選択届出書に添付する書類（贈与税の申告期限前に受贈者が死亡した場合）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目贈与税概要贈与により財産を取得した者が、相続時精算課税の適用を受けることができる場合で、その贈与を受けた年の翌年の3月15日以前に死亡し、「相続時精算課税選択届出書」を提出していなかったときは、その者の相続人（その贈与をした者を除きます。）はその死亡したことを知った日の翌日から10か月以内に「相続時精算課税選択届出書」をその死亡した者の納税地の所轄税務署長に提出することができます。これにより、その贈与を受けた財産について相続時精算課税の適用を受けることができます。 （注） 贈与により財産を取得した者が、死亡した年の1月1日からその死亡の日までに110万円を超える財産を贈与により取得していた場合など、贈与税の申告書を提出するときは、「相続時精算課税選択届出書」は贈与税の申告書に添付して所轄税務署長へ提出する必要があります。 なお、この届出書には、次の書類を添付しなければなりません。 1 相続時精算課税選択届出書付表 2 受贈者の相続人の戸籍の謄本または抄本その他の書類で、受贈者のすべての相続人を明らかにする書類 3 受贈者の戸籍の謄本または抄本その他の書類で次の内容を証する書類イ受贈者の氏名、生年月日、死亡年月日ロ受贈者が贈与者の直系卑属である推定相続人または孫であること （注1） 相続人が2人以上いる場合には、相続人全員が「相続時精算課税選択届出書付表」に連署しなければ、相続時精算課税の適用を受けることはできません。 （注2） マイナンバー（個人番号）を記載した各種申告書、申請書、届出書等を提出する際には、マイナンバーカード等の一定の本人確認書類の提示または写しの添付が必要になります。 （注3） 上記の戸籍の謄本または抄本その他の書類は、贈与を受けた日以後に作成されたものを提出してください。 根拠法令等相法21の18、28、措法70の2の6、相令5の6、相規11、措規23の5の6、相基通21の9-2 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 52.18,
+      "text_ranges": [
+        [
+          0,
+          834
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/18/18.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/18/18.htm",
+      "kind": "shitsugi",
+      "no": "18",
+      "title": "修正申告等に係る贈与税（相続税）額の納税猶予に係る加算税",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/18/18.htm",
+      "text": "贈与税（相続税）の期限内申告に係る修正申告又は更正により増加した税額については、租税特別措置法関係通達70の4-18((修正申告等に係る贈与税額の納税猶予))により特例適用農地等の評価誤り又は計算誤りのみに基づくものだけに限り納税猶予の特例の適用が認められることとされていますが、この納税猶予が認められた部分についても加算税が賦課されるのですか。 加算税は、納税猶予の特例の適用が認められる増加した税額についても、一般の例により国税通則法第65条の規定に基づき賦課されることとなります。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 171.93,
+      "text_ranges": [
+        [
+          0,
+          243
+        ]
+      ]
+    },
+    "law:tsusoku_hou:69": {
+      "id": "law:tsusoku_hou:69",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "69",
+      "title": "国税通則法 加算税の税目",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_69",
+      "text": "過少申告加算税、無申告加算税、不納付加算税及び重加算税（以下「加算税」という。）は、その額の計算の基礎となる税額の属する税目の国税とする。",
+      "score": 153.83,
+      "text_ranges": [
+        [
+          0,
+          69
+        ]
+      ]
+    },
+    "tsutatsu:sozoku:52-3": {
+      "id": "tsutatsu:sozoku:52-3",
+      "kind": "tsutatsu",
+      "circular": "sozoku",
+      "no": "52-3",
+      "variant": 0,
+      "title": "相続税法基本通達 （延納申請を取り下げた場合）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/07/01.htm",
+      "law_version": "",
+      "text": "法第52条第4項の規定は、延納申請を自ら取り下げた場合には適用がなく、当該取り下げた者は、当該申請の取下げに係る相続税額の法第33条又は通則法第35条第2項の規定による納期限又は納付すべき日の翌日から当該相続税の完納の日までの期間については、通則法第60条の規定による延滞税を納付しなければならないのであるから留意する。（平18徴管5－14追加） >",
+      "score": 137.48,
+      "text_ranges": [
+        [
+          0,
+          175
+        ]
+      ]
+    },
+    "law:sozokuzei:40": {
+      "id": "law:sozokuzei:40",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "40",
+      "title": "相続税法 延納申請に係る徴収猶予等",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_40",
+      "text": "税務署長は、前条第一項（同条第二十九項において準用する場合を含む。）の規定による申請書の提出があつた場合において相当の事由があると認めるときは、相続税又は贈与税の全部又は一部の徴収を猶予することができる。\n２　税務署長は、延納の許可を受けた者が延納税額（当該延納税額に係る利子税又は延滞税に相当する額を含む。）の滞納その他延納の条件に違反したとき、その者が当該延納税額に係る担保につき国税通則法第五十一条第一項（担保の変更等）の規定による命令に応じなかつたとき、当該延納税額に係る担保物につき国税徴収法（昭和三十四年法律第百四十七号）第二条第十二号（定義）に規定する強制換価手続が開始されたとき又は当該延納の許可を受けた者が死亡し、その相続人が限定承認をしたときは、その許可を取り消すことができる。この場合においては、当該強制換価手続が開始されたとき及び限定承認をしたときを除き、あらかじめその者の弁明を聴かなければならない。\n３　税務署長は、前項の規定により延納の許可を取り消した場合においては、その旨及びその理由を記載した書面により、これを納税義務者に通知する。",
+      "score": 137.44,
+      "text_ranges": [
+        [
+          0,
+          483
+        ]
+      ]
+    },
+    "law:sozokuzei_rei:14": {
+      "id": "law:sozokuzei_rei:14",
+      "kind": "law",
+      "key": "sozokuzei_rei",
+      "no": "14",
+      "title": "相続税法施行令 不動産等の価額に対応する延納税額の計算等",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325CO0000000071#Mp-At_14",
+      "text": "法第三十八条第一項に規定する不動産等の価額に対応する相続税額として政令で定める部分の税額（次項において「不動産等に係る相続税額」という。）は、同条第一項の規定による延納の許可を申請する者が法第三十三条又は国税通則法第三十五条第二項（申告納税方式による国税等の納付）の規定により納付すべき相続税額（法第四十一条第一項の規定による物納の許可があつた場合には、当該物納の許可に係る税額を控除した税額）に法第三十八条第一項に規定する課税相続財産の価額のうちに不動産等の価額が占める割合を乗じて算出した金額に相当する税額とする。\n２　法第三十八条第二項に規定する不動産等の価額に対応する延納税額として政令で定める部分の税額（第四項及び第二十八条の二において「不動産等に係る延納相続税額」という。）は、不動産等に係る相続税額に相当する税額と当該延納の許可をする税額とのいずれか少ない税額とする。\n３　法第三十八条第一項又は第二項に規定する課税相続財産の価額のうちに不動産等の価額が占める割合は、同条第一項の規定により当該延納の許可をする時までに納付すべき税額の確定した相続税額の計算の基礎となつた財産の価額を基準として計算するものとする。\n４　法第三十八条第二項の規定により延納年割額を計算する場合において、同項に規定する延納税額、不動産等に係る延納相続税額又は動産等に係る延納相続税額をそれぞれの延納期間に相当する年数で除して算出した金額に千円未満の端数が生じたときは、当該端数金額をすべて第一回に納付すべき分納税額に合算して計算するものとする。",
+      "score": 156.73,
+      "text_ranges": [
+        [
+          0,
+          668
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm:a39e743298a174d2": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm",
+      "title": "相続税の申告と納税",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4205.htm"
+    },
+    "law:sozokuzei:27:0fa11df4df99bf22": {
+      "id": "law:sozokuzei:27",
+      "title": "相続税法 相続税の申告書",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_27"
+    },
+    "law:sozokuzei:19:986a8f6e0ae78ee3": {
+      "id": "law:sozokuzei:19",
+      "title": "相続税法 相続開始前七年以内に贈与があつた場合の相続税額",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_19"
+    },
+    "tsutatsu:sozoku:51-4:01033646a6a42bf7": {
+      "id": "tsutatsu:sozoku:51-4",
+      "title": "相続税法基本通達 （贈与税の期限後申告の特則等により申告があった場合の延滞税）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/07/01.htm"
+    },
+    "law:sozokuzei:30:504e028fe33c2e8e": {
+      "id": "law:sozokuzei:30",
+      "title": "相続税法 期限後申告の特則",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_30"
+    },
+    "law:tsusoku_hou:18:1bf01876afd1c9a7": {
+      "id": "law:tsusoku_hou:18",
+      "title": "国税通則法 期限後申告",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_18"
+    },
+    "law:sozokuzei:21_15:0c6e36cadbffc6e7": {
+      "id": "law:sozokuzei:21_15",
+      "title": "相続税法 ",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_21_15"
+    },
+    "law:sozokuzei:21_16:38f575a0ab515f59": {
+      "id": "law:sozokuzei:21_16",
+      "title": "相続税法 ",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_21_16"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm:b2f3b61846b497a0": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm",
+      "title": "民法上の相続人が不存在の場合の準確定申告の手続",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/07/15.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm:bd729cbd0b8c6d2b": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm",
+      "title": "納税者が死亡したときの確定申告(準確定申告)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2022.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm:05029ac7f274b2b1": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm",
+      "title": "被相続人の準確定申告に係る還付金等",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/02/01.htm"
+    },
+    "tsutatsu:sozoku:51-1:ce79a27c63574e27": {
+      "id": "tsutatsu:sozoku:51-1",
+      "title": "相続税法基本通達 （申告書の提出期限前に決定した場合等の延滞税）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/07/01.htm"
+    },
+    "law:sozokuzei:41:2cd9f8724578d71f": {
+      "id": "law:sozokuzei:41",
+      "title": "相続税法 物納の要件",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_41"
+    },
+    "law:sozokuzei:38:0346fbe88a27db95": {
+      "id": "law:sozokuzei:38",
+      "title": "相続税法 延納の要件",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_38"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm:e2d38312cf523b7d": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm",
+      "title": "相続税の物納",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4214.htm"
+    },
+    "law:tsusoku_hou:66:d50636e4b91f3b1c": {
+      "id": "law:tsusoku_hou:66",
+      "title": "国税通則法 無申告加算税",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_66"
+    },
+    "tsutatsu:sozoku:27-3": {
+      "id": "tsutatsu:sozoku:27-3",
+      "title": "相続税法基本通達 （相続税の申告書の提出先）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/sozoku2/04/01.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm:38c0c0b7295a17e6": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm",
+      "title": "相続税額の2割加算",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4157.htm"
+    },
+    "law:tsusoku_hou:65:e729835345941d9c": {
+      "id": "law:tsusoku_hou:65",
+      "title": "国税通則法 過少申告加算税",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_65"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm:3fed50446d63a22d": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm",
+      "title": "相続時精算課税選択届出書に添付する書類（贈与税の申告期限前に受贈者が死亡した場合）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4305.htm"
+    },
+    "law:tsusoku_hou:68:4da2dce0f22c3402": {
+      "id": "law:tsusoku_hou:68",
+      "title": "国税通則法 重加算税",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_68"
+    }
+  }
+}
