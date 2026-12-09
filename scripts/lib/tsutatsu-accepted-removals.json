@@ -1,41 +1,4 @@
 {
   "description": "国税庁の通達改正で消えたことを一次資料で確認した条番号だけを、通達ごとに完全一致で登録する。ここにある番号が前回のカタログから消えても、取り込みを止めない。ワイルドカード・前方一致・章や節の単位の登録はしない。追加・変更は PR のレビューを通す（scripts/lib/tsutatsu-accepted-removals.js が形を検査する）。",
-  "removals": {
-    "shohi": [
-      {
-        "no": "8-2-9",
-        "page_url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/08/02.htm",
-        "amended_by": "令和7年4月1日付課消2-4ほか（別紙2。令和8年11月1日から適用）",
-        "amendment_url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/kaisei/0025004-026/index.htm",
-        "note": "改正後は 8-2-8（臨時販売場を設置しようとする事業者の承認を取り消すことができる場合）に繰上げ。国税庁「令和8年11月1日から適用される消費税法基本通達（第8章）の構成及び新旧対応表」で確認",
-        "confirmed_on": "2026-12-09"
-      },
-      {
-        "no": "8-3-5",
-        "page_url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/08/03.htm",
-        "amended_by": "令和7年4月1日付課消2-4ほか（別紙2。令和8年11月1日から適用）",
-        "amendment_url": "https://www.nta.go.jp/law/tsutatsu/kihon/shohi/kaisei/0025004-026/index.htm",
-        "note": "購入記録情報の提供時における災害その他やむを得ない事情の範囲。改正で削除。国税庁「令和8年11月1日から適用される消費税法基本通達（第8章）の構成及び新旧対応表」で確認",
-        "confirmed_on": "2026-12-09"
-      }
-    ],
-    "hojin": [
-      {
-        "no": "18-2-5の7",
-        "page_url": "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/18/18_02_03.htm",
-        "amended_by": "令和8年8月7日付課法2-17ほか2課共同",
-        "amendment_url": "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/kaisei/260807/index.htm",
-        "note": "改正で廃止し、同じ内容を 18-2-7の2（第4款 無国籍会社等に係る再計算国際最低課税額）として新設。改正通達の別紙（新旧対照表）で確認",
-        "confirmed_on": "2026-12-09"
-      },
-      {
-        "no": "20-10-1",
-        "page_url": "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/20a/20_10.htm",
-        "amended_by": "令和8年8月7日付課法2-17ほか2課共同",
-        "amendment_url": "https://www.nta.go.jp/law/tsutatsu/kihon/hojin/kaisei/260807/index.htm",
-        "note": "第20章第10節（国内最低課税額）ごと廃止。改正通達の別紙（新旧対照表）で確認。旧ページは国税庁のエラーページに転送される",
-        "confirmed_on": "2026-12-09"
-      }
-    ]
-  }
+  "removals": {}
 }
