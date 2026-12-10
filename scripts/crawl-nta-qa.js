@@ -1454,7 +1454,7 @@ function mergeIndexEntries(previousEntries, runs, options = {}) {
   for (const run of (runs || [])) {
     entries = entries.filter(entry => entry.source_key !== run.sourceKey);
     for (const saved of (run.installed || [])) entries.push(toIndexEntry(saved));
-    // R3・F2 で更新を見送った資料の索引の行は、前のまま残す。
+    // R3・F2・E1 で更新を見送った資料の索引の行は、前のまま残す。
     entries.push(...preservedIndexEntries(
       previousEntries, run.sourceKey, run.preservedFilePaths || [],
     ));
@@ -1555,6 +1555,49 @@ function writeIndex(index) {
   fs.writeFileSync(INDEX_PATH, JSON.stringify(index, null, 2) + '\n', 'utf8');
 }
 
+// E1: 目次のリンクが前の索引の 1 割を超えて減ったら、目次を信じない。
+const MOKUJI_MAX_LOSS_DIVISOR = 10;
+
+/**
+ * E1: 目次のリンクの数を前の索引の資料の数と比べる。
+ * 0 件は empty-mokuji（前の行が無くても）。前の数 P から N に減った数が P の 1 割を超えたら
+ * sharp-drop（整数で (P - N) * 10 > P。P が 9 以下なら 1 件減っても sharp-drop）。
+ * 問題なければ null。数でない・負の数は 0 とみなす（安全側）。
+ */
+function checkMokujiLinkCount(previousCount, newCount) {
+  const before = Number.isInteger(previousCount) && previousCount > 0 ? previousCount : 0;
+  const after = Number.isInteger(newCount) && newCount > 0 ? newCount : 0;
+  if (after === 0) return 'empty-mokuji';
+  if (before > 0 && (before - after) * MOKUJI_MAX_LOSS_DIVISOR > before) return 'sharp-drop';
+  return null;
+}
+
+/**
+ * E1: 前の索引のうち、その資料（sourceKey）の目次から来た行。
+ * 決まった docs の行（url が docs の url と同じ、またはファイル名が docs の id のもの）は除く。
+ */
+function previousMokujiEntries(previousEntries, sourceKey, source = {}) {
+  const fixedDocs = Array.isArray(source.docs) ? source.docs : [];
+  const isSplit = !!(source.split || source.splitBy);
+  const fixedUrls = new Set(fixedDocs.map(doc => doc && doc.url).filter(Boolean));
+  const isFixedFile = (filePath) => {
+    const name = String(filePath || '').split('/').pop();
+    return fixedDocs.some(doc => doc && (name === `${doc.id}.json`
+      || (isSplit && name.startsWith(`${doc.id}-`))));
+  };
+  return (Array.isArray(previousEntries) ? previousEntries : []).filter(entry => entry
+    && entry.source_key === sourceKey
+    && !fixedUrls.has(entry.url)
+    && !isFixedFile(entry.file_path));
+}
+
+/** E1: 目次から来た資料の数（行の url の種類。url が無い行は file_path で数える）。 */
+function countMokujiDocs(entries) {
+  return new Set((entries || []).map(entry => (typeof entry.url === 'string' && entry.url
+    ? entry.url
+    : String(entry.file_path || '')))).size;
+}
+
 // ── 本体 ────────────────────────────────────────────────────
 async function crawlSource(sourceKey, source, options = {}) {
   const limitSpecified = options.limit !== undefined && options.limit !== null;
@@ -1570,10 +1613,12 @@ async function crawlSource(sourceKey, source, options = {}) {
   const knownDrift = options.knownDrift instanceof Map
     ? options.knownDrift
     : new Map(Object.entries(options.knownDrift || {}));
+  const previousEntries = Array.isArray(options.previousEntries) ? options.previousEntries : [];
   const log = (m) => { if (logger && logger.log) logger.log(m); };
   const warn = (m) => { if (logger && logger.warn) logger.warn(m); };
 
   const targets = [];
+  let mokujiFailure = null;
 
   // 目次ページから PDF リンクを集める
   if (source.indexUrl) {
@@ -1582,6 +1627,7 @@ async function crawlSource(sourceKey, source, options = {}) {
     // href はアンカー付き（…/01.htm#a001）のことがあるので # の手前まで拾う。
     const ext = source.format === 'html' ? 'htm' : 'pdf';
     const linkRe = new RegExp(`href="([^"#]+\\.${ext})`, 'g');
+    const mokujiTargets = [];
     for (const m of html.matchAll(linkRe)) {
       const href = m[1];
       if (/index\.(?:htm|pdf)$/.test(href)) continue;   // 目次自身は対象外
@@ -1589,9 +1635,24 @@ async function crawlSource(sourceKey, source, options = {}) {
       const url = new URL(href, source.indexUrl).toString();
       if (seen.has(url)) continue;
       seen.add(url);
-      targets.push({ id: path.basename(href, `.${ext}`), url, title: null });
+      mokujiTargets.push({ id: path.basename(href, `.${ext}`), url, title: null });
     }
-    log(`[nta-qa] ${source.label}: 目次から ${targets.length} 件`);
+    log(`[nta-qa] ${source.label}: 目次から ${mokujiTargets.length} 件`);
+
+    // E1: 目次が空・急減したら、見つかったリンクも取りに行かず F2 と同じ扱いにする。
+    const previousRows = previousMokujiEntries(previousEntries, sourceKey, source);
+    const previousCount = countMokujiDocs(previousRows);
+    const newCount = mokujiTargets.length;
+    const kind = checkMokujiLinkCount(previousCount, newCount);
+    if (kind) {
+      mokujiFailure = {
+        sourceKey, docId: 'mokuji', kind, previousCount, newCount,
+        reason: `${kind}: 目次のリンク ${newCount} 件、前回の索引 ${previousCount} 件`,
+        filePaths: [...new Set(previousRows.map(entry => entry.file_path).filter(p => typeof p === 'string' && p))],
+      };
+    } else {
+      targets.push(...mokujiTargets);
+    }
   }
   for (const doc of (source.docs || [])) targets.push(doc);
 
@@ -1611,6 +1672,18 @@ async function crawlSource(sourceKey, source, options = {}) {
   let failed = 0;
   let skippedUpdates = 0;
   let reorderedCount = 0;
+
+  // E1: 目次が空・急減したときは、F2 と同じようにファイルも索引の行も前のまま残す。
+  if (mokujiFailure) {
+    failed++;
+    for (const filePath of mokujiFailure.filePaths) {
+      protectedFileNames.add(filePath.split('/').pop());
+      if (!preservedFilePaths.includes(filePath)) preservedFilePaths.push(filePath);
+    }
+    const { sourceKey: key, docId, kind, previousCount, newCount, reason } = mokujiFailure;
+    failedDocs.push({ sourceKey: key, docId, kind, previousCount, newCount, reason });
+    warn(`[nta-qa] 取得できなかったため ${sourceKey}/mokuji は更新していません（${reason}）`);
+  }
 
   const save = (doc, parsed, url, extra = {}) => {
     const result = saveEntry(sourceKey, source, doc, parsed, url,
@@ -1738,7 +1811,7 @@ async function crawlSource(sourceKey, source, options = {}) {
       .map(entry => entry.name)
     : [];
   const writtenFileNames = saved.map(result => path.basename(result.relative));
-  const staleFileNames = getStaleSplitFileNames(
+  const staleFileNames = mokujiFailure ? [] : getStaleSplitFileNames(
     source,
     writtenFileNames,
     existingFileNames.filter(name => !protectedFileNames.has(name)),
@@ -1811,7 +1884,8 @@ async function main() {
   for (const key of keys) {
     const source = SOURCES[key];
     if (!source) { console.error(`[nta-qa] 未知の対象: ${key}`); process.exit(1); }
-    const result = await crawlSource(key, source, { limit, knownDrift: knownDrift.entries });
+    const result = await crawlSource(key, source,
+      { limit, knownDrift: knownDrift.entries, previousEntries });
     skippedUpdates += result.skippedUpdates;
     reorderedCount += result.reorderedCount || 0;
     reorderedFiles.push(...(result.reorderedFiles || []));
@@ -1902,6 +1976,10 @@ module.exports = {
   resolveEntryIds,
   dedupeIndexEntries,
   crawlSource,
+  MOKUJI_MAX_LOSS_DIVISOR,
+  checkMokujiLinkCount,
+  previousMokujiEntries,
+  countMokujiDocs,
   OUT_DIR,
   INDEX_PATH,
   KNOWN_DRIFT_PATH,
