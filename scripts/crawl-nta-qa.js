@@ -209,7 +209,9 @@ const SOURCES = {
 };
 
 // ── HTTP ────────────────────────────────────────────────────
-function fetchBuffer(url, redirects = 0) {
+// 1 回だけ取得する。再試行は fetchWithRetry が行う。
+const NTA_ERROR_BODY_LIMIT = 200 * 1024;   // エラー応答は先頭 200KB まで読む
+function fetchOnce(url, redirects = 0) {
   return new Promise((resolve, reject) => {
     if (redirects > 3) return reject(new Error('リダイレクトが多すぎます'));
     const req = https.get(url, {
@@ -219,18 +221,44 @@ function fetchBuffer(url, redirects = 0) {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         const next = new URL(res.headers.location, url).toString();
         res.resume();
-        return resolve(fetchBuffer(next, redirects + 1));
+        return resolve(fetchOnce(next, redirects + 1));
       }
       if (res.statusCode !== 200) {
-        res.resume();
-        return reject(new Error(`HTTP ${res.statusCode}: ${url}`));
+        // 停止中ページ（「国税庁からのお知らせ」）かどうかを本文で見分ける。
+        // 本文は上限まで控え、残りは読み捨てる。
+        const chunks = [];
+        let size = 0;
+        let settled = false;
+        const fail = () => {
+          if (settled) return;
+          settled = true;
+          const error = new Error(`HTTP ${res.statusCode}: ${url}`);
+          error.statusCode = res.statusCode;
+          error.body = Buffer.concat(chunks);
+          reject(error);
+        };
+        res.on('data', (chunk) => {
+          if (size >= NTA_ERROR_BODY_LIMIT) return;
+          const rest = NTA_ERROR_BODY_LIMIT - size;
+          const part = chunk.length > rest ? chunk.slice(0, rest) : chunk;
+          chunks.push(part);
+          size += part.length;
+        });
+        res.on('end', fail);
+        res.on('close', fail);
+        return;
       }
       const chunks = [];
       res.on('data', c => chunks.push(c));
       res.on('end', () => resolve(Buffer.concat(chunks)));
     });
     req.on('error', reject);
-    req.on('timeout', () => { req.destroy(); reject(new Error(`タイムアウト: ${url}`)); });
+    req.on('timeout', () => {
+      req.destroy();
+      const error = new Error(`タイムアウト: ${url}`);
+      error.code = 'ETIMEDOUT_NTA';
+      reject(error);
+    });
   });
 }
 
@@ -241,6 +269,78 @@ function decodeHtml(buf) {
   const enc = (charset === 'shiftjis' || charset === 'sjis' || charset === 'ms932' || charset === 'windows31j')
     ? 'shift_jis' : (charset === 'eucjp' ? 'euc-jp' : 'utf-8');
   try { return new TextDecoder(enc).decode(buf); } catch (_) { return buf.toString('utf8'); }
+}
+
+/**
+ * 応答が「国税庁からのお知らせ」（メンテナンス等の停止中ページ）か。
+ * PDF・空・undefined でも落ちないようにする。
+ */
+function isNtaSuspendedPage(body) {
+  if (!body) return false;
+  const buf = Buffer.isBuffer(body) ? body : Buffer.from(String(body), 'utf8');
+  const title = decodeHtml(buf).match(/<title[^>]*>([\s\S]*?)<\/title>/i);
+  return !!title && title[1].includes('国税庁からのお知らせ');
+}
+
+// 一時的なエラー（5xx・タイムアウト）だけ、待って取り直す。
+const NTA_FETCH_RETRIES = 2;                 // 追加の試行回数（合計3回）
+const NTA_FETCH_RETRY_DELAY_MS = 45000;      // 試行の間隔（国税庁に負荷をかけない）
+
+function ntaSuspendedError(url) {
+  const error = new Error('国税庁サイトが停止中です（「国税庁からのお知らせ」が表示されています）。'
+    + `時間をおいて再実行してください: ${url}`);
+  error.code = 'NTA_SITE_SUSPENDED';
+  return error;
+}
+
+/** 再試行してよい一時的なエラーか（5xx とタイムアウトだけ）。 */
+function isTransientNtaError(error) {
+  if (!error) return false;
+  if (error.code === 'ETIMEDOUT_NTA') return true;
+  return typeof error.statusCode === 'number'
+    && error.statusCode >= 500 && error.statusCode <= 599;
+}
+
+/**
+ * 一時的なエラー（5xx・タイムアウト）だけ待って取り直す取得。
+ * 停止中ページは再試行せず、すぐ失敗させる（時間をおかないと直らないため）。
+ */
+async function fetchWithRetry(url, options = {}) {
+  const fetchOnceFn = typeof options.fetchOnce === 'function' ? options.fetchOnce : fetchOnce;
+  const sleep = typeof options.sleep === 'function'
+    ? options.sleep
+    : (ms) => new Promise(r => setTimeout(r, ms));
+  const retries = Number.isInteger(options.retries) ? options.retries : NTA_FETCH_RETRIES;
+  const retryDelayMs = typeof options.retryDelayMs === 'number'
+    ? options.retryDelayMs
+    : NTA_FETCH_RETRY_DELAY_MS;
+  const logger = options.logger === undefined ? console : options.logger;
+  const warn = (message) => { if (logger && logger.warn) logger.warn(message); };
+  const delaySeconds = Math.round(retryDelayMs / 1000);
+
+  for (let attempt = 0; ; attempt++) {
+    try {
+      const buf = await fetchOnceFn(url);
+      if (isNtaSuspendedPage(buf)) throw ntaSuspendedError(url);
+      return buf;
+    } catch (error) {
+      if (error && error.code === 'NTA_SITE_SUSPENDED') throw error;
+      if (error && error.body && isNtaSuspendedPage(error.body)) {
+        throw ntaSuspendedError(url);
+      }
+      if (attempt < retries && isTransientNtaError(error)) {
+        warn(`一時的なエラーのため ${delaySeconds}秒後に再試行します `
+          + `(${attempt + 1}/${retries}): ${error.message}`);
+        await sleep(retryDelayMs);
+        continue;
+      }
+      throw error;
+    }
+  }
+}
+
+function fetchBuffer(url) {
+  return fetchWithRetry(url);
 }
 
 // ── PDF → テキスト ───────────────────────────────────────────
@@ -1716,6 +1816,10 @@ if (require.main === module) {
 
 module.exports = {
   SOURCES,
+  fetchWithRetry,
+  isNtaSuspendedPage,
+  NTA_FETCH_RETRIES,
+  NTA_FETCH_RETRY_DELAY_MS,
   parseQaText,
   pdfToText,
   htmlToText,

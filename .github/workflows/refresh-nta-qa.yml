@@ -110,3 +110,16 @@ jobs:
             --title "国税庁Q&Aカタログを更新 (${STAMP})" \
             --body-file "$BODY_FILE" \
             || echo "::error::PR の作成に失敗しました"
+
+      - name: Notify
+        if: ${{ !cancelled() && failure() }}
+        env:
+          NETLIFY_NOTIFY_URL: ${{ vars.NETLIFY_NOTIFY_URL }}
+          NOTIFY_WEBHOOK_SECRET: ${{ secrets.NOTIFY_WEBHOOK_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/notify.js \
+            --event "nta_qa_refresh_failed" \
+            --title "国税庁Q&Aカタログの更新に失敗しました" \
+            --comment "実行ログを確認してください: ${RUN_URL}" \
+          || echo "::warning::通知に失敗しました（処理は継続）"
