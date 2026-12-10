@@ -38,6 +38,10 @@ const {
   preservedIndexEntries,
   mergeIndexEntries,
   getStaleSplitFileNames,
+  MOKUJI_MAX_LOSS_DIVISOR,
+  checkMokujiLinkCount,
+  previousMokujiEntries,
+  countMokujiDocs,
   buildEntryId,
   resolveEntryIds,
   dedupeIndexEntries,
@@ -2411,6 +2415,323 @@ async function testL1Run() {
         '(R5) 目次の写しと既存の問がそのまま残る');
     } finally {
       fs.rmSync(temp, { recursive: true, force: true });
+    }
+  }
+
+  console.log('\n=== E1: 目次が空・急減したときは索引の行を残す ===');
+  {
+    assert(MOKUJI_MAX_LOSS_DIVISOR === 10, '(E1) 目次が減ってよいのは前の 1 割まで');
+    const boundaries = [
+      [0, 0, 'empty-mokuji'], [1, 0, 'empty-mokuji'], [171, 0, 'empty-mokuji'],
+      [0, 1, null], [0, 5, null],
+      [2, 1, 'sharp-drop'], [2, 2, null], [2, 3, null],
+      [4, 3, 'sharp-drop'], [9, 8, 'sharp-drop'], [10, 9, null], [10, 8, 'sharp-drop'],
+      [20, 18, null], [20, 17, 'sharp-drop'], [171, 154, null], [171, 153, 'sharp-drop'],
+      [171, 171, null], [171, 200, null],
+      [10, undefined, 'empty-mokuji'], [10, NaN, 'empty-mokuji'], [10, -1, 'empty-mokuji'],
+      [undefined, 3, null],
+    ];
+    for (const [before, after, expected] of boundaries) {
+      assert(checkMokujiLinkCount(before, after) === expected,
+        `(E1) 前 ${before} 件 → 今 ${after} 件 は `
+        + `${expected === null ? '受け入れる' : expected}`);
+    }
+
+    const faqUrl = 'https://example.test/qa/faq.pdf';
+    const indexUrl = 'https://example.test/qa/mokuji.htm';
+    const linkUrl = (id) => `https://example.test/qa/pdf/qa/${id}.pdf`;
+    const fixedSource = () => ({
+      label: '確認用インボイス', tax_category: '消費税', tax_category_code: 'shohi',
+      tax_domain: 'invoice_system', indexUrl,
+      linkPattern: /pdf\/qa\/[\w-]+\.pdf$/,
+      docs: [{ id: 'faq', title: '確認用FAQ', url: faqUrl }],
+    });
+    const mokujiHtml = (ids) => '<html><head><meta charset="utf-8"></head><body>'
+      + ids.map(id => `<a href="pdf/qa/${id}.pdf">${id}</a>`).join('')
+      + '<a href="other/x.pdf">x</a></body></html>';
+    const previousRow = (id) => ({
+      source_key: 'invoice', id, file_path: `invoice/${id}.json`,
+      url: id === 'faq' ? faqUrl : linkUrl(id), title: `前の題名${id}`,
+    });
+    const keigenRow = {
+      source_key: 'keigen', id: 'jirei-1', file_path: 'keigen/jirei-1.json',
+      url: 'https://example.test/jirei.pdf',
+    };
+    const qaText = '問1 確認用の問です。 【答】 ' + '確認用の回答です。'.repeat(10);
+    const writeInvoiceFiles = (startDir, ids) => {
+      fs.mkdirSync(startDir, { recursive: true });
+      const bytes = {};
+      for (const id of ids) {
+        const full = path.join(startDir, `${id}.json`);
+        fs.writeFileSync(full,
+          JSON.stringify({ id, body: `既存の本文${id}` }, null, 2) + '\n', 'utf8');
+        bytes[id] = fs.readFileSync(full);
+      }
+      return bytes;
+    };
+    const runCrawl = async (sourceKey, source, html, options = {}) => {
+      const fetched = [];
+      const result = await crawlSource(sourceKey, source, {
+        outDir: options.outDir, root: options.outDir, delayMs: 0,
+        logger: { log() {}, warn() {} },
+        previousEntries: options.previousEntries,
+        limit: options.limit,
+        fetchBuffer: async (url) => {
+          fetched.push(url);
+          if (options.failUrls && options.failUrls.includes(url)) {
+            throw new Error('HTTP 503: 確認用');
+          }
+          return Buffer.from(url === source.indexUrl ? html : 'dummy');
+        },
+        extractText: () => qaText,
+      });
+      return { result, fetched };
+    };
+
+    // 目次から来た行だけを数える（決まった docs・他の資料は除く）。
+    {
+      const rows = [
+        previousRow('01'), previousRow('02'), previousRow('faq'),
+        { source_key: 'invoice', id: '01-dup', file_path: 'invoice/01-dup.json', url: linkUrl('01'), title: '重複' },
+        keigenRow,
+      ];
+      const invoiceRows = previousMokujiEntries(rows, 'invoice', fixedSource());
+      assert(invoiceRows.length === 3
+        && invoiceRows.every(row => row.source_key === 'invoice')
+        && !invoiceRows.some(row => row.file_path === 'invoice/faq.json'),
+      '(E1) 目次から来た行だけを残す（決まった docs と他の資料は除く）');
+      assert(countMokujiDocs(invoiceRows) === 2,
+        '(E1) 同じ url の行は 1 件と数える');
+    }
+
+    // 200 で 0 件の目次。前の行はそのまま残す。
+    {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-e1-'));
+      try {
+        const dir = path.join(temp, 'invoice');
+        const bytes = writeInvoiceFiles(dir, ['01', '02', 'faq']);
+        const previous = [previousRow('01'), previousRow('02'), previousRow('faq'), keigenRow];
+        const { result, fetched } = await runCrawl('invoice', fixedSource(), mokujiHtml([]),
+          { outDir: temp, previousEntries: previous });
+        assert(JSON.stringify(result.failedDocs) === JSON.stringify([{
+          sourceKey: 'invoice', docId: 'mokuji', kind: 'empty-mokuji',
+          previousCount: 2, newCount: 0,
+          reason: 'empty-mokuji: 目次のリンク 0 件、前回の索引 2 件',
+        }]), '(E1) 空の目次を empty-mokuji として記録する（filePaths は含めない）');
+        assert(result.failed === 1, '(E1) 空の目次を失敗として数える');
+        assert(JSON.stringify(fetched) === JSON.stringify([indexUrl, faqUrl]),
+          '(E1) 目次のリンクは取りに行かず、決まった資料だけ取りに行く');
+        assert(fs.readFileSync(path.join(dir, '01.json')).equals(bytes['01'])
+          && fs.readFileSync(path.join(dir, '02.json')).equals(bytes['02']),
+        '(E1) 前の資料のファイルを 1 バイトも変えない');
+        assert(result.preservedFilePaths.includes('invoice/01.json')
+          && result.preservedFilePaths.includes('invoice/02.json')
+          && !result.preservedFilePaths.includes('invoice/faq.json'),
+        '(E1) 索引に残すファイルを返す（決まった資料は含めない）');
+        assert(result.saved.length === 1 && result.saved[0].relative === 'invoice/faq.json',
+          '(E1) 決まった資料は今までどおり保存する');
+        const merged = mergeIndexEntries(previous, [{
+          sourceKey: 'invoice', installed: result.saved,
+          preservedFilePaths: result.preservedFilePaths,
+        }], silentWarnings);
+        assert(merged.length === 4, '(E1) 索引の行は前と同じ 4 件');
+        assert(merged.find(row => row.file_path === 'invoice/01.json') === previous[0]
+          && merged.find(row => row.file_path === 'invoice/02.json') === previous[1],
+        '(E1) 前の索引の行をそのまま残す（同じオブジェクト）');
+        const faqRow = merged.find(row => row.file_path === 'invoice/faq.json');
+        assert(!!faqRow && faqRow.title === '確認用FAQ',
+          '(E1) 決まった資料の行は新しい題名にする');
+        assert(merged.find(row => row.file_path === 'keigen/jirei-1.json') === keigenRow,
+          '(E1) 他の資料の行は消さない');
+        assert(buildReport({ failedDocs: result.failedDocs }).includes(
+          '- 取得できなかったため invoice/mokuji は更新していません'
+          + '（empty-mokuji: 目次のリンク 0 件、前回の索引 2 件）'),
+        '(E1) 報告に目次の失敗と理由を出す');
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
+    }
+
+    // 急減した目次。見つかったリンクも取りに行かない。
+    {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-e1-'));
+      try {
+        const dir = path.join(temp, 'invoice');
+        const ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];
+        const bytes = writeInvoiceFiles(dir, ids);
+        const previous = [...ids.map(previousRow), keigenRow];
+        const source = fixedSource();
+        delete source.docs;
+        const { result, fetched } = await runCrawl('invoice', source,
+          mokujiHtml(ids.slice(0, 8)), { outDir: temp, previousEntries: previous });
+        assert(JSON.stringify(result.failedDocs) === JSON.stringify([{
+          sourceKey: 'invoice', docId: 'mokuji', kind: 'sharp-drop',
+          previousCount: 10, newCount: 8,
+          reason: 'sharp-drop: 目次のリンク 8 件、前回の索引 10 件',
+        }]), '(E1) 1 割を超えて減った目次を sharp-drop として記録する');
+        assert(JSON.stringify(fetched) === JSON.stringify([indexUrl]),
+          '(E1) 急減した目次のリンクは 1 件も取りに行かない');
+        assert(ids.every(id => fs.readFileSync(path.join(dir, `${id}.json`)).equals(bytes[id])),
+          '(E1) 前の資料のファイルを 1 バイトも変えない（10 件）');
+        assert(result.preservedFilePaths.length === ids.length
+          && new Set(result.preservedFilePaths).size === ids.length,
+        '(E1) 索引に残すファイルを 10 件、重複なく返す');
+        assert(result.saved.length === 0, '(E1) 目次からは何も保存しない');
+        const merged = mergeIndexEntries(previous, [{
+          sourceKey: 'invoice', installed: result.saved,
+          preservedFilePaths: result.preservedFilePaths,
+        }], silentWarnings);
+        assert(merged.length === 11, '(E1) 索引の行は前と同じ 11 件');
+        assert(ids.every((id, i) => merged.find(
+          row => row.file_path === `invoice/${id}.json`) === previous[i]),
+        '(E1) 前の 10 件の行をそのまま残す（同じオブジェクト）');
+        assert(merged.find(row => row.file_path === 'keigen/jirei-1.json') === keigenRow,
+          '(E1) 他の資料の行は消さない');
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
+    }
+
+    // 1 割以内の減少は受け入れる（決まった docs は数に入れない）。
+    {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-e1-'));
+      try {
+        const dir = path.join(temp, 'invoice');
+        const ids = ['01', '02', '03', '04', '05', '06', '07', '08', '09', '10'];
+        writeInvoiceFiles(dir, [...ids, 'faq']);
+        const previous = [...ids.map(previousRow), previousRow('faq'), keigenRow];
+        const { result, fetched } = await runCrawl('invoice', fixedSource(),
+          mokujiHtml(ids.slice(0, 9)), { outDir: temp, previousEntries: previous });
+        assert(result.failedDocs.length === 0,
+          '(E1) 1 件減っただけの目次は受け入れる（決まった docs は数に入れない）');
+        assert(JSON.stringify(fetched) === JSON.stringify([
+          indexUrl, ...ids.slice(0, 9).map(linkUrl), faqUrl,
+        ]), '(E1) 目次のリンクと決まった資料を取りに行く');
+        assert(result.saved.length === 10,
+          '(E1) 目次の 9 件と決まった 1 件を保存する');
+        assert(result.preservedFilePaths.length === 0, '(E1) 保留する行は無い');
+        const merged = mergeIndexEntries(previous, [{
+          sourceKey: 'invoice', installed: result.saved,
+          preservedFilePaths: result.preservedFilePaths,
+        }], silentWarnings);
+        assert(!merged.some(row => row.file_path === 'invoice/10.json'),
+          '(E1) 目次から消えた資料の行は今までどおり落とす');
+        assert(ids.slice(0, 9).every(id => merged.some(
+          row => row.file_path === `invoice/${id}.json`))
+          && merged.some(row => row.file_path === 'invoice/faq.json'),
+        '(E1) 残った 9 件と決まった資料の行がある');
+
+        // --limit は目次の件数を数えた後に効く。
+        const limited = await runCrawl('invoice', fixedSource(), mokujiHtml(ids),
+          { outDir: temp, previousEntries: previous, limit: 2 });
+        assert(limited.result.failedDocs.length === 0,
+          '(E1) --limit があっても目次の件数は全体で数える');
+        const linkFetches = limited.fetched.filter(url => url.includes('/pdf/qa/'));
+        assert(JSON.stringify(linkFetches) === JSON.stringify([linkUrl('01'), linkUrl('02')]),
+          '(E1) --limit 2 なら目次の最初の 2 件だけ取りに行く');
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
+    }
+
+    // 前の行が無い初回でも、0 件の目次は失敗として扱う。
+    {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-e1-'));
+      try {
+        const expected = [{
+          sourceKey: 'invoice', docId: 'mokuji', kind: 'empty-mokuji',
+          previousCount: 0, newCount: 0,
+          reason: 'empty-mokuji: 目次のリンク 0 件、前回の索引 0 件',
+        }];
+        const first = await runCrawl('invoice', fixedSource(), mokujiHtml([]),
+          { outDir: temp, previousEntries: [] });
+        assert(JSON.stringify(first.result.failedDocs) === JSON.stringify(expected),
+          '(E1) 前の行が無くても空の目次は empty-mokuji にする');
+        assert(first.result.preservedFilePaths.length === 0,
+          '(E1) 前の行が無ければ保留する行は無い');
+        assert(first.result.saved.some(item => item.relative === 'invoice/faq.json'),
+          '(E1) 初回でも決まった資料は保存する');
+
+        const omitted = await runCrawl('invoice', fixedSource(), mokujiHtml([]),
+          { outDir: temp });
+        assert(JSON.stringify(omitted.result.failedDocs) === JSON.stringify(expected),
+          '(E1) previousEntries を渡さなくても同じ');
+
+        const accepted = await runCrawl('invoice', fixedSource(),
+          mokujiHtml(['01', '02', '03']), { outDir: temp, previousEntries: [] });
+        assert(accepted.result.failedDocs.length === 0,
+          '(E1) 前の行が無い初回の目次は受け入れる');
+        assert(accepted.fetched.filter(url => url.includes('/pdf/qa/')).length === 3,
+          '(E1) 初回は目次のリンクを 3 件取りに行く');
+        assert(accepted.result.saved.length === 4,
+          '(E1) 初回は目次の 3 件と決まった 1 件を保存する');
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
+    }
+
+    // 分ける資料でも、目次が失敗したらファイルを 1 件も消さない。
+    {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-e1-'));
+      try {
+        const dir = path.join(temp, 'keigen');
+        fs.mkdirSync(dir, { recursive: true });
+        const names = ['aa-1.json', 'aa-2.json', 'orphan-1.json'];
+        const before = {};
+        for (const name of names) {
+          const full = path.join(dir, name);
+          fs.writeFileSync(full,
+            JSON.stringify({ id: name.replace(/\.json$/, ''), body: `既存の本文${name}` }, null, 2)
+            + '\n', 'utf8');
+          before[name] = fs.readFileSync(full);
+        }
+        const aaUrl = 'https://example.test/qa/pdf/qa/aa.pdf';
+        const previous = [
+          { source_key: 'keigen', id: 'aa-1', file_path: 'keigen/aa-1.json', url: aaUrl, title: '前の題名aa-1' },
+          { source_key: 'keigen', id: 'aa-2', file_path: 'keigen/aa-2.json', url: aaUrl, title: '前の題名aa-2' },
+        ];
+        const source = {
+          label: '確認用軽減税率', tax_category: '消費税', tax_category_code: 'shohi',
+          tax_domain: 'consumption_tax', split: true, indexUrl,
+          linkPattern: /pdf\/qa\/[\w-]+\.pdf$/,
+        };
+        const { result } = await runCrawl('keigen', source, mokujiHtml([]),
+          { outDir: temp, previousEntries: previous });
+        assert(result.failedDocs.length === 1
+          && result.failedDocs[0].kind === 'empty-mokuji'
+          && result.failedDocs[0].previousCount === 1,
+        '(E1) 分ける資料でも空の目次を empty-mokuji にする');
+        assert(names.every(name => fs.readFileSync(path.join(dir, name)).equals(before[name])),
+          '(E1) 目次が失敗したら分ける資料のファイルを 1 件も消さない・変えない');
+        assert(result.preservedFilePaths.includes('keigen/aa-1.json')
+          && result.preservedFilePaths.includes('keigen/aa-2.json'),
+        '(E1) 分ける資料の行も索引に残す');
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
+    }
+
+    // 目次の失敗と、決まった資料の取得失敗を二重に数えない。
+    {
+      const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-e1-'));
+      try {
+        const dir = path.join(temp, 'invoice');
+        writeInvoiceFiles(dir, ['01', '02', 'faq']);
+        const previous = [previousRow('01'), previousRow('02'), previousRow('faq'), keigenRow];
+        const { result } = await runCrawl('invoice', fixedSource(), mokujiHtml([]),
+          { outDir: temp, previousEntries: previous, failUrls: [faqUrl] });
+        assert(JSON.stringify(result.failedDocs.map(doc => doc.docId))
+          === JSON.stringify(['mokuji', 'faq']),
+        '(E1) 目次の失敗と決まった資料の失敗を別々に記録する');
+        assert(result.failed === 2, '(E1) 目次と決まった資料で 2 件の失敗');
+        assert(['invoice/01.json', 'invoice/02.json', 'invoice/faq.json']
+          .every(filePath => result.preservedFilePaths.includes(filePath)),
+        '(E1) 目次と決まった資料のファイルを索引に残す');
+        assert(new Set(result.preservedFilePaths).size === result.preservedFilePaths.length,
+          '(E1) 索引に残すファイルを二重に並べない');
+      } finally {
+        fs.rmSync(temp, { recursive: true, force: true });
+      }
     }
   }
 
