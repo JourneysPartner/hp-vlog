@@ -28,8 +28,10 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    # 再試行なしの最悪 ~188 資料 × 31 秒 ≈ 97 分＋再試行 4 回 × 45 秒。
-    # キャンセル前に余裕を残し、失敗時も Notify が動くようにする。
+    # 取得は ~191 件 × 31 秒 ≈ 99 分＋再試行 4 回 × (45 秒 + 30 秒) ≈ 5 分で、最悪 ~104 分。
+    # 段の上限を 130 分にして、遅い細り読みや pdftotext の固まりは「段の失敗」として終わらせる
+    # （段の上限超過はキャンセルではなく失敗になるので、Notify が動く）。
+    # ジョブは 150 分にして、後続の段と Notify の分を残す。
     timeout-minutes: 150
 
     steps:
@@ -46,6 +48,8 @@ jobs:
           sudo apt-get install -y -qq poppler-utils   # pdftotext
 
       - name: Crawl
+        # 段の上限超過は失敗（キャンセルではない）なので、ジョブが失敗し Notify が動く。
+        timeout-minutes: 130
         env:
           INPUT_ONLY: ${{ github.event.inputs.only }}
           NTA_QA_REPORT: ${{ runner.temp }}/nta-qa-report.md

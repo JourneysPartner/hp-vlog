@@ -47,6 +47,7 @@ on:
       - 'data/query-synonyms.json'
       - 'docs/codex-tasks/weekly-signal-fixes/*.json'
       - '.github/workflows/check-tax-simulator-masters.yml'
+      - '.github/workflows/crawl-nta-sources.yml'
 
 permissions:
   contents: read

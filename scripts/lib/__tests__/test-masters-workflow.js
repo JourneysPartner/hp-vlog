@@ -98,6 +98,7 @@ const expectedPaths = [
   'data/query-synonyms.json',
   'docs/codex-tasks/weekly-signal-fixes/*.json',
   '.github/workflows/check-tax-simulator-masters.yml',
+  '.github/workflows/crawl-nta-sources.yml',
 ];
 for (const pattern of expectedPaths) {
   assert(workflow.on.pull_request.paths.includes(pattern), `PRの起動対象に ${pattern} がある`);
