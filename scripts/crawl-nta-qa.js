@@ -211,17 +211,18 @@ const SOURCES = {
 // ── HTTP ────────────────────────────────────────────────────
 // 1 回だけ取得する。再試行は fetchWithRetry が行う。
 const NTA_ERROR_BODY_LIMIT = 200 * 1024;   // エラー応答は先頭 200KB まで読む
-function fetchOnce(url, redirects = 0) {
+function fetchOnce(url, redirects = 0, options = {}) {
+  const get = typeof options.get === 'function' ? options.get : https.get;
   return new Promise((resolve, reject) => {
     if (redirects > 3) return reject(new Error('リダイレクトが多すぎます'));
-    const req = https.get(url, {
+    const req = get(url, {
       headers: { 'User-Agent': 'Mozilla/5.0 (hp-vlog nta-qa crawler)' },
       timeout: 30000,
     }, (res) => {
       if (res.statusCode >= 300 && res.statusCode < 400 && res.headers.location) {
         const next = new URL(res.headers.location, url).toString();
         res.resume();
-        return resolve(fetchOnce(next, redirects + 1));
+        return resolve(fetchOnce(next, redirects + 1, options));
       }
       if (res.statusCode !== 200) {
         // 停止中ページ（「国税庁からのお知らせ」）かどうかを本文で見分ける。
@@ -249,8 +250,29 @@ function fetchOnce(url, redirects = 0) {
         return;
       }
       const chunks = [];
+      let settled = false;
+      // M3: 200 でも接続が途中で切れることがある（Content-Length より短いまま close）。
+      // 途中までの本文を成功として返さない。
+      const failIncomplete = () => {
+        if (settled) return;
+        settled = true;
+        const error = new Error(`接続が途中で切れました: ${url}`);
+        error.code = 'ECONNRESET_NTA';
+        reject(error);
+      };
       res.on('data', c => chunks.push(c));
-      res.on('end', () => resolve(Buffer.concat(chunks)));
+      res.on('end', () => {
+        if (settled) return;
+        settled = true;
+        resolve(Buffer.concat(chunks));
+      });
+      res.on('error', failIncomplete);
+      res.on('close', () => {
+        if (settled) return;
+        if (!res.complete) return failIncomplete();
+        settled = true;
+        resolve(Buffer.concat(chunks));
+      });
     });
     req.on('error', reject);
     req.on('timeout', () => {
@@ -285,6 +307,9 @@ function isNtaSuspendedPage(body) {
 // 一時的なエラー（5xx・タイムアウト）だけ、待って取り直す。
 const NTA_FETCH_RETRIES = 2;                 // 追加の試行回数（合計3回）
 const NTA_FETCH_RETRY_DELAY_MS = 45000;      // 試行の間隔（国税庁に負荷をかけない）
+// M1: 実行全体で許す再試行の回数。1 件ごとの上限だけだと、停止しかけた日に
+// 何十件も 45 秒待ちを繰り返して workflow の時間を使い切る。
+const NTA_FETCH_RETRY_BUDGET = 4;
 
 function ntaSuspendedError(url) {
   const error = new Error('国税庁サイトが停止中です（「国税庁からのお知らせ」が表示されています）。'
@@ -293,10 +318,11 @@ function ntaSuspendedError(url) {
   return error;
 }
 
-/** 再試行してよい一時的なエラーか（5xx とタイムアウトだけ）。 */
+/** 再試行してよい一時的なエラーか（5xx とタイムアウト、途中で切れた応答だけ）。 */
 function isTransientNtaError(error) {
   if (!error) return false;
   if (error.code === 'ETIMEDOUT_NTA') return true;
+  if (error.code === 'ECONNRESET_NTA') return true;
   return typeof error.statusCode === 'number'
     && error.statusCode >= 500 && error.statusCode <= 599;
 }
@@ -304,6 +330,9 @@ function isTransientNtaError(error) {
 /**
  * 一時的なエラー（5xx・タイムアウト）だけ待って取り直す取得。
  * 停止中ページは再試行せず、すぐ失敗させる（時間をおかないと直らないため）。
+ *
+ * options.budget に { remaining } を渡すと、実行全体で使える再試行の回数を
+ * 分け合う。0 になったら待たずにその場のエラーを返す。
  */
 async function fetchWithRetry(url, options = {}) {
   const fetchOnceFn = typeof options.fetchOnce === 'function' ? options.fetchOnce : fetchOnce;
@@ -315,6 +344,7 @@ async function fetchWithRetry(url, options = {}) {
     ? options.retryDelayMs
     : NTA_FETCH_RETRY_DELAY_MS;
   const logger = options.logger === undefined ? console : options.logger;
+  const budget = options.budget && typeof options.budget === 'object' ? options.budget : null;
   const warn = (message) => { if (logger && logger.warn) logger.warn(message); };
   const delaySeconds = Math.round(retryDelayMs / 1000);
 
@@ -329,6 +359,14 @@ async function fetchWithRetry(url, options = {}) {
         throw ntaSuspendedError(url);
       }
       if (attempt < retries && isTransientNtaError(error)) {
+        if (budget) {
+          if (budget.remaining <= 0) {
+            warn(`再試行の上限（実行全体で ${NTA_FETCH_RETRY_BUDGET} 回）に達したため`
+              + `再試行しません: ${error.message}`);
+            throw error;
+          }
+          budget.remaining -= 1;
+        }
         warn(`一時的なエラーのため ${delaySeconds}秒後に再試行します `
           + `(${attempt + 1}/${retries}): ${error.message}`);
         await sleep(retryDelayMs);
@@ -339,8 +377,11 @@ async function fetchWithRetry(url, options = {}) {
   }
 }
 
+// 実データの取得で共有する再試行の残り回数（プロセス内で 1 つ）。
+const NTA_FETCH_BUDGET = { remaining: NTA_FETCH_RETRY_BUDGET };
+
 function fetchBuffer(url) {
-  return fetchWithRetry(url);
+  return fetchWithRetry(url, { budget: NTA_FETCH_BUDGET });
 }
 
 // ── PDF → テキスト ───────────────────────────────────────────
@@ -1816,10 +1857,12 @@ if (require.main === module) {
 
 module.exports = {
   SOURCES,
+  fetchOnce,
   fetchWithRetry,
   isNtaSuspendedPage,
   NTA_FETCH_RETRIES,
   NTA_FETCH_RETRY_DELAY_MS,
+  NTA_FETCH_RETRY_BUDGET,
   parseQaText,
   pdfToText,
   htmlToText,

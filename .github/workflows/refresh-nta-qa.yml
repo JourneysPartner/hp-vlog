@@ -28,6 +28,9 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # 再試行なしの最悪 ~188 資料 × 31 秒 ≈ 97 分＋再試行 4 回 × 45 秒。
+    # キャンセル前に余裕を残し、失敗時も Notify が動くようにする。
+    timeout-minutes: 150
 
     steps:
       - uses: actions/checkout@v4

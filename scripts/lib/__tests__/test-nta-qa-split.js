@@ -42,9 +42,11 @@ const {
   resolveEntryIds,
   dedupeIndexEntries,
   fetchWithRetry,
+  fetchOnce,
   isNtaSuspendedPage,
   NTA_FETCH_RETRIES,
   NTA_FETCH_RETRY_DELAY_MS,
+  NTA_FETCH_RETRY_BUDGET,
   KNOWN_DRIFT_PATH,
 } = require(path.join(ROOT, 'scripts/crawl-nta-qa'));
 
@@ -2122,6 +2124,74 @@ async function testL1Run() {
       '(R3) 404 はそのまま失敗する');
     assert(calls === 1 && sleeps.length === 0, '(R3) 404 は 1 回で止め、待たない');
 
+    // statusCode を持たない通信エラー（ECONNRESET など）は再試行しない。
+    let resetCalls = 0;
+    const resetSleeps = [];
+    let resetError = null;
+    try {
+      await fetchWithRetry(url, {
+        fetchOnce: async () => {
+          resetCalls++;
+          const reset = new Error(`socket hang up: ${url}`);
+          reset.code = 'ECONNRESET';
+          throw reset;
+        },
+        sleep: async (ms) => { resetSleeps.push(ms); },
+        logger: silentWarnings,
+      });
+    } catch (caught) { resetError = caught; }
+    assert(resetError !== null && resetError.code === 'ECONNRESET',
+      '(R3) statusCode の無い ECONNRESET はそのまま失敗する');
+    assert(resetCalls === 1 && resetSleeps.length === 0,
+      '(R3) statusCode の無い ECONNRESET は 1 回で止め、待たない');
+
+    // リダイレクトが多すぎるのも再試行しない。
+    let redirectCalls = 0;
+    let redirectError = null;
+    try {
+      await fetchWithRetry(url, {
+        fetchOnce: async () => { redirectCalls++; throw new Error('リダイレクトが多すぎます'); },
+        sleep: async () => {},
+        logger: silentWarnings,
+      });
+    } catch (caught) { redirectError = caught; }
+    assert(redirectError !== null && redirectError.message === 'リダイレクトが多すぎます',
+      '(R3) リダイレクトが多すぎるエラーはそのまま失敗する');
+    assert(redirectCalls === 1, '(R3) リダイレクトが多すぎるエラーは 1 回で止める');
+
+    // 5xx の境界（499 と 600 は再試行しない、500 と 599 は再試行する）。
+    for (const status of [499, 600]) {
+      let boundaryCalls = 0;
+      const boundarySleeps = [];
+      let boundaryError = null;
+      try {
+        await fetchWithRetry(url, {
+          fetchOnce: async () => { boundaryCalls++; throw httpError(status, url); },
+          sleep: async (ms) => { boundarySleeps.push(ms); },
+          logger: silentWarnings,
+        });
+      } catch (caught) { boundaryError = caught; }
+      assert(boundaryError !== null && boundaryError.statusCode === status,
+        `(R3) HTTP ${status} はそのまま失敗する`);
+      assert(boundaryCalls === 1 && boundarySleeps.length === 0,
+        `(R3) HTTP ${status} は 1 回で止め、待たない`);
+    }
+    for (const status of [500, 599]) {
+      let boundaryCalls = 0;
+      const boundarySleeps = [];
+      const buf = await fetchWithRetry(url, {
+        fetchOnce: async () => {
+          boundaryCalls++;
+          if (boundaryCalls === 1) throw httpError(status, url);
+          return Buffer.from('pdf の本文');
+        },
+        sleep: async (ms) => { boundarySleeps.push(ms); },
+        logger: silentWarnings,
+      });
+      assert(buf.toString() === 'pdf の本文' && boundaryCalls === 2
+        && boundarySleeps.length === 1, `(R3) HTTP ${status} は 1 回待って取り直す`);
+    }
+
     const timeoutCalls = [];
     const buf = await fetchWithRetry(url, {
       fetchOnce: async () => {
@@ -2190,6 +2260,97 @@ async function testL1Run() {
       '(R4) 200 の停止中ページも再試行しない');
   }
 
+  console.log('\n=== M1: 再試行は実行全体の上限（NTA_FETCH_RETRY_BUDGET）を分け合う ===');
+  {
+    assert(NTA_FETCH_RETRY_BUDGET === 4, '(M1) 実行全体の再試行の上限は 4 回');
+    const budget = { remaining: 2 };
+    const urls = [1, 2, 3].map(n => `https://example.test/qa-${n}.pdf`);
+    const sleeps = [];
+    const callsByUrl = new Map();
+    const errors = [];
+    for (const url of urls) {
+      try {
+        await fetchWithRetry(url, {
+          budget,
+          retries: 2,
+          fetchOnce: async () => {
+            callsByUrl.set(url, (callsByUrl.get(url) || 0) + 1);
+            throw httpError(503, url);
+          },
+          sleep: async (ms) => { sleeps.push(ms); },
+          logger: silentWarnings,
+        });
+      } catch (caught) { errors.push(caught); }
+    }
+    assert(sleeps.length === 2, '(M1) 合計の待ちは 2 回だけ（予算 2 を使い切る）');
+    assert(errors.length === 3 && errors.every(error => error.message
+      === `HTTP 503: ${urls[errors.indexOf(error)]}`), '(M1) 3 本とも HTTP 503 で失敗する');
+    assert(budget.remaining === 0, '(M1) 予算は 0 になる');
+    assert(callsByUrl.get(urls[2]) === 1,
+      '(M1) 予算が尽きた 3 本目は 1 回だけ取得する');
+  }
+
+  console.log('\n=== M3: 200 でも接続が途中で切れたら成功にしない ===');
+  {
+    const { EventEmitter } = require('events');
+    const url = 'https://example.test/qa.pdf';
+    const fakeGet = (res, opts = {}) => (requestUrl, requestOptions, callback) => {
+      const req = new EventEmitter();
+      req.destroy = () => {};
+      setImmediate(() => {
+        callback(res);
+        if (opts.emitData !== undefined) res.emit('data', opts.emitData);
+        if (opts.emitEnd) res.emit('end');
+        res.emit('close');
+      });
+      return req;
+    };
+
+    // 途中で切れる（complete=false のまま close）。
+    const incomplete = new EventEmitter();
+    incomplete.statusCode = 200;
+    incomplete.headers = {};
+    incomplete.complete = false;
+    incomplete.resume = () => {};
+    let cutError = null;
+    try {
+      await fetchOnce(url, 0, { get: fakeGet(incomplete, { emitData: Buffer.from('前半') }) });
+    } catch (caught) { cutError = caught; }
+    assert(cutError !== null && cutError.code === 'ECONNRESET_NTA',
+      '(M3) 途中で切れた 200 は ECONNRESET_NTA で失敗する');
+    assert(cutError !== null && cutError.message === `接続が途中で切れました: ${url}`,
+      '(M3) 途中で切れた 200 のメッセージ');
+
+    // 最後まで読めた（complete=true、end のあと close）。
+    const complete = new EventEmitter();
+    complete.statusCode = 200;
+    complete.headers = {};
+    complete.complete = true;
+    complete.resume = () => {};
+    const buf = await fetchOnce(url, 0,
+      { get: fakeGet(complete, { emitData: Buffer.from('pdf の本文'), emitEnd: true }) });
+    assert(buf.toString() === 'pdf の本文', '(M3) 最後まで読めた 200 は本文を返す');
+
+    // 途中で切れた 200 は再試行する（1 回待って成功）。
+    let calls = 0;
+    const sleeps = [];
+    const retried = await fetchWithRetry(url, {
+      fetchOnce: async () => {
+        calls++;
+        if (calls === 1) {
+          const cut = new Error(`接続が途中で切れました: ${url}`);
+          cut.code = 'ECONNRESET_NTA';
+          throw cut;
+        }
+        return Buffer.from('pdf の本文');
+      },
+      sleep: async (ms) => { sleeps.push(ms); },
+      logger: silentWarnings,
+    });
+    assert(retried.toString() === 'pdf の本文' && calls === 2 && sleeps.length === 1,
+      '(M3) 途中で切れた 200 は 1 回待って取り直せば成功する');
+  }
+
   console.log('\n=== N5: 目次が取得できないときは何も書き換えずに止まる ===');
   {
     const temp = fs.mkdtempSync(path.join(os.tmpdir(), 'nta-qa-n5-'));
@@ -2242,6 +2403,10 @@ async function testL1Run() {
       assert(before.every(([name, bytes]) =>
         fs.readFileSync(path.join(temp, name)).equals(bytes)),
       '(R5) 既存のファイル（index.json を含む）を 1 バイトも変えない');
+      const indexBefore = before.find(([name]) => name === 'index.json');
+      assert(!!indexBefore
+        && fs.readFileSync(path.join(temp, 'index.json')).equals(indexBefore[1]),
+      '(R5) index.json を 1 バイトも変えない（個別の確認）');
       assert(after.includes('index.json') && after.includes('invoice/faq.json'),
         '(R5) 目次の写しと既存の問がそのまま残る');
     } finally {
