@@ -19,8 +19,8 @@
       "calculation_order": 1,
       "rounding_rule_id": "R-NONE",
       "promulgated_at": null,
-      "verified_at": null,
-      "verified_by": null,
+      "verified_at": "2026-12-10",
+      "verified_by": "毛利順活税理士事務所",
       "applies_to_period_start_from": null,
       "applies_to_period_start_to": null,
       "applies_to_transaction_from": null,
@@ -52,7 +52,7 @@
       "source_hash": "de4d48788c2cdaf2c4225d16799780e9f75a17d6162ac09f61cc87eb07fb17ea",
       "as_of_date": "2026-12-10",
       "legal_status": "effective",
-      "data_review_status": "unverified"
+      "data_review_status": "approved"
     },
     {
       "record_id": "BLUE-DEDUCTION-550K",
@@ -61,8 +61,8 @@
       "calculation_order": 2,
       "rounding_rule_id": "R-NONE",
       "promulgated_at": null,
-      "verified_at": null,
-      "verified_by": null,
+      "verified_at": "2026-12-10",
+      "verified_by": "毛利順活税理士事務所",
       "applies_to_period_start_from": null,
       "applies_to_period_start_to": null,
       "applies_to_transaction_from": null,
@@ -93,7 +93,7 @@
       "source_hash": "de4d48788c2cdaf2c4225d16799780e9f75a17d6162ac09f61cc87eb07fb17ea",
       "as_of_date": "2026-12-10",
       "legal_status": "effective",
-      "data_review_status": "unverified"
+      "data_review_status": "approved"
     },
     {
       "record_id": "BLUE-DEDUCTION-100K",
@@ -102,8 +102,8 @@
       "calculation_order": 3,
       "rounding_rule_id": "R-NONE",
       "promulgated_at": null,
-      "verified_at": null,
-      "verified_by": null,
+      "verified_at": "2026-12-10",
+      "verified_by": "毛利順活税理士事務所",
       "applies_to_period_start_from": null,
       "applies_to_period_start_to": null,
       "applies_to_transaction_from": null,
@@ -129,7 +129,7 @@
       "source_hash": "de4d48788c2cdaf2c4225d16799780e9f75a17d6162ac09f61cc87eb07fb17ea",
       "as_of_date": "2026-12-10",
       "legal_status": "effective",
-      "data_review_status": "unverified"
+      "data_review_status": "approved"
     }
   ]
 }
