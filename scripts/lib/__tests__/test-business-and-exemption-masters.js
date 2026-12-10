@@ -215,5 +215,62 @@ console.log('\n=== Test 9: 出典と承認状態 ===');
     '全レコードが承認済み');
 }
 
+// ------------------------------------------------ 青色申告特別控除の期間
+
+console.log('\n=== 青色申告特別控除の期間（令和8年分まで） ===');
+{
+  const blueDoc = load('income-tax', 'blue-return-deduction.json');
+  const records = blueDoc.records;
+  const expectedTiers = [
+    ['BLUE-DEDUCTION-650K', '650000', '650k'],
+    ['BLUE-DEDUCTION-550K', '550000', '550k'],
+    ['BLUE-DEDUCTION-100K', '100000', '100k'],
+  ];
+
+  assert(records.length === 3, `青色申告特別控除は3レコード（実: ${records.length}）`);
+  assert(records.map(r => r.record_id).join(',') === expectedTiers.map(t => t[0]).join(','),
+    'レコードの並びは65万円・55万円・10万円の順');
+
+  for (const [id, value, tier] of expectedTiers) {
+    const record = records.find(r => r.record_id === id);
+    assert(record !== undefined && record.effective_from === '2020-01-01' &&
+      record.effective_to === '2026-12-31' && record.legal_status === 'effective',
+      `${id}: 2020-01-01〜2026-12-31の施行済みレコード`);
+    assert(record !== undefined &&
+      JSON.stringify(record.deduction_amount) === JSON.stringify({ unit: 'JPY', value }),
+      `${id}: 控除額は${value}円`);
+    const conditions = record === undefined ? [] : record.applicability_conditions;
+    assert(conditions.length === 1 &&
+      conditions[0].subject === 'blue_return_tier' &&
+      conditions[0].operator === 'eq' && conditions[0].value === tier,
+      `${id}: 区分${tier}の条件が1つだけ`);
+  }
+
+  // 暦年Yと期間が重なるレコード（effective_to が null なら終端なし）。
+  const overlapsYear = (record, year) =>
+    record.effective_from <= `${year}-12-31` &&
+    (record.effective_to === null || record.effective_to >= `${year}-01-01`);
+
+  for (const year of [2025, 2026, 2027, 2028]) {
+    const expectedCount = year <= 2026 ? 1 : 0;
+    for (const [, , tier] of expectedTiers) {
+      const count = records.filter(record => overlapsYear(record, year) &&
+        record.applicability_conditions.some(condition =>
+          condition.subject === 'blue_return_tier' && condition.value === tier)).length;
+      assert(count === expectedCount,
+        `${year}年に区分${tier}のレコードは${expectedCount}件（実: ${count}）`);
+    }
+  }
+
+  // 日付Dに施行中のレコード（effective_to が null なら終端なし）。
+  const inForceOn = (record, date) =>
+    record.effective_from <= date && (record.effective_to === null || date <= record.effective_to);
+
+  assert(records.filter(record => inForceOn(record, '2026-12-31')).length === 3,
+    '2026-12-31は3件とも施行中（境界を含む）');
+  assert(records.filter(record => inForceOn(record, '2027-01-01')).length === 0,
+    '2027-01-01は0件（令和9年分の計算は止まる）');
+}
+
 console.log(`\n${passed} passed, ${failed} failed`);
 process.exit(failed > 0 ? 1 : 0);

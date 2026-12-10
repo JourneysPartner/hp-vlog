@@ -129,6 +129,59 @@ console.log('\n=== 事業所得・青色申告特別控除 ===');
     '青色申告特別控除を控除前事業所得で制限する');
 }
 
+console.log('\n=== 青色申告特別控除: 令和9年分は止まる ===');
+{
+  const input = tier => ({
+    revenue: yen(3000000), expenses: yen(1000000), blueReturnTier: tier,
+  });
+  const expected = [
+    ['e_tax_650k', 650000n, 1350000n],
+    ['bookkeeping_550k', 550000n, 1450000n],
+    ['simple_100k', 100000n, 1900000n],
+  ];
+  for (const [tier, deduction, businessIncome] of expected) {
+    const result = businessEngine.calculateBusinessIncome(input(tier), { taxYear: 2026 });
+    assert(result.status === 'complete' &&
+      amount(result.blueReturnSpecialDeduction) === deduction &&
+      amount(result.businessIncome) === businessIncome,
+      `2026年 ${tier}: 控除${deduction}円・事業所得${businessIncome}円`);
+  }
+  const boundary = businessEngine.calculateBusinessIncome(input('e_tax_650k'), { onDate: '2026-12-31' });
+  assert(amount(boundary.blueReturnSpecialDeduction) === 650000n,
+    '2026-12-31は65万円の期間内（境界を含む）');
+}
+{
+  for (const options of [{ taxYear: 2027 }, { onDate: '2027-01-01' }]) {
+    const label = options.taxYear === undefined ? options.onDate : options.taxYear;
+    for (const tier of ['e_tax_650k', 'bookkeeping_550k', 'simple_100k']) {
+      let caught = null;
+      let returned = null;
+      try {
+        returned = businessEngine.calculateBusinessIncome({
+          revenue: yen(3000000), expenses: yen(1000000), blueReturnTier: tier,
+        }, options);
+      } catch (error) {
+        caught = error;
+      }
+      assert(caught instanceof Error &&
+        caught.message.includes('青色申告特別控除マスターに区分がありません') &&
+        returned === null,
+        `${label} ${tier}: 金額を出さずに例外で止まる`);
+    }
+  }
+}
+{
+  for (const tier of ['white', null]) {
+    const input = { revenue: yen(3000000), expenses: yen(1000000) };
+    if (tier !== null) input.blueReturnTier = tier;
+    const result = businessEngine.calculateBusinessIncome(input, { taxYear: 2027 });
+    assert(result.status === 'complete' &&
+      amount(result.blueReturnSpecialDeduction) === 0n &&
+      amount(result.businessIncome) === 2000000n,
+      `2027年 ${tier === null ? '区分なし' : tier}: 控除0円・事業所得200万円（照会しない）`);
+  }
+}
+
 console.log('\n=== 基礎・配偶者・扶養・特定親族 ===');
 {
   const cases = [[1000000, 950000], [5000000, 630000], [23600000, 480000], [25100000, 0]];
