@@ -28,6 +28,11 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
+    # 取得は ~191 件 × 31 秒 ≈ 99 分＋再試行 4 回 × (45 秒 + 30 秒) ≈ 5 分で、最悪 ~104 分。
+    # 段の上限を 130 分にして、遅い細り読みや pdftotext の固まりは「段の失敗」として終わらせる
+    # （段の上限超過はキャンセルではなく失敗になるので、Notify が動く）。
+    # ジョブは 150 分にして、後続の段と Notify の分を残す。
+    timeout-minutes: 150
 
     steps:
       - uses: actions/checkout@v4
@@ -43,6 +48,8 @@ jobs:
           sudo apt-get install -y -qq poppler-utils   # pdftotext
 
       - name: Crawl
+        # 段の上限超過は失敗（キャンセルではない）なので、ジョブが失敗し Notify が動く。
+        timeout-minutes: 130
         env:
           INPUT_ONLY: ${{ github.event.inputs.only }}
           NTA_QA_REPORT: ${{ runner.temp }}/nta-qa-report.md
@@ -110,3 +117,16 @@ jobs:
             --title "国税庁Q&Aカタログを更新 (${STAMP})" \
             --body-file "$BODY_FILE" \
             || echo "::error::PR の作成に失敗しました"
+
+      - name: Notify
+        if: ${{ !cancelled() && failure() }}
+        env:
+          NETLIFY_NOTIFY_URL: ${{ vars.NETLIFY_NOTIFY_URL }}
+          NOTIFY_WEBHOOK_SECRET: ${{ secrets.NOTIFY_WEBHOOK_SECRET }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          node scripts/notify.js \
+            --event "nta_qa_refresh_failed" \
+            --title "国税庁Q&Aカタログの更新に失敗しました" \
+            --comment "実行ログを確認してください: ${RUN_URL}" \
+          || echo "::warning::通知に失敗しました（処理は継続）"

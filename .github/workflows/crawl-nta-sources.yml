@@ -4,13 +4,13 @@ run-name: >-
   Crawl NTA Sources [mode=${{ github.event.inputs.mode || 'incremental' }}]
 
 # 月次自動 + 手動実行（初回フル crawl 用）
-#   - 自動：毎月 1 日 JST 00:00（UTC 15:00）に --incremental で実行
+#   - 自動：毎月 2 日 JST 00:00（1 日 UTC 15:00）に --incremental で実行
 #   - 手動：workflow_dispatch で mode=full|incremental を選択可
 #   - 変更があれば main へ自動 PR 化（main 直 push ではない、user 承認方針）
 #   - Chatwork 通知（API キーが設定されていれば）
 on:
   schedule:
-    - cron: '0 15 1 * *'   # 毎月 1 日 JST 00:00（UTC 15:00）
+    - cron: '0 15 1 * *'   # 毎月 2 日 JST 00:00（1 日 UTC 15:00）
   workflow_dispatch:
     inputs:
       mode:
@@ -319,10 +319,18 @@ jobs:
             echo "::notice::Chatwork 環境変数が未設定 → 通知スキップ"
             exit 0
           fi
+          # 前のステップが失敗・スキップすると outputs が空になる。数として使う値を 0 で埋める。
+          ERROR_RATE="${ERROR_RATE:-0}"
+          DELETED="${DELETED:-0}"
+          DELETION_HELD="${DELETION_HELD:-0}"
+          FETCHED="${FETCHED:-0}"
+          SKIPPED="${SKIPPED:-0}"
+          ERRORS="${ERRORS:-0}"
+          DURATION="${DURATION:-0}"
           if [ "$JOB_STATUS" = "success" ]; then
             STATUS_MARK="✓ 成功"
           else
-            STATUS_MARK="✗ 失敗（job.status=$JOB_STATUS）"
+            STATUS_MARK="✗ 失敗（job.status=$JOB_STATUS / 実行: ${RUN_URL}）"
           fi
           if [ "$HAS_CHANGES" = "true" ]; then
             CHANGE_LINE="■ 変更あり → PR: ${PR_URL}"
