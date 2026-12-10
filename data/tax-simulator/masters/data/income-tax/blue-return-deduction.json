@@ -19,8 +19,8 @@
       "calculation_order": 1,
       "rounding_rule_id": "R-NONE",
       "promulgated_at": null,
-      "verified_at": "2026-10-28",
-      "verified_by": "毛利順活税理士事務所",
+      "verified_at": null,
+      "verified_by": null,
       "applies_to_period_start_from": null,
       "applies_to_period_start_to": null,
       "applies_to_transaction_from": null,
@@ -30,7 +30,7 @@
       "tax_or_insurance_type": "income_tax",
       "jurisdiction": { "country": "JP" },
       "effective_from": "2020-01-01",
-      "effective_to": null,
+      "effective_to": "2026-12-31",
       "deduction_amount": { "unit": "JPY", "value": "650000" },
       "applicability_conditions": [
         {
@@ -50,9 +50,9 @@
       "source_document_id": "NTA-TA-2072",
       "source_locator": "65万円の青色申告特別控除",
       "source_hash": "de4d48788c2cdaf2c4225d16799780e9f75a17d6162ac09f61cc87eb07fb17ea",
-      "as_of_date": "2026-10-28",
+      "as_of_date": "2026-12-10",
       "legal_status": "effective",
-      "data_review_status": "approved"
+      "data_review_status": "unverified"
     },
     {
       "record_id": "BLUE-DEDUCTION-550K",
@@ -61,8 +61,8 @@
       "calculation_order": 2,
       "rounding_rule_id": "R-NONE",
       "promulgated_at": null,
-      "verified_at": "2026-10-28",
-      "verified_by": "毛利順活税理士事務所",
+      "verified_at": null,
+      "verified_by": null,
       "applies_to_period_start_from": null,
       "applies_to_period_start_to": null,
       "applies_to_transaction_from": null,
@@ -72,7 +72,7 @@
       "tax_or_insurance_type": "income_tax",
       "jurisdiction": { "country": "JP" },
       "effective_from": "2020-01-01",
-      "effective_to": null,
+      "effective_to": "2026-12-31",
       "deduction_amount": { "unit": "JPY", "value": "550000" },
       "applicability_conditions": [
         {
@@ -91,9 +91,9 @@
       "source_document_id": "NTA-TA-2072",
       "source_locator": "55万円の青色申告特別控除",
       "source_hash": "de4d48788c2cdaf2c4225d16799780e9f75a17d6162ac09f61cc87eb07fb17ea",
-      "as_of_date": "2026-10-28",
+      "as_of_date": "2026-12-10",
       "legal_status": "effective",
-      "data_review_status": "approved"
+      "data_review_status": "unverified"
     },
     {
       "record_id": "BLUE-DEDUCTION-100K",
@@ -102,8 +102,8 @@
       "calculation_order": 3,
       "rounding_rule_id": "R-NONE",
       "promulgated_at": null,
-      "verified_at": "2026-10-28",
-      "verified_by": "毛利順活税理士事務所",
+      "verified_at": null,
+      "verified_by": null,
       "applies_to_period_start_from": null,
       "applies_to_period_start_to": null,
       "applies_to_transaction_from": null,
@@ -113,7 +113,7 @@
       "tax_or_insurance_type": "income_tax",
       "jurisdiction": { "country": "JP" },
       "effective_from": "2020-01-01",
-      "effective_to": null,
+      "effective_to": "2026-12-31",
       "deduction_amount": { "unit": "JPY", "value": "100000" },
       "applicability_conditions": [
         {
@@ -127,9 +127,9 @@
       "source_document_id": "NTA-TA-2072",
       "source_locator": "10万円の青色申告特別控除",
       "source_hash": "de4d48788c2cdaf2c4225d16799780e9f75a17d6162ac09f61cc87eb07fb17ea",
-      "as_of_date": "2026-10-28",
+      "as_of_date": "2026-12-10",
       "legal_status": "effective",
-      "data_review_status": "approved"
+      "data_review_status": "unverified"
     }
   ]
 }
