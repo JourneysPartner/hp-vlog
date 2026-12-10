@@ -1,61 +1,61 @@
 {
-  "fetched_at": "2026-11-30T01:21:15.423Z",
+  "fetched_at": "2026-12-07T01:13:15.519Z",
   "site_url": "https://mori-zeirishi.net/",
   "window": {
-    "start": "2026-10-31",
-    "end": "2026-11-27",
-    "days_reported": 14,
+    "start": "2026-11-07",
+    "end": "2026-12-04",
+    "days_reported": 21,
     "conflicting_dates": []
   },
   "totals": {
-    "impressions": 13273,
-    "clicks": 506
+    "impressions": 20077,
+    "clicks": 745
   },
   "files": {
-    "traffic": "20261130/traffic.json",
-    "queries": "20261130/queries.json",
-    "pages": "20261130/pages.json",
-    "crawl": "20261130/crawl.json",
-    "feeds": "20261130/feeds.json"
+    "traffic": "20261207/traffic.json",
+    "queries": "20261207/queries.json",
+    "pages": "20261207/pages.json",
+    "crawl": "20261207/crawl.json",
+    "feeds": "20261207/feeds.json"
   },
   "sections": {
     "traffic": {
       "status": "ok",
-      "raw_rows": 14,
+      "raw_rows": 21,
       "dropped_rows": 0,
       "date_min": "2026-11-14",
-      "date_max": "2026-11-27",
-      "weeks": 14,
+      "date_max": "2026-12-04",
+      "weeks": 21,
       "weeks_at_cap": 0,
       "conflicting_dates": []
     },
     "queries": {
       "status": "ok",
-      "raw_rows": 117,
+      "raw_rows": 195,
       "dropped_rows": 0,
-      "used_rows": 117,
+      "used_rows": 195,
+      "weeks": 3,
+      "weeks_at_cap": 0,
+      "date_min": "2026-11-20",
+      "date_max": "2026-12-04"
+    },
+    "pages": {
+      "status": "ok",
+      "raw_rows": 79,
+      "dropped_rows": 0,
+      "used_rows": 79,
       "weeks": 2,
       "weeks_at_cap": 0,
       "date_min": "2026-11-20",
       "date_max": "2026-11-27"
     },
-    "pages": {
-      "status": "ok",
-      "raw_rows": 38,
-      "dropped_rows": 0,
-      "used_rows": 38,
-      "weeks": 1,
-      "weeks_at_cap": 0,
-      "date_min": "2026-11-20",
-      "date_max": "2026-11-20"
-    },
     "crawl": {
       "status": "ok",
-      "raw_rows": 15,
+      "raw_rows": 22,
       "dropped_rows": 0,
       "date_min": "2026-11-14",
-      "date_max": "2026-11-28",
-      "weeks": 14,
+      "date_max": "2026-12-06",
+      "weeks": 20,
       "weeks_at_cap": 0,
       "conflicting_dates": []
     },
