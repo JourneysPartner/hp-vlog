@@ -48,24 +48,30 @@ source_alignment_score: 5
 practical_usefulness_score: 5
 lead_value_score: 4
 tax_risk_score: 3
-recommendation: "revise"
+recommendation: "publish"
 review_warning: "計画: 資料が見つからない制度 事業所得と雑所得の区分・所得税の青色申告承認申請手続・消費税の課税事業者と免税事業者 / 【事実の照合】主張 45 件: 裏付けあり 35・修正 1（食い違い 0・期限 0・具体を外した 1）・残った食い違い 0・未解決 1・上限で未照合 0・捨てた主張 0・人が確かめる箇所 9 件・AI 裏付けあり・数字未確認 1 件【/事実の照合】"
 summary: "インフルエンサー活動の経費は、業務に直接必要だったと記録で示せる金額だけが対象です。撮影機材・衣装・通信費の区分と按分の決め方、10万円を超える機材の処理を整理します。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ 論点別ルールが未反映: specified_period（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: platform_taxation（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: withholding_scope（該当箇所が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-11T15:52:01.038+09:00"
+publish_at: "2026-12-12T11:53:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-11T00:06:33.969Z"
-updated_at: "2026-12-11T00:06:33.969Z"
+updated_at: "2026-12-11T15:52:01.038+09:00"
 fact_check_version: 1
 fact_check_status: "revise"
 fact_check_summary: "主張 45 件: 裏付けあり 35・修正 1（食い違い 0・期限 0・具体を外した 1）・残った食い違い 0・未解決 1・上限で未照合 0・捨てた主張 0・人が確かめる箇所 9 件・AI 裏付けあり・数字未確認 1 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: true
+publish_slot: "morning"
+fact_check_override: true
+fact_check_override_at: "2026-12-11T15:52:01.038+09:00"
+fact_check_override_status: "revise"
+fact_check_override_summary: "主張 45 件: 裏付けあり 35・修正 1（食い違い 0・期限 0・具体を外した 1）・残った食い違い 0・未解決 1・上限で未照合 0・捨てた主張 0・人が確かめる箇所 9 件・AI 裏付けあり・数字未確認 1 件"
+fact_check_override_sha: "b2b8adf25f40290583426b35cbdca93218562806"
 ---
 
 撮影用のカメラ、撮影のための衣装、動画編集ソフト、スマホの通信費。発信活動を続けていると、この支出が活動のためのものなのか、私生活のものなのか、線を引きにくい場面が増えてきます。
