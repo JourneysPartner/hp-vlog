@@ -23,10 +23,11 @@ const { extractFaq, extractFaqFromHtml } = require('./lib/faq-extractor');
 const { assignHubMacro, hubMacroOf } = require('./lib/hub-membership');
 const { HUB_CONTENT } = require('./lib/hub-content');
 const { serviceForPost, serviceInfo } = require('./lib/service-links');
+const { loadGoogleAdsConfig, injectGoogleAdsTag, countGoogleAdsTag } = require('./lib/google-ads-tag');
 const { execFileSync } = require('child_process');
 
 // ビルドログ用（R11: FAQ を出した記事数・執筆者欄を付けた記事数・業種の振り分け）
-const buildStats = { faqPosts: 0, authorBoxPosts: 0 };
+const buildStats = { faqPosts: 0, authorBoxPosts: 0, googleAdsTagPages: 0 };
 
 // 外部リンクに target="_blank" rel="noopener noreferrer" を付与する
 // renderer 拡張を一度だけ適用する（marked は module singleton）。
@@ -42,6 +43,9 @@ const TEMPLATES    = path.join(ROOT, 'templates');
 const PARTIALS     = path.join(TEMPLATES, 'partials');
 const PAGES_DIR    = path.join(TEMPLATES, 'pages');
 const BLOG_OUT     = path.join(ROOT, 'blog');
+// Google 広告のタグ設定（コンバージョンの送信先はこの 1 か所だけ）。起動時に 1 回だけ読む。
+const GOOGLE_ADS_CONFIG_PATH = path.join(ROOT, 'data', 'google-ads.json');
+const googleAdsConfig = loadGoogleAdsConfig(GOOGLE_ADS_CONFIG_PATH);
 const PUBLISH_CONFIG_PATH = path.join(ROOT, 'data', 'tax-simulator', 'publish-config.json');
 // 業種別の柱ページの「まず読む記事」（毛利が後から埋める。空なら自動選定）
 const HUB_CONFIG_PATH = path.join(ROOT, 'data', 'hub-config.json');
@@ -170,6 +174,20 @@ function inlineIcons(html) {
   });
   // スプライト本体を <body> の直後に1回だけ入れる
   if (!out.includes('class="icon-sprite"')) out = out.replace('<body>', `<body>\n${ICON_SPRITE_HTML}`);
+  return out;
+}
+
+// HTML の書き出しは必ずここを通す（Google 広告タグの注入と、タグが 1 回だけ入ったことの確認）。
+function writeGeneratedHtml(outPath, html, { pathname = null } = {}) {
+  let out = injectGoogleAdsTag(html, googleAdsConfig, { pathname });
+  out = inlineIcons(out);
+  const tagCount = countGoogleAdsTag(out);
+  if (tagCount.total !== 1 || tagCount.inHead !== 1) {
+    throw new Error(`Google 広告タグが 1 回だけ <head> に入っていません: ${path.relative(ROOT, outPath)}（全体 ${tagCount.total} 件 / head 内 ${tagCount.inHead} 件）`);
+  }
+  fs.mkdirSync(path.dirname(outPath), { recursive: true });
+  fs.writeFileSync(outPath, out, 'utf8');
+  buildStats.googleAdsTagPages++;
   return out;
 }
 
@@ -1251,7 +1269,7 @@ function buildStaticPages(posts, pickupContext = resolvePickupContext(posts || [
 
     const outPath = path.join(ROOT, entry.out);
     fs.mkdirSync(path.dirname(outPath), { recursive: true });
-    fs.writeFileSync(outPath, inlineIcons(html), 'utf8');
+    writeGeneratedHtml(outPath, html, { pathname: entry.pathname });
     console.log(`[build]   → ${entry.out.replace(/\\/g, '/')}`);
   }
 }
@@ -1322,7 +1340,7 @@ function main() {
     const dir = path.join(BLOG_OUT, post.slug);
     fs.mkdirSync(dir, { recursive: true });
     const html = generatePost(post, postTpl, postsMap, publishConfig, pickupContext);
-    fs.writeFileSync(path.join(dir, 'index.html'), inlineIcons(html), 'utf8');
+    writeGeneratedHtml(path.join(dir, 'index.html'), html);
     console.log(`[build]   → blog/${post.slug}/index.html`);
   }
 
@@ -1371,7 +1389,7 @@ function main() {
       STRUCTURED_DATA: jsonLdScripts([organizationSchema(), personSchema(), breadcrumbSchema(crumbs)]),
     });
     fs.mkdirSync(path.join(BLOG_OUT, 'macro'), { recursive: true });
-    fs.writeFileSync(path.join(BLOG_OUT, 'macro', 'index.html'), inlineIcons(html), 'utf8');
+    writeGeneratedHtml(path.join(BLOG_OUT, 'macro', 'index.html'), html);
     console.log('[build]   → blog/macro/index.html');
   }
 
@@ -1436,6 +1454,7 @@ function main() {
   console.log('[build]   → sitemap.xml / robots.txt');
 
   console.log(`[build] FAQ の構造化データ: ${buildStats.faqPosts} 件 ／ 執筆者欄: ${buildStats.authorBoxPosts} 件`);
+  console.log(`[build] Google 広告タグ: ${buildStats.googleAdsTagPages} ページ`);
   if (missingIcons.size > 0) {
     console.warn(`[build] ⚠ スプライトに無いアイコン ${missingIcons.size} 種（node scripts/tools/build-icon-sprite.js で追加）: ${[...missingIcons].join(', ')}`);
   }
@@ -1462,7 +1481,7 @@ function writePaginatedListing({
       writeDir = path.join(outDir, 'page', String(currentPage));
     }
     fs.mkdirSync(writeDir, { recursive: true });
-    fs.writeFileSync(path.join(writeDir, 'index.html'), inlineIcons(html), 'utf8');
+    writeGeneratedHtml(path.join(writeDir, 'index.html'), html);
     const relDir = path.relative(ROOT, writeDir).replace(/\\/g, '/');
     console.log(`[build]   → ${relDir}/index.html (${pages[i].length} 件)`);
   }
@@ -1488,4 +1507,5 @@ module.exports = Object.freeze({
   loadServiceSegments,
   prepareServiceSegments,
   renderServiceSegmentsHtml,
+  writeGeneratedHtml,
 });
