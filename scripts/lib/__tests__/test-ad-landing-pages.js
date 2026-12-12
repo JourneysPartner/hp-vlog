@@ -38,7 +38,7 @@ const LINE_URL = 'https://lin.ee/u1IDDuS';
 const FLOW = ['お問い合わせ（フォーム・LINE・電話）', '30 分の無料オンライン面談', 'お見積り', 'ご契約', '資料の受け渡し'];
 const PRICE_NOTE = '表示はすべて税込です。事業の規模や取引の件数で変わるため、目安としてご覧ください。正式な金額は無料相談のあとにお見積りでご提示します。';
 const PRICING_HEADERS = {
-  'ebay-export-refund': ['eBay輸出の消費税還付'],
+  'ebay-export-refund': ['eBay輸出の消費税還付', '確定申告（個人・単発）', '記帳代行のみ'],
   'online-seller-tax-return': ['確定申告（個人・単発）', '記帳代行のみ'],
 };
 const ABOUT_HEADERS = ['決算・確定申告', '記帳代行'];
@@ -96,6 +96,10 @@ function priceFactors(template) {
   if (index < 0) return [];
   const list = template.slice(index).match(/<ul\b[^>]*>([\s\S]*?)<\/ul>/i);
   return list ? [...list[1].matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(m => normaliseWs(m[1])) : [];
+}
+
+function listItemTexts(html) {
+  return [...String(html || '').matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(match => normaliseWs(match[1]));
 }
 
 console.log('=== 0. ビルド ===');
@@ -277,6 +281,16 @@ for (const slug of SLUGS) {
   assert(
     factors.length > 0 && factors.every(item => pricingListItems.has(item)),
     `${slug}: 料金が決まる要素が pricing.html と一致`
+  );
+}
+const pricingQuoteItems = listItemTexts(pricingSrc).filter(item => item.startsWith('表にないご依頼'));
+const pricingQuote = pricingQuoteItems.length === 1 ? pricingQuoteItems[0] : '';
+for (const slug of SLUGS) {
+  const template = read(PAGES[slug].template);
+  const quoteItems = listItemTexts(template).filter(item => item.startsWith('表にないご依頼'));
+  assert(
+    pricingQuoteItems.length === 1 && quoteItems.length === 1 && quoteItems[0] === pricingQuote,
+    `${slug}: 表にないご依頼の見積りの文が pricing.html と同じ`
   );
 }
 for (const slug of SLUGS) {

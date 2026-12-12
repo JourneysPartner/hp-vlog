@@ -5,6 +5,14 @@
 - 基準（変更前、空きを作ってから取り直し）: build OK／validate エラー 0・警告 306／masters:test 91 本すべて通過／masters:gate exit 0。
 - 変更後の既存の生成物（services・pricing・area・直下の HTML・sitemap.xml・robots.txt）は基準と完全一致。差は analytics-page-map.json に `/lp/` の 2 行が増えただけ。
 
+## 状態（2026-12-12・レビュー 1 回目の修正、3 人目の現場監督）
+- 独立レビュー（head b212b34、Medium 4・Low 4）への対応。試験の変更は OpenCode（`02-review-fixes-test.md`）。
+- M1: eBay のページの料金表に、料金ページの「記帳代行のみ」「確定申告（個人・単発）」の行をそのまま足した（5% に何が含まれるかの文は書かない）。試験 6 の `PRICING_HEADERS` に追加。
+- M2: 料金ページ 179 行「表にないご依頼（修正申告・過年度の申告・遺産分割の相談など）は個別にお見積りします」を、例も含めてそのまま両ページの料金の注記に足した。試験 6 で料金ページの文と同じことを確かめる。
+- M3: 共通フッターと事務所の構造化データの「…に強い」は変えない。マージのときのオーナー判断として PR 本文に書いた。
+- M4: CI のワークフローは変えない。`masters:test` は CI ではワークフローが見ているパスの変更でしか走らないことを PR 本文に後続の作業として書いた。
+- L1・L2・L4 は直さず PR 本文に記録。L3（この README の古い計画）は直した。
+
 ## 12/12 の決定（下の「決めたこと」より優先）
 - 税理士の表示は「近畿税理士会所属 税理士 毛利順活」と両ページに書く（社長決定。マージのときにオーナーに文言を見てもらう。今のサイトに無い新しい事実として PR に書く）。
 - 受付の文は online-seller のページだけ。部品にはせず、テンプレートの hero の 1 行（class `lp-intake-notice`）に置く。eBay のページには出さない。件数は書かない。
@@ -20,9 +28,9 @@
 - サイトマップ: `scripts/build.js` の `staticPages` を作るところで、テンプレートに robots noindex のメタがあるページを外す（一般の規則にする。contact-thanks は今も外れているので出力は変わらない）。noindex のページは canonical も出さない（`NO_CANONICAL_PAGES` と同じ扱い。contact-thanks のテンプレートには触らない）。
 - 計測ページ表（analytics-page-map.json）には載せる（広告からの着地を数えるため。既定の動きのまま）。
 - `.gitignore` に `/lp/` を足す（生成物。main の慣例どおり直下の生成物はコミットしない）。
-- 新規の受付の文は 1 か所だけに置く: `templates/partials/lp-intake-notice.html` を `injectPartials()` の `{{LP_INTAKE_NOTICE_HTML}}` で両ページに入れる。文の案: 「令和8年分の確定申告について：新規の受付は 2/10 まで。件数に限りがあります。」（件数は書かない）。
+- 新規の受付の文は 1 か所だけに置く: online-seller のテンプレートの hero の 1 行（class `lp-intake-notice`）だけ。部品にはしない。eBay のページには出さない。文は「令和8年分の確定申告：新規の受付は 2/10 まで。件数に限りがあります。」（件数は書かない）。
 - 試験: 新しい試験ファイル（例 `scripts/lib/__tests__/test-ad-landing-pages.js`）を `masters:test` に足す。`package.json` の `masters:test` の行は #838 とぶつかりうる。#838 が先にマージされる前提で、`git fetch` ＋ `git merge origin/main`（rebase しない）で取り込んで直す。
-  - 確かめること: 2 ページが生成される／noindex がある／canonical が無い／sitemap.xml に無い／受付の文がソースでは部品 1 か所だけ、生成物では各ページに 1 回／LINE の a が `href="https://lin.ee/u1IDDuS"` と `data-track="line"` を持つ／`/contact.html` へのリンクがある／料金の文字列が `templates/pages/pricing.html` の該当セルと完全に同じ。
+  - 確かめること: 2 ページが生成される／noindex がある／canonical が無い／sitemap.xml に無い／受付の文が templates/ 全体で online-seller のテンプレートの 1 か所だけ、生成物では online-seller のページに 1 回・eBay のページに 0 回／LINE の a が `href="https://lin.ee/u1IDDuS"` と `data-track="line"` を持つ／`/contact.html` へのリンクがある／料金の文字列が `templates/pages/pricing.html` の該当セルと完全に同じ。
 - 依存は足さない。鍵の形の文字列を置かない。content/・blog/・contact-thanks・プライバシーポリシーには触らない。タグは入れない。
 
 ## 文面の出典（使ってよい既存の文。本番 12/12 に料金・事務所紹介・eBay・ネット販売・お問い合わせのページが main のテンプレートと同じことを確認済み）
@@ -58,3 +66,6 @@
 1. （12/12 解決）税理士会の所属は社長決定の文言で両ページに載せた。今のサイトのほかのページには無い。マージのときにオーナーが文言を確認する。
 2. （12/12 解決）受付の文は online-seller だけ。「令和8年分の確定申告：」を前に付けた（オーナー回答「2027-03-15 が期限の申告」から）。
 3. 料金ページの顧問の行の食い違い（上記）。この仕事では直さない。
+4. 共通フッター（`templates/partials/footer.html`）と事務所の構造化データ（`scripts/lib/site-schema.js`）の「ネット販売・個人事業主・相続に強い」が LP の配信ページにも出る。マージのときにオーナーが判断する（レビュー M3）。
+5. 料金ページと LP の料金の照合試験は `masters:test` の中だけで走り、CI はワークフローが見ているパスの変更でしか起動しない。テンプレートだけを変える PR では CI で走らない（レビュー M4、後続の作業）。
+6. 受付の案内「2/10 まで」は年が書かれていないので、2027-02-10 を過ぎたら差し替えか削除が要る（レビュー L4。段取りはまだ決まっていない）。
