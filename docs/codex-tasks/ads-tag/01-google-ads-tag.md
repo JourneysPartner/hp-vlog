@@ -45,8 +45,8 @@
    function gtag(){dataLayer.push(arguments);}
    (() => {
      if (location.hostname !== 'mori-zeirishi.net') return;
-     gtag('js', new Date());
      gtag('set', 'allow_ad_personalization_signals', false);
+     gtag('js', new Date());
      gtag('config', 'AW-11052229990');
    })();
    </script>

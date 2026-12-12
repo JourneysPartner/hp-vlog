@@ -96,8 +96,8 @@ function renderGoogleAdsTag(config, { pathname } = {}) {
   lines.push('function gtag(){dataLayer.push(arguments);}');
   lines.push('(() => {');
   lines.push(`  if (location.hostname !== ${scriptValue(PRODUCTION_HOSTNAME)}) return;`);
-  lines.push("  gtag('js', new Date());");
   lines.push("  gtag('set', 'allow_ad_personalization_signals', false);");
+  lines.push("  gtag('js', new Date());");
   if (isThanks) {
     // URL の ? 以降（検索語・フォーム由来の値）を Google に渡さない。
     lines.push(`  gtag('config', ${scriptValue(tagId)}, { page_location: location.origin + location.pathname });`);

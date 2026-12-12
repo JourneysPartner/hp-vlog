@@ -228,6 +228,35 @@ test('本番でないホストでは dataLayer に何も積まない（送信完
   }
 });
 
+test('本番: 最初の呼び出しはパーソナライズ無効の set で、js・config・event より前、1 回だけ（4 パターン）', () => {
+  const expectedSet = ['set', 'allow_ad_personalization_signals', false];
+  const variants = [
+    { label: '送信完了以外 × line_click 空', html: topHtml, pathname: '/', hasLine: false },
+    { label: '送信完了 × line_click 空', html: thanksHtml, pathname: '/contact-thanks.html', hasLine: false },
+    { label: '送信完了以外 × line_click あり', html: renderGoogleAdsTag(withLine, { pathname: '/' }), pathname: '/', hasLine: true },
+    { label: '送信完了 × line_click あり', html: renderGoogleAdsTag(withLine, { pathname: '/contact-thanks.html' }), pathname: '/contact-thanks.html', hasLine: true },
+  ];
+  const checkSetFirst = (calls, label) => {
+    strict.equal(calls.filter(args => args[0] === 'set').length, 1, `${label}: set は 1 回だけ`);
+    strict.deepEqual(calls[0], expectedSet, `${label}: 最初の呼び出しが set`);
+    const setIndex = calls.findIndex(args => args[0] === 'set');
+    ['js', 'config', 'event'].forEach(kind => {
+      const index = calls.findIndex(args => args[0] === kind);
+      if (index >= 0) strict.ok(setIndex < index, `${label}: set は ${kind} より前`);
+    });
+  };
+  for (const variant of variants) {
+    const result = runTag(variant.html, { hostname: PROD, pathname: variant.pathname });
+    checkSetFirst(result.calls, variant.label);
+    if (variant.hasLine) {
+      result.click(lineTarget);
+      const expectedConversions = variant.pathname === '/contact-thanks.html' ? 2 : 1;
+      strict.equal(conversionCalls(result.calls).length, expectedConversions, `${variant.label}: クリックで conversion が積まれる`);
+      checkSetFirst(result.calls, `${variant.label}（クリック後）`);
+    }
+  }
+});
+
 test('line_click が空: クリックの受け手が 0 で、lin.ee をクリックしても conversion は 0 回', () => {
   const result = runTag(topHtml, { hostname: PROD, pathname: '/' });
   strict.equal(result.listeners.length, 0);
