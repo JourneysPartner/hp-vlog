@@ -29,7 +29,7 @@ const { assignHubMacro } = require('../hub-membership');
 
 const CONFIG_PATH = path.join(ROOT, 'data', 'google-ads.json');
 const TAG_ID = 'AW-11052229990';
-const CONTACT_LABEL = 'AW-11052229990/4RiCFlfymp4cEObKjpYp';
+const CONTACT_LABEL = 'AW-11052229990/4RiFCIfymp4cEObKjpYp';
 const LINE_LABEL = 'AW-11052229990/TestLabel_123';
 const PROD = 'mori-zeirishi.net';
 
