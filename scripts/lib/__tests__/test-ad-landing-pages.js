@@ -537,6 +537,497 @@ for (const slug of SLUGS) {
 }
 
 console.log('');
+console.log('=== 9. 固定バーの動き（偽の IntersectionObserver）と LP の CSS ===');
+const vm = require('vm');
+
+// classList の呼び出しを覚える偽の要素（触っていないことを証明できるようにする）
+function fakeLpElement(name) {
+  const classes = new Set();
+  const element = {
+    name,
+    calls: [],
+    classList: {
+      add(cls) {
+        element.calls.push(['add', cls]);
+        classes.add(cls);
+      },
+      remove(cls) {
+        element.calls.push(['remove', cls]);
+        classes.delete(cls);
+      },
+      contains(cls) {
+        element.calls.push(['contains', cls]);
+        return classes.has(cls);
+      },
+      toggle(cls, force) {
+        element.calls.push(['toggle', cls, force]);
+        const next = typeof force === 'boolean' ? force : !classes.has(cls);
+        if (next) classes.add(cls);
+        else classes.delete(cls);
+        return next;
+      },
+    },
+  };
+  return element;
+}
+
+// 生成物の HTML から、lp.js が必要とする要素だけを持つ偽の document を作る
+function fakeLpDocument(html) {
+  const source = String(html || '');
+  const el = {};
+  if (source.includes('id="lp-sticky-cta"')) el.bar = fakeLpElement('bar');
+  if (source.includes('id="lp-fv"')) el.firstView = fakeLpElement('firstView');
+  if (source.includes('<footer class="footer">')) el.footer = fakeLpElement('footer');
+
+  const priceSection = (source.match(/<section\b[^>]*\bid="lp-price"[^>]*>[\s\S]*?<\/section>/i) || [''])[0];
+  const priceStart = priceSection ? source.indexOf(priceSection) : -1;
+  const priceEnd = priceSection ? priceStart + priceSection.length : -1;
+  const contactTag = (source.match(/<section\b[^>]*\bid="lp-contact"[^>]*>/i) || [''])[0];
+  const contactStart = contactTag ? source.indexOf(contactTag) : -1;
+  const contactEnd = contactTag ? contactStart + contactTag.length : -1;
+
+  const ctaElements = [];
+  const re = /data-lp-cta/g;
+  let match;
+  let otherCount = 0;
+  while ((match = re.exec(source)) !== null) {
+    const at = match.index;
+    let name = '';
+    if (priceStart >= 0 && at >= priceStart && at < priceEnd && !el.priceCta) name = 'priceCta';
+    else if (contactStart >= 0 && at >= contactStart && at < contactEnd && !el.finalCta) name = 'finalCta';
+    else name = 'other' + (++otherCount);
+    const element = fakeLpElement(name);
+    if (name === 'priceCta') el.priceCta = element;
+    else if (name === 'finalCta') el.finalCta = element;
+    else el[name] = element;
+    ctaElements.push(element);
+  }
+
+  const document = {
+    getElementById(id) {
+      if (id === 'lp-sticky-cta') return el.bar || null;
+      if (id === 'lp-fv') return el.firstView || null;
+      return null;
+    },
+    querySelectorAll(selector) {
+      if (selector === '[data-lp-cta]') return ctaElements.slice();
+      throw new Error('unexpected selector: ' + selector);
+    },
+    querySelector(selector) {
+      if (selector === 'footer.footer') return el.footer || null;
+      throw new Error('unexpected selector: ' + selector);
+    },
+  };
+  return { document, el };
+}
+
+// observe された要素を覚えておくだけの偽の IntersectionObserver
+function makeFakeIO() {
+  const instances = [];
+  function IntersectionObserver(callback, options) {
+    this.callback = callback;
+    this.options = options;
+    this.targets = [];
+    instances.push(this);
+  }
+  IntersectionObserver.prototype.observe = function (target) {
+    this.targets.push(target);
+  };
+  IntersectionObserver.prototype.unobserve = function () {};
+  IntersectionObserver.prototype.disconnect = function () {};
+  return { IntersectionObserver, instances };
+}
+
+// lp.js を偽の DOM で動かし、固定バーの出し入れを場面ごとに確かめる
+function checkStickyBehaviour(scriptSource, html) {
+  const failures = [];
+  const { document, el } = fakeLpDocument(html);
+  const label = (target) => {
+    if (el.bar && target === el.bar) return '固定バー';
+    if (el.firstView && target === el.firstView) return '最初の画面';
+    if (el.priceCta && target === el.priceCta) return '料金のボタン';
+    if (el.finalCta && target === el.finalCta) return '最後の案内';
+    if (el.footer && target === el.footer) return 'フッター';
+    return target && target.name ? target.name : '不明な要素';
+  };
+
+  const required = [
+    ['bar', '固定バー（#lp-sticky-cta）'],
+    ['firstView', '最初の画面（#lp-fv）'],
+    ['priceCta', '料金の欄の data-lp-cta'],
+    ['finalCta', '最後の案内の data-lp-cta'],
+    ['footer', '共通フッター（footer.footer）'],
+  ];
+  for (const [key, name] of required) {
+    if (!el[key]) failures.push(`${name} が生成物に無い`);
+  }
+
+  const io = makeFakeIO();
+  try {
+    vm.runInNewContext(scriptSource, { document, IntersectionObserver: io.IntersectionObserver }, { filename: 'lp.js' });
+  } catch (e) {
+    failures.push('lp.js の実行で例外: ' + (e && e.message ? e.message : String(e)));
+    return { ok: false, failures };
+  }
+
+  if (io.instances.length !== 2) failures.push(`IntersectionObserver は 2 つのはずが ${io.instances.length} 個`);
+
+  const owners = (target) => io.instances.filter(instance => instance.targets.indexOf(target) >= 0);
+  const single = (name, target) => {
+    if (!target) return null;
+    const list = owners(target);
+    if (list.length !== 1) {
+      failures.push(`${name} を見る IntersectionObserver が 1 つではない（${list.length} 個）`);
+      return null;
+    }
+    return list[0];
+  };
+
+  const firstViewObserver = single('最初の画面', el.firstView);
+  const priceObserver = single('料金のボタン', el.priceCta);
+  const finalObserver = single('最後の案内', el.finalCta);
+  const footerObserver = single('フッター', el.footer);
+  if (el.bar && owners(el.bar).length !== 0) failures.push('固定バー自体を IntersectionObserver が見ている');
+  const blockerObservers = [priceObserver, finalObserver, footerObserver].filter(Boolean);
+  if (blockerObservers.length === 3 && blockerObservers.some(observer => observer !== blockerObservers[0])) {
+    failures.push('料金のボタン・最後の案内・フッターが同じ IntersectionObserver で見られていない');
+  }
+  if (firstViewObserver && blockerObservers.indexOf(firstViewObserver) >= 0) {
+    failures.push('最初の画面と相談ブロックが同じ IntersectionObserver で見られている');
+  }
+
+  const fire = (pairs) => {
+    const found = [];
+    for (const pair of pairs) {
+      const list = owners(pair[0]);
+      if (list.length !== 1) {
+        failures.push(`${label(pair[0])} を見る IntersectionObserver が 1 つではない（${list.length} 個）`);
+        return false;
+      }
+      found.push(list[0]);
+    }
+    if (found.some(instance => instance !== found[0])) {
+      failures.push('1 回の通知に別々の IntersectionObserver の要素が混ざっている');
+      return false;
+    }
+    const instance = found[0];
+    const entries = pairs.map(pair => ({ target: pair[0], isIntersecting: pair[1] }));
+    try {
+      instance.callback(entries, instance);
+    } catch (e) {
+      failures.push('IntersectionObserver の callback で例外: ' + (e && e.message ? e.message : String(e)));
+      return false;
+    }
+    return true;
+  };
+
+  const steps = [
+    { label: '0 初期（実行直後）', fires: [], shown: false },
+    { label: '1 最初の通知', fires: [[[el.firstView, true]], [[el.priceCta, false], [el.finalCta, false], [el.footer, false]]], shown: false },
+    { label: '2 最初の画面を過ぎた', fires: [[[el.firstView, false]]], shown: true },
+    { label: '3 料金のボタンが見える', fires: [[[el.priceCta, true]]], shown: false },
+    { label: '4 料金のボタンが隠れた', fires: [[[el.priceCta, false]]], shown: true },
+    { label: '5 最後の案内が見える', fires: [[[el.finalCta, true]]], shown: false },
+    { label: '6 フッターが見える', fires: [[[el.footer, true]]], shown: false },
+    { label: '7 最後の案内が隠れた（フッターは見えている）', fires: [[[el.finalCta, false]]], shown: false },
+    { label: '8 最後の案内が見えてフッターが隠れた', fires: [[[el.finalCta, true], [el.footer, false]]], shown: false },
+    { label: '9 最後の案内が隠れた', fires: [[[el.finalCta, false]]], shown: true },
+    { label: '10 最初の画面に戻った', fires: [[[el.firstView, true]]], shown: false },
+  ];
+
+  let firstViewVisible = true;
+  for (const step of steps) {
+    for (const pairs of step.fires) {
+      fire(pairs);
+      for (const pair of pairs) {
+        if (el.firstView && pair[0] === el.firstView) firstViewVisible = pair[1];
+      }
+    }
+    if (!el.bar) continue;
+    const shown = el.bar.classList.contains('is-visible');
+    if (shown !== step.shown) {
+      failures.push(`step ${step.label}: 期待は${step.shown ? '表示' : '非表示'}、実際は${shown ? '表示' : '非表示'}`);
+    }
+    if (shown && firstViewVisible) failures.push(`step ${step.label}: 最初の画面が見えているのにバーが出ている`);
+  }
+
+  return { ok: failures.length === 0, failures };
+}
+
+// 何もしないはずの場面で、classList も IntersectionObserver も触らないことを確かめる
+function checkNoop(scriptSource, html, withObserver) {
+  const failures = [];
+  const { document, el } = fakeLpDocument(html);
+  const io = makeFakeIO();
+  const context = { document };
+  if (withObserver) context.IntersectionObserver = io.IntersectionObserver;
+  try {
+    vm.runInNewContext(scriptSource, context, { filename: 'lp.js' });
+  } catch (e) {
+    failures.push('lp.js の実行で例外: ' + (e && e.message ? e.message : String(e)));
+  }
+  if (io.instances.length !== 0) {
+    failures.push(`IntersectionObserver を作ってはいけないのに ${io.instances.length} 個作った`);
+  }
+  if (el.bar) {
+    if (el.bar.calls.length !== 0) {
+      failures.push('固定バーの classList を触った（' + el.bar.calls.map(call => call.join(':')).join(', ') + '）');
+    }
+    if (el.bar.classList.contains('is-visible')) failures.push('固定バーに is-visible が付いた');
+  }
+  return { ok: failures.length === 0, failures };
+}
+
+// 素朴な CSS の解析（コメントを外し、波かっこの対応を数えて規則を取り出す）
+function cssRules(cssText) {
+  const text = String(cssText || '').replace(/\/\*[\s\S]*?\*\//g, '');
+  const rules = [];
+  (function parseBlock(source, media) {
+    let pos = 0;
+    while (pos < source.length) {
+      const open = source.indexOf('{', pos);
+      if (open < 0) break;
+      let depth = 1;
+      let cursor = open + 1;
+      while (cursor < source.length && depth > 0) {
+        const ch = source.charAt(cursor);
+        if (ch === '{') depth += 1;
+        else if (ch === '}') depth -= 1;
+        cursor += 1;
+      }
+      const prelude = source.slice(pos, open).replace(/\s+/g, ' ').trim();
+      const body = source.slice(open + 1, depth === 0 ? cursor - 1 : source.length);
+      if (prelude.charAt(0) === '@') {
+        if (/^@(media|supports)\b/i.test(prelude)) parseBlock(body, prelude);
+      } else if (prelude) {
+        rules.push({ media, selector: prelude, body });
+      }
+      pos = cursor;
+    }
+  })(text, '');
+  return rules;
+}
+
+function selectorParts(rule) {
+  return String((rule && rule.selector) || '')
+    .split(',')
+    .map(part => part.replace(/\s+/g, ' ').trim())
+    .filter(Boolean);
+}
+
+function hasSelector(rule, selector) {
+  return selectorParts(rule).indexOf(selector) >= 0;
+}
+
+function cssDeclarations(body) {
+  return String(body || '')
+    .split(';')
+    .map(part => part.trim())
+    .filter(Boolean)
+    .map(part => {
+      const at = part.indexOf(':');
+      if (at < 0) return null;
+      return {
+        prop: part.slice(0, at).trim().toLowerCase(),
+        value: part.slice(at + 1).replace(/!important/i, '').trim(),
+      };
+    })
+    .filter(Boolean);
+}
+
+function cssValues(body, prop) {
+  return cssDeclarations(body).filter(decl => decl.prop === prop).map(decl => decl.value);
+}
+
+function hasDecl(body, prop, value) {
+  return cssValues(body, prop).some(found => found === value);
+}
+
+function checkStickyCss(cssText) {
+  const failures = [];
+  const rules = cssRules(cssText);
+  const mobile = '@media (max-width: 767.98px)';
+
+  const topSticky = rules.filter(rule => rule.media === '' && hasSelector(rule, '.lp-sticky-cta'));
+  if (!topSticky.some(rule => hasDecl(rule.body, 'display', 'none'))) {
+    failures.push('トップレベルの .lp-sticky-cta に display: none が無い');
+  }
+
+  const mobileSticky = rules.filter(rule => rule.media === mobile && hasSelector(rule, '.lp-sticky-cta'));
+  const required = [
+    ['display', 'flex'],
+    ['position', 'fixed'],
+    ['visibility', 'hidden'],
+    ['transform', 'translateY(110%)'],
+  ];
+  for (const [prop, value] of required) {
+    if (!mobileSticky.some(rule => hasDecl(rule.body, prop, value))) {
+      failures.push(`スマホの .lp-sticky-cta に ${prop}: ${value} が無い`);
+    }
+  }
+
+  const visibleSticky = rules.filter(rule => rule.media === mobile && hasSelector(rule, '.lp-sticky-cta.is-visible'));
+  for (const [prop, value] of [['visibility', 'visible'], ['transform', 'translateY(0)']]) {
+    if (!visibleSticky.some(rule => hasDecl(rule.body, prop, value))) {
+      failures.push(`スマホの .lp-sticky-cta.is-visible に ${prop}: ${value} が無い`);
+    }
+  }
+
+  for (const rule of rules) {
+    if (!/\.lp-sticky-cta(?![\w-])/.test(rule.selector)) continue;
+    if (!/\.is-visible(?![\w-])/.test(rule.selector) && hasDecl(rule.body, 'visibility', 'visible')) {
+      failures.push(`is-visible でない .lp-sticky-cta の規則が visibility: visible を指定している（${rule.media || 'トップレベル'} ${rule.selector}）`);
+    }
+    if (rule.media === '') {
+      const shown = cssValues(rule.body, 'display').filter(value => value !== 'none');
+      if (shown.length > 0) failures.push(`トップレベルの .lp-sticky-cta が display: ${shown.join(', ')} を指定している`);
+    }
+  }
+
+  return { ok: failures.length === 0, failures };
+}
+
+function assertCheck(result, label) {
+  assert(result.ok, label);
+  if (!result.ok) console.log('    ' + result.failures.join('; '));
+}
+
+{
+  const script = read('assets/js/lp.js');
+  for (const slug of SLUGS) {
+    const result = checkStickyBehaviour(script, read(PAGES[slug].output));
+    assertCheck(
+      result,
+      `${slug}: 固定バーは最初の画面を過ぎてから出て、料金のボタン・最後の案内・フッターが見えている間は隠れる`
+    );
+  }
+}
+{
+  const script = read('assets/js/lp.js');
+  const ebay = read(PAGES['ebay-export-refund'].output);
+  assertCheck(checkNoop(script, ebay.replace('id="lp-sticky-cta"', 'id="x-sticky"'), true), '固定バーが無いページでは何もしない');
+  assertCheck(checkNoop(script, ebay.replace('id="lp-fv"', 'id="x-fv"'), true), '最初の画面が無いページでは何もしない');
+  assertCheck(checkNoop(script, ebay, false), 'IntersectionObserver が無いブラウザーでは何もしない');
+}
+assertCheck(checkStickyCss(read('assets/css/style.css')), '固定バーは CSS で最初は隠れていて、is-visible のときだけ見える');
+{
+  const script = read('assets/js/lp.js');
+  const ebay = read(PAGES['ebay-export-refund'].output);
+  const variants = [
+    ['最初の画面の条件を反転', '!firstViewVisible &&', 'firstViewVisible &&'],
+    ['フッターをブロックから外す', 'if (footer) blockers.push(footer);', ''],
+    ['ブロックを見ない', 'visibleBlockers.size === 0', 'true'],
+    ['読み込み時にバーを出す', 'var visibleBlockers = new Set();', 'var visibleBlockers = new Set(); firstViewVisible = false; update();'],
+  ];
+  const details = [];
+  for (const [name, from, to] of variants) {
+    const mutated = script.replace(from, to);
+    if (mutated === script) {
+      details.push(`${name}: 置換できなかった`);
+      continue;
+    }
+    if (checkStickyBehaviour(mutated, ebay).ok) details.push(`${name}: 壊れた lp.js を OK と判定した`);
+  }
+  assert(details.length === 0, '動きの確認は壊れた lp.js を見逃さない');
+  if (details.length > 0) console.log('    ' + details.join('; '));
+}
+{
+  const css = read('assets/css/style.css');
+  const marker = '/* ── 28. 広告用ランディングページ（/lp/ の 2 枚だけ）── */';
+  const at = css.indexOf(marker);
+  const mutateSection = (from, to) => {
+    if (at < 0) return null;
+    const tail = css.slice(at);
+    const replaced = tail.replace(from, to);
+    if (replaced === tail) return null;
+    return css.slice(0, at) + replaced;
+  };
+  const noVisibility = mutateSection('visibility: hidden;', '');
+  const noTransform = mutateSection('transform: translateY(110%);', '');
+  const details = [];
+  if (noVisibility === null) details.push('visibility: hidden; を置換できなかった');
+  else if (checkStickyCss(noVisibility).ok) details.push('visibility: hidden; を消した CSS を OK と判定した');
+  if (noTransform === null) details.push('transform: translateY(110%); を置換できなかった');
+  else if (checkStickyCss(noTransform).ok) details.push('transform: translateY(110%); を消した CSS を OK と判定した');
+  assert(details.length === 0, 'CSS の確認は最初から見えるバーを見逃さない');
+  if (details.length > 0) console.log('    ' + details.join('; '));
+}
+{
+  const rules = cssRules(read('assets/css/style.css'));
+  const failures = [];
+  const scoped = rules.filter(rule => hasSelector(rule, '.lp-final .lp-cta-after'));
+  if (!scoped.some(rule => hasDecl(rule.body, 'font-size', '.88rem'))) {
+    failures.push('.lp-final .lp-cta-after に font-size: .88rem が無い');
+  }
+  if (!scoped.some(rule => hasDecl(rule.body, 'line-height', '1.7'))) {
+    failures.push('.lp-final .lp-cta-after に line-height: 1.7 が無い');
+  }
+  if (rules.some(rule => hasSelector(rule, '.lp-cta-after'))) failures.push('素の .lp-cta-after の規則が残っている');
+  for (const slug of SLUGS) {
+    const html = read(PAGES[slug].output);
+    const contact = sectionById(html, 'lp-contact');
+    const opening = (html.match(/<section\b[^>]*\bid="lp-contact"[^>]*>/i) || [''])[0];
+    const classes = ((opening.match(/\bclass="([^"]*)"/i) || ['', ''])[1] || '').split(/\s+/).filter(Boolean);
+    if (!/<p\b[^>]*\bclass="lp-cta-after"[^>]*>/i.test(contact)) {
+      failures.push(`${slug}: section#lp-contact の中に p.lp-cta-after が無い`);
+    }
+    if (classes.indexOf('lp-final') < 0) failures.push(`${slug}: section#lp-contact の class に lp-final が無い`);
+  }
+  assertCheck({ ok: failures.length === 0, failures }, '最後の案内の下の小さい文は .lp-final .lp-cta-after で指定する');
+}
+{
+  const rules = cssRules(read('assets/css/style.css'));
+  const failures = [];
+  const scroll = rules.filter(
+    rule =>
+      rule.media === '' &&
+      hasDecl(rule.body, 'scroll-margin-top', 'var(--header-height)') &&
+      hasSelector(rule, '.lp-section') &&
+      hasSelector(rule, '.lp-final')
+  );
+  if (scroll.length === 0) {
+    failures.push('トップレベルに scroll-margin-top: var(--header-height) を持つ .lp-section と .lp-final の規則が無い');
+  }
+  for (const slug of SLUGS) {
+    const html = read(PAGES[slug].output);
+    const ids = [...html.matchAll(/href="#(lp-[\w-]+)"/g)].map(match => match[1]);
+    if (ids.length === 0) failures.push(`${slug}: href="#lp-..." のリンクが無い`);
+    for (const id of ids) {
+      const opening = (html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>`, 'i')) || [''])[0];
+      const classes = ((opening.match(/\bclass="([^"]*)"/i) || ['', ''])[1] || '').split(/\s+/).filter(Boolean);
+      if (!opening || (classes.indexOf('lp-section') < 0 && classes.indexOf('lp-final') < 0)) {
+        failures.push(`${slug}: href="#${id}" の飛び先が section.lp-section / .lp-final ではない`);
+      }
+    }
+  }
+  assertCheck({ ok: failures.length === 0, failures }, 'ページ内の飛び先は固定ヘッダーの下に隠れない');
+}
+{
+  const rules = cssRules(read('assets/css/style.css'));
+  const mobile = '@media (max-width: 767.98px)';
+  const stickyZ = rules
+    .filter(rule => rule.media === mobile && hasSelector(rule, '.lp-sticky-cta'))
+    .reduce((values, rule) => values.concat(cssValues(rule.body, 'z-index')), []);
+  const headerZ = rules
+    .filter(rule => rule.media === '' && hasSelector(rule, '#header'))
+    .reduce((values, rule) => values.concat(cssValues(rule.body, 'z-index')), []);
+  const toInt = values => values.map(value => (/^-?\d+$/.test(value) ? parseInt(value, 10) : NaN));
+  const sticky = toInt(stickyZ);
+  const header = toInt(headerZ);
+  const failures = [];
+  if (sticky.length !== 1 || !Number.isInteger(sticky[0])) {
+    failures.push(`スマホの .lp-sticky-cta の z-index が 1 つの整数ではない（${stickyZ.join(', ') || 'なし'}）`);
+  }
+  if (header.length !== 1 || !Number.isInteger(header[0])) {
+    failures.push(`#header の z-index が 1 つの整数ではない（${headerZ.join(', ') || 'なし'}）`);
+  }
+  if (failures.length === 0 && !(sticky[0] < header[0])) {
+    failures.push(`固定バーの z-index（${sticky[0]}）が #header（${header[0]}）より小さくない`);
+  }
+  assertCheck({ ok: failures.length === 0, failures }, '固定バーはヘッダーより下に重なる');
+}
+
+console.log('');
 console.log('=== 結果 ===');
 console.log(`PASS: ${passed} / FAIL: ${failed}`);
 process.exit(failed > 0 ? 1 : 0);

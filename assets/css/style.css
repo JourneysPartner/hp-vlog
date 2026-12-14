@@ -1870,6 +1870,7 @@ i.bi > svg { width: 1em; height: 1em; fill: currentColor; display: inline-block;
 
 /* 節・見出し・文章 */
 .lp-section { padding: 48px 0; }
+.lp-section, .lp-final { scroll-margin-top: var(--header-height); }
 @media (min-width: 768px) {
   .lp-section { padding: 72px 0; }
 }
@@ -1921,7 +1922,7 @@ i.bi > svg { width: 1em; height: 1em; fill: currentColor; display: inline-block;
 .lp-final { padding: 64px 0; }
 .lp-final p { margin-bottom: 0; }
 .lp-final .lp-cta-pair { margin: 20px auto 0; }
-.lp-cta-after { font-size: .88rem; color: rgba(255,255,255,.8); margin: 14px 0 0; line-height: 1.7; }
+.lp-final .lp-cta-after { font-size: .88rem; color: rgba(255,255,255,.8); margin: 14px 0 0; line-height: 1.7; }
 
 /* もう 1 枚への小さなリンク */
 .lp-crosslink { background: var(--color-bg-gray); padding: 18px 0; }
@@ -1942,7 +1943,8 @@ i.bi > svg { width: 1em; height: 1em; fill: currentColor; display: inline-block;
     left: 0;
     right: 0;
     bottom: 0;
-    z-index: 1000;
+    /* ヘッダー（1000）より下。開いたメニューを覆わない */
+    z-index: 999;
     gap: 10px;
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
     background: rgba(255,255,255,.97);
