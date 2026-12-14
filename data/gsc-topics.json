@@ -116,7 +116,103 @@
       "status": "rejected",
       "rejected_at": "2026-11-29",
       "reject_reason": "既存の一人親方の確定申告記事（suggest-kensetsu-hitori-5cdd76、2026-09-03）が同じ主題を扱う"
+    },
+    {
+      "slug": "gsc-a5faf71b",
+      "phrases": [
+        "個人事業主 12月開業 確定申告"
+      ],
+      "impressions": 15,
+      "position": 43.2,
+      "page": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/",
+      "persona": "general_individual_proprietor",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "basic_explainer",
+      "primary_question": "12月に開業した個人事業主は、その年の確定申告が必要ですか？",
+      "reader_problem": "年末に開業したため、開業年の売上や経費をいつ、どのように申告すればよいか分からない。",
+      "selected_at": "2026-12-14T08:40:59.650Z"
+    },
+    {
+      "slug": "gsc-6381c898",
+      "phrases": [
+        "posレジ 耐用年数"
+      ],
+      "impressions": 12,
+      "position": 31.3,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-hojin-04-14/",
+      "persona": "retail_store",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "POSレジの購入費を減価償却する場合、耐用年数は何年ですか？",
+      "reader_problem": "POSレジの購入費を何年で経費にすればよいか判断できない。",
+      "selected_at": "2026-12-14T08:40:59.650Z"
+    },
+    {
+      "slug": "gsc-d2c697af",
+      "phrases": [
+        "フリーランス 開業届なし"
+      ],
+      "impressions": 12,
+      "position": 41,
+      "page": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/",
+      "persona": "general_individual_proprietor",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "comparison_decision",
+      "primary_question": "開業届を提出していないフリーランスも確定申告できますか？",
+      "reader_problem": "開業届を出さずに仕事を始めたため、確定申告や税務上の手続きに問題がないか不安。",
+      "selected_at": "2026-12-14T08:40:59.650Z"
+    },
+    {
+      "slug": "gsc-e5a09617",
+      "phrases": [
+        "確定申告 美容室"
+      ],
+      "impressions": 12,
+      "position": 33.6,
+      "page": "https://mori-zeirishi.net/blog/suggest-salon-biyoushitsu-a6bfe4/",
+      "persona": "beauty_salon_owner",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "basic_explainer",
+      "primary_question": "美容室を経営する個人事業主は、確定申告で何を申告すればよいですか？",
+      "reader_problem": "美容室の売上や経費をどのように整理し、確定申告に反映すればよいか分からない。",
+      "selected_at": "2026-12-14T08:40:59.650Z"
+    },
+    {
+      "slug": "gsc-7a266a8a",
+      "phrases": [
+        "個人事業主 売上なし"
+      ],
+      "impressions": 12,
+      "position": 42.6,
+      "page": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/",
+      "persona": "general_individual_proprietor",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "comparison_decision",
+      "primary_question": "売上がない個人事業主も確定申告をする必要がありますか？",
+      "reader_problem": "売上がない年も申告が必要なのか、経費や赤字を申告に含めるべきか判断できない。",
+      "selected_at": "2026-12-14T08:40:59.650Z"
+    },
+    {
+      "slug": "gsc-741c68e8",
+      "phrases": [
+        "美容院 経費"
+      ],
+      "impressions": 11,
+      "position": 37.9,
+      "page": "https://mori-zeirishi.net/blog/suggest-salon-biyoushitsu-a6bfe4/",
+      "persona": "beauty_salon_owner",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "美容室の運営で支払った費用は、どこまで必要経費にできますか？",
+      "reader_problem": "美容室の支出について、経費にできるものとできないものの区別が分からない。",
+      "selected_at": "2026-12-14T08:40:59.650Z"
     }
   ],
-  "updated_at": "2026-11-23T00:15:33.322Z"
+  "updated_at": "2026-12-14T08:40:59.650Z"
 }
