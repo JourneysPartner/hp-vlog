@@ -27,8 +27,32 @@
   <div class="container position-relative">
     <p class="lp-hero-chip">ネット販売・副業の税務</p>
     <h1><span class="lp-phrase">ネット販売・副業の</span><span class="lp-phrase">確定申告と記帳を、</span><span class="lp-phrase">税理士に任せる</span></h1>
-    <!-- 新規受付の案内: この 1 行だけを差し替える（件数は書かない）。最初の画面の中に置き、畳まない -->
-    <p class="lp-intake-notice">令和8年分の確定申告：新規の受付は 2/10 まで。件数に限りがあります。</p>
+    <!-- 受付の帯は、すぐ下の小さな脚本が日本の日付（UTC+9）で切り替える。HTML では空で hidden のため、JavaScript が無いときは何も出ず、期限を過ぎた案内が画面に残らない。日付の上書き ?lp-date=YYYY-MM-DD は deploy-preview-<番号>--….netlify.app でだけ効く。 -->
+    <p class="lp-intake-notice" id="lp-intake" hidden></p>
+    <script data-lp-intake>
+      (function () {
+        var band = document.getElementById('lp-intake');
+        if (!band) return;
+        var PHASES = [
+          { last: '2026-12-25', text: '年内受付締め切りは12月25日まで' },
+          { last: '2027-02-10', text: '令和8年分の確定申告：新規の受付は 2/10 まで。件数に限りがあります。' }
+        ];
+        var jst = new Date(Date.now() + 9 * 60 * 60 * 1000);
+        function pad(n) { return (n < 10 ? '0' : '') + n; }
+        var today = jst.getUTCFullYear() + '-' + pad(jst.getUTCMonth() + 1) + '-' + pad(jst.getUTCDate());
+        var override = location.search.match(/[?&]lp-date=(\d{4}-\d{2}-\d{2})(?:&|$)/);
+        if (override && /^deploy-preview-\d+--[a-z0-9-]+\.netlify\.app$/.test(location.hostname)) {
+          today = override[1];
+        }
+        for (var i = 0; i < PHASES.length; i++) {
+          if (PHASES[i].last >= today) {
+            band.textContent = PHASES[i].text;
+            band.hidden = false;
+            break;
+          }
+        }
+      })();
+    </script>
     <p class="page-hero-sub">記帳の仕組みづくりから確定申告（白色・青色）、電子申告まで</p>
     <ul class="lp-hero-points">
       <li><i class="bi bi-check-circle-fill"></i>初回相談無料（相談のみで終わっても費用はかかりません）</li>
@@ -186,25 +210,6 @@
   </div>
 </section>
 
-<!-- ========== 担当する税理士（写真はサイトに既にある執筆者の写真） ========== -->
-<section class="lp-section bg-gray">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <h2 class="lp-heading">担当する税理士</h2>
-        <div class="lp-profile">
-          <img class="lp-profile-photo" src="/assets/images/author-mori.png" alt="税理士 毛利 順活" width="96" height="96" loading="lazy">
-          <div class="lp-profile-body">
-            <p class="lp-profile-name">毛利 順活（もうり よしいく）</p>
-            <p class="lp-profile-title">税理士 ／ 毛利順活税理士事務所 代表</p>
-            <p class="lp-profile-text">国税局で法人税・所得税・消費税・相続税など主要な税目を 20 年余り担当し、税理士として独立。ネット販売・個人事業主・相続の税務を全国オンラインで支援しています。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ========== 進め方（共通部品） ========== -->
 {{SERVICE_FLOW_HTML}}
 
@@ -276,6 +281,25 @@
     <p>eBay輸出の消費税の申告・還付申告のご相談は<a href="/lp/ebay-export-refund/">こちらのページ</a>をご覧ください。</p>
   </div>
 </div>
+
+<!-- ========== 担当する税理士（写真はサイトに既にある執筆者の写真。オーナーの指示 12/14 で、もう 1 枚へのリンクの下・フッターの直前に置く） ========== -->
+<section class="lp-section bg-gray">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="lp-heading">担当する税理士</h2>
+        <div class="lp-profile">
+          <img class="lp-profile-photo" src="/assets/images/author-mori.png" alt="税理士 毛利 順活" width="96" height="96" loading="lazy">
+          <div class="lp-profile-body">
+            <p class="lp-profile-name">毛利 順活（もうり よしいく）</p>
+            <p class="lp-profile-title">税理士 ／ 毛利順活税理士事務所 代表</p>
+            <p class="lp-profile-text">国税局で法人税・所得税・消費税・相続税など主要な税目を 20 年余り担当し、税理士として独立。ネット販売・個人事業主・相続の税務を全国オンラインで支援しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
 
 {{FOOTER}}
 

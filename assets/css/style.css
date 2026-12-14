@@ -1810,6 +1810,8 @@ i.bi > svg { width: 1em; height: 1em; fill: currentColor; display: inline-block;
   line-height: 1.6;
   position: relative;
 }
+/* 受付の帯は、ページの脚本が日付で表示を決めるまで隠す（Bootstrap が読めなくても隠れるように） */
+.lp-intake-notice[hidden] { display: none; }
 .lp-hero-points {
   list-style: none;
   padding: 0;

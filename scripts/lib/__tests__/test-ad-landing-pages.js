@@ -32,7 +32,12 @@ const PAGES = {
   },
 };
 const SLUGS = Object.keys(PAGES);
-const INTAKE = '新規の受付は 2/10 まで。件数に限りがあります。';
+const INTAKE_DEC = '年内受付締め切りは12月25日まで';
+const INTAKE_JAN = '令和8年分の確定申告：新規の受付は 2/10 まで。件数に限りがあります。';
+const INTAKE_TEXTS = [INTAKE_DEC, INTAKE_JAN];
+const BAND_HTML = '<p class="lp-intake-notice" id="lp-intake" hidden></p>';
+const ACCOUNTANT_HEADING = '<h2 class="lp-heading">担当する税理士</h2>';
+const ACCOUNTANT_TEXT = '担当する税理士 毛利 順活（もうり よしいく） 税理士 ／ 毛利順活税理士事務所 代表 国税局で法人税・所得税・消費税・相続税など主要な税目を 20 年余り担当し、税理士として独立。ネット販売・個人事業主・相続の税務を全国オンラインで支援しています。';
 const ACCOUNTANT = '近畿税理士会所属 税理士 毛利順活';
 const LINE_URL = 'https://lin.ee/u1IDDuS';
 const FLOW = ['お問い合わせ（フォーム・LINE・電話）', '30 分の無料オンライン面談', 'お見積り', 'ご契約', '資料の受け渡し'];
@@ -48,6 +53,16 @@ const FORBIDDEN = [
   '年内', '12月31日', '12/31',
 ];
 const SECRET_RE = /AKIA[0-9A-Z]{16}|sk-[A-Za-z0-9]{20,}|ghp_[A-Za-z0-9]{20,}|AIza[0-9A-Za-z_-]{30,}/;
+
+// 実行環境が時間帯（TZ）の切り替えに対応していないときは、子のプロセスで同じ確認を行う
+// （この分岐はビルドより前に置く。子はビルドをせず、生成物を読んで結果だけを JSON で返す）
+if (process.argv.indexOf('--band-cases') >= 0) {
+  const flagAt = process.argv.indexOf('--band-cases');
+  const zone = process.argv[flagAt + 1] || '';
+  const source = bandScript(read(PAGES['online-seller-tax-return'].output)) || '';
+  process.stdout.write(JSON.stringify(collectBandResults(zone, source)) + '\n');
+  return;
+}
 
 function normaliseWs(value) {
   return String(value || '').replace(/\s+/g, ' ').trim();
@@ -196,35 +211,46 @@ for (const slug of SLUGS) {
 console.log('');
 console.log('=== 3. 受付案内（online-seller のみ） ===');
 {
-  const hits = listFiles(path.join(ROOT, 'templates'))
-    .map(full => ({
-      rel: path.relative(ROOT, full).replace(/\\/g, '/'),
-      text: normalizeLf(fs.readFileSync(full, 'utf8')),
-    }))
-    .map(file => ({ rel: file.rel, count: file.text.split(INTAKE).length - 1 }))
-    .filter(file => file.count > 0);
-  const total = hits.reduce((sum, file) => sum + file.count, 0);
+  const files = listFiles(path.join(ROOT, 'templates')).map(full => ({
+    rel: path.relative(ROOT, full).replace(/\\/g, '/'),
+    text: normalizeLf(fs.readFileSync(full, 'utf8')),
+  }));
+  const failures = [];
+  for (const intake of INTAKE_TEXTS) {
+    const hits = files
+      .map(file => ({ rel: file.rel, count: file.text.split(intake).length - 1 }))
+      .filter(file => file.count > 0);
+    const total = hits.reduce((sum, file) => sum + file.count, 0);
+    if (!(total === 1 && hits.length === 1 && hits[0].rel === PAGES['online-seller-tax-return'].template)) {
+      failures.push(`${intake}（${hits.map(file => `${file.rel} ×${file.count}`).join(', ') || 'なし'}）`);
+    }
+  }
   assert(
-    total === 1 && hits.length === 1 && hits[0].rel === PAGES['online-seller-tax-return'].template,
-    `templates/ 全体で受付案内は1か所（${hits.map(file => `${file.rel} ×${file.count}`).join(', ') || 'なし'}）`
+    failures.length === 0,
+    `templates/ 全体で受付の 2 つの文はそれぞれ online-seller のテンプレートの 1 か所だけ（${failures.join('; ') || '2 つとも一致'}）`
   );
 }
 {
   const seller = read(PAGES['online-seller-tax-return'].output);
-  assert(seller.split(INTAKE).length - 1 === 1, 'online-seller: 生成物に受付案内が1回');
+  const failures = INTAKE_TEXTS.filter(intake => seller.split(intake).length - 1 !== 1);
+  assert(failures.length === 0, `online-seller: 生成物に受付の 2 つの文が1回ずつ${failures.length ? '（' + failures.join(', ') + '）' : ''}`);
 }
 {
   const ebay = read(PAGES['ebay-export-refund'].output);
-  assert(ebay.split(INTAKE).length - 1 === 0 && !ebay.includes('2/10'), 'ebay: 受付案内も 2/10 も無い');
+  const found = INTAKE_TEXTS.filter(intake => ebay.includes(intake));
+  assert(
+    found.length === 0 && !ebay.includes('2/10') && !ebay.includes('12月25日') && !ebay.includes('lp-intake') && !ebay.includes('data-lp-intake'),
+    `ebay: 受付の帯も文も 2/10 も無い${found.length ? '（' + found.join(', ') + '）' : ''}`
+  );
 }
 {
   const template = read(PAGES['online-seller-tax-return'].template);
   const markerCount = template.split('lp-intake-notice').length - 1;
-  const element = template.match(/<([a-z][a-z0-9]*)\b[^>]*class="[^"]*\blp-intake-notice\b[^"]*"[^>]*>([\s\S]*?)<\/\1>/i);
-  const text = element ? element[2].replace(/<[^>]+>/g, '') : '';
+  const elementCount = template.split(BAND_HTML).length - 1;
+  const withCount = INTAKE_TEXTS.filter(intake => /\d+\s*(件|名|人|社|枠)/.test(intake) || intake.includes('残り'));
   assert(
-    markerCount === 1 && !!element && !/\d+\s*(件|名|人|社|枠)/.test(text),
-    'online-seller: lp-intake-notice は1要素で、件数を書いていない'
+    markerCount === 1 && elementCount === 1 && withCount.length === 0,
+    `online-seller: lp-intake-notice は空で隠れた1要素で、文に件数を書いていない${withCount.length ? '（' + withCount.join(', ') + '）' : ''}`
   );
 }
 
@@ -316,9 +342,35 @@ for (const slug of SLUGS) {
 console.log('');
 console.log('=== 7. 表現の安全 ===');
 for (const slug of SLUGS) {
-  const template = read(PAGES[slug].template);
+  let template = read(PAGES[slug].template);
+  const bad = [];
+  if (slug === 'online-seller-tax-return') {
+    // 受付の帯の 1 つ目の文だけは「年内」を許す（脚本の予定表の 1 か所）
+    const allowed = `'${INTAKE_DEC}'`;
+    const allowedCount = template.split(allowed).length - 1;
+    const rest = allowedCount === 1 ? template.replace(allowed, '') : template;
+    const removed = allowedCount === 1 && rest !== template;
+    if (!(allowedCount === 1 && removed)) bad.push('受付の帯の 1 つ目の文の形');
+    template = removed ? rest : template;
+  }
   const found = FORBIDDEN.filter(word => template.includes(word));
-  assert(found.length === 0, `${slug}: 禁止表現が無い${found.length ? '（' + found.join(', ') + '）' : ''}`);
+  assert(
+    found.length === 0 && bad.length === 0,
+    slug === 'online-seller-tax-return'
+      ? `online-seller-tax-return: 禁止表現が無い（受付の帯の 1 つ目の文だけ「年内」を許す）${found.length ? '（' + found.join(', ') + '）' : ''}${bad.length ? '（' + bad.join(', ') + '）' : ''}`
+      : `${slug}: 禁止表現が無い${found.length ? '（' + found.join(', ') + '）' : ''}`
+  );
+}
+{
+  const seller = read(PAGES['online-seller-tax-return'].output);
+  const ebay = read(PAGES['ebay-export-refund'].output);
+  const blocks = [...seller.matchAll(/<script data-lp-intake>([\s\S]*?)<\/script>/g)].map(match => match[1]);
+  const total = seller.split('年内').length - 1;
+  const inside = blocks.reduce((sum, block) => sum + block.split('年内').length - 1, 0);
+  assert(
+    total === 1 && blocks.length === 1 && inside === 1 && ebay.split('年内').length - 1 === 0,
+    `「年内」は online-seller の受付の帯の脚本の 1 回だけ（online-seller ${total} 回 / 脚本の中 ${inside} 回 / ebay ${ebay.split('年内').length - 1} 回）`
+  );
 }
 for (const slug of SLUGS) {
   const html = read(PAGES[slug].output);
@@ -335,6 +387,74 @@ const CROSSLINKS = {
   'ebay-export-refund': '/lp/online-seller-tax-return/',
   'online-seller-tax-return': '/lp/ebay-export-refund/',
 };
+
+// 担当する税理士の section を、見出しの前の最後の <section から見出しの後の最初の </section> までとして取り出す
+function accountantSection(html) {
+  const source = String(html || '');
+  const headingAt = source.indexOf(ACCOUNTANT_HEADING);
+  if (headingAt < 0) return null;
+  const openAt = source.lastIndexOf('<section', headingAt);
+  const closeAt = source.indexOf('</section>', headingAt + ACCOUNTANT_HEADING.length);
+  if (openAt < 0 || closeAt < 0) return null;
+  const end = closeAt + '</section>'.length;
+  return { start: openAt, end, html: source.slice(openAt, end) };
+}
+
+// 担当する税理士の欄が、もう 1 枚へのリンクの下・フッターの直前にあることを確かめる（壊れた並びも見逃さない）
+function checkAccountantOrder(html, crossTarget) {
+  const failures = [];
+  const source = String(html || '');
+  const headingCount = source.split(ACCOUNTANT_HEADING).length - 1;
+  if (headingCount !== 1) failures.push(`担当する税理士の見出しが 1 か所ではない（${headingCount} か所）`);
+  const section = accountantSection(source);
+  if (!section) {
+    failures.push('担当する税理士の section が見つからない');
+    return { ok: false, failures };
+  }
+  const opening = (section.html.match(/^<section\b[^>]*>/i) || [''])[0];
+  if (opening !== '<section class="lp-section bg-gray">') {
+    failures.push(`担当する税理士の section の開始タグが <section class="lp-section bg-gray"> ではない（${opening}）`);
+  }
+  const crossMatches = [...source.matchAll(/<div class="lp-crosslink">\s*<div class="container">\s*<p>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/g)];
+  if (crossMatches.length !== 1) {
+    failures.push(`もう 1 枚へのリンクのまとまりが 1 つではない（${crossMatches.length} 個）`);
+  }
+  const cross = crossMatches.length === 1 ? crossMatches[0] : null;
+  const crossStart = cross ? cross.index : -1;
+  const crossEnd = cross ? cross.index + cross[0].length : -1;
+  if (cross) {
+    const paragraph = (cross[0].match(/<p>([\s\S]*?)<\/p>/) || ['', ''])[1];
+    if (!crossTarget || paragraph.indexOf(`href="${crossTarget}"`) < 0) {
+      failures.push(`もう 1 枚へのリンクに href="${crossTarget}" が無い`);
+    }
+  }
+  const contactAt = source.search(/<section\b[^>]*\bid="lp-contact"/i);
+  if (contactAt < 0) {
+    failures.push('最後の案内（section#lp-contact）が無い');
+  } else if (cross && !(contactAt < crossStart)) {
+    failures.push('もう 1 枚へのリンクが最後の案内より前にある');
+  }
+  if (cross) {
+    const gap = source.slice(crossEnd, section.start);
+    if (!/^(?:\s|<!--[\s\S]*?-->)*$/.test(gap)) {
+      failures.push('もう 1 枚へのリンクと担当する税理士の間に、空白とコメント以外のものがある');
+    }
+  }
+  const footerCount = source.split('<footer class="footer">').length - 1;
+  if (footerCount !== 1) failures.push(`フッターの開始タグが 1 つではない（${footerCount} 個）`);
+  const footerAt = source.indexOf('<footer class="footer">');
+  if (footerAt < 0) {
+    failures.push('フッターが無い');
+  } else if (!(section.end <= footerAt)) {
+    failures.push('担当する税理士がフッターより後ろにある');
+  } else {
+    const tail = source.slice(section.end, footerAt);
+    if (!/^(?:\s|<!--[\s\S]*?-->)*$/.test(tail)) {
+      failures.push('担当する税理士とフッターの間に、空白とコメント以外のものがある');
+    }
+  }
+  return { ok: failures.length === 0, failures };
+}
 for (const slug of SLUGS) {
   const html = read(PAGES[slug].output);
   const markerCount = (html.match(/id="lp-sticky-cta"/g) || []).length;
@@ -412,19 +532,116 @@ for (const slug of SLUGS) {
 {
   const html = read(PAGES['online-seller-tax-return'].output);
   const firstView = sectionById(html, 'lp-fv');
-  assert(
-    (firstView.split(INTAKE).length - 1) === 1 &&
-      /class="[^"]*\blp-intake-notice\b[^"]*"/.test(firstView) &&
-      (html.split(INTAKE).length - 1) === 1,
-    'online-seller: 受付案内は最初の画面にだけ1回（lp-intake-notice）'
-  );
+  const failures = [];
+  if (firstView.split(BAND_HTML).length - 1 !== 1) failures.push('最初の画面の帯が 1 つではない');
+  if ((firstView.match(/<script data-lp-intake>/g) || []).length !== 1) failures.push('最初の画面の脚本が 1 つではない');
+  for (const intake of INTAKE_TEXTS) {
+    if (firstView.split(intake).length - 1 !== 1) failures.push(`最初の画面の「${intake}」が 1 回ではない`);
+  }
+  if (html.split(BAND_HTML).length - 1 !== 1) failures.push('生成物全体の帯が 1 つではない');
+  if ((html.match(/<script data-lp-intake>/g) || []).length !== 1) failures.push('生成物全体の脚本が 1 つではない');
+  for (const intake of INTAKE_TEXTS) {
+    if (html.split(intake).length - 1 !== 1) failures.push(`生成物全体の「${intake}」が 1 回ではない`);
+  }
+  assert(failures.length === 0, 'online-seller: 受付の帯と脚本は最初の画面にだけ1回');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
 }
 {
   const firstView = sectionById(read(PAGES['ebay-export-refund'].output), 'lp-fv');
-  assert(
-    !firstView.includes(INTAKE) && !firstView.includes('2/10'),
-    'ebay: 最初の画面に受付案内も 2/10 も無い'
+  const failures = [];
+  for (const intake of INTAKE_TEXTS) {
+    if (firstView.includes(intake)) failures.push(`「${intake}」がある`);
+  }
+  if (firstView.includes('2/10')) failures.push('2/10 がある');
+  if (firstView.includes('lp-intake')) failures.push('lp-intake がある');
+  assert(failures.length === 0, 'ebay: 最初の画面に受付案内も 2/10 も無い');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+{
+  const html = read(PAGES['online-seller-tax-return'].output);
+  const firstView = sectionById(html, 'lp-fv');
+  const failures = [];
+  const h1End = firstView.indexOf('</h1>');
+  const bandAt = firstView.indexOf(BAND_HTML);
+  if (h1End < 0 || bandAt < 0 || bandAt < h1End) {
+    failures.push('帯が最初の見出しの直後に無い');
+  } else if (!/^(?:\s|<!--[\s\S]*?-->)*$/.test(firstView.slice(h1End + '</h1>'.length, bandAt))) {
+    failures.push('最初の見出しと帯の間に、空白とコメント以外のものがある');
+  }
+  const scriptAt = firstView.indexOf('<script data-lp-intake>');
+  if (bandAt < 0 || scriptAt < 0 || scriptAt < bandAt + BAND_HTML.length) {
+    failures.push('脚本が帯の直後に無い');
+  } else if (!/^\s*$/.test(firstView.slice(bandAt + BAND_HTML.length, scriptAt))) {
+    failures.push('帯と脚本の間に空白以外のものがある');
+  }
+  const scriptEnd = firstView.indexOf('</script>', scriptAt);
+  const subAt = firstView.indexOf('<p class="page-hero-sub">', scriptEnd);
+  if (scriptEnd < 0 || subAt < 0) {
+    failures.push('脚本の後ろの説明文が見つからない');
+  } else if (!/^\s*$/.test(firstView.slice(scriptEnd + '</script>'.length, subAt))) {
+    failures.push('脚本と説明文の間に空白以外のものがある');
+  }
+  assert(failures.length === 0, 'online-seller: 受付の帯は最初の画面の見出しの直後、脚本の後ろに説明文');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+for (const slug of SLUGS) {
+  assertCheck(
+    checkAccountantOrder(read(PAGES[slug].output), CROSSLINKS[slug]),
+    `${slug}: 担当する税理士の欄は、もう 1 枚へのリンクの下・フッターの直前にある`
   );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const section = accountantSection(html);
+  const failures = [];
+  if (!section) failures.push('担当する税理士の section が見つからない');
+  else {
+    const opening = (section.html.match(/^<section\b[^>]*>/i) || [''])[0];
+    const inner = section.html.slice(opening.length, section.html.length - '</section>'.length);
+    if (textOf(inner) !== ACCOUNTANT_TEXT) failures.push(`文が変わっている（${textOf(inner)}）`);
+    const images = section.html.match(/<img\b[^>]*>/gi) || [];
+    if (images.length !== 1) {
+      failures.push(`写真が 1 枚ではない（${images.length} 枚）`);
+    } else if (!/\bsrc="\/assets\/images\/author-mori\.png"/.test(images[0]) || !/\balt="税理士 毛利 順活"/.test(images[0])) {
+      failures.push(`写真の src / alt が違う（${images[0]}）`);
+    }
+  }
+  assert(failures.length === 0, `${slug}: 担当する税理士の欄の文は変わっていない`);
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+{
+  const html = read(PAGES['online-seller-tax-return'].output);
+  const crossTarget = CROSSLINKS['online-seller-tax-return'];
+  const details = [];
+  const section = accountantSection(html);
+  if (!section) {
+    details.push('担当する税理士の section が見つからない');
+  } else {
+    const crossMatch = html.match(/<div class="lp-crosslink">\s*<div class="container">\s*<p>[\s\S]*?<\/p>\s*<\/div>\s*<\/div>/);
+    const crossEnd = crossMatch ? html.indexOf(crossMatch[0]) + crossMatch[0].length : -1;
+
+    const cut = html.slice(0, section.start) + html.slice(section.end);
+    const flowAt = cut.indexOf('<section class="section-py bg-gray">');
+    const oldOrder = flowAt < 0 ? '' : cut.slice(0, flowAt) + section.html + cut.slice(flowAt);
+
+    const beforeFooter = html.replace('<footer class="footer">', '<div class="x">x</div>\n<footer class="footer">');
+    const afterCross = crossEnd < 0 ? '' : html.slice(0, crossEnd) + '<p>x</p>' + html.slice(crossEnd);
+
+    const variants = [
+      ['元の並び（税理士がもう 1 枚へのリンクより前）', oldOrder],
+      ['フッターの直前への割り込み', beforeFooter],
+      ['もう 1 枚へのリンクの直後への割り込み', afterCross],
+    ];
+    for (const [name, variant] of variants) {
+      if (!variant || variant === html) {
+        details.push(`${name}: 変えられなかった`);
+        continue;
+      }
+      if (checkAccountantOrder(variant, crossTarget).ok) details.push(`${name}: 壊れた並びを OK と判定した`);
+    }
+  }
+  assert(details.length === 0, '順序の確認は元の並び・割り込みを見逃さない');
+  if (details.length > 0) console.log('    ' + details.join('; '));
 }
 for (const slug of SLUGS) {
   const html = read(PAGES[slug].output);
@@ -1025,6 +1242,401 @@ assertCheck(checkStickyCss(read('assets/css/style.css')), '固定バーは CSS �
     failures.push(`固定バーの z-index（${sticky[0]}）が #header（${header[0]}）より小さくない`);
   }
   assertCheck({ ok: failures.length === 0, failures }, '固定バーはヘッダーより下に重なる');
+}
+
+console.log('');
+console.log('=== 10. 受付の帯の切り替え（日本の日付） ===');
+const BAND_ZONES = ['Asia/Tokyo', 'UTC', 'America/Los_Angeles'];
+const BAND_OFFSETS = { 'Asia/Tokyo': -540, 'UTC': 0, 'America/Los_Angeles': 480 };
+
+// 受付の帯の脚本（<script data-lp-intake> の中身）を取り出す。1 つでなければ null
+function bandScript(html) {
+  const matches = [...String(html || '').matchAll(/<script data-lp-intake>([\s\S]*?)<\/script>/g)];
+  if (matches.length !== 1) return null;
+  return matches[0][1];
+}
+
+function bandText(name) {
+  if (name === 'dec') return INTAKE_DEC;
+  if (name === 'jan') return INTAKE_JAN;
+  return '';
+}
+
+function bandCasePass(result, expected) {
+  if (!result || result.error) return false;
+  if (expected === null) return result.hidden === true && result.text === '' && result.sets.length === 0;
+  return result.hidden === false && result.text === bandText(expected);
+}
+
+function bandDateCases() {
+  return [
+    { key: '2026-11-30 12:00:00', ms: Date.UTC(2026, 10, 30, 3, 0, 0, 0), expected: 'dec' },
+    { key: '2026-12-14 12:00:00', ms: Date.UTC(2026, 11, 14, 3, 0, 0, 0), expected: 'dec' },
+    { key: '2026-12-25 23:59:00', ms: Date.UTC(2026, 11, 25, 14, 59, 0, 0), expected: 'dec' },
+    { key: '2026-12-25 23:59:59.999', ms: Date.UTC(2026, 11, 25, 14, 59, 59, 999), expected: 'dec' },
+    { key: '2026-12-26 00:00:00', ms: Date.UTC(2026, 11, 25, 15, 0, 0, 0), expected: 'jan' },
+    { key: '2027-01-15 12:00:00', ms: Date.UTC(2027, 0, 15, 3, 0, 0, 0), expected: 'jan' },
+    { key: '2027-02-10 23:59:00', ms: Date.UTC(2027, 1, 10, 14, 59, 0, 0), expected: 'jan' },
+    { key: '2027-02-10 23:59:59.999', ms: Date.UTC(2027, 1, 10, 14, 59, 59, 999), expected: 'jan' },
+    { key: '2027-02-11 00:00:00', ms: Date.UTC(2027, 1, 10, 15, 0, 0, 0), expected: null },
+    { key: '2027-12-20 12:00:00', ms: Date.UTC(2027, 11, 20, 3, 0, 0, 0), expected: null },
+    { key: '2028-01-20 12:00:00', ms: Date.UTC(2028, 0, 20, 3, 0, 0, 0), expected: null },
+  ];
+}
+
+function bandOverrideCases() {
+  return [
+    { search: '?lp-date=2026-12-26', expected: 'jan' },
+    { search: '?utm_source=x&lp-date=2027-02-10', expected: 'jan' },
+    { search: '?lp-date=2027-02-11', expected: null },
+    { search: '?lp-date=2026-12-25', expected: 'dec' },
+    { search: '', expected: 'dec' },
+    { search: '?lp-date=2026-1-1', expected: 'dec' },
+    { search: '?lp-date=20261226', expected: 'dec' },
+    { search: '?lp-date=2026-12-26x', expected: 'dec' },
+  ];
+}
+
+function bandPreviewHost() {
+  return 'deploy-preview-839--luminous-malasada-5506ed.netlify.app';
+}
+
+function bandProdHosts() {
+  return [
+    'mori-zeirishi.net',
+    'www.mori-zeirishi.net',
+    'luminous-malasada-5506ed.netlify.app',
+    'main--luminous-malasada-5506ed.netlify.app',
+    'ad-landing-pages--luminous-malasada-5506ed.netlify.app',
+    'deploy-preview-839--luminous-malasada-5506ed.netlify.app.example.com',
+    'xdeploy-preview-839--a.netlify.app',
+    'localhost',
+    '127.0.0.1',
+  ];
+}
+
+function bandProdSearches() {
+  return ['?lp-date=2027-02-11', '?lp-date=2026-12-26'];
+}
+
+function bandOverrideClock() {
+  // 2026-12-14 12:00 JST（上書きの確認だけ、この時計に固定する）
+  return Date.UTC(2026, 11, 14, 3, 0, 0, 0);
+}
+
+function bandMutations() {
+  return [
+    {
+      id: 'local-getters',
+      name: '端末の時間帯の日付（getFullYear など）',
+      replace: [['getUTCFullYear', 'getFullYear'], ['getUTCMonth', 'getMonth'], ['getUTCDate', 'getDate']],
+    },
+    {
+      id: 'utc-date',
+      name: 'UTC の日付（9 時間を足さない）',
+      replace: [['9 * 60 * 60 * 1000', '0']],
+    },
+    {
+      id: 'no-host-guard',
+      name: 'プレビュー以外でも上書きを効かせる',
+      replace: [['/^deploy-preview-\\d+--[a-z0-9-]+\\.netlify\\.app$/.test(location.hostname)', 'true']],
+    },
+    {
+      id: 'fixed-year',
+      name: '年を見ない（2026 に固定）',
+      replace: [['jst.getUTCFullYear()', '2026']],
+    },
+  ];
+}
+
+function applyBandMutations(source, replacements) {
+  return replacements.reduce((text, pair) => text.split(pair[0]).join(pair[1]), String(source || ''));
+}
+
+// 偽の帯。触られたプロパティーを sets に記録する（何も触らなかったことを証明できるようにする）
+function makeFakeBand() {
+  const sets = [];
+  const state = { hidden: true, text: '' };
+  const band = {};
+  Object.defineProperty(band, 'hidden', {
+    enumerable: true,
+    get() { return state.hidden; },
+    set(value) { sets.push('hidden'); state.hidden = value; },
+  });
+  Object.defineProperty(band, 'textContent', {
+    enumerable: true,
+    get() { return state.text; },
+    set(value) { sets.push('textContent'); state.text = value; },
+  });
+  return { band, sets, state };
+}
+
+// 本物の Date の派生。now() は決めた時刻、引数なしの new Date() も同じ時刻、引数ありは本物と同じ
+function makeFakeDate(epochMs) {
+  const RealDate = Date;
+  return class extends RealDate {
+    constructor(...args) {
+      if (args.length === 0) super(epochMs);
+      else super(...args);
+    }
+    static now() { return epochMs; }
+  };
+}
+
+// 脚本を偽の DOM で動かす（document・location・Date だけを渡す）
+function runBand(source, options) {
+  const { band, sets, state } = makeFakeBand();
+  const context = {
+    document: { getElementById: id => (id === 'lp-intake' ? band : null) },
+    location: { hostname: options.hostname, search: options.search },
+    Date: makeFakeDate(options.epochMs),
+  };
+  let error = null;
+  try {
+    require('vm').runInNewContext(source, context, { filename: 'lp-intake.js' });
+  } catch (e) {
+    error = e && e.message ? e.message : String(e);
+  }
+  return { hidden: state.hidden, text: state.text, sets, error };
+}
+
+// 1 つの時間帯で、日付の場面・上書きの場面・壊れた脚本の場面をまとめて確かめる
+function collectBandResults(zone, source) {
+  const proof = new Date(Date.UTC(2026, 11, 25, 15)).getTimezoneOffset();
+  const host = 'mori-zeirishi.net';
+  const previewHost = bandPreviewHost();
+  const clock = bandOverrideClock();
+  const prodHosts = bandProdHosts();
+  const prodSearches = bandProdSearches();
+
+  const dateResults = bandDateCases().map(c =>
+    Object.assign({ key: c.key, expected: c.expected }, runBand(source, { epochMs: c.ms, hostname: host, search: '' }))
+  );
+  const overrides = bandOverrideCases().map(c => ({
+    host: previewHost,
+    search: c.search,
+    expected: c.expected,
+    result: runBand(source, { epochMs: clock, hostname: previewHost, search: c.search }),
+  }));
+  const prodResults = [];
+  for (const prodHost of prodHosts) {
+    for (const search of prodSearches) {
+      prodResults.push({ host: prodHost, search, expected: 'dec', result: runBand(source, { epochMs: clock, hostname: prodHost, search }) });
+    }
+  }
+
+  const mutationFails = {};
+  for (const mutation of bandMutations()) {
+    const mutated = applyBandMutations(source, mutation.replace);
+    let caught = false;
+    for (const c of bandDateCases()) {
+      if (!bandCasePass(runBand(mutated, { epochMs: c.ms, hostname: host, search: '' }), c.expected)) {
+        caught = true;
+        break;
+      }
+    }
+    if (!caught) {
+      for (const c of bandOverrideCases()) {
+        if (!bandCasePass(runBand(mutated, { epochMs: clock, hostname: previewHost, search: c.search }), c.expected)) {
+          caught = true;
+          break;
+        }
+      }
+    }
+    if (!caught) {
+      for (const prodHost of prodHosts) {
+        for (const search of prodSearches) {
+          if (!bandCasePass(runBand(mutated, { epochMs: clock, hostname: prodHost, search }), 'dec')) caught = true;
+        }
+      }
+    }
+    mutationFails[mutation.id] = caught;
+  }
+
+  return { zone, proof, dateResults, overrides, prodResults, mutationFails };
+}
+
+// 時間帯の切り替えが効くかを試す（効かなければ子のプロセスで確かめる）
+function bandZoneSwitchWorks(tz) {
+  const offsets = { 'Asia/Tokyo': -540, 'UTC': 0, 'America/Los_Angeles': 480 };
+  const had = Object.prototype.hasOwnProperty.call(process.env, 'TZ');
+  const previous = process.env.TZ;
+  process.env.TZ = tz;
+  let offset = NaN;
+  try {
+    offset = new Date(Date.UTC(2026, 11, 25, 15)).getTimezoneOffset();
+  } finally {
+    if (had) process.env.TZ = previous;
+    else delete process.env.TZ;
+  }
+  return offset === offsets[tz];
+}
+
+function withTimeZone(tz, fn) {
+  const offsets = { 'Asia/Tokyo': -540, 'UTC': 0, 'America/Los_Angeles': 480 };
+  const had = Object.prototype.hasOwnProperty.call(process.env, 'TZ');
+  const previous = process.env.TZ;
+  process.env.TZ = tz;
+  try {
+    const offset = new Date(Date.UTC(2026, 11, 25, 15)).getTimezoneOffset();
+    if (offset !== offsets[tz]) throw new Error(`TZ ${tz} の切り替えが効かない（${offset}）`);
+    return fn();
+  } finally {
+    if (had) process.env.TZ = previous;
+    else delete process.env.TZ;
+  }
+}
+
+function collectBandResultsInChild(tz) {
+  let raw = '';
+  try {
+    raw = execFileSync(process.execPath, [__filename, '--band-cases', tz], {
+      cwd: ROOT,
+      env: Object.assign({}, process.env, { TZ: tz }),
+      encoding: 'utf8',
+    });
+  } catch (e) {
+    return { zone: tz, proof: NaN, dateResults: [], overrides: [], prodResults: [], mutationFails: {} };
+  }
+  try {
+    return JSON.parse(raw);
+  } catch (e) {
+    return { zone: tz, proof: NaN, dateResults: [], overrides: [], prodResults: [], mutationFails: {} };
+  }
+}
+
+const sellerOutput = read(PAGES['online-seller-tax-return'].output);
+const sellerTemplate = read(PAGES['online-seller-tax-return'].template);
+const bandSource = bandScript(sellerOutput);
+assert(typeof bandSource === 'string' && bandSource.trim().length > 0, '受付の帯の脚本が生成物に 1 つだけある');
+
+const zoneResults = {};
+for (const tz of BAND_ZONES) {
+  if (bandZoneSwitchWorks(tz)) zoneResults[tz] = withTimeZone(tz, () => collectBandResults(tz, bandSource));
+  else zoneResults[tz] = collectBandResultsInChild(tz);
+}
+{
+  const proofs = BAND_ZONES.map(tz => `${tz}: ${zoneResults[tz] ? zoneResults[tz].proof : 'なし'}`);
+  assert(
+    BAND_ZONES.every(tz => zoneResults[tz] && zoneResults[tz].proof === BAND_OFFSETS[tz]),
+    `帯: 3 つの時間帯の切り替えが効いている（${proofs.join(' / ')}）`
+  );
+}
+
+for (const c of bandDateCases()) {
+  const label = c.expected === null
+    ? `帯: ${c.key} JST は帯を出さない（3 つの時間帯）`
+    : `帯: ${c.key} JST は ${c.expected === 'dec' ? '1 つ目' : '2 つ目'}の文（3 つの時間帯）`;
+  const details = [];
+  for (const tz of BAND_ZONES) {
+    const zone = zoneResults[tz];
+    if (!zone || zone.proof !== BAND_OFFSETS[tz]) {
+      details.push(`${tz}: 時間帯の切り替えが効いていない`);
+      continue;
+    }
+    const result = zone.dateResults.find(item => item.key === c.key);
+    if (!bandCasePass(result, c.expected)) {
+      details.push(
+        `${tz}: ${result ? JSON.stringify({ hidden: result.hidden, text: result.text, sets: result.sets, error: result.error }) : '結果なし'}`
+      );
+    }
+  }
+  assert(details.length === 0, label);
+  if (details.length > 0) console.log('    ' + details.join('; '));
+}
+{
+  const pairs = [
+    ['2026-12-25 23:59:59.999', '2026-12-26 00:00:00'],
+    ['2027-02-10 23:59:59.999', '2027-02-11 00:00:00'],
+  ];
+  const failures = [];
+  for (const tz of BAND_ZONES) {
+    const zone = zoneResults[tz];
+    for (const [before, after] of pairs) {
+      const a = zone && zone.dateResults.find(item => item.key === before);
+      const b = zone && zone.dateResults.find(item => item.key === after);
+      if (!a || !b || (a.hidden === b.hidden && a.text === b.text)) failures.push(`${tz}: ${before} と ${after}`);
+    }
+  }
+  assert(failures.length === 0, '帯: 期限の前後の組は、3 つの時間帯すべてで結果が変わる');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+{
+  const host = bandPreviewHost();
+  const failures = [];
+  for (const tz of ['Asia/Tokyo', 'America/Los_Angeles']) {
+    const zone = zoneResults[tz];
+    if (!zone || zone.proof !== BAND_OFFSETS[tz]) {
+      failures.push(`${tz}: 時間帯の切り替えが効いていない`);
+      continue;
+    }
+    for (const c of bandOverrideCases()) {
+      const entry = zone.overrides.find(item => item.host === host && item.search === c.search);
+      if (!entry || !bandCasePass(entry.result, c.expected)) {
+        failures.push(
+          `${tz} ${c.search || '（上書きなし）'}: 期待 ${c.expected || '帯を出さない'}、実際 ${entry ? JSON.stringify({ hidden: entry.result.hidden, text: entry.result.text }) : '結果なし'}`
+        );
+      }
+    }
+  }
+  assert(failures.length === 0, '帯の日付の上書きはデプロイプレビューでだけ効く');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+{
+  const failures = [];
+  for (const tz of ['Asia/Tokyo', 'America/Los_Angeles']) {
+    const zone = zoneResults[tz];
+    if (!zone || zone.proof !== BAND_OFFSETS[tz]) {
+      failures.push(`${tz}: 時間帯の切り替えが効いていない`);
+      continue;
+    }
+    for (const prodHost of bandProdHosts()) {
+      for (const search of bandProdSearches()) {
+        const entry = zone.prodResults.find(item => item.host === prodHost && item.search === search);
+        if (!entry || !bandCasePass(entry.result, 'dec')) failures.push(`${tz} ${prodHost}${search}`);
+      }
+    }
+  }
+  assert(failures.length === 0, '帯の日付の上書きは本番などでは効かない');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+{
+  const failures = [];
+  const templateCount = sellerTemplate.split(BAND_HTML).length - 1;
+  const outputCount = sellerOutput.split(BAND_HTML).length - 1;
+  if (templateCount !== 1) failures.push(`テンプレートの空で隠れた帯が 1 つではない（${templateCount} 個）`);
+  if (outputCount !== 1) failures.push(`生成物の空で隠れた帯が 1 つではない（${outputCount} 個）`);
+  const hiddenRule = cssRules(read('assets/css/style.css')).some(
+    rule => rule.media === '' && hasSelector(rule, '.lp-intake-notice[hidden]') && hasDecl(rule.body, 'display', 'none')
+  );
+  if (!hiddenRule) failures.push('.lp-intake-notice[hidden] に display: none が無い');
+  const banned = [
+    'innerHTML', 'insertAdjacentHTML', 'document.write', 'fetch', 'XMLHttpRequest', 'localStorage', 'sessionStorage',
+    'cookie', 'eval', 'Function(', 'setTimeout', 'setInterval', 'addEventListener', 'window', '=>', 'let ', 'const ', '`',
+  ];
+  const found = banned.filter(token => bandSource.includes(token));
+  if (found.length > 0) failures.push(`脚本に使ってはいけないものがある（${found.join(', ')}）`);
+  const result = runBand(bandSource, { epochMs: Date.UTC(2026, 11, 14, 3, 0, 0, 0), hostname: 'mori-zeirishi.net', search: '' });
+  if (result.error) failures.push('脚本の実行で例外: ' + result.error);
+  if (result.sets.length === 0 || result.sets.some(name => name !== 'textContent' && name !== 'hidden')) {
+    failures.push(`脚本が触ったもの（${result.sets.join(', ') || 'なし'}）`);
+  }
+  assert(failures.length === 0, 'JavaScript が動かないときと脚本の前は帯を出さない');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
+}
+{
+  const failures = [];
+  for (const mutation of bandMutations()) {
+    const mutated = applyBandMutations(bandSource, mutation.replace);
+    if (mutated === bandSource) {
+      failures.push(`${mutation.name}: 置換できなかった`);
+      continue;
+    }
+    const caught = BAND_ZONES.some(tz => zoneResults[tz] && zoneResults[tz].mutationFails[mutation.id]);
+    if (!caught) failures.push(`${mutation.name}: 壊れた脚本を OK と判定した`);
+  }
+  assert(failures.length === 0, '切り替えの確認は壊れた脚本を見逃さない');
+  if (failures.length > 0) console.log('    ' + failures.join('; '));
 }
 
 console.log('');
