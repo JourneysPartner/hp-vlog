@@ -1780,3 +1780,258 @@ select.form-control-custom { cursor: pointer; }
 i.bi { display: inline-block; line-height: 1; vertical-align: -0.125em; }
 i.bi > svg { width: 1em; height: 1em; fill: currentColor; display: inline-block; vertical-align: 0; }
 .icon-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+/* ── 28. 広告用ランディングページ（/lp/ の 2 枚だけ）── */
+/* 最初の画面（.lp-hero は .page-hero も持つ。後ろにあるので同じ特異性でこちらが勝つ） */
+.lp-hero { padding: calc(var(--header-height) + 56px) 0 56px; }
+.lp-hero h1 { font-size: clamp(1.5rem, 3.6vw, 2.4rem); line-height: 1.45; }
+/* 文節の間だけで折り返す（1 文字だけ次の行に落ちないようにする） */
+.lp-phrase { display: inline-block; }
+.lp-hero-chip {
+  display: inline-block;
+  border: 1px solid rgba(255,255,255,.45);
+  border-radius: 999px;
+  padding: 2px 12px;
+  font-size: .8rem;
+  color: rgba(255,255,255,.85);
+  margin: 0 0 12px;
+  position: relative;
+}
+.lp-intake-notice {
+  display: block;
+  max-width: 640px;
+  margin: 12px auto;
+  padding: 8px 14px;
+  background: #FFE8A3;
+  color: #3D2E00;
+  font-weight: 700;
+  border-radius: 8px;
+  font-size: .95rem;
+  line-height: 1.6;
+  position: relative;
+}
+.lp-hero-points {
+  list-style: none;
+  padding: 0;
+  margin: 16px auto 0;
+  max-width: 640px;
+  text-align: left;
+  color: rgba(255,255,255,.92);
+  font-size: .95rem;
+  position: relative;
+}
+.lp-hero-points li { display: flex; gap: 8px; align-items: baseline; margin: 6px 0; line-height: 1.6; }
+.lp-hero-points i { color: #FFB088; flex: 0 0 auto; }
+.lp-fv-price strong { color: #fff; }
+.lp-fv-price a {
+  color: #FFD3B8;
+  text-decoration: underline;
+  font-size: .85rem;
+  white-space: nowrap;
+}
+.lp-hero-accountant {
+  margin: 14px 0 0;
+  position: relative;
+  color: rgba(255,255,255,.85);
+  font-size: .9rem;
+  font-weight: 700;
+}
+
+/* ボタンの組（最初の画面・料金表のあと・最後の案内） */
+.lp-cta-pair {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-width: 420px;
+  margin: 20px auto 0;
+  position: relative;
+}
+.lp-btn { min-height: 52px; justify-content: center; width: 100%; }
+.lp-btn-line {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: #06C755;
+  color: #fff;
+  font-weight: 700;
+  border-radius: 50px;
+  padding: 16px 32px;
+  font-size: 1.02rem;
+  text-decoration: none;
+}
+.lp-btn-line:hover,
+.lp-btn-line:focus { background: #05B04B; color: #fff; }
+.lp-btn-line:focus-visible { outline: 3px solid var(--color-secondary); outline-offset: 3px; }
+@media (min-width: 576px) {
+  .lp-cta-pair { flex-direction: row; justify-content: center; max-width: none; }
+  .lp-btn { width: auto; min-width: 240px; }
+}
+
+/* 節・見出し・文章 */
+.lp-section { padding: 48px 0; }
+@media (min-width: 768px) {
+  .lp-section { padding: 72px 0; }
+}
+.lp-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--color-secondary);
+  font-size: clamp(1.3rem, 2.6vw, 1.6rem);
+  line-height: 1.45;
+  margin: 0 0 16px;
+}
+.lp-subheading { font-size: 1.05rem; font-weight: 700; color: var(--color-secondary); margin: 22px 0 6px; }
+.lp-text { color: var(--color-text-muted); line-height: 1.85; margin: 12px 0 0; }
+.lp-price-note { color: var(--color-text-muted); line-height: 1.85; margin: 0 0 14px; }
+.lp-price-terms { margin-top: 14px; }
+.lp-price-more { margin: 12px 0 0; font-size: .92rem; }
+.lp-section .lp-cta-pair { margin-top: 24px; }
+
+/* 事務所が行うこと */
+.lp-work-list { list-style: none; padding: 0; margin: 0; }
+.lp-work-list li {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  padding: 16px 0;
+  border-top: 1px solid var(--color-border);
+}
+.lp-work-list li:first-child { border-top: 0; }
+.lp-work-icon { font-size: 1.5rem; color: var(--color-primary); flex: 0 0 auto; margin-top: 2px; }
+.lp-work-list li h3 { font-size: 1.02rem; color: var(--color-secondary); margin: 0 0 4px; font-weight: 700; }
+.lp-work-list li p { margin: 0; color: var(--color-text-muted); line-height: 1.8; font-size: .95rem; }
+
+/* 担当する税理士 */
+.lp-profile { display: flex; gap: 18px; align-items: flex-start; }
+.lp-profile-photo {
+  width: 88px;
+  height: 88px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex: 0 0 auto;
+  border: 3px solid #fff;
+  box-shadow: var(--shadow-sm);
+}
+.lp-profile-name { font-weight: 700; color: var(--color-secondary); font-size: 1.1rem; margin: 0; }
+.lp-profile-title { color: var(--color-primary); font-size: .88rem; font-weight: 700; margin: 2px 0 8px; }
+.lp-profile-text { color: var(--color-text-muted); line-height: 1.85; margin: 0; font-size: .95rem; }
+
+/* 最後の案内（.lp-final は .cta-section も持つ） */
+.lp-final { padding: 64px 0; }
+.lp-final p { margin-bottom: 0; }
+.lp-final .lp-cta-pair { margin: 20px auto 0; }
+.lp-cta-after { font-size: .88rem; color: rgba(255,255,255,.8); margin: 14px 0 0; line-height: 1.7; }
+
+/* もう 1 枚への小さなリンク */
+.lp-crosslink { background: var(--color-bg-gray); padding: 18px 0; }
+.lp-crosslink p { margin: 0; font-size: .88rem; color: var(--color-text-muted); text-align: center; }
+
+/* スマホの画面下の固定バー（広告用ページだけ。最初は隠しておき、脚本が is-visible を付ける） */
+.lp-sticky-cta { display: none; }
+
+@media (max-width: 767.98px) {
+  .lp-hero { padding: calc(var(--header-height) + 28px) 0 36px; }
+  .lp-final { padding: 48px 0; }
+  /* サイト全体の固定バーは、この 2 枚だけ出さない（共通フッターの部品はそのまま） */
+  body:has(#lp-sticky-cta) .mobile-cta-bar { display: none !important; }
+  body:has(#lp-sticky-cta) { padding-bottom: 0; }
+  .lp-sticky-cta {
+    display: flex;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    gap: 10px;
+    padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255,255,255,.97);
+    border-top: 1px solid var(--color-border);
+    box-shadow: 0 -4px 20px rgba(11,32,69,.12);
+    transform: translateY(110%);
+    visibility: hidden;
+    transition: transform .25s ease, visibility 0s linear .25s;
+  }
+  .lp-sticky-cta.is-visible {
+    transform: translateY(0);
+    visibility: visible;
+    transition: transform .25s ease, visibility 0s;
+  }
+  .lp-sticky-main {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    background: linear-gradient(135deg, var(--color-primary), #F06A32);
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .98rem;
+    text-decoration: none;
+  }
+  .lp-sticky-line {
+    flex: 0 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 48px;
+    padding: 0 20px;
+    background: #06C755;
+    color: #fff;
+    border-radius: 50px;
+    font-weight: 700;
+    font-size: .95rem;
+    text-decoration: none;
+  }
+}
+
+/* スマホでは料金表をカードにする（横スクロールを出さない） */
+@media (max-width: 575.98px) {
+  .lp-stack-table,
+  .lp-stack-table tbody,
+  .lp-stack-table tr,
+  .lp-stack-table th,
+  .lp-stack-table td { display: block; width: 100%; }
+  .lp-stack-table thead { display: none; }
+  .lp-stack-table {
+    border: 0;
+    box-shadow: none;
+    background: transparent;
+    border-radius: 0;
+    overflow: visible;
+  }
+  .lp-stack-table tr {
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    margin: 0 0 12px;
+    background: #fff;
+    overflow: hidden;
+  }
+  .lp-stack-table th[scope="row"] {
+    background: var(--color-bg-gray);
+    padding: 10px 14px;
+    white-space: normal;
+    border-bottom: 1px solid var(--color-border);
+  }
+  .lp-stack-table td { padding: 8px 14px; border: 0; box-shadow: none; }
+  .lp-stack-table td::before {
+    display: block;
+    font-size: .75rem;
+    font-weight: 700;
+    color: var(--color-text-muted);
+    margin-bottom: 2px;
+  }
+  .lp-stack-price td:nth-of-type(1)::before { content: "目安"; }
+  .lp-stack-price td:nth-of-type(2)::before { content: "こんな場合"; }
+  .lp-stack-included td:nth-of-type(1)::before { content: "含まれるもの"; }
+  .lp-stack-included td:nth-of-type(2)::before { content: "別途になることが多いもの"; }
+  .lp-profile-photo { width: 72px; height: 72px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lp-sticky-cta,
+  .lp-sticky-cta.is-visible { transition: none; }
+}

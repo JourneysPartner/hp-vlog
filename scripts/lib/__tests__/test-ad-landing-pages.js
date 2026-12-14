@@ -102,6 +102,21 @@ function listItemTexts(html) {
   return [...String(html || '').matchAll(/<li\b[^>]*>([\s\S]*?)<\/li>/gi)].map(match => normaliseWs(match[1]));
 }
 
+// 最初の画面などの節の中身（広告用ページの節には入れ子の <section> が無い）
+function sectionById(html, id) {
+  const re = new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>([\\s\\S]*?)<\\/section>`, 'i');
+  const match = String(html || '').match(re);
+  return match ? match[1] : '';
+}
+
+function anchors(html) {
+  return [...String(html || '').matchAll(/<a\b[^>]*>[\s\S]*?<\/a>/gi)].map(match => match[0]);
+}
+
+function textOf(html) {
+  return normaliseWs(String(html || '').replace(/<[^>]+>/g, ''));
+}
+
 console.log('=== 0. ビルド ===');
 {
   let ok = true;
@@ -308,6 +323,217 @@ for (const slug of SLUGS) {
 for (const slug of SLUGS) {
   const html = read(PAGES[slug].output);
   assert(!SECRET_RE.test(html), `${slug}: 生成物に鍵らしき文字列が無い`);
+}
+
+console.log('');
+console.log('=== 8. 広告用ページの作り（最初の画面・固定バー・ボタン） ===');
+const FV_PRICE_ROWS = {
+  'ebay-export-refund': ['eBay輸出の消費税還付'],
+  'online-seller-tax-return': ['確定申告（個人・単発）', '記帳代行のみ'],
+};
+const CROSSLINKS = {
+  'ebay-export-refund': '/lp/online-seller-tax-return/',
+  'online-seller-tax-return': '/lp/ebay-export-refund/',
+};
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const markerCount = (html.match(/id="lp-sticky-cta"/g) || []).length;
+  const barMatch = html.match(/<div\b[^>]*\bid="lp-sticky-cta"[^>]*>([\s\S]*?)<\/div>/i);
+  const inner = barMatch ? barMatch[1] : '';
+  const links = anchors(inner);
+  const rest = inner.replace(/<a\b[^>]*>[\s\S]*?<\/a>/gi, '');
+  const contact = links.filter(tag => /href="\/contact\.html"/.test(tag));
+  const line = links.filter(tag => tag.includes(`href="${LINE_URL}"`));
+  assert(
+    markerCount === 1 &&
+      !!barMatch &&
+      links.length === 2 &&
+      !/href=/.test(rest) &&
+      !/<form\b/i.test(inner) &&
+      !/<div\b/i.test(inner) &&
+      contact.length === 1 &&
+      textOf(contact[0]) === '無料相談を申し込む' &&
+      line.length === 1 &&
+      /\sdata-track="line"/.test(line[0]) &&
+      textOf(line[0]) === 'LINE',
+    `${slug}: 固定バーのリンクは問い合わせページと LINE の2つだけ（文言「無料相談を申し込む」「LINE」）`
+  );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const footerAt = html.indexOf('<footer class="footer">');
+  const barAt = html.indexOf('id="lp-sticky-cta"');
+  const firstView = sectionById(html, 'lp-fv');
+  assert(
+    footerAt >= 0 && barAt > footerAt && firstView.length > 0 && !firstView.includes('lp-sticky-cta'),
+    `${slug}: 固定バーはフッターの後ろにあり、最初の画面の中に無い`
+  );
+}
+{
+  const css = read('assets/css/style.css');
+  const footer = read('templates/partials/footer.html');
+  assert(
+    /body:has\(#lp-sticky-cta\)\s+\.mobile-cta-bar\s*\{[^}]*display:\s*none/.test(css) &&
+      footer.includes('class="mobile-cta-bar"') &&
+      footer.includes('href="/services.html" class="mobile-cta-sub"'),
+    'サイト共通の固定バーは /lp/ の 2 枚だけで隠し、共通フッターの部品はそのまま'
+  );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const count = html.split('<script src="/assets/js/lp.js" defer></script>').length - 1;
+  assert(count === 1, `${slug}: lp.js を読み込む script がちょうど1つ`);
+}
+{
+  const scriptPath = path.join(ROOT, 'assets/js/lp.js');
+  const script = fs.existsSync(scriptPath) ? normalizeLf(fs.readFileSync(scriptPath, 'utf8')) : '';
+  assert(
+    script.includes('lp-sticky-cta') && script.includes('lp-fv') && script.includes('IntersectionObserver'),
+    'assets/js/lp.js は固定バーと最初の画面を IntersectionObserver で見る'
+  );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const fvCount = (html.match(/id="lp-fv"/g) || []).length;
+  const firstSectionAt = html.search(/<section\b/i);
+  const fvAt = html.search(/<section\b[^>]*\bid="lp-fv"/i);
+  const firstView = sectionById(html, 'lp-fv');
+  const links = anchors(firstView);
+  assert(
+    fvCount === 1 &&
+      fvAt >= 0 &&
+      fvAt === firstSectionAt &&
+      (firstView.split(ACCOUNTANT).length - 1) === 1 &&
+      links.some(tag => /href="\/contact\.html"/.test(tag)) &&
+      links.some(tag => tag.includes(`href="${LINE_URL}"`)),
+    `${slug}: 最初の画面が先頭の section で、税理士・問い合わせ・LINE がある`
+  );
+}
+{
+  const html = read(PAGES['online-seller-tax-return'].output);
+  const firstView = sectionById(html, 'lp-fv');
+  assert(
+    (firstView.split(INTAKE).length - 1) === 1 &&
+      /class="[^"]*\blp-intake-notice\b[^"]*"/.test(firstView) &&
+      (html.split(INTAKE).length - 1) === 1,
+    'online-seller: 受付案内は最初の画面にだけ1回（lp-intake-notice）'
+  );
+}
+{
+  const firstView = sectionById(read(PAGES['ebay-export-refund'].output), 'lp-fv');
+  assert(
+    !firstView.includes(INTAKE) && !firstView.includes('2/10'),
+    'ebay: 最初の画面に受付案内も 2/10 も無い'
+  );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const template = read(PAGES[slug].template);
+  const firstView = sectionById(html, 'lp-fv');
+  const spans = [...firstView.matchAll(/<span\b[^>]*\bdata-price-row="([^"]+)"[^>]*>([\s\S]*?)<\/span>/g)];
+  const names = spans.map(match => match[1]);
+  const expected = FV_PRICE_ROWS[slug];
+  const lpHeaders = tbodyRows(tablesWithClass(template, 'pricing-table')[0] || '').map(rowHeader);
+  let ok = names.length === expected.length && expected.every((name, i) => names[i] === name);
+  const referenced = [];
+  for (const span of spans) {
+    const name = span[1];
+    const matches = pricingRows.filter(row => rowHeader(row) === name);
+    const spanStrong = (span[2].match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/i) || [])[1];
+    const rowStrong = matches.length === 1 ? (matches[0].match(/<strong\b[^>]*>([\s\S]*?)<\/strong>/i) || [])[1] : null;
+    ok =
+      ok &&
+      matches.length === 1 &&
+      !!spanStrong &&
+      !!rowStrong &&
+      textOf(spanStrong) === textOf(rowStrong) &&
+      lpHeaders.includes(name);
+    if (matches.length === 1) referenced.push(matches[0]);
+  }
+  const tokens = textOf(firstView).match(/\d[\d,]*\s*(?:円|%)/g) || [];
+  const referencedText = textOf(referenced.join(' '));
+  ok =
+    ok &&
+    tokens.length > 0 &&
+    tokens.every(token => referencedText.includes(token)) &&
+    !firstView.includes('<details');
+  assert(ok, `${slug}: 最初の画面の料金の目安が pricing.html の同じ行と同じ金額`);
+}
+for (const slug of SLUGS) {
+  const template = read(PAGES[slug].template);
+  const contactLinks = anchors(template).filter(tag => /href="\/contact\.html"/.test(tag));
+  assert(
+    contactLinks.length >= 4 &&
+      contactLinks.every(tag => textOf(tag) === '無料相談を申し込む') &&
+      !template.includes('予約'),
+    `${slug}: 相談のボタンは4つ以上あり、文言は「無料相談を申し込む」（予約の語なし）`
+  );
+}
+for (const slug of SLUGS) {
+  const template = read(PAGES[slug].template);
+  const lineLinks = anchors(template).filter(tag => tag.includes(`href="${LINE_URL}"`));
+  assert(
+    lineLinks.length >= 4 && lineLinks.every(tag => /\sdata-track="line"/.test(tag)),
+    `${slug}: LINEのボタンは4つ以上あり、すべて data-track="line"`
+  );
+}
+for (const slug of SLUGS) {
+  const template = read(PAGES[slug].template);
+  const priceCount = (template.match(/id="lp-price"/g) || []).length;
+  const priceSection = sectionById(template, 'lp-price');
+  const priceTable = tablesWithClass(priceSection, 'pricing-table')[0] || '';
+  const tableEnd = priceTable ? priceSection.indexOf(priceTable) + priceTable.length : -1;
+  const ctaAt = priceSection.indexOf('data-lp-cta');
+  const faqAt = template.indexOf('よくある質問');
+  const details = [...template.matchAll(/<details\b[^>]*>/gi)].map(match => match[0]);
+  assert(
+    priceCount === 1 &&
+      priceSection.length > 0 &&
+      !priceSection.includes('<details') &&
+      tableEnd > 0 &&
+      ctaAt > tableEnd &&
+      details.every(tag => /class="[^"]*\bfaq-item\b[^"]*"/.test(tag)) &&
+      faqAt >= 0 &&
+      !template.slice(0, faqAt).includes('<details'),
+    `${slug}: 料金の欄は畳まず、相談のボタンが料金表の後ろにある`
+  );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const target = CROSSLINKS[slug];
+  const targetLinks = anchors(html).filter(tag => tag.includes(`href="${target}"`));
+  const contactAt = html.search(/<section\b[^>]*\bid="lp-contact"/i);
+  const footerAt = html.indexOf('<footer class="footer">');
+  const linkAt = html.indexOf(`href="${target}"`);
+  const lpLinkCount = (html.match(/href="\/lp\//g) || []).length;
+  assert(
+    targetLinks.length === 1 &&
+      contactAt >= 0 &&
+      linkAt > contactAt &&
+      linkAt < footerAt &&
+      lpLinkCount === 1,
+    `${slug}: もう 1 枚へのリンクは最後の案内とフッターの間に 1 つだけ`
+  );
+}
+for (const slug of SLUGS) {
+  const html = read(PAGES[slug].output);
+  const firstView = sectionById(html, 'lp-fv');
+  const images = [...html.matchAll(/<img\b[^>]*>/gi)].map(match => match[0]);
+  const mori = images.filter(tag => /\bsrc="\/assets\/images\/author-mori\.png"/.test(tag));
+  const localSrcs = images
+    .map(tag => (tag.match(/\bsrc="([^"]*)"/i) || [])[1])
+    .filter(src => src && src.startsWith('/'));
+  const missing = localSrcs.filter(src => !fs.existsSync(path.join(ROOT, src)));
+  assert(
+    mori.length === 1 &&
+      /\bwidth="96"/.test(mori[0]) &&
+      /\bheight="96"/.test(mori[0]) &&
+      /\bloading="lazy"/.test(mori[0]) &&
+      firstView.length > 0 &&
+      !firstView.includes('author-mori.png') &&
+      missing.length === 0,
+    `${slug}: 税理士の写真は 1 枚で、最初の画面の外にあり、指定のファイルがある`
+  );
 }
 
 console.log('');

@@ -21,134 +21,104 @@
 {{HEADER}}
 
 <!-- 広告の着地ページ（noindex・サイトマップ対象外）。税の説明と事務所の事実は公開中のページの記述だけを使う。 -->
-<!-- ========== PAGE HERO ========== -->
-<section class="page-hero">
+<!-- 相談のボタンは「無料相談を申し込む」にそろえる（問い合わせページは日時を選ぶ形ではなく、送信のあとに日程を調整するフォームのため）。 -->
+<!-- ========== 最初の画面 ========== -->
+<section class="page-hero lp-hero" id="lp-fv">
   <div class="container position-relative">
-    <span class="section-label">Online Seller</span>
-    <h1>ネット販売・副業の確定申告と記帳を、税理士に任せる</h1>
+    <p class="lp-hero-chip">ネット販売・副業の税務</p>
+    <h1><span class="lp-phrase">ネット販売・副業の</span><span class="lp-phrase">確定申告と記帳を、</span><span class="lp-phrase">税理士に任せる</span></h1>
+    <!-- 新規受付の案内: この 1 行だけを差し替える（件数は書かない）。最初の画面の中に置き、畳まない -->
+    <p class="lp-intake-notice">令和8年分の確定申告：新規の受付は 2/10 まで。件数に限りがあります。</p>
     <p class="page-hero-sub">記帳の仕組みづくりから確定申告（白色・青色）、電子申告まで</p>
-    <!-- 新規受付の案内: この 1 行だけを差し替える（件数は書かない） -->
-    <p class="page-hero-sub lp-intake-notice" style="font-weight:700;">令和8年分の確定申告：新規の受付は 2/10 まで。件数に限りがあります。</p>
-    <div class="d-flex flex-wrap justify-content-center gap-3 mt-4">
-      <a href="/contact.html" class="btn-primary-custom"><i class="bi bi-envelope"></i>無料相談を予約する</a>
-      <a class="btn-line" href="https://lin.ee/u1IDDuS" data-track="line">LINEで相談する</a>
+    <ul class="lp-hero-points">
+      <li><i class="bi bi-check-circle-fill"></i>初回相談無料（相談のみで終わっても費用はかかりません）</li>
+      <li><i class="bi bi-check-circle-fill"></i>全国オンライン対応・来所不要・Zoomで完結</li>
+      <!-- 料金の目安の 1 行: 金額は templates/pages/pricing.html の料金表の同じ行と同じ（試験で照合）。条件は下の料金の欄に畳まずに書く -->
+      <li class="lp-fv-price"><i class="bi bi-check-circle-fill"></i>料金の目安（税込）：<span data-price-row="確定申告（個人・単発）">確定申告（個人・単発）<strong>50,000円〜</strong></span>／<span data-price-row="記帳代行のみ">記帳代行のみ <strong>月額 4,000円〜</strong></span> <a href="#lp-price">料金の条件を見る</a></li>
+    </ul>
+    <div class="lp-cta-pair">
+      <a href="/contact.html" class="btn-primary-custom lp-btn"><i class="bi bi-envelope"></i>無料相談を申し込む</a>
+      <a href="https://lin.ee/u1IDDuS" class="lp-btn-line lp-btn" data-track="line"><i class="bi bi-chat-dots-fill"></i>LINEで相談する</a>
     </div>
+    <p class="lp-hero-accountant">担当：近畿税理士会所属 税理士 毛利順活</p>
   </div>
 </section>
 
-<!-- ========== 担当する税理士 ========== -->
-<section class="section-py bg-white">
+<!-- ========== ご相談いただける方（ご依頼の前の注意は畳まない） ========== -->
+<section class="lp-section bg-white">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8">
-        <h2 class="section-heading" style="font-size:1.5rem;">担当する税理士</h2>
-        <p class="service-detail-lead"><strong>近畿税理士会所属 税理士 毛利順活</strong></p>
-        <p class="service-detail-lead mb-0">毛利順活税理士事務所 代表。国税局で法人税・所得税・消費税・相続税など主要な税目を 20 年余り担当し、税理士として独立。ネット販売・個人事業主・相続の税務を全国オンラインで支援しています。</p>
+        <h2 class="lp-heading">ご相談いただける方</h2>
+        <h3 class="lp-subheading">こんな方に</h3>
+        <ul class="service-list">
+          <li>副業の売上が増えてきて、確定申告が必要になった</li>
+          <li>複数のプラットフォームで売っていて、売上と手数料の集計が追いつかない</li>
+          <li>確定申告を毎年ぎりぎりで済ませていて、見直す余裕がない</li>
+          <li>会計ソフトを入れたが、仕訳が溜まったまま</li>
+          <li>確定申告や決算の直前に慌てたくない</li>
+        </ul>
+        <h3 class="lp-subheading">ご依頼の前に</h3>
+        <ul class="service-list">
+          <li>生活用品の売却は原則として課税されません。ただし仕入れて売る「転売」は事業または雑所得として申告の対象になります。境目の判断はご相談ください。</li>
+          <li>各モールの売上レポートはご自身でダウンロードしていただき、集計と仕訳は事務所で行います。</li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== WHO ========== -->
-<section class="section-py bg-gray">
+<!-- ========== 事務所が行うこと ========== -->
+<section class="lp-section bg-gray">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8">
-        <div class="service-detail-card">
-          <h2 class="section-heading" style="font-size:1.5rem;">こんな方に</h2>
-          <ul class="service-list">
-            <li>副業の売上が増えてきて、確定申告が必要になった</li>
-            <li>複数のプラットフォームで売っていて、売上と手数料の集計が追いつかない</li>
-            <li>確定申告を毎年ぎりぎりで済ませていて、見直す余裕がない</li>
-            <li>会計ソフトを入れたが、仕訳が溜まったまま</li>
-            <li>確定申告や決算の直前に慌てたくない</li>
-          </ul>
-        </div>
+        <h2 class="lp-heading">事務所が行うこと</h2>
+        <ul class="lp-work-list">
+          <li>
+            <i class="bi bi-journal-text lp-work-icon"></i>
+            <div>
+              <h3>記帳の仕組みづくり</h3>
+              <p>プラットフォームの売上データと銀行・カードの明細をクラウド会計に取り込み、月ごとに数字が見える状態にします。</p>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-file-earmark-check lp-work-icon"></i>
+            <div>
+              <h3>確定申告（白色・青色）</h3>
+              <p>事業所得と雑所得の区分、青色申告への切り替え、専従者給与など、ネット販売でよく出る論点を踏まえて申告します。</p>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-send-check lp-work-icon"></i>
+            <div>
+              <h3>電子申告（e-Tax）</h3>
+              <p>提出はすべて電子申告。控えもデータでお渡しします。</p>
+            </div>
+          </li>
+          <li>
+            <i class="bi bi-receipt-cutoff lp-work-icon"></i>
+            <div>
+              <h3>領収書・請求書の整理</h3>
+              <p>撮影して送るだけ。保存方法は電子帳簿保存法の要件に沿ってご案内します。</p>
+            </div>
+          </li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== BEFORE YOU APPLY ========== -->
-<section class="section-py bg-white">
+<!-- ========== 料金の目安 ========== -->
+<!-- 料金の数字と文言は templates/pages/pricing.html の「各サービスに含まれるもの」「料金の目安」と同じにする（試験で照合）。この欄の注記と条件は畳まない -->
+<section class="lp-section bg-white" id="lp-price">
   <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="service-detail-card">
-          <h2 class="section-heading" style="font-size:1.5rem;">ご依頼の前に</h2>
-          <ul class="service-list">
-            <li>生活用品の売却は原則として課税されません。ただし仕入れて売る「転売」は事業または雑所得として申告の対象になります。境目の判断はご相談ください。</li>
-            <li>各モールの売上レポートはご自身でダウンロードしていただき、集計と仕訳は事務所で行います。</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== WHAT ========== -->
-<section class="section-py bg-gray">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-label">What We Do</span>
-      <h2 class="section-heading">事務所が行うこと</h2>
-      <div class="divider-orange"></div>
-    </div>
-    <div class="d-flex flex-column gap-4">
-      <div class="service-detail-card">
-        <div class="row g-4 align-items-start">
-          <div class="col-auto"><i class="bi bi-journal-text service-detail-icon"></i></div>
-          <div class="col">
-            <h3>記帳の仕組みづくり</h3>
-            <p class="service-detail-lead">プラットフォームの売上データと銀行・カードの明細をクラウド会計に取り込み、月ごとに数字が見える状態にします。</p>
-          </div>
-        </div>
-      </div>
-      <div class="service-detail-card">
-        <div class="row g-4 align-items-start">
-          <div class="col-auto"><i class="bi bi-file-earmark-check service-detail-icon"></i></div>
-          <div class="col">
-            <h3>確定申告（白色・青色）</h3>
-            <p class="service-detail-lead">事業所得と雑所得の区分、青色申告への切り替え、専従者給与など、ネット販売でよく出る論点を踏まえて申告します。</p>
-          </div>
-        </div>
-      </div>
-      <div class="service-detail-card">
-        <div class="row g-4 align-items-start">
-          <div class="col-auto"><i class="bi bi-send-check service-detail-icon"></i></div>
-          <div class="col">
-            <h3>電子申告（e-Tax）</h3>
-            <p class="service-detail-lead">提出はすべて電子申告。控えもデータでお渡しします。</p>
-          </div>
-        </div>
-      </div>
-      <div class="service-detail-card">
-        <div class="row g-4 align-items-start">
-          <div class="col-auto"><i class="bi bi-receipt-cutoff service-detail-icon"></i></div>
-          <div class="col">
-            <h3>領収書・請求書の整理</h3>
-            <p class="service-detail-lead">撮影して送るだけ。保存方法は電子帳簿保存法の要件に沿ってご案内します。</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== PRICE ========== -->
-<!-- 料金の数字と文言は templates/pages/pricing.html の「各サービスに含まれるもの」「料金の目安」と同じにする（試験で照合） -->
-<section class="section-py bg-white">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-label">Pricing</span>
-      <h2 class="section-heading">料金の目安</h2>
-      <div class="divider-orange"></div>
-    </div>
     <div class="row justify-content-center">
       <div class="col-lg-10">
-        <p style="color:var(--color-text-muted);line-height:1.9;margin-bottom:18px;">表示はすべて税込です。事業の規模や取引の件数で変わるため、目安としてご覧ください。正式な金額は無料相談のあとにお見積りでご提示します。</p>
+        <h2 class="lp-heading">料金の目安</h2>
+        <p class="lp-price-note">表示はすべて税込です。事業の規模や取引の件数で変わるため、目安としてご覧ください。正式な金額は無料相談のあとにお見積りでご提示します。</p>
         <div class="table-responsive">
-          <table class="table about-table align-middle pricing-table">
+          <table class="table about-table align-middle pricing-table lp-stack-table lp-stack-price">
             <thead>
               <tr>
                 <th scope="col">サービス</th>
@@ -170,9 +140,9 @@
             </tbody>
           </table>
         </div>
-        <h3 style="font-size:1.1rem;margin-top:28px;">料金に含まれるもの</h3>
+        <h3 class="lp-subheading">料金に含まれるもの</h3>
         <div class="table-responsive">
-          <table class="table about-table align-middle">
+          <table class="table about-table align-middle lp-stack-table lp-stack-included">
             <thead>
               <tr>
                 <th scope="col">サービス</th>
@@ -194,7 +164,7 @@
             </tbody>
           </table>
         </div>
-        <h3 style="font-size:1.1rem;margin-top:28px;">料金が決まる要素</h3>
+        <h3 class="lp-subheading">料金が決まる要素</h3>
         <ul class="service-list">
           <li>年間の売上規模</li>
           <li>取引の件数（仕訳数）</li>
@@ -202,89 +172,95 @@
           <li>申告の種類（所得税・法人税・消費税・相続税）</li>
           <li>面談の頻度</li>
         </ul>
-        <ul class="service-list" style="margin-top:18px;">
+        <ul class="service-list lp-price-terms">
           <li>初回相談は無料です。相談のみで終わっても費用はかかりません</li>
           <li>表にないご依頼（修正申告・過年度の申告・遺産分割の相談など）は個別にお見積りします</li>
         </ul>
-        <p class="mt-3 mb-0">料金の考え方の全体は<a href="/pricing/">料金ページ</a>をご覧ください。</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ========== DOCUMENTS ========== -->
-<section class="section-py bg-gray">
-  <div class="container">
-    <div class="row justify-content-center">
-      <div class="col-lg-8">
-        <div class="service-detail-card">
-          <h2 class="section-heading" style="font-size:1.5rem;">ご用意いただくもの</h2>
-          <ul class="service-list">
-            <li>各モールの売上レポート（ご自身でダウンロードしていただきます）</li>
-            <li>銀行・カードの明細</li>
-            <li>領収書・請求書（スマホで撮ってクラウドに保存する運用で問題ありません。電子帳簿保存法の要件に沿った保存方法を初回にご案内します）</li>
-          </ul>
-          <p class="service-detail-lead mb-0">そのほかに必要な資料は、30 分の無料オンライン面談でお伝えします。</p>
+        <p class="lp-price-more">料金の考え方の全体は<a href="/pricing/">料金ページ</a>をご覧ください。</p>
+        <div class="lp-cta-pair" data-lp-cta>
+          <a href="/contact.html" class="btn-primary-custom lp-btn"><i class="bi bi-envelope"></i>無料相談を申し込む</a>
+          <a href="https://lin.ee/u1IDDuS" class="lp-btn-line lp-btn" data-track="line"><i class="bi bi-chat-dots-fill"></i>LINEで相談する</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ========== FLOW ========== -->
+<!-- ========== 担当する税理士（写真はサイトに既にある執筆者の写真） ========== -->
+<section class="lp-section bg-gray">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="lp-heading">担当する税理士</h2>
+        <div class="lp-profile">
+          <img class="lp-profile-photo" src="/assets/images/author-mori.png" alt="税理士 毛利 順活" width="96" height="96" loading="lazy">
+          <div class="lp-profile-body">
+            <p class="lp-profile-name">毛利 順活（もうり よしいく）</p>
+            <p class="lp-profile-title">税理士 ／ 毛利順活税理士事務所 代表</p>
+            <p class="lp-profile-text">国税局で法人税・所得税・消費税・相続税など主要な税目を 20 年余り担当し、税理士として独立。ネット販売・個人事業主・相続の税務を全国オンラインで支援しています。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== 進め方（共通部品） ========== -->
 {{SERVICE_FLOW_HTML}}
 
-<!-- ========== FAQ ========== -->
-<section class="section-py bg-white">
-  <div class="container">
-    <div class="text-center mb-5">
-      <span class="section-label">FAQ</span>
-      <h2 class="section-heading">よくある質問</h2>
-      <div class="divider-orange"></div>
-    </div>
-    <div class="faq-wrap">
-      <details class="faq-item">
-        <summary><span class="faq-q">Q</span>副業（会社員）でも頼めますか。<i class="bi bi-chevron-down faq-toggle"></i></summary>
-        <div class="faq-a"><span class="faq-a-mark">A</span><p>はい。副業・専業で受け方は変わりません。</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Q</span>何年も申告していません。相談できますか。<i class="bi bi-chevron-down faq-toggle"></i></summary>
-        <div class="faq-a"><span class="faq-a-mark">A</span><p>はい。無申告・期限後申告のご相談もお受けしています。状況を伺ったうえで進め方をご説明します。</p></div>
-      </details>
-      <details class="faq-item">
-        <summary><span class="faq-q">Q</span>記帳だけ頼んで、申告は自分でやることはできますか？<i class="bi bi-chevron-down faq-toggle"></i></summary>
-        <div class="faq-a"><span class="faq-a-mark">A</span><p>できます。記帳のみ、申告のみ、両方、いずれもお選びいただけます。</p></div>
-      </details>
-    </div>
-  </div>
-</section>
-
-<!-- ========== CONTACT ========== -->
-<section class="section-py bg-gray">
+<!-- ========== ご用意いただくもの ========== -->
+<section class="lp-section bg-white">
   <div class="container">
     <div class="row justify-content-center">
       <div class="col-lg-8">
-        <h2 class="section-heading" style="font-size:1.5rem;">ご相談・お問い合わせ</h2>
-        <p class="service-detail-lead">初回相談は無料です。相談のみで終わっても費用はかかりません。フォームまたは LINE からご連絡ください。</p>
-        <div class="text-center mb-4">
-          <a href="/contact.html" class="btn-primary-custom"><i class="bi bi-envelope"></i>お問い合わせフォームへ</a>
-        </div>
-        <a class="line-cta-box" href="https://lin.ee/u1IDDuS" data-track="line">
-          <h4><i class="bi bi-chat-dots-fill me-2"></i>LINEでのご相談も受付中</h4>
-          <p>LINEからお気軽にメッセージをどうぞ。スピーディにご返信します。</p>
-          <span class="btn-line">LINEで相談する</span>
-        </a>
+        <h2 class="lp-heading">ご用意いただくもの</h2>
+        <ul class="service-list">
+          <li>各モールの売上レポート（ご自身でダウンロードしていただきます）</li>
+          <li>銀行・カードの明細</li>
+          <li>領収書・請求書（スマホで撮ってクラウドに保存する運用で問題ありません。電子帳簿保存法の要件に沿った保存方法を初回にご案内します）</li>
+        </ul>
+        <p class="lp-text">そのほかに必要な資料は、30 分の無料オンライン面談でお伝えします。</p>
       </div>
     </div>
   </div>
 </section>
 
-<section class="cta-section">
+<!-- ========== よくある質問（開閉式） ========== -->
+<section class="lp-section bg-gray">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-lg-8">
+        <h2 class="lp-heading">よくある質問</h2>
+        <div class="faq-wrap">
+          <details class="faq-item">
+            <summary><span class="faq-q">Q</span>副業（会社員）でも頼めますか。<i class="bi bi-chevron-down faq-toggle"></i></summary>
+            <div class="faq-a"><span class="faq-a-mark">A</span><p>はい。副業・専業で受け方は変わりません。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q</span>何年も申告していません。相談できますか。<i class="bi bi-chevron-down faq-toggle"></i></summary>
+            <div class="faq-a"><span class="faq-a-mark">A</span><p>はい。無申告・期限後申告のご相談もお受けしています。状況を伺ったうえで進め方をご説明します。</p></div>
+          </details>
+          <details class="faq-item">
+            <summary><span class="faq-q">Q</span>記帳だけ頼んで、申告は自分でやることはできますか？<i class="bi bi-chevron-down faq-toggle"></i></summary>
+            <div class="faq-a"><span class="faq-a-mark">A</span><p>できます。記帳のみ、申告のみ、両方、いずれもお選びいただけます。</p></div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ========== ご相談・お問い合わせ（最後の案内は 1 つだけ） ========== -->
+<section class="cta-section lp-final" id="lp-contact" data-lp-cta>
   <div class="container position-relative" style="z-index:1;">
     <div>
       <h2>ネット販売・副業の確定申告と記帳のご相談</h2>
-      <p>初回相談は無料です。相談のみで終わっても費用はかかりません。</p>
-      <a href="/contact.html" class="btn-primary-custom"><i class="bi bi-envelope"></i>無料相談を予約する</a>
+      <p>初回相談は無料です。相談のみで終わっても費用はかかりません。フォームまたは LINE からご連絡ください。</p>
+      <div class="lp-cta-pair">
+        <a href="/contact.html" class="btn-primary-custom lp-btn"><i class="bi bi-envelope"></i>無料相談を申し込む</a>
+        <a href="https://lin.ee/u1IDDuS" class="lp-btn-line lp-btn" data-track="line"><i class="bi bi-chat-dots-fill"></i>LINEで相談する</a>
+      </div>
+      <p class="lp-cta-after">ご連絡のあと、ご都合に合わせてオンライン相談の日程を調整します。</p>
       <ul class="cta-note">
         <li><i class="bi bi-check-circle-fill"></i>初回相談無料</li>
         <li><i class="bi bi-check-circle-fill"></i>全国オンライン対応</li>
@@ -294,9 +270,23 @@
   </div>
 </section>
 
+<!-- ========== もう 1 枚の広告用ページへの小さなリンク（ページの下だけ。最初の画面と固定バーには置かない） ========== -->
+<div class="lp-crosslink">
+  <div class="container">
+    <p>eBay輸出の消費税の申告・還付申告のご相談は<a href="/lp/ebay-export-refund/">こちらのページ</a>をご覧ください。</p>
+  </div>
+</div>
+
 {{FOOTER}}
+
+<!-- ========== スマホの画面下の固定バー（広告用ページだけ。最初の画面を過ぎてから出し、相談の案内とフッターが見えている間は隠す。中のリンクは問い合わせページと LINE だけ） ========== -->
+<div class="lp-sticky-cta" id="lp-sticky-cta" role="navigation" aria-label="無料相談のお申し込み">
+  <a href="/contact.html" class="lp-sticky-main"><i class="bi bi-envelope"></i>無料相談を申し込む</a>
+  <a href="https://lin.ee/u1IDDuS" class="lp-sticky-line" data-track="line"><i class="bi bi-chat-dots-fill"></i>LINE</a>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js" defer></script>
 <script src="/assets/js/main.js" defer></script>
+<script src="/assets/js/lp.js" defer></script>
 </body>
 </html>
