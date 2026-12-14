@@ -1,5 +1,11 @@
 # 広告用ランディングページ 2 枚（2026-12-12 開始）
 
+## 状態（2026-12-14・レビュー 2 回目の修正 1 回目、6 人目の現場監督）
+- レビュー 2 回目（Opus 5.5 xhigh、head da9db42。Critical 0 / High 0 / Medium 1 / Low 6、PR の issuecomment-7693660810）への対応。部長の決定どおり M1・L3・L4・L5 を直し、L1・L2・L6 は PR 本文に理由付きで記録（後続の作業）。
+- 済: OpenCode ジョブ 04（`04-fix-round-1-sticky-tests.md`、deepseek-v4.1-flash）。差分を読んで受け入れ → コミット 5769e84 を push。CSS は 28 節の中だけ（`.lp-final .lp-cta-after`、`.lp-section, .lp-final { scroll-margin-top: var(--header-height); }`、固定バーの `z-index: 999`）。試験 9 節（11 本）: 生成物から作った偽の DOM と偽の IntersectionObserver で本物の `lp.js` を `vm` で動かし、11 段の出し入れ・何もしない 3 場面・CSS の隠し状態・壊した lp.js 4 通りと CSS 2 通りを見逃さないこと・CSS の 3 件を確かめる。
+- 確認（5769e84）: LP の試験 83/83、test-google-ads-tag 30/30、build（静的ページ 19・タグ 391 ページ）、validate（エラー 0・警告 306）、Git Bash で masters:test（93 本通過）、masters:gate（exit 0）。プレビュー幅 390: 料金の欄へ飛ぶと欄の上端 72px・見出し 120px（ヘッダーに隠れない）、固定バーの出し入れは前回と同じ、z-index 999 < ヘッダー 1000、小さい文は 14.08px。
+- **まだ**: なし（マージと承認はオーナー）。
+
 ## 状態（2026-12-14・作り直し、5 人目の現場監督）
 - 済（5 人目）: ジョブ 03 の差分を受け入れ（CSS は `.lp-` と `body:has(#lp-sticky-cta)` だけ、lp.js は指示どおり、試験 8 節は十分）。2 枚の文を既存の公開文と機械的に照合し、新しい文は上の許可分・ボタン文言・案内の見出しだけ。試験 72/72、build（静的ページ 19）・validate（エラー 0・警告 306）・Git Bash で masters:test（92 本通過）・masters:gate（exit 0）・performance-basics 26/26。コミット 26364c9 を push。プレビューで、最初の画面の料金の目安の行が flex の列に分かれて崩れていた（`.lp-hero-points li` が flex のため）ので、行の中身を `<span>` 1 つで包んで直した（9353a1b。試験 72/72・build・validate 済み）。PR 本文を更新。
 - プレビュー（9353a1b、幅 390×844 / 1280×800）: eBay 7,361px（8.7 枚）/ 5,760px（7.2 枚）、ネット販売 7,883px（9.3 枚）/ 6,243px（7.8 枚）。最初の画面は 702px / 805px（スマホ）。料金表の後のボタンはスマホで約 3,400px / 3,900px。固定バーは 上=出ない → 最初の画面の後=出る → 料金表の後のボタン=隠れる → 中ほど=出る → 最後の案内・フッター=隠れる。PC では出ない。共通の固定バーは出ない。横スクロールなし。
