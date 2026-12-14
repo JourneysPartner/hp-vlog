@@ -29,3 +29,5 @@ deno.lock
 /services/
 /pricing/
 /area/
+# 広告用ランディングページの出力（templates/pages/lp/*.html がソース・noindex）
+/lp/

@@ -1070,8 +1070,12 @@ function gitLastCommitDate(relPath) {
 }
 
 // ── 静的ページの <head> 共通部分 ─────────────────────────────────
-// canonical / OG をページごとの値で埋める。404 と送信完了は検索対象外なので canonical を出さない。
+// canonical / OG をページごとの値で埋める。404・送信完了・noindex のページは検索対象外なので canonical を出さない。
 const NO_CANONICAL_PAGES = new Set(['404.html', 'contact-thanks.html']);
+// <meta name="robots" content="...noindex..."> がテンプレートにあるページ（検索対象外）
+function hasRobotsNoindex(src) {
+  return /<meta\s+name="robots"\s+content="[^"]*\bnoindex\b[^"]*"\s*\/?>/i.test(String(src || ''));
+}
 function renderHeadCommon(entry, src) {
   const titleMatch = src.match(/<title>([\s\S]*?)<\/title>/i);
   const descMatch  = src.match(/<meta\s+name="description"\s+content="([^"]*)"/i);
@@ -1081,7 +1085,7 @@ function renderHeadCommon(entry, src) {
     OG_TITLE:        titleMatch ? titleMatch[1].trim() : '毛利順活税理士事務所',
     OG_DESCRIPTION:  descMatch ? descMatch[1] : '',
   });
-  if (NO_CANONICAL_PAGES.has(entry.src)) {
+  if (NO_CANONICAL_PAGES.has(entry.src) || hasRobotsNoindex(src)) {
     head = head.split('\n').filter(line => !/rel="canonical"/.test(line)).join('\n');
   }
   return head.trim();
@@ -1441,6 +1445,8 @@ function main() {
   const allStatic = listStaticPages();
   const staticPages = allStatic
     .filter(e => e.src !== '404.html' && e.src !== 'index.html')
+    // noindex のテンプレートはサイトマップに載せない
+    .filter(e => !hasRobotsNoindex(fs.readFileSync(path.join(PAGES_DIR, e.src), 'utf8')))
     .map(e => ({ pathname: e.pathname, lastmod: gitLastCommitDate(`templates/pages/${e.src}`) }));
   const sitemapXml = generateSitemapXml({
     posts,
@@ -1491,6 +1497,7 @@ if (require.main === module) main();
 
 module.exports = Object.freeze({
   main,
+  hasRobotsNoindex,
   buildStaticPages,
   generatePost,
   buildListPageHtml,
