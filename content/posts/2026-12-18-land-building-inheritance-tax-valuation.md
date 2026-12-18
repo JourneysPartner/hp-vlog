@@ -52,24 +52,30 @@ source_alignment_score: 5
 practical_usefulness_score: 5
 lead_value_score: 3
 tax_risk_score: 4
-recommendation: "revise"
+recommendation: "publish"
 review_warning: "計画: 資料が見つからない制度 貸家建付家屋の評価 / 【事実の照合】主張 52 件: 裏付けあり 44・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 1・上限で未照合 17・捨てた主張 0・人が確かめる箇所 23 件・候補の外の資料で裏付け 3 件 / 注意: 根拠の基準日が古い【/事実の照合】"
 summary: "土地は路線価方式か倍率方式、建物は固定資産税評価額に1.0を乗じて評価します。倍率方式の計算例と小規模宅地等の減額まで、相続税評価額の求め方を整理します。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ 論点別ルールが未反映: tsutatsu_citation（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: expired_education_fund_gift（該当箇所が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-18T17:05:06.919+09:00"
+publish_at: "2026-12-19T11:36:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-18T00:07:12.520Z"
-updated_at: "2026-12-18T00:07:12.520Z"
+updated_at: "2026-12-18T17:05:06.919+09:00"
 fact_check_version: 1
 fact_check_status: "revise"
 fact_check_summary: "主張 52 件: 裏付けあり 44・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 1・上限で未照合 17・捨てた主張 0・人が確かめる箇所 23 件・候補の外の資料で裏付け 3 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: true
+publish_slot: "morning"
+fact_check_override: true
+fact_check_override_at: "2026-12-18T17:05:06.919+09:00"
+fact_check_override_status: "revise"
+fact_check_override_summary: "主張 52 件: 裏付けあり 44・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 1・上限で未照合 17・捨てた主張 0・人が確かめる箇所 23 件・候補の外の資料で裏付け 3 件"
+fact_check_override_sha: "0510021c493df34b33d494d9c7947a5895a5d802"
 ---
 
 実家の土地と建物を相続することになり、市役所から届いた固定資産税の課税明細書を前に「この金額がそのまま相続税の対象になるのだろうか」と迷っていませんか。土地と建物では評価のしかたが違うため、同じ手順で計算できるわけではありません。
