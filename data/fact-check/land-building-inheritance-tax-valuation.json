@@ -1,0 +1,2900 @@
+{
+  "version": 1,
+  "logic_version": "plan2-s12",
+  "status": "revise",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "extract_model": "claude-opus-5-5",
+  "effort": null,
+  "extract_effort": null,
+  "batch": true,
+  "checked_at": "2026-12-18T00:08:52.714Z",
+  "body_sha256": "28ac785035828bbe4c1fd3dbdfefcfe5b0134a146b3e48c96b0f3f46430fd143",
+  "claims": [
+    {
+      "id": "c1",
+      "sentence": "相続税の計算全体は、この評価額を合計して基礎控除（3,000万円＋600万円×法定相続人の数）を差し引く流れです。",
+      "heading": "先に結論から",
+      "type": "金額",
+      "subject": "相続税の基礎控除",
+      "claim": "基礎控除は3,000万円＋600万円×法定相続人の数である",
+      "s": 24,
+      "status": "裏付けあり",
+      "quote": "基礎控除額は、3,000万円＋（600万円×法定相続人の数（注3））の算式で計算します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm",
+        "law:sozokuzei:15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、申告期限までに分割されていない宅地等には適用されません。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "期限",
+      "subject": "小規模宅地等の特例",
+      "claim": "申告期限までに分割されていない宅地等には適用されない",
+      "s": 88,
+      "status": "食い違い",
+      "quote": "また、この特例の対象となり得る宅地等やその他一定の特例の対象となり得る財産や宅地等を取得した相続人等が2人以上いる場合には、この特例の適用を受けようとする宅地等の選択についてその全員が同意しており、かつ、原則として相続税の申告期限までに分割されていることが必要です。 なお、相続税の申告期限までにこの特例の対象となり得る宅地等が未分割である場合には、コード4208「相続財産が分割されていないときの申告｜を参照してくださ",
+      "correct": "原則として相続税の申告期限までに分割されていることが必要だが、申告期限までに未分割の場合でもその後に分割されれば適用を受けられる場合がある（コード4208参照）",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:69の5-11",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "結論から言うと、土地は路線価方式か倍率方式で計算し、建物は固定資産税評価額に1.0を乗じた金額、つまり固定資産税評価額そのもので評価します。",
+      "heading": "",
+      "type": "割合",
+      "subject": "家屋の評価",
+      "claim": "建物は固定資産税評価額に1.0を乗じた金額、つまり固定資産税評価額そのもので評価する",
+      "s": 7,
+      "status": "裏付けあり",
+      "quote": "家屋 固定資産税評価額に1.0を乗じて計算した金額によって評価します。 したがって、その評価額は固定資産税評価額と同じです。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "| 建物 | 固定資産税評価額×1.0 | 固定資産税評価額 |",
+      "heading": "先に結論から",
+      "type": "割合",
+      "subject": "家屋の評価",
+      "claim": "建物は固定資産税評価額×1.0で評価する",
+      "s": 21,
+      "status": "裏付けあり",
+      "quote": "家屋 固定資産税評価額に1.0を乗じて計算した金額によって評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "家屋はこの分かれ方がなく、固定資産税評価額に1.0を乗じた金額で評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "割合",
+      "subject": "家屋の評価",
+      "claim": "家屋は地域で分かれず固定資産税評価額に1.0を乗じた金額で評価する",
+      "s": 45,
+      "status": "裏付けあり",
+      "quote": "家屋 固定資産税評価額に1.0を乗じて計算した金額によって評価します。 したがって、その評価額は固定資産税評価額と同じです。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "建物は、固定資産税評価額に1.0を乗じた金額で評価します。",
+      "heading": "【手順④】建物の評価額を出して合計する",
+      "type": "割合",
+      "subject": "家屋の評価",
+      "claim": "建物は固定資産税評価額に1.0を乗じた金額で評価する",
+      "s": 75,
+      "status": "裏付けあり",
+      "quote": "家屋 固定資産税評価額に1.0を乗じて計算した金額によって評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "建築中の家屋は固定資産税評価額が付いていないため、費用現価の額に70％を乗じた金額で評価します。",
+      "heading": "【手順④】建物の評価額を出して合計する",
+      "type": "割合",
+      "subject": "建築中の家屋",
+      "claim": "建築中の家屋は費用現価の額に70％を乗じた金額で評価する",
+      "s": 77,
+      "status": "裏付けあり",
+      "quote": "そこで、建築中の家屋の価額は、その家屋の費用現価の70パーセントに相当する金額によって評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm",
+        "tsutatsu:hyoka:91",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "| 特定事業用宅地等・特定居住用宅地等・特定同族会社事業用宅地等 | 特定事業用等400㎡以下、特定居住用330㎡以下 | 80％減額（価額の20％で評価） |",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "割合",
+      "subject": "小規模宅地等の特例",
+      "claim": "特定事業用・特定居住用・特定同族会社事業用宅地等は80％減額となる",
+      "s": 86,
+      "status": "裏付けあり",
+      "quote": "相続開始の直前における宅地等の利用区分要件限度面積減額される割合被相続人等の事業の用に供されていた宅地等貸付事業以外の事業用の宅地等 ① 特定事業用宅地等に該当する宅地等 400 80％ 貸付事業用の宅地等一定の法人に貸し付けられ、その法人の事業(貸付事業を除きます。)用の宅地等 ② 特定同族会社事業用宅地等に該当する宅地等 400 80％ ③ 貸付事業用宅地等に該当する宅地等 200 50％ 一定の法人に貸し付けられ、その法人の貸付事業用の宅地等 ④ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の貸付事業用の宅地等 ⑤ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の居住の用に供されていた宅地等 ⑥ 特定居住用宅地等に該当する宅地等 330 80％ 特例の適用を選択する宅地等が以下のいずれに該当するかに応じて、限度面積を判定します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:70の6の10-17",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "| 貸付事業用宅地等 | 200㎡以下 | 50％減額（価額の50％で評価） |",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "割合",
+      "subject": "小規模宅地等の特例",
+      "claim": "貸付事業用宅地等は50％減額となる",
+      "s": 87,
+      "status": "裏付けあり",
+      "quote": "相続開始の直前における宅地等の利用区分要件限度面積減額される割合被相続人等の事業の用に供されていた宅地等貸付事業以外の事業用の宅地等 ① 特定事業用宅地等に該当する宅地等 400 80％ 貸付事業用の宅地等一定の法人に貸し付けられ、その法人の事業(貸付事業を除きます。)用の宅地等 ② 特定同族会社事業用宅地等に該当する宅地等 400 80％ ③ 貸付事業用宅地等に該当する宅地等 200 50％ 一定の法人に貸し付けられ、その法人の貸付事業用の宅地等 ④ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の貸付事業用の宅地等 ⑤ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の居住の用に供されていた宅地等 ⑥ 特定居住用宅地等に該当する宅地等 330 80％ 特例の適用を選択する宅地等が以下のいずれに該当するかに応じて、限度面積を判定します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "tsutatsu:sochi_sozoku:70の6の10-17",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "路線価図や評価倍率表は年分ごとに公表されているため、どの年分を使うかは国税庁の説明で確認してください。",
+      "heading": "いつの時点の路線価を使えばよいですか？",
+      "type": "適用年",
+      "subject": "路線価図・評価倍率表",
+      "claim": "路線価図や評価倍率表は年分ごとに公表されている",
+      "s": 123,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "令和6年1月1日以後に取得した居住用の区分所有財産は、区分所有補正率を乗じて計算する場合があります。",
+      "heading": "マンションの敷地はどう評価しますか？",
+      "type": "適用年",
+      "subject": "区分所有補正率",
+      "claim": "令和6年1月1日以後取得の居住用区分所有財産は区分所有補正率を乗じる場合がある",
+      "s": 133,
+      "status": "裏付けあり",
+      "quote": "ただし、令和6年1月1日以後に相続、遺贈または贈与により取得した「居住用の区分所有財産」（いわゆる分譲マンション）については、それぞれの価額に区分所有補正率を乗じて計算し、その合計額により評価する場合があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "その時価を出すための共通ルールが財産評価基本通達で、土地は地目ごとに評価し、一体として利用されている一団の土地が2以上の地目からなる場合は、主たる地目からなるものとして一団ごとに評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "番号",
+      "subject": "財産評価基本通達",
+      "claim": "時価を出す共通ルールは財産評価基本通達である",
+      "s": 41,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:7"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "要件の細部は国税庁タックスアンサーNo.4124で確認してください。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "番号",
+      "subject": "小規模宅地等の特例",
+      "claim": "要件の細部は国税庁タックスアンサーNo.4124で確認できる",
+      "s": 89,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目相続税概要個人が、相続や遺贈によって取得した財産のうち、その相続開始の直前において被相続人または被相続人と生計を一にしていた被相続人の親族（「被相続人等」といいます。）の事業の用または居住の用に供されていた宅地等（土地または土地の上に存する権利をいいます。以下同じです。）のうち一定のものがある場合には、その宅地等のうち一定の面積までの部分（「小規模宅地等」といいます。）については、相続税の課税価格に算入すべき価額の計算上、下記の「減額される割合等」の表に掲げる区分ごとにそれぞれに掲げる割合を減額します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm",
+        "tsutatsu:sochi_sozoku:69の5-13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "| 特例の対象になりそうな宅地か | 国税庁タックスアンサーNo.4124 |",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "番号",
+      "subject": "小規模宅地等の特例",
+      "claim": "特例の対象かは国税庁タックスアンサーNo.4124で確認する",
+      "s": 111,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目相続税概要個人が、相続や遺贈によって取得した財産のうち、その相続開始の直前において被相続人または被相続人と生計を一にしていた被相続人の親族（「被相続人等」といいます。）の事業の用または居住の用に供されていた宅地等（土地または土地の上に存する権利をいいます。以下同じです。）のうち一定のものがある場合には、その宅地等のうち一定の面積までの部分（「小規模宅地等」といいます。）については、相続税の課税価格に算入すべき価額の計算上、下記の「減額される割合等」の表に掲げる区分ごとにそれぞれに掲げる割合を減額します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/11.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "相続税や贈与税を計算するときは、相続や贈与で取得した土地や家屋を評価する必要があります。",
+      "heading": "先に結論から",
+      "type": "要件",
+      "subject": "土地家屋の評価",
+      "claim": "相続税・贈与税の計算では相続や贈与で取得した土地や家屋を評価する必要がある",
+      "s": 15,
+      "status": "裏付けあり",
+      "quote": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 相続税や贈与税を計算するときに、相続や贈与などにより取得した土地や家屋を評価する必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "土地は地目ごとに評価し、宅地・田・畑・山林などの区分に応じて方法を選びます。",
+      "heading": "先に結論から",
+      "type": "要件",
+      "subject": "土地の評価",
+      "claim": "土地は宅地・田・畑・山林などの地目ごとに評価し、区分に応じて方法を選ぶ",
+      "s": 22,
+      "status": "裏付けあり",
+      "quote": "土地 土地は、原則として、宅地、田、畑、山林などの地目ごとに評価します。 土地の評価方法には、路線価方式と倍率方式があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "その時価を出すための共通ルールが財産評価基本通達で、土地は地目ごとに評価し、一体として利用されている一団の土地が2以上の地目からなる場合は、主たる地目からなるものとして一団ごとに評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "要件",
+      "subject": "土地の評価単位",
+      "claim": "2以上の地目からなる一体利用の土地は主たる地目として一団ごとに評価する",
+      "s": 41,
+      "status": "裏付けあり",
+      "quote": "(説明) 一体として利用されている一団の土地が2以上の地目からなる場合には、その一団の土地は、そのうちの主たる地目からなるものとして、その一団の土地ごとに評価するものとしています(評基通7)。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/law/shitsugi/hyoka/02/07.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4603.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/01.htm",
+        "tsutatsu:hyoka:7-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/02/07.htm"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "路線価とは、路線（道路）に面する標準的な宅地の1平方メートル当たりの価額のことで、路線価図には千円単位で表示されています。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "要件",
+      "subject": "路線価",
+      "claim": "路線価は道路に面する標準的宅地の1㎡当たり価額で、千円単位で表示される",
+      "s": 43,
+      "status": "裏付けあり",
+      "quote": "路線価とは、路線（道路）に面する標準的な宅地の1平方メートル当たりの価額のことで、路線価図には千円単位で表示しています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "倍率方式は、路線価が定められていない地域の土地の評価方法です。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "要件",
+      "subject": "倍率方式",
+      "claim": "倍率方式は路線価が定められていない地域の土地の評価方法である",
+      "s": 62,
+      "status": "裏付けあり",
+      "quote": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 倍率方式は、路線価が定められていない地域の土地の評価方法です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "評価倍率表は地域ごとに、宅地・田・畑・山林・原野・牧場・池沼といった地目別に倍率が定められています。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "要件",
+      "subject": "評価倍率表",
+      "claim": "評価倍率表は地域ごとに宅地・田・畑・山林など地目別に倍率を定めている",
+      "s": 65,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "費用現価とは、課税時期までにその家屋に投下された建築費用の額を、課税時期の価額に引き直した額の合計です。",
+      "heading": "【手順④】建物の評価額を出して合計する",
+      "type": "要件",
+      "subject": "費用現価",
+      "claim": "費用現価は課税時期までに投下された建築費用を課税時期の価額に引き直した額の合計",
+      "s": 78,
+      "status": "裏付けあり",
+      "quote": "建築中の家屋の価額＝費用現価の額×70％ この算式における「費用現価の額」とは、課税時期（相続または遺贈の場合は被相続人の死亡の日、贈与の場合は贈与により財産を取得した日）までにその家屋に投下された建築費用の額を、課税時期の価額に引き直した額の合計額のことをいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "宅地等が事業の用や居住の用に供されていた場合、小規模宅地等の特例で評価額を減額できます。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "要件",
+      "subject": "小規模宅地等の特例",
+      "claim": "事業用・居住用に供されていた宅地等は小規模宅地等の特例で評価額を減額できる",
+      "s": 82,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目相続税概要個人が、相続や遺贈によって取得した財産のうち、その相続開始の直前において被相続人または被相続人と生計を一にしていた被相続人の親族（「被相続人等」といいます。）の事業の用または居住の用に供されていた宅地等（土地または土地の上に存する権利をいいます。以下同じです。）のうち一定のものがある場合には、その宅地等のうち一定の面積までの部分（「小規模宅地等」といいます。）については、相続税の課税価格に算入すべき価額の計算上、下記の「減額される割合等」の表に掲げる区分ごとにそれぞれに掲げる割合を減額します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/11.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm",
+        "tsutatsu:hyoka:21-2"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "| 特定事業用宅地等・特定居住用宅地等・特定同族会社事業用宅地等 | 特定事業用等400㎡以下、特定居住用330㎡以下 | 80％減額（価額の20％で評価） |",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "要件",
+      "subject": "小規模宅地等の特例",
+      "claim": "限度面積は特定事業用等400㎡以下、特定居住用330㎡以下である",
+      "s": 86,
+      "status": "裏付けあり",
+      "quote": "相続開始の直前における宅地等の利用区分要件限度面積減額される割合被相続人等の事業の用に供されていた宅地等貸付事業以外の事業用の宅地等 ① 特定事業用宅地等に該当する宅地等 400 80％ 貸付事業用の宅地等一定の法人に貸し付けられ、その法人の事業(貸付事業を除きます。)用の宅地等 ② 特定同族会社事業用宅地等に該当する宅地等 400 80％ ③ 貸付事業用宅地等に該当する宅地等 200 50％ 一定の法人に貸し付けられ、その法人の貸付事業用の宅地等 ④ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の貸付事業用の宅地等 ⑤ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の居住の用に供されていた宅地等 ⑥ 特定居住用宅地等に該当する宅地等 330 80％ 特例の適用を選択する宅地等が以下のいずれに該当するかに応じて、限度面積を判定します。 特例の適用を選択する宅地等限度面積特定事業用等宅地等（①または②）および特定居住用宅地等（⑥） （貸付事業用宅地等がない場合） （①＋②）≦400㎡ ⑥≦330㎡ 両方を選択する場合は、合計730㎡ 貸付事業用宅地等（③、④または⑤）およびそれ以外の宅地等（①、②または⑥） （貸付事業用宅地等がある場合） （①＋②）×200/400＋⑥×200/330 ＋（③＋④＋⑤）≦200㎡ （注） 特例を適用する宅地等が配偶者居住権の目的となっている建物の敷地の用に供される宅地等またはその宅地等を配偶者居住権に基づき使用する権利の全部または一部である場合には、その宅地等の面積に、",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "tsutatsu:sochi_sozoku:70の6の10-17",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:hyoka:21-2"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "| 貸付事業用宅地等 | 200㎡以下 | 50％減額（価額の50％で評価） |",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "要件",
+      "subject": "小規模宅地等の特例",
+      "claim": "貸付事業用宅地等の限度面積は200㎡以下である",
+      "s": 87,
+      "status": "裏付けあり",
+      "quote": "相続開始の直前における宅地等の利用区分要件限度面積減額される割合被相続人等の事業の用に供されていた宅地等貸付事業以外の事業用の宅地等 ① 特定事業用宅地等に該当する宅地等 400 80％ 貸付事業用の宅地等一定の法人に貸し付けられ、その法人の事業(貸付事業を除きます。)用の宅地等 ② 特定同族会社事業用宅地等に該当する宅地等 400 80％ ③ 貸付事業用宅地等に該当する宅地等 200 50％ 一定の法人に貸し付けられ、その法人の貸付事業用の宅地等 ④ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の貸付事業用の宅地等 ⑤ 貸付事業用宅地等に該当する宅地等 200 50％ 被相続人等の居住の用に供されていた宅地等 ⑥ 特定居住用宅地等に該当する宅地等 330 80％ 特例の適用を選択する宅地等が以下のいずれに該当するかに応じて、限度面積を判定します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "tsutatsu:sochi_sozoku:70の6の10-18",
+        "tsutatsu:sochi_sozoku:70の6の10-17",
+        "tsutatsu:hyoka:21-2"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "地積規模の大きな宅地は、三大都市圏では500㎡以上、それ以外の地域では1,000㎡以上の宅地が対象で、倍率地域では固定資産税評価額×倍率の額と、標準的な間口・奥行を有する宅地として計算した額のいずれか低い額で評価します。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "要件",
+      "subject": "地積規模の大きな宅地",
+      "claim": "三大都市圏では500㎡以上、それ以外では1,000㎡以上の宅地が対象である",
+      "s": 92,
+      "status": "裏付けあり",
+      "quote": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 地積規模の大きな宅地とは 地積規模の大きな宅地とは、三大都市圏においては500平方メートル以上の地積の宅地、三大都市圏以外の地域においては1,000平方メートル以上の地積の宅地をいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "売買実例価額や公示価格などを基に評定されたものですが、そのまま市場価格ではありません。",
+      "heading": "間違えやすいところ",
+      "type": "要件",
+      "subject": "路線価",
+      "claim": "路線価は売買実例価額や公示価格などを基に評定される",
+      "s": 100,
+      "status": "裏付けあり",
+      "quote": "路線価は、路線に接する宅地で次に掲げるすべての事項に該当するものについて、売買実例価額、公示価格（地価公示法（昭和44年法律第49号）第6条((標準地の価格等の公示))の規定により公示された標準地の価格をいう。以下同じ。）、不動産鑑定士等による鑑 定評価額（不動産鑑定士又は不動産鑑定士補が国税局長の委嘱により鑑定評価した価額をいう。以下同じ。）、精通者意見価格等を基として国税局長がその路線ごとに評定した1平方メートル当たりの価額とする。",
+      "correct": "",
+      "evidence_id": "tsutatsu:hyoka:14",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "土地は宅地、田、畑、山林などの地目ごとに評価します。",
+      "heading": "土地の一部が農地や山林のときはどうなりますか？",
+      "type": "要件",
+      "subject": "土地の評価",
+      "claim": "土地は宅地・田・畑・山林などの地目ごとに評価する",
+      "s": 128,
+      "status": "裏付けあり",
+      "quote": "土地 土地は、原則として、宅地、田、畑、山林などの地目ごとに評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "結論から言うと、土地は路線価方式か倍率方式で計算し、建物は固定資産税評価額に1.0を乗じた金額、つまり固定資産税評価額そのもので評価します。",
+      "heading": "",
+      "type": "判定",
+      "subject": "土地の評価",
+      "claim": "土地は路線価方式か倍率方式で計算する",
+      "s": 7,
+      "status": "裏付けあり",
+      "quote": "土地の評価方法には、路線価方式と倍率方式があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "| 土地（路線価がある地域） | 路線価方式 | 路線価×各種補正率×面積 |",
+      "heading": "先に結論から",
+      "type": "判定",
+      "subject": "路線価方式",
+      "claim": "路線価がある地域の土地は路線価×各種補正率×面積で評価する",
+      "s": 19,
+      "status": "裏付けあり",
+      "quote": "イ 路線価方式 路線価方式は、路線価が定められている地域の土地を評価する方法です。路線価とは、路線（道路）に面する標準的な宅地の1平方メートル当たりの価額のことで、路線価図には千円単位で表示しています。 路線価方式における土地の価額は、路線価をその土地の形状等に応じた奥行価格補正率などの各種補正率で補正した後に、その土地の面積を乗じて計算します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "| 土地（路線価がない地域） | 倍率方式 | 固定資産税評価額×倍率 |",
+      "heading": "先に結論から",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "路線価がない地域の土地は固定資産税評価額×倍率で評価する",
+      "s": 20,
+      "status": "裏付けあり",
+      "quote": "路線価が定められていない地域の土地を評価する場合には、その土地の固定資産税評価額（注1）に一定の倍率（注2）を乗じて計算した金額で評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "建物は計算らしい計算がなく、固定資産税評価額がそのまま評価額になります。",
+      "heading": "先に結論から",
+      "type": "判定",
+      "subject": "家屋の評価",
+      "claim": "建物は固定資産税評価額がそのまま評価額になる",
+      "s": 23,
+      "status": "裏付けあり",
+      "quote": "家屋 固定資産税評価額に1.0を乗じて計算した金額によって評価します。 したがって、その評価額は固定資産税評価額と同じです。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "相続税の計算全体は、この評価額を合計して基礎控除（3,000万円＋600万円×法定相続人の数）を差し引く流れです。",
+      "heading": "先に結論から",
+      "type": "判定",
+      "subject": "相続税の計算",
+      "claim": "相続税は評価額を合計して基礎控除を差し引いて計算する",
+      "s": 24,
+      "status": "裏付けあり",
+      "quote": "イ上記の「各人の課税価格の計算」で計算した各人の課税価格を合計して、課税価格の合計額を計算します。 各人の課税価格の合計 ＝ 課税価格の合計額（正味の遺産額） ロ課税価格の合計額から基礎控除額を差し引いて、課税される遺産の総額（課税遺産総額）を計算します。 課税価格の合計額 － 基礎控除額（3,000万円 ＋ 600万円 × 法定相続人の数） ＝ 課税遺産総額 （注1） 法定相続人の数は、相続の放棄をした人がいても、その放棄がなかったものとした場合の相続人の数をいいます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "この地域は路線価が設定されているため、土地は路線価方式で計算します。",
+      "heading": "よくある2つの場面",
+      "type": "判定",
+      "subject": "路線価方式",
+      "claim": "路線価が設定されている地域の土地は路線価方式で計算する",
+      "s": 33,
+      "status": "裏付けあり",
+      "quote": "イ 路線価方式 路線価方式は、路線価が定められている地域の土地を評価する方法です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "家屋は固定資産税評価額をそのまま使います。",
+      "heading": "よくある2つの場面",
+      "type": "判定",
+      "subject": "家屋の評価",
+      "claim": "家屋は固定資産税評価額をそのまま使う",
+      "s": 34,
+      "status": "裏付けあり",
+      "quote": "家屋 固定資産税評価額に1.0を乗じて計算した金額によって評価します。 したがって、その評価額は固定資産税評価額と同じです。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "この場合は倍率方式になり、宅地と田でそれぞれ違う倍率を使います。",
+      "heading": "よくある2つの場面",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "路線価がない地域では倍率方式となり、宅地と田で違う倍率を使う",
+      "s": 37,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:25-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "土地の評価額は固定資産税評価額に倍率を乗じた金額なので、固定資産税評価額より大きくなります。",
+      "heading": "よくある2つの場面",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "倍率方式の土地評価額は固定資産税評価額より大きくなる",
+      "s": 38,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "相続や贈与で取得した財産は、取得した時点の時価で評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "判定",
+      "subject": "財産の評価",
+      "claim": "相続や贈与で取得した財産は取得時点の時価で評価する",
+      "s": 40,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+        "tsutatsu:hyoka:25-2",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "土地の評価方法は、路線価が定められている地域かどうかで分かれます。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "判定",
+      "subject": "土地の評価",
+      "claim": "土地の評価方法は路線価が定められている地域かどうかで分かれる",
+      "s": 42,
+      "status": "裏付けあり",
+      "quote": "イ 路線価方式 路線価方式は、路線価が定められている地域の土地を評価する方法です。路線価とは、路線（道路）に面する標準的な宅地の1平方メートル当たりの価額のことで、路線価図には千円単位で表示しています。 路線価方式における土地の価額は、路線価をその土地の形状等に応じた奥行価格補正率などの各種補正率で補正した後に、その土地の面積を乗じて計算します。 ロ 倍率方式 倍率方式は、路線価が定められていない地域の土地を評価する方法です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "一方、路線価が定められていない地域では、固定資産税評価額に一定の倍率を乗じる倍率方式を使います。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "路線価がない地域では固定資産税評価額に一定の倍率を乗じる倍率方式を使う",
+      "s": 44,
+      "status": "裏付けあり",
+      "quote": "ロ 倍率方式 倍率方式は、路線価が定められていない地域の土地を評価する方法です。倍率方式における土地の価額は、その土地の固定資産税評価額（都税事務所や、市（区）役所または町村役場で確認してください。）に一定の倍率を乗じて計算します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "土地のように地域で方法が変わることはありません。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "判定",
+      "subject": "家屋の評価",
+      "claim": "家屋は土地のように地域で評価方法が変わることはない",
+      "s": 46,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "土地が面する道路に路線価が表示されていれば路線価方式、表示がなければ倍率方式になります。",
+      "heading": "【手順①】土地の評価方式がどちらかを確認する",
+      "type": "判定",
+      "subject": "評価方式の判定",
+      "claim": "面する道路に路線価の表示があれば路線価方式、なければ倍率方式となる",
+      "s": 50,
+      "status": "裏付けあり",
+      "quote": "イ 路線価方式 路線価方式は、路線価が定められている地域の土地を評価する方法です。路線価とは、路線（道路）に面する標準的な宅地の1平方メートル当たりの価額のことで、路線価図には千円単位で表示しています。 路線価方式における土地の価額は、路線価をその土地の形状等に応じた奥行価格補正率などの各種補正率で補正した後に、その土地の面積を乗じて計算します。 ロ 倍率方式 倍率方式は、路線価が定められていない地域の土地を評価する方法です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "地目は課税時期の現況で判定するため、登記上の地目と現況が違う場合は注意が必要です。",
+      "heading": "【手順①】土地の評価方式がどちらかを確認する",
+      "type": "判定",
+      "subject": "地目の判定",
+      "claim": "地目は課税時期の現況で判定する",
+      "s": 52,
+      "status": "裏付けあり",
+      "quote": "地目は、課税時期の現況によって判定する。",
+      "correct": "",
+      "evidence_id": "tsutatsu:hyoka:7",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:7"
+      ]
+    },
+    {
+      "id": "c43",
+      "sentence": "路線価方式では、路線価をその土地の形状に応じた補正率で補正したうえで、面積を乗じます。",
+      "heading": "【手順②】路線価方式で土地を計算する",
+      "type": "判定",
+      "subject": "路線価方式",
+      "claim": "路線価方式は路線価を形状に応じた補正率で補正し面積を乗じる",
+      "s": 54,
+      "status": "裏付けあり",
+      "quote": "路線価方式における土地の価額は、路線価をその土地の形状等に応じた奥行価格補正率などの各種補正率で補正した後に、その土地の面積を乗じて計算します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:21"
+      ]
+    },
+    {
+      "id": "c44",
+      "sentence": "一方だけが道路に接する宅地なら、路線価に奥行価格補正率を乗じた額に地積を乗じた金額です。",
+      "heading": "【手順②】路線価方式で土地を計算する",
+      "type": "判定",
+      "subject": "路線価方式",
+      "claim": "一方のみ道路に接する宅地は路線価×奥行価格補正率×地積で評価する",
+      "s": 55,
+      "status": "裏付けあり",
+      "quote": "一方のみが路線に接する宅地の価額は、路線価にその宅地の奥行距離に応じて奥行価格補正率を乗じて求めた価額にその宅地の地積を乗じて計算した価額によって評価する。",
+      "correct": "",
+      "evidence_id": "tsutatsu:hyoka:15",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:15",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c45",
+      "sentence": "角地や二方路線に面する土地では、側方路線影響加算額や二方路線影響加算額を加えます。",
+      "heading": "【手順②】路線価方式で土地を計算する",
+      "type": "判定",
+      "subject": "路線価方式",
+      "claim": "角地や二方路線の土地は側方路線影響加算額や二方路線影響加算額を加える",
+      "s": 56,
+      "status": "裏付けあり",
+      "quote": "路線価が付された地域の宅地を評価する場合 （1） 正面路線価の奥行価格補正 900千円（正面路線価）×奥行価格補正率＝イ （2） 側方路線影響加算額の計算 700千円（側方路線価）×奥行価格補正率×側方路線影響加算率＝ロ （3） 二方路線影響加算額の計算 650千円（裏面路線価）×奥行価格補正率×二方路線影響加算率＝ハ （4） 評価対象地の1平方メートル当たりの価額 イ＋ロ＋ハ＝ニ （5） 評価対象地の評価額 ニ × 面積 （注1） 正面路線は、原則として、その宅地の接する路線価に奥行価格補正率を乗じて計算した金額の高い方の路線とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/03/28.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c46",
+      "sentence": "正面路線は、原則として、接する路線価に奥行価格補正率を乗じた金額が高い方の路線です。",
+      "heading": "【手順②】路線価方式で土地を計算する",
+      "type": "判定",
+      "subject": "正面路線",
+      "claim": "正面路線は原則として路線価×奥行価格補正率が高い方の路線である",
+      "s": 57,
+      "status": "裏付けあり",
+      "quote": "路線価が付された地域の宅地を評価する場合 （1） 正面路線価の奥行価格補正 900千円（正面路線価）×奥行価格補正率＝イ （2） 側方路線影響加算額の計算 700千円（側方路線価）×奥行価格補正率×側方路線影響加算率＝ロ （3） 二方路線影響加算額の計算 650千円（裏面路線価）×奥行価格補正率×二方路線影響加算率＝ハ （4） 評価対象地の1平方メートル当たりの価額 イ＋ロ＋ハ＝ニ （5） 評価対象地の評価額 ニ × 面積 （注1） 正面路線は、原則として、その宅地の接する路線価に奥行価格補正率を乗じて計算した金額の高い方の路線とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4605.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/03/01.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/03/02.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/03/31.htm"
+      ]
+    },
+    {
+      "id": "c47",
+      "sentence": "その土地の固定資産税評価額に、一定の倍率を乗じて計算します。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "倍率方式は固定資産税評価額に一定の倍率を乗じて計算する",
+      "s": 63,
+      "status": "裏付けあり",
+      "quote": "路線価が定められていない地域の土地を評価する場合には、その土地の固定資産税評価額（注1）に一定の倍率（注2）を乗じて計算した金額で評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:14"
+      ]
+    },
+    {
+      "id": "c48",
+      "sentence": "宅地と農地が混在している場合は、地目ごとに分けて計算してください。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "宅地と農地が混在する場合は地目ごとに分けて計算する",
+      "s": 72,
+      "status": "裏付けあり",
+      "quote": "土地 土地は、原則として、宅地、田、畑、山林などの地目ごとに評価します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:25-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c49",
+      "sentence": "なお、固定資産課税台帳に登録されている地積が実際の面積と異なる場合は、実際の面積に対応する固定資産税評価額を仮に求めたうえで、倍率を乗じて計算します。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "台帳地積が実際と異なる場合は実際の面積の評価額を仮に求めて倍率を乗じる",
+      "s": 73,
+      "status": "裏付けあり",
+      "quote": "このような土地を倍率方式により評価する場合には、土地の実際の面積に対応する固定資産税評価額を仮に求め、その金額に倍率を乗じて計算した価額で評価する必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c50",
+      "sentence": "評価額は固定資産税評価額と同じになるため、課税明細書に記載された家屋の評価額をそのまま使えます。",
+      "heading": "【手順④】建物の評価額を出して合計する",
+      "type": "判定",
+      "subject": "家屋の評価",
+      "claim": "課税明細書に記載された家屋の評価額をそのまま使える",
+      "s": 76,
+      "status": "裏付けあり",
+      "quote": "1,750,000千円×1,050,000分の6,300＝10,500千円 区分所有権（家屋部分）の価額 【課税明細書（固定資産税）の例】 ＜計算方法＞ 固定資産税評価額に1.0を乗じて計算します。 4,000,000円×1.0＝4,000,000円 根拠法令等 相法22、評基通1、7、11、13、14、21、21-2、25、26、89、93、措法69の4、平元直評5、令5課評2-74",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:13"
+      ]
+    },
+    {
+      "id": "c51",
+      "sentence": "そこから債務や葬式費用を差し引き、基礎控除を引いて課税遺産総額を出します。",
+      "heading": "【手順④】建物の評価額を出して合計する",
+      "type": "判定",
+      "subject": "課税遺産総額",
+      "claim": "財産合計から債務・葬式費用と基礎控除を差し引いて課税遺産総額を出す",
+      "s": 80,
+      "status": "裏付けあり",
+      "quote": "相続税は、被相続人（亡くなった人のことをいいます。）から相続や遺贈によって取得した財産および相続時精算課税の適用を受けて贈与により取得した財産（「相続時精算課税適用財産」といいます。）の価額の合計額（債務などの金額を控除し、加算対象期間内（注）に被相続人から暦年課税に係る贈与により取得した財産の価額を加算します。）が基礎控除額を超える場合に、その超える部分（課税遺産総額）に対して、課税されます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21-2",
+        "tsutatsu:hyoka:21",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:13",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm"
+      ]
+    },
+    {
+      "id": "c52",
+      "sentence": "貸家の敷地は貸家建付地として、自用地としての価額から自用地価額×借地権割合×借家権割合×賃貸割合を差し引いた金額で評価します。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "判定",
+      "subject": "貸家建付地",
+      "claim": "自用地価額から自用地価額×借地権割合×借家権割合×賃貸割合を差し引いて評価する",
+      "s": 90,
+      "status": "裏付けあり",
+      "quote": "（算式1） 貸家建付地の価額 ＝ 自用地としての価額 － 自用地としての価額 × 借地権割合（注1） × 借家権割合（注1） × 賃貸割合（注2） （注1）「借地権割合」および「借家権割合」は、国税庁ホームページ 「財産評価基準書 路線価図・評価倍率表」 で確認することができます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm",
+        "tsutatsu:hyoka:26",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm"
+      ]
+    }
+  ],
+  "rechecked": [
+    {
+      "id": "c1",
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、原則として申告期限までに分割されていることが必要ですが、申告期限までに分割されていない宅地等でも、その後に分割されれば適用を受けられる場合があります（コード4208「相続財産が分割されていないときの申告」参照）。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "手続",
+      "subject": "小規模宅地等の特例",
+      "claim": "適用には相続税の申告書への記載と添付書類が必要。",
+      "s": 88,
+      "status": "裏付けあり",
+      "quote": "（賃貸人一代限り） 手続きこの特例の適用を受けるためには、相続税の申告書に、この特例の適用を受けようとする旨を記載するとともに、小規模宅地等に係る計算の明細書や遺産分割協議書の写しなど一定の書類を添付する必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:501b044063995a97",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:7d9e4e94fdd4678f",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:0c09e6fcad771320",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:69の5-11:2d09c981ca23a5fb",
+        "tsutatsu:hyoka:21-2:c133dfebad57ebcc"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、原則として申告期限までに分割されていることが必要ですが、申告期限までに分割されていない宅地等でも、その後に分割されれば適用を受けられる場合があります（コード4208「相続財産が分割されていないときの申告」参照）。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "期限",
+      "subject": "小規模宅地等の特例",
+      "claim": "原則として相続税の申告期限までに宅地等が分割されていることが必要。",
+      "s": 88,
+      "status": "裏付けあり",
+      "quote": "また、この特例の対象となり得る宅地等やその他一定の特例の対象となり得る財産や宅地等を取得した相続人等が2人以上いる場合には、この特例の適用を受けようとする宅地等の選択についてその全員が同意しており、かつ、原則として相続税の申告期限までに分割されていることが必要です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:501b044063995a97",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:7d9e4e94fdd4678f",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:0c09e6fcad771320",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:69の5-11:2d09c981ca23a5fb",
+        "tsutatsu:hyoka:21-2:c133dfebad57ebcc"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、原則として申告期限までに分割されていることが必要ですが、申告期限までに分割されていない宅地等でも、その後に分割されれば適用を受けられる場合があります（コード4208「相続財産が分割されていないときの申告」参照）。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "判定",
+      "subject": "小規模宅地等の特例",
+      "claim": "申告期限までに未分割の宅地等でも、その後分割されれば適用を受けられる場合がある。",
+      "s": 88,
+      "status": "裏付けあり",
+      "quote": "なお、この修正申告または更正の請求において上記の特例を適用することができますが、特例の適用ができるのは、原則として申告期限から3年以内に分割があった場合に限られます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4208.htm",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:501b044063995a97",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:7d9e4e94fdd4678f",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:0c09e6fcad771320",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:69の5-11:2d09c981ca23a5fb",
+        "tsutatsu:hyoka:21-2:c133dfebad57ebcc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4208.htm"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、原則として申告期限までに分割されていることが必要ですが、申告期限までに分割されていない宅地等でも、その後に分割されれば適用を受けられる場合があります（コード4208「相続財産が分割されていないときの申告」参照）。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "番号",
+      "subject": "相続財産が分割されていないときの申告",
+      "claim": "未分割時の申告はタックスアンサーのコード4208を参照。",
+      "s": 88,
+      "status": "裏付けあり",
+      "quote": "なお、相続税の申告期限までにこの特例の対象となり得る宅地等が未分割である場合には、コード4208「相続財産が分割されていないときの申告｜を参照してくださ",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:501b044063995a97",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:7d9e4e94fdd4678f",
+        "tsutatsu:hyoka:21-2:c133dfebad57ebcc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4208.htm",
+        "tsutatsu:hyoka:21:d4779ec2704b7c40",
+        "tsutatsu:hyoka:13:fc3c7e8f8abc3d3c"
+      ]
+    }
+  ],
+  "corrections": [
+    {
+      "id": "c2",
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、申告期限までに分割されていない宅地等には適用されません。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "期限",
+      "subject": "小規模宅地等の特例",
+      "claim": "申告期限までに分割されていない宅地等には適用されない",
+      "s": 88,
+      "status": "食い違い",
+      "quote": "また、この特例の対象となり得る宅地等やその他一定の特例の対象となり得る財産や宅地等を取得した相続人等が2人以上いる場合には、この特例の適用を受けようとする宅地等の選択についてその全員が同意しており、かつ、原則として相続税の申告期限までに分割されていることが必要です。 なお、相続税の申告期限までにこの特例の対象となり得る宅地等が未分割である場合には、コード4208「相続財産が分割されていないときの申告｜を参照してくださ",
+      "correct": "原則として相続税の申告期限までに分割されていることが必要だが、申告期限までに未分割の場合でもその後に分割されれば適用を受けられる場合がある（コード4208参照）",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "keep": [],
+      "before": "適用には相続税の申告書への記載と添付書類が必要で、申告期限までに分割されていない宅地等には適用されません。",
+      "after": "適用には相続税の申告書への記載と添付書類が必要で、原則として申告期限までに分割されていることが必要ですが、申告期限までに分割されていない宅地等でも、その後に分割されれば適用を受けられる場合があります（コード4208「相続財産が分割されていないときの申告」参照）。",
+      "generalized": false,
+      "resolved": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+        "tsutatsu:sochi_sozoku:69の5-11",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "その時価を出すための共通ルールが財産評価基本通達で、土地は地目ごとに評価し、一体として利用されている一団の土地が2以上の地目からなる場合は、主たる地目からなるものとして一団ごとに評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "番号",
+      "subject": "財産評価基本通達",
+      "claim": "時価を出す共通ルールは財産評価基本通達である",
+      "s": 41,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "keep": [
+        {
+          "type": "要件",
+          "subject": "土地の評価単位",
+          "claim": "2以上の地目からなる一体利用の土地は主たる地目として一団ごとに評価する"
+        }
+      ],
+      "before": "その時価を出すための共通ルールが財産評価基本通達で、土地は地目ごとに評価し、一体として利用されている一団の土地が2以上の地目からなる場合は、主たる地目からなるものとして一団ごとに評価します。",
+      "after": "",
+      "generalized": true,
+      "reason": "置き換え後の文が元の文と同じです",
+      "resolved": false,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:7"
+      ]
+    }
+  ],
+  "dropped": 17,
+  "discarded": 0,
+  "discarded_claims": [],
+  "calls": [
+    {
+      "task": "extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 6422,
+      "output_chars": 5682,
+      "wait_seconds": 121,
+      "usage": {
+        "input_tokens": 5679,
+        "output_tokens": 5613,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "judge",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 57977,
+      "output_chars": 2986,
+      "wait_seconds": 151,
+      "usage": {
+        "input_tokens": 50314,
+        "output_tokens": 5757,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "repair",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 1548,
+      "output_chars": 286,
+      "wait_seconds": 91,
+      "usage": {
+        "input_tokens": 1216,
+        "output_tokens": 550,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "recheck_extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 582,
+      "output_chars": 400,
+      "wait_seconds": 151,
+      "usage": {
+        "input_tokens": 498,
+        "output_tokens": 637,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "recheck_judge",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 19128,
+      "output_chars": 245,
+      "wait_seconds": 121,
+      "usage": {
+        "input_tokens": 16850,
+        "output_tokens": 722,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "consistency_check",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 7214,
+      "output_chars": 2,
+      "wait_seconds": 122,
+      "usage": {
+        "input_tokens": 6275,
+        "output_tokens": 175,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "input_chars_total": 92871,
+  "output_chars_total": 9601,
+  "review_items": [
+    {
+      "sentence": "確認先は国税庁ホームページの「財産評価基準書 路線価図・評価倍率表」です。",
+      "heading": "【手順①】土地の評価方式がどちらかを確認する",
+      "type": "手続",
+      "subject": "評価方式の確認",
+      "claim": "路線価地域か倍率地域かは国税庁HPの路線価図・評価倍率表で確認する",
+      "s": 49,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:14:a16b12986264dfa8"
+      ]
+    },
+    {
+      "sentence": "固定資産税評価額は都税事務所や市（区）役所、町村役場で確認でき、倍率は「評価倍率表」で確認できます。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "手続",
+      "subject": "固定資産税評価額",
+      "claim": "固定資産税評価額は都税事務所・市区役所・町村役場で、倍率は評価倍率表で確認する",
+      "s": 64,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm:f6bb9f08e838c2c4",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "適用には相続税の申告書への記載と添付書類が必要で、申告期限までに分割されていない宅地等には適用されません。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "手続",
+      "subject": "小規模宅地等の特例",
+      "claim": "適用には相続税の申告書への記載と添付書類が必要である",
+      "s": 88,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm:87663aed6d6f6a5d",
+        "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm:a04668d5e73bf2ae",
+        "tsutatsu:sochi_sozoku:69の5-11:6258d23b639d37db",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070"
+      ]
+    },
+    {
+      "sentence": "ただし、課税時期に現実に貸し付けられていない空き家の敷地は自用地として評価します。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "判定",
+      "subject": "貸家建付地",
+      "claim": "課税時期に現実に貸し付けられていない空き家の敷地は自用地として評価する",
+      "s": 91,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm:533f89d0b55f3bbb",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm:a3ac30f3f7d094ee",
+        "tsutatsu:hyoka:26:a9c5c93e9c5004f3",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a"
+      ]
+    },
+    {
+      "sentence": "地積規模の大きな宅地は、三大都市圏では500㎡以上、それ以外の地域では1,000㎡以上の宅地が対象で、倍率地域では固定資産税評価額×倍率の額と、標準的な間口・奥行を有する宅地として計算した額のいずれか低い額で評価します。",
+      "heading": "評価額が小さくなる特例と評価の調整",
+      "type": "判定",
+      "subject": "地積規模の大きな宅地",
+      "claim": "倍率地域では倍率方式の額と標準的宅地として計算した額のいずれか低い額で評価する",
+      "s": 92,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm:7f3deb4bc29ab39a",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm:bc20d5b0de75520c",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm:10e225cdc960394f",
+        "tsutatsu:hyoka:13:ec33075c35417534"
+      ]
+    },
+    {
+      "sentence": "建物は固定資産税評価額がそのまま評価額になりますが、土地は違います。",
+      "heading": "間違えやすいところ",
+      "type": "判定",
+      "subject": "土地の評価",
+      "claim": "土地は固定資産税評価額がそのまま評価額にはならない",
+      "s": 95,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm:79d5086a6e0f2457",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "路線価地域では路線価図を使い、倍率地域では倍率を乗じます。",
+      "heading": "間違えやすいところ",
+      "type": "判定",
+      "subject": "土地の評価",
+      "claim": "路線価地域では路線価図を使い、倍率地域では倍率を乗じる",
+      "s": 96,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm:bc20d5b0de75520c",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "路線価は相続税や贈与税の評価のために設けられた金額で、実際の売買価格とは異なります。",
+      "heading": "間違えやすいところ",
+      "type": "判定",
+      "subject": "路線価",
+      "claim": "路線価は相続税・贈与税の評価用の金額で実際の売買価格とは異なる",
+      "s": 99,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "tsutatsu:hyoka:14:a16b12986264dfa8",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070"
+      ]
+    },
+    {
+      "sentence": "以前は貸家であっても、課税時期に現実に貸し付けられていない家屋の敷地は自用地として評価します。",
+      "heading": "間違えやすいところ",
+      "type": "判定",
+      "subject": "貸家建付地",
+      "claim": "以前貸家でも課税時期に貸し付けられていない家屋の敷地は自用地として評価する",
+      "s": 102,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm:533f89d0b55f3bbb",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm:a3ac30f3f7d094ee",
+        "tsutatsu:hyoka:26:a9c5c93e9c5004f3",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a"
+      ]
+    },
+    {
+      "sentence": "相続や贈与で取得した財産は、取得の時における時価で評価します。",
+      "heading": "いつの時点の路線価を使えばよいですか？",
+      "type": "判定",
+      "subject": "財産の評価",
+      "claim": "相続や贈与で取得した財産は取得の時における時価で評価する",
+      "s": 122,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm:6167092a0ef2a422",
+        "tsutatsu:hyoka:25-2:c650bd876ab22ccf",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a"
+      ]
+    },
+    {
+      "sentence": "都税事務所や市（区）役所、町村役場で確認できます。",
+      "heading": "固定資産税評価額はどこで確認できますか？",
+      "type": "手続",
+      "subject": "固定資産税評価額",
+      "claim": "固定資産税評価額は都税事務所や市区役所、町村役場で確認できる",
+      "s": 125,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm:f6bb9f08e838c2c4",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "手元に固定資産税の課税明細書があれば、そこに土地と家屋の評価額が記載されています。",
+      "heading": "固定資産税評価額はどこで確認できますか？",
+      "type": "手続",
+      "subject": "固定資産税評価額",
+      "claim": "固定資産税の課税明細書に土地と家屋の評価額が記載されている",
+      "s": 126,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm:f6bb9f08e838c2c4",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "倍率方式の地域では、評価倍率表に地目別の倍率が定められているため、宅地と農地を分けて計算します。",
+      "heading": "土地の一部が農地や山林のときはどうなりますか？",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "倍率地域では地目別の倍率があるため宅地と農地を分けて計算する",
+      "s": 129,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "tsutatsu:hyoka:25-2:c650bd876ab22ccf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070"
+      ]
+    },
+    {
+      "sentence": "マンションは、敷地利用権（土地部分）の価額と区分所有権（家屋部分）の価額の合計で評価します。",
+      "heading": "マンションの敷地はどう評価しますか？",
+      "type": "判定",
+      "subject": "マンションの評価",
+      "claim": "マンションは敷地利用権の価額と区分所有権の価額の合計で評価する",
+      "s": 131,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm:6167092a0ef2a422",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "土地部分は敷地全体の価額に敷地権の割合を乗じ、家屋部分は固定資産税評価額で計算します。",
+      "heading": "マンションの敷地はどう評価しますか？",
+      "type": "判定",
+      "subject": "マンションの評価",
+      "claim": "土地部分は敷地全体の価額×敷地権割合、家屋部分は固定資産税評価額で計算する",
+      "s": 132,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm:6167092a0ef2a422",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21:1edef1a64b092097"
+      ]
+    },
+    {
+      "sentence": "土地は路線価方式か倍率方式で計算し、建物は固定資産税評価額に1.0を乗じた金額で評価します。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "土地家屋の評価",
+      "claim": "土地は路線価方式か倍率方式、建物は固定資産税評価額×1.0で評価する",
+      "s": 135,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "tsutatsu:hyoka:13:ec33075c35417534"
+      ]
+    },
+    {
+      "sentence": "土地は地域と地目で方法が分かれ、建物は地域にかかわらず同じ扱いです。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "土地家屋の評価",
+      "claim": "土地は地域と地目で方法が分かれ、建物は地域にかかわらず同じ扱いである",
+      "s": 136,
+      "status": "上限で未照合",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "tsutatsu:hyoka:13:ec33075c35417534"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "路線価図や評価倍率表は年分ごとに公表されているため、どの年分を使うかは国税庁の説明で確認してください。",
+      "heading": "いつの時点の路線価を使えばよいですか？",
+      "type": "適用年",
+      "subject": "路線価図・評価倍率表",
+      "claim": "路線価図や評価倍率表は年分ごとに公表されている",
+      "s": 123,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "tsutatsu:hyoka:14:a16b12986264dfa8"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "評価倍率表は地域ごとに、宅地・田・畑・山林・原野・牧場・池沼といった地目別に倍率が定められています。",
+      "heading": "【手順③】倍率方式で土地を計算する",
+      "type": "要件",
+      "subject": "評価倍率表",
+      "claim": "評価倍率表は地域ごとに宅地・田・畑・山林など地目別に倍率を定めている",
+      "s": 65,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "tsutatsu:hyoka:14:a16b12986264dfa8"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "この場合は倍率方式になり、宅地と田でそれぞれ違う倍率を使います。",
+      "heading": "よくある2つの場面",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "路線価がない地域では倍率方式となり、宅地と田で違う倍率を使う",
+      "s": 37,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "tsutatsu:hyoka:25-2:c650bd876ab22ccf",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "土地の評価額は固定資産税評価額に倍率を乗じた金額なので、固定資産税評価額より大きくなります。",
+      "heading": "よくある2つの場面",
+      "type": "判定",
+      "subject": "倍率方式",
+      "claim": "倍率方式の土地評価額は固定資産税評価額より大きくなる",
+      "s": 38,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:14:a16b12986264dfa8"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "相続や贈与で取得した財産は、取得した時点の時価で評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "判定",
+      "subject": "財産の評価",
+      "claim": "相続や贈与で取得した財産は取得時点の時価で評価する",
+      "s": 40,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm:6167092a0ef2a422",
+        "tsutatsu:hyoka:25-2:c650bd876ab22ccf",
+        "tsutatsu:hyoka:13:ec33075c35417534",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "土地のように地域で方法が変わることはありません。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "判定",
+      "subject": "家屋の評価",
+      "claim": "家屋は土地のように地域で評価方法が変わることはない",
+      "s": 46,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070",
+        "tsutatsu:hyoka:21-2:558f6bab694341cf",
+        "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm:f6bb9f08e838c2c4",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a",
+        "tsutatsu:hyoka:21:1edef1a64b092097",
+        "tsutatsu:hyoka:13:ec33075c35417534"
+      ]
+    }
+  ],
+  "summary": "主張 52 件: 裏付けあり 44・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 1・上限で未照合 17・捨てた主張 0・人が確かめる箇所 23 件・候補の外の資料で裏付け 3 件",
+  "consistency": {
+    "checked": true,
+    "corrections": [
+      "c2"
+    ],
+    "afters": [
+      "適用には相続税の申告書への記載と添付書類が必要で、原則として申告期限までに分割されていることが必要ですが、申告期限までに分割されていない宅地等でも、その後に分割されれば適用を受けられる場合があります（コード4208「相続財産が分割されていないときの申告」参照）。"
+    ],
+    "findings": [],
+    "dropped": 0
+  },
+  "remaining": [
+    {
+      "id": "c12",
+      "sentence": "その時価を出すための共通ルールが財産評価基本通達で、土地は地目ごとに評価し、一体として利用されている一団の土地が2以上の地目からなる場合は、主たる地目からなるものとして一団ごとに評価します。",
+      "heading": "土地と建物で評価の考え方は違う",
+      "type": "番号",
+      "subject": "財産評価基本通達",
+      "claim": "時価を出す共通ルールは財産評価基本通達である",
+      "s": 41,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+        "tsutatsu:hyoka:21",
+        "tsutatsu:hyoka:21-2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+        "tsutatsu:hyoka:13",
+        "tsutatsu:hyoka:14",
+        "tsutatsu:hyoka:7"
+      ]
+    }
+  ],
+  "slug": "land-building-inheritance-tax-valuation",
+  "evidence": {
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "kind": "taxanswer",
+      "no": "4606",
+      "title": "倍率方式による土地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "text": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 倍率方式は、路線価が定められていない地域の土地の評価方法です。路線価が定められていない地域の土地を評価する場合には、その土地の固定資産税評価額（注1）に一定の倍率（注2）を乗じて計算した金額で評価します。（路線価方式については、 コード4604「路線価方式による宅地の評価」 を参照してください。） （注1）都税事務所や市（区）役所または町村役場で確認することができます。 （注2）倍率は 「評価倍率表」 で確認することができます。 倍率方式による宅地や農地（田）の評価額の計算例 根拠法令等 評基通21、21－2 ",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 163.06,
+      "text_ranges": [
+        [
+          0,
+          290
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "kind": "taxanswer",
+      "no": "4604",
+      "title": "路線価方式による宅地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 141.86,
+      "text_ranges": [
+        [
+          0,
+          1027
+        ]
+      ],
+      "text_deflate_base64": "rVZbduJGEN2KljDM2JlkLTnZi6rlsQUIcHCwGB4jZDAjoyA8Aye8BP7wTlLqbumLLczpFgLxMHGc/Oj0EVT1rXtvVenXYN6hZeMjnY7OWEPPMPOel5a04bBhJZh3eD/7m0IHy/CbzZ0ir3sKr0/4XzXuFFGFcKQHkyJ3igrrkrALSjge8HEtWNorX0doIngR3ITjAYIbNe8QTIQuwgWSPHM+s9ktr10g9Kj3iTYeEbwMnQ7Z7RQ1GzUfNR01ly5uECwkOQSPFjR6eUkL1WBRQPCCpR3ZhZWfRTCCeRWhgsRAsGjjkVqW+H+cl5TDh0qwtBE+I8nT1ohe6wguwkCUkP4pwSGxijdxPQjepjAkZWrNEJx1MSqwP20ED4mOcIngJglNhKVIopItK28Aqqx8PbPyswrrt6PmXSqVR+/vQ9sIljZr+WG7wfpt5Zd372KSVr6+F7Dys8/mYQgvXq38JpKOuOi9uIjCiN1O4zi6+BZZTzTX4p4Z2YL00NG5ZyofUxelA05e9Gy+lHuNQusLFB8EimBm/DOKn863KMJ26XXlPpsv5U5QlASKM4Ei1iP2/6ssGntSQdJZ+XnU+vJZklnzIuv58azxGxmp5ZVnU4mad/yhICLY0DnQP7YuLVo0e5W2YtxyGxuz4n3axtI17lFOkJSDqYlQRejG3MqcVnT1e0x45FYRLkThSS8k9yYmlydLwGo8UmOG4PHKI0IPSf59ML8PJrlUqLuBtgV7UJ+oRvTJF/n0doq4vti0ZnKfG8ED/8NZdxfJv6XQdXO7VO9Qr7ZXXw8hJybGfyXToNeGPDgxPXsT6VDWQ9bCcTOq3wldKuN9XUh5l8pdmWJHxY1+FLwKJ5oUVTjRPOuJmvBD60MEl3dmOwPPmPF+VlD31JAUWTLQEHQTQJKV/5RLIsF8FKdM4oW9J1YZ8eJVaDsIA4XWF9wp0hmgVpf92UKtJg5kokj+vodiXVQOL9nqq7zJwEdn90bTXUW2lt0hgZQTBwvdj+yRtDBywcqOg0F69Ml16G66KpiokeYgGBLvdv2uAf7vGUVxL++P9BUnBry8cXBktUq19+2cefXSSjbcq3bLv83Mhs7R2W6kE+wYZ03YVwSC0BZEEoIqiM8vzxLlfi3LDMkgAI/mpsIfpMwaWfmyh3CxPz5OdC+4wbyNoCN0T7XxjhFTTL+evL/V+farh91OqV8SAImemvg5qeswZayc8Fm/GtPDnAeqP2xWalycgqpBG3KOlHIiWJ5PBMdysGqRjx5ZfYKq2M3lYPF00GciDOFG0m1IVQrb4llryvKtzSexUJlas0itZT6gCpkz8ThfLb5kflZ+AA=="
+    },
+    "tsutatsu:hyoka:21-2": {
+      "id": "tsutatsu:hyoka:21-2",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "21-2",
+      "variant": 0,
+      "title": "財産評価基本通達 （倍率方式による評価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/04.htm",
+      "law_version": "",
+      "text": "倍率方式により評価する宅地の価額は、その宅地の固定資産税評価額に地価事情の類似する地域ごとに、その地域にある宅地の売買実例価額、公示価格、不動産鑑定士等による鑑定評価額、精通者意見価格等を基として国税局長の定める倍率を乗じて計算した金額によって評価する。ただし、倍率方式により評価する地域（以下「倍率地域」という。）に所在する20－2((地積規模の大きな宅地の評価))に定める地積規模の大きな宅地（22－2((大規模工場用地))に定める大規模工場用地を除く。）の価額については、本項本文の定めにより評価した価額が、その宅地が標準的な間口距離及び奥行距離を有する宅地であるとした場合の1平方メートル当たりの価額を14((路線価))に定める路線価とし、かつ、その宅地が14－2((地区))に定める普通住宅地区に所在するものとして20－2の定めに準じて計算した価額を上回る場合には、20－2の定めに準じて計算した価額により評価する。（昭41直資3－19・平3課評2－4外・平11課評2－2外・平29課評2－46外改正）",
+      "score": 138.55,
+      "text_ranges": [
+        [
+          0,
+          456
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm",
+      "kind": "taxanswer",
+      "no": "4102",
+      "title": "相続税がかかる場合",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4102.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 74.74,
+      "text_ranges": [
+        [
+          0,
+          2082
+        ]
+      ],
+      "text_deflate_base64": "xVjdVuJIEH6VXOo5eyHoOrvPsmffJd2iEwyIOiqLOCIjQhQNK7Cz/ATmYt9kK90JV3mFPVWdhABBnf2ZvYN0d/1+9VV1/+SOG+K08IMY9nfklZGR5TuvNBVXluydu+OG95T/WROdqf9c96wjr2p71YH3+dKzjmST+02m/amPNXlpA88DKwOzcWVvX9w8g17wu3Xv7Bb4qTpEG2rALGBF0IvADoEbwHrep5GwL72znjg5VGcDx4j1BE4eWBs4B53FH4HZ7vjc+y0H7AswWxgHwEzgh8BzwCrAcn7r1n94BJ5LHlEqgNlkiUnGPAC7B34qj7q+o1xoAssBm5IcG1gLdAaMAy8BqwJrihL39lvRzhKwG2DneETnWkJZB3Tmf2qrL+5oFDiGO6rTgQdgt8Bq7mhECj5gRPgpaY0U65zcNoHnw9jx3IyN/L5BsTBIQlOULsS0rMIaxjqOKZ2SFe51p55d9h+6KgQzdu+doTpRKgM7Adb0+4Y7OArF8sNVmYFjgF5IFaikhaoxo1aaF7Y7rc/qRczTseFbxqxeDBxD8N+EWQkTwOzZ+xPcg5lozSoNNEBn4vDGs8sKfvKqNrv4IA72A8eQPUvBIhlhFS552RTDfuRv2/3CgZuv+jg3kp8qpbSa9KIgaiOvcaTMUzv9z/vADOCmuOmLY0oNYuUjMDtemu1ZwjgIHCOK2Mg7u/V+L1EQ0AXRmYZg0llk9jnwQqxdix1e9DYsxdmFKVqmLN8BK8xrOZOVV8Y2VrM7vhN5Cn5oZCc1sMA6SXkiX9wWwz4ePtinvD5geUU2+fc9MrqkxAHvwZ4De/mdzG7gnGDpU8Tj4EYxtTAE9aIKIvqVyBaGQy9SJZz5zdZybVGhRE4sUkFU1xH2+0X6XhBf9v0mm1sfJQc9rhyv1iguPY2pTBVThaXp1e5UycryXeAYM/1SDAZLEV0jx6YjWATelwIlCUGa2QJmyisjCm8rzPQyxJgln27FSY8KF4GDsVv58jZsdhIRKxD7mfOMRkT3NVGNjE4zyFJBcQeHvvUL8Abs1REgfCCqPVJmkVxMSbIiECCv8kyCRlQ0UcjHa7Uz4iLmnzwKp+R3x0h3kQ8h56SRDIqlcojgYr7AJDExyp6VxfQSa2C8WQ07FXrYXiqZ1eRihLa/29racgfvxcFB4JiBY+xGf/8oy9459sUkqs5/VUq3AycfwsouC6cErOVbxhJthcSRCZy89pawKt9khcdsiE2LKGUXKSUcDxC000K8P5VV36CuDaxBraIZFpCSNu9MNTHsU2M/o5S0Y3h+rReriFnTHcMcrxbTHC6sJm0z5O5orlHlooS407q8cYC1MS/7d8l0rOfMre11DZaqaiAPr19ixjkOtXVYJkSmEz8R0N9qpGtnkNarTSLzn7SIeW1oi/60Z41D8XRMxJebc6LOUksMm/JxGzjD9h0eVN8pgnYtRRTCuZNBEUs7cL7JxRycJSVTCtFyT9UWyJfY1pveC7Pi69iBk/yWRuUmiV4Y/5LADIcKbsYB9zo5Ue0qp+Qj9io6exBSF2U3Ocst2Leo1XpZx7qDL5/SNjKb2sr024ovFUnkkRXYwFJXiQzasnwnrx5FdaIQ705KMq9jcV8l5n6yCydeGhRIbMEd6LLCxfO+OylRLlp0H1hI/coEUBCNC1GdoJcL36c0WHRmH69DgQuri5L5KbFOMTmIaknHqHUPyXRbea5tZL9p0BDdBJ62POoCOw0RwRtvkek9F1PjvzRaheBEKF7SYGyq1GgbwBuxt8yOJ9fMVmJ0DdWtzXg852EpcWWAtgF7T/+uZAyUgtY3wgnsPf3NHHytrTR+pVm57EN8/F8B+nYa0JfwqrR8G8oIHCOjrnSLpZDm2wtmahs7/79jcwRsZDf/uUffb2rqKrCR2Qwm1xs7m4sFjc87/n1XTD4ktSNvLY6Yr89/K6F49UhySg4mn5bIPpjgZQL0ddAvqtX0Aki8cSX3zMsANyzPwYkxafuHeC5M1h/OJyQoicH5s9obxkR3NKIp1Vax9hpTUb0FnvO7dfwRFa4sMBrAbWFf4jgU7cenQbRHPd3MXzBSx5KIyRW7zscdd6D7xqNSHQkM9aolZUy0pLRUgJtps80LQdyh4To/RB+YvarVe8onpYcS3zZlhvdbZvt1C5gdM0CY9MAxsuHz5aJ5YtiTxnH2nRj2381vVbMKwUEvYBU1LvzxJ/F+JCs8vgqEQ2Hhszsy8G9+6E7xzvinPg4n47QHvqgVET6S13JmidKFzD/ThoKHA+7DCwmjp96vMo0Aw+lpWCFkJU3YH+u4YV2w5c1QmjfxW7RXHcjeeQaYvQ06y+IFGnSWyQST68wu/voRP+N6/COzE0yu1S/ckX2Hh/DULv51x43v5dlQPiEaZpWcyL/P/Kj9BQ=="
+    },
+    "law:sozokuzei:15": {
+      "id": "law:sozokuzei:15",
+      "kind": "law",
+      "key": "sozokuzei",
+      "no": "15",
+      "title": "相続税法 遺産に係る基礎控除",
+      "law_version": "2026-04-01",
+      "url": "https://laws.e-gov.go.jp/law/325AC0000000073#Mp-At_15",
+      "text": "相続税の総額を計算する場合においては、同一の被相続人から相続又は遺贈により財産を取得した全ての者に係る相続税の課税価格（第十九条の規定の適用がある場合には、同条の規定により相続税の課税価格とみなされた金額。次条から第十八条まで及び第十九条の二において同じ。）の合計額から、三千万円と六百万円に当該被相続人の相続人の数を乗じて算出した金額との合計額（以下「遺産に係る基礎控除額」という。）を控除する。\n２　前項の相続人の数は、同項に規定する被相続人の民法第五編第二章（相続人）の規定による相続人の数（当該被相続人に養子がある場合の当該相続人の数に算入する当該被相続人の養子の数は、次の各号に掲げる場合の区分に応じ当該各号に定める養子の数に限るものとし、相続の放棄があつた場合には、その放棄がなかつたものとした場合における相続人の数とする。）とする。一　当該被相続人に実子がある場合又は当該被相続人に実子がなく、養子の数が一人である場合一人\n二　当該被相続人に実子がなく、養子の数が二人以上である場合二人\n３　前項の規定の適用については、次に掲げる者は実子とみなす。一　民法第八百十七条の二第一項（特別養子縁組の成立）に規定する特別養子縁組による養子となつた者、当該被相続人の配偶者の実子で当該被相続人の養子となつた者その他これらに準ずる者として政令で定める者\n二　実子若しくは養子又はその直系卑属が相続開始以前に死亡し、又は相続権を失つたため民法第五編第二章の規定による相続人（相続の放棄があつた場合には、その放棄がなかつたものとした場合における相続人）となつたその者の直系卑属",
+      "score": 151.52,
+      "text_ranges": [
+        [
+          0,
+          688
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "kind": "taxanswer",
+      "no": "4152",
+      "title": "相続税の計算",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4152.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 83.91,
+      "text_ranges": [
+        [
+          0,
+          1930
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:hyoka:21": {
+      "id": "tsutatsu:hyoka:21",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "21",
+      "variant": 0,
+      "title": "財産評価基本通達 （倍率方式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/04.htm",
+      "law_version": "",
+      "text": "倍率方式とは、固定資産税評価額(地方税法第381条((固定資産課税台帳の登録事項))の規定により土地課税台帳若しくは土地補充課税台帳（同条第8項の規定により土地補充課税台帳とみなされるものを含む。）に登録された基準年度の価格又は比準価格をいう。以下この章において同じ。）に国税局長が一定の地域ごとにその地域の実情に即するように定める倍率を乗じて計算した金額によって評価する方式をいう。（昭41直資3－19・平3課評2－4外・平11課評2－12外改正）",
+      "score": 127.87,
+      "text_ranges": [
+        [
+          0,
+          225
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "kind": "taxanswer",
+      "no": "4124",
+      "title": "相続した事業の用や居住の用の宅地等の価額の特例（小規模宅地等の特例）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 316.03,
+      "text_ranges": [
+        [
+          0,
+          2000
+        ],
+        [
+          2004,
+          4004
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+      "kind": "shitsugi",
+      "no": "09",
+      "title": "特定同族会社に貸し付けられていた建物が相続税の申告期限までに建て替えられた場合の小規模宅地等の特例",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+      "text": "特定同族会社A(食品製造業)の社宅として有償で貸し付けられていた建物(被相続人所有)及びその敷地を相続により取得した相続人が、当該相続に係る相続税の申告期限までに建替え工事(建替え後の建物は、工場として、当該法人に有償で貸し付けられる。)に着手しました。 この場合、従前の建物に係る賃貸契約は解除され、新たに当該法人と賃貸契約を締結することとなりますが、租税特別措置法関係通達69の4-19((申告期限までに事業用建物等を建て替えた場合))の取扱いを適用して、当該建物の敷地について特定同族会社事業用宅地等である小規模宅地等に該当するとして取り扱うことができますか。 租税特別措置法関係通達69の4-19の取扱いは、特定同族会社事業用宅地等の判定についても準用することとしており、また、A法人との賃貸契約が解除されたといっても、建物建替えに伴う一時的なものであり、実質は更改に当たるものと解されます。 したがって、建替え後の建物がA法人の事業の用に供されると見込まれる場合には、租税特別措置法関係通達69の4-19の取扱いを適用して差し支えありません。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 298.41,
+      "text_ranges": [
+        [
+          0,
+          476
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:69の5-11": {
+      "id": "tsutatsu:sochi_sozoku:69の5-11",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "69の5-11",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （申告書の提出期限から3年以内に特定計画山林の特例及び小規模宅地等の特例に係る遺産が分割できない場合の承認申請）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/69_5/01.htm",
+      "law_version": "",
+      "text": "相続税法第27条の規定による申告書の提出期限から3年以内に共同相続人等によって分割されていない特定計画山林及び特例対象宅地等がある場合において、当該分割されていない特定計画山林又は特例対象宅地等が分割された後に、措置法第69条の5第1項又は措置法第69条の4第1項のいずれかの規定の適用を受けるために、当該共同相続人等は、措置法令第40条の2の2第8項及び措置法令第40条の2第23項においてそれぞれ準用する相続税法施行令（昭和25年政令第71号）第4条の2第2項((配偶者に対する相続税額の軽減の場合の財産分割の特例))に規定する承認申請書をそれぞれ同時に提出することができるものとする。（平16課資2-8、平18課資2-4、平20課資2-1、平21課資2-7、平22課資2-14、平29課資2-14、令元課資2-10改正）\r\n(注) 措置法令第40条の2の2第10項各号かっこ書及び措置法令第40条の2第24項かっこ書の所轄税務署長の承認を受けようとする場合の承認申請書の提出についても、上記に準じて取り扱う。",
+      "score": 288.68,
+      "text_ranges": [
+        [
+          0,
+          457
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "kind": "taxanswer",
+      "no": "4602",
+      "title": "土地家屋の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 149.59,
+      "text_ranges": [
+        [
+          0,
+          1538
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+      "kind": "shitsugi",
+      "no": "01",
+      "title": "増改築等に係る家屋の状況に応じた固定資産税評価額が付されていない家屋の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+      "text": "所有する家屋について増改築を行いましたが、家屋の固定資産税評価額が改訂されていないため、その固定資産税評価額が増改築に係る家屋の状況を反映していません。このような家屋は、どのように評価するのでしょうか。 増改築等に係る家屋の状況に応じた固定資産税評価額が付されていない場合の家屋の価額は、増改築等に係る部分以外の部分に対応する固定資産税評価額に、当該増改築等に係る部分の価額として、当該増改築等に係る家屋と状況の類似した付近の家屋の固定資産税評価額を基として、その付近の家屋との構造、経過年数、用途等の差を考慮して評定した価額（ただし、状況の類似した付近の家屋がない場合には、その増改築等に係る部分の再建築価額から課税時期までの間における償却費相当額を控除した価額の100分の70に相当する金額）を加算した価額（課税時期から申告期限までの間に、その家屋の課税時期の状況に応じた固定資産税評価額が付された場合には、その固定資産税評価額）に基づき財産評価基本通達89（家屋の評価）又は93（貸家の評価）の定めにより評価します。 なお、償却費相当額は、財産評価基本通達89-2（文化財建造物である家屋の評価）の(2)に定める評価方法に準じて、再建築価額から当該価額に0.1を乗じて計算した金額を控除した価額に、その家屋の耐用年数（減価償却資産の耐用年数等に関する省令に規定する耐用年数）のうちに占める経過年数（増改築等の時から課税時期までの期間に相当する年数（その期間に1年未満の端数があるときは、その端数は、1年とします。））の割合を乗じて計算します。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 168.22,
+      "text_ranges": [
+        [
+          0,
+          674
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:13": {
+      "id": "tsutatsu:hyoka:13",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "13",
+      "variant": 0,
+      "title": "財産評価基本通達 （路線価方式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/02.htm",
+      "law_version": "",
+      "text": "路線価方式とは、その宅地の面する路線に付された路線価を基とし、15((奥行価格補正))から20－7((容積率の異なる2以上の地域にわたる宅地の評価))までの定めにより計算した金額によって評価する方式をいう。（昭41直資3－19・昭57直評22・平3課評2－4外・平11課評2－12外・平29課評2－46外・平30課評2－49外改正）",
+      "score": 133.88,
+      "text_ranges": [
+        [
+          0,
+          166
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm",
+      "kind": "taxanswer",
+      "no": "4629",
+      "title": "建築中の家屋の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4629.htm",
+      "text": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 家屋の価額は、原則として、その家屋の固定資産税評価額に1.0を乗じて計算した金額によって評価します。したがって、その評価額は、固定資産税評価額と同じです。 しかし、建築中の家屋の場合には、固定資産税評価額が付けられていません。 そこで、建築中の家屋の価額は、その家屋の費用現価の70パーセントに相当する金額によって評価します。 これを算式で示すと次のとおりです。 建築中の家屋の価額＝費用現価の額×70％ この算式における「費用現価の額」とは、課税時期（相続または遺贈の場合は被相続人の死亡の日、贈与の場合は贈与により財産を取得した日）までにその家屋に投下された建築費用の額を、課税時期の価額に引き直した額の合計額のことをいいます。 根拠法令等 評基通89、91 お問い合わせ先 国税に関するご相談は、国税局電話相談センター等で行っていますので、 税についての相談窓口 をご覧になって、電話相談をご利用ください。 このコンテンツはお役にたちましたか？ はい いいえ ご協力ありがとうございました 今後の改善のための参考とさせていただくため、 アンケートを実施しています。ぜひご協力をお願いいたします。 アンケートへ",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 288.64,
+      "text_ranges": [
+        [
+          0,
+          539
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:91": {
+      "id": "tsutatsu:hyoka:91",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "91",
+      "variant": 0,
+      "title": "財産評価基本通達 （建築中の家屋の評価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/03/01.htm",
+      "law_version": "",
+      "text": "課税時期において現に建築中の家屋の価額は、その家屋の費用現価の100分の70に相当する金額によって評価する。（昭41直資3－19改正）",
+      "score": 235.64,
+      "text_ranges": [
+        [
+          0,
+          67
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:70の6の10-17": {
+      "id": "tsutatsu:sochi_sozoku:70の6の10-17",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "70の6の10-17",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （個人の事業用資産についての納税猶予及び免除と小規模宅地等の特例を重複適用する場合）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/70_6/10.htm",
+      "law_version": "",
+      "score": 330.11,
+      "text_ranges": [
+        [
+          0,
+          1954
+        ]
+      ],
+      "text_deflate_base64": "1VjdUuJIFL7nKXIJF1Ml4KrzUPsOOT3DGH7DoC6iwyiKiALRQddBiPAuc9JJuOIVtro7iSEhgLizVVtaVhE7p8/5zvd9fRr7omOdDqynE2M4RMgjyYqPVFUQ7qYwtB8VhA4SBUmOqn/RcRVJBaGKcGaWbq0XzXw4srrdnY9mvYGgbVvdbnJ6nkHo2C2VaicINSR5eq/aLdVsN6iWod/urV52pivG6MoY5He3ELQdBC259SG5hzBGuGY7Qg7hM0IL5UL4bZSLCG2+4AvKZKZn+StN8QotF3gKmpuCNoUb67CNpELVKsJXJHlbziAU2HqSp+ePtKwgaP6KdrdERSI1r6xQTN++CHcoA0KdLePxw/u+AbQpDMzcdyv7bIzz9G5s/1iF3m4AtyUBFgGomV2WDS0MqfIFoUMn3xCOnYpIAeE7/9thCRJAkucRDpAUXYbk2Uf2sGMd1czPqqiDx1eMUZNmPtm3ffthP/UhuWVPXmjuHGUwRs3U62Pz8NnsXc70bCyeTEhRaKWn5xkGGlV/BkCzss9UOzGGefOqZx22XwtmrCLLUfXWCEJI9OXAvunb75BIIBv7Yd86vAxTZhPe+Tjlon7HCygi3LLgMonFUyshTEdBSMsFs6oa+onVHIfhXI+A60RaxMQ3t2qmK/F0AqFjlvoIFZ+mO/ZNn74cODYkHpLKtNZEUMV2kqC9pVWprnqNtNuKpVVFF6f1C+umyORcK9Nhy/3YZkBzesdmuiLeZ8SNSdtbW3+mZnpREGgtFEBzw2q0rNhtJRZPr2zedrh5dn9gjI43bVjU2/9Kk34D0Pw3bj60EzEplpSW6ijl8wzS9PuYfze7BcboCUnFHMoIZwg1UVpIw25pbrGuHSxBwyd7GRgf6g1H3+Ll5WfDAuF7JPf1EIxBzm4fM8dwkJ2TAEeziKTituHaag4RThHuRXv4ghyS3BzuYeBTkthIPDUGPdbabosz8i4YSiYxif3M9MZMr69gdSrSkn5kjBd1YxsKvb0pq0NSlWb6xUyvryf0TXe4nOn1SH1uHLUp8l6H4YsCxHhf49sJKRLk/9jNufcusxDPMWKSv3CqVu1HRYxtUT7y0RHjTFc8+abmj2fX1W57CBPzdIKgILTcWXEubVruIJFRJqsoTMsFPog5Y1pwq0fFGJR44m8bTpAQV6QTPjMc8fnuzGkRx2PJ6PLOoWWhd3kH5sK2iEqD5SwbtDSmbGgws+dxfIwrCMY5fsjHMP/uEeU7Abm/vdIzaq6LGpwDMmL/OhsiXLFMXAOPpxJIsvHthHsl0uYZ7do7qdiNAs9q8ejN5+hA9csPypW9U/h2Dp2nn9r8uuB4A585Q2Brdq9vDhouQsWo/fesbvcPsb2Zndi3RadPcIlwNs8YziF+0fOm2KAylnYyyHrx3DtQGPyBW6hgYv+nqZ46QULnx7ojDrfNX/JIWoNyHWNCAhfHIGSp6Fn+sWi1S1bhyRgqok1CRFa7NG0U/UOC320EmpT8TfM11tn9r3xxwSxdc691IPM15FU+xrjBF3ec22S2L9zOeK4yE4PWHBpO5Fd7FsYftj52yqQTUjyZENYm+uMp0PUyzVLHVvaG7g/th33vWmpdj+zRxVrs23kr+95JO/P8luqqf5QJIOAxz1v5Htr9kkfJ/7E8/acmqyXFRJRkpW8QK/oazhLN7jNhpUXxe67QIk77BZR2vxERiabXUfrrafWeqgr+USogznWA+E0o/AM="
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm",
+      "kind": "shitsugi",
+      "no": "02",
+      "title": "小規模宅地等の特例の対象となる私道",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/10/02.htm",
+      "text": "下の図のような場合に、被相続人は相続開始直前においてB土地に居住していたことから小規模宅地等の特例の適用があるものと考えますが、私道であるA土地の共有持分についてもこの特例の対象になりますか。 なお、私道Aは、B、C及びD土地の所有者の共有であり、同人らの通行の用に供されていました。 私道A土地は、被相続人の居住用宅地等であるB土地の維持・効用を果たすために必要不可欠なものですから、この土地の共有持分についても被相続人の居住用宅地として小規模宅地等の特例の対象となります。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 263.05,
+      "text_ranges": [
+        [
+          0,
+          238
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:14": {
+      "id": "tsutatsu:hyoka:14",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "14",
+      "variant": 0,
+      "title": "財産評価基本通達 （路線価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/02.htm",
+      "law_version": "",
+      "text": "前項の「路線価」は、宅地の価額がおおむね同一と認められる一連の宅地が面している路線（不特定多数の者の通行の用に供されている道路をいう。以下同じ。）ごとに設定する。\n 路線価は、路線に接する宅地で次に掲げるすべての事項に該当するものについて、売買実例価額、公示価格（地価公示法（昭和44年法律第49号）第6条((標準地の価格等の公示))の規定により公示された標準地の価格をいう。以下同じ。）、不動産鑑定士等による鑑 定評価額（不動産鑑定士又は不動産鑑定士補が国税局長の委嘱により鑑定評価した価額をいう。以下同じ。）、精通者意見価格等を基として国税局長がその路線ごとに評定した1平方メートル当たりの価額とする。（昭41直資3－19・昭45直資3-13・昭47直資3－16・平3課評2－4外・平11課評2－2外・平11課評2－12外改正）\n（1） その路線のほぼ中央部にあること。\n（2） その一連の宅地に共通している地勢にあること。\n（3） その路線だけに接していること。\n（4） その路線に面している宅地の標準的な間口距離及び奥行距離を有するく形又は正方形のものであるこ\nと。\n(注) (4)の「標準的な間口距離及び奥行距離」には、それぞれ付表1「奥行価格補正率表」に定める補正率（以下「奥行価格補正率」という。）及び付表6「間口狭小補正率表」に定める補正率（以下「間口狭小補正率」という。）がいずれも1.00であり、かつ、付表7「奥行長大補正率表」に定める補正率（以下「奥行長大補正率」という。）の適用を要しないものが該当する。",
+      "score": 126.65,
+      "text_ranges": [
+        [
+          0,
+          664
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+      "kind": "taxanswer",
+      "no": "4667",
+      "title": "居住用の区分所有財産の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 310.86,
+      "text_ranges": [
+        [
+          0,
+          3719
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:hyoka:7": {
+      "id": "tsutatsu:hyoka:7",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "7",
+      "variant": 0,
+      "title": "財産評価基本通達 （土地の評価上の区分）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/01.htm",
+      "law_version": "",
+      "text": "土地の価額は、次に掲げる地目の別に評価する。ただし、一体として利用されている一団の土地が2以上の地目からなる場合には、その一団の土地は、そのうちの主たる地目からなるものとして、その一団の土地ごとに評価するものとする。\n なお、市街化調整区域（都市計画法（昭和43年法律第100号）第7条((区域区分))第3項に規定する「市街化調整区域」をいう。以下同じ。）以外の都市計画区域（同法第4条((定義))第2項に規定する「都市計画区域」をいう。以下同じ。）で市街地的形態を形成する地域において、40((市街地農地の評価))の本文の定めにより評価する市街地農地（40－3((生産緑地の評価))に定める生産緑地を除く。）、49((市街地山林の評価))の本文の定めにより評価する市街地山林、58－3((市街地原野の評価))の本文の定めにより評価する市街地原野又は82((雑種地の評価))の本文の定めにより評価する宅地と状況が類似する雑種地のいずれか2以上の地目の土地が隣接しており、その形状、地積の大小、位置等からみてこれらを一団として評価することが合理的と認められる場合には、その一団の土地ごとに評価するものとする。\n 地目は、課税時期の現況によって判定する。（昭47 直資3－16・平3課評2－4外・平11課評2－12外・平16課評2－7外・平18課評2－27外・平29課評2－46外改正）\n（1） 宅地\n（2） 田\n（3） 畑\n（4） 山林\n（5） 原野\n（6） 牧場\n（7） 池沼\n（8） 削除\n（9） 鉱泉地\n（10） 雑種地\n(注) 地目の判定は、不動産登記事務取扱手続準則（平成17年2月25日付民二第456号法務省民事局長通達）第68条及び第69条に準じて行う。ただし、「(4)山林」には、同準則第68条の「(20)保安林」を含み、また「(10)雑種地」には、同準則第68条の「(12)墓地」から「(23)雑種地」まで（「(20)保安林」を除く。）に掲げるものを含む。",
+      "score": 220.65,
+      "text_ranges": [
+        [
+          0,
+          836
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:69の5-13": {
+      "id": "tsutatsu:sochi_sozoku:69の5-13",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "69の5-13",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （特定計画山林の特例、小規模宅地等の特例又は個人の事業用資産についての納税猶予及び免除を重複適用する場合に限度額要件を満たさないとき）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/69_5/01.htm",
+      "law_version": "",
+      "text": "小規模宅地等、選択特定計画山林又は猶予対象宅地等について、措置法第69条の４第１項、第69条の５第１項又は第70条の６の10第１項の規定の適用を重複して受けようとする場合において、その選択特定計画山林の価額が措置法第69条の５第５項（措置法令第40条の２の２第９項の規定の適用がある場合を含む。）に規定する限度額（69の５―12参照）を超えるときは、その選択特定計画山林の全てについて措置法第69条の５第１項の規定の適用はないことに留意する。\n\r\n なお、この場合、その後の国税通則法第18条第２項に規定する期限後申告書及び同法第19条第３項に規定する修正申告書において、当該限度額を超えないこととなったときは、その選択特定計画山林について措置法第69条の５第１項の規定の適用があることに留意する。（平16課資2-8、平18課資2-4、平20課資2-1、平21課資2-7、平22課資2-14、令元課資2-10、令2課資2-10改正）\r\n\r\n(注) 上記の限度額を超える場合には、当該小規模宅地等及び当該猶予対象宅地等の全てについて措置法第69条の４第１項及び第70条の６の10第１項の規定の適用もないことに留意する（69の４―12及び70の６の10―18参照）。",
+      "score": 241.97,
+      "text_ranges": [
+        [
+          0,
+          531
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/10/11.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/10/11.htm",
+      "kind": "shitsugi",
+      "no": "11",
+      "title": "小規模宅地等の特例の対象となる宅地等の範囲(財産管理人の事業)",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/10/11.htm",
+      "text": "民法第25条第1項の規定により家庭裁判所は失踪者甲の財産管理人Aを選任しました。Aは、甲の財産保全のため、従来、空き地であった土地にアスファルト舗装等を施し駐車場経営を開始しました。その後、甲が失踪してから7年が経過したため、甲の親族は家庭裁判所に対して失踪宣告を申立て、認められました。 この場合、その駐車場の敷地の用に供されている土地は、甲の事業用宅地（貸付事業用宅地）として小規模宅地等の特例の対象に該当しますか。 不在者の財産管理人は失踪者甲の法定代理人に当たり、その行為の効果は甲に帰属することとなります。 したがって、駐車場用地は甲の事業用宅地（貸付事業用宅地）として小規模宅地等の特例の対象になります。",
+      "law_version": "令和８年８月１日現在の法令・通達等",
+      "score": 245.07,
+      "text_ranges": [
+        [
+          0,
+          308
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+      "kind": "shitsugi",
+      "no": "04",
+      "title": "固定資産税評価額が付されていない土地の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+      "text": "倍率方式により評価する土地について、課税時期の直前に払下げがあったこと等により固定資産税評価額が付されていない場合には、どのように評価するのでしょうか。 また、課税時期直前に地目変更等があり現況に応じた固定資産税評価額が付されていない場合には、どのように評価するのでしょうか。 倍率方式により評価する土地について、課税時期において、固定資産税評価額が付されていない場合及び地目の変更等により現況に応じた固定資産税評価額が付されていない場合には、その土地の現況に応じ、状況が類似する付近の土地の固定資産税評価額を基とし、付近の土地とその土地との位置、形状等の条件差を考慮して、その土地の固定資産税評価額に相当する額を算出し、その額に評価倍率を乗じて評価します。 ただし、相続税等の申告書の提出期限までに、その土地に新たに固定資産税評価額が付された場合には、その付された価額を基として評価します。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 165.4,
+      "text_ranges": [
+        [
+          0,
+          396
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4603.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4603.htm",
+      "kind": "taxanswer",
+      "no": "4603",
+      "title": "宅地の評価単位",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4603.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 175.07,
+      "text_ranges": [
+        [
+          0,
+          1281
+        ]
+      ],
+      "text_deflate_base64": "tVfbUupIFP0VfuA84JwZnce5/IV1/qV3K5JAuMjFIDATKW8RjgGV0sjNj9ndSXjiF6a6OwkREPXMTBWVgtBZe+29117d2WfjC14xdvnz8KvX1tKeeemXZrxtew91Nr7wb/VvKd6fBXcd3y76LSflt1z/senbRSQQDDXmFn27mPKuaHAFKe5keHuA4LBZZ94pIPSRQNq/PeKFBpsWEK6DmzqbdRBOkeYRHIRrsQi6CCW5tDZWAAppMdG4duPXbHEnhLDl6nOEK4RDpPk0N0Z+bRw/g7Qi/hCfmYhD6GKiI9Tkk70ovhn+CwYS4JknNq36zUOEnuLsfe8IdlRDOELoce2CO83lU4SmJIscElAFQQJzGAVDTa6wEPqqOAKRakhzvHTCZ6aEsKIy9RAuJNErFZUXLa5nJVFT3CSgngpIBsHYhBBmtcpPZRU1g2tHXL9HMIKrrmeW5idV/1YXvegYSEtIDQF4NuRlTVLKhZQIsFkeQUMYCDQJwmcGghN1yYhChITnpMldVy6w56SG0GOzVtTrqlxmyI4XZPUO5fUGCSD89YrnsUqzxNwCL2t++Ug+RSWOHXQLSAGpLpjLOxKwv4LD9cKSKq0gMVbVhaQQU1/VBaEpVVRujbzRSWox0dKLiZ7ydOK1dZVTrLcg20Wqs+mLVKoZSzNRVNneuwybllR5EPJslPcub+OfcllefERPdITmMqGMzaZVpJW1DEL6EeXFRNt5gyU4zCXzAzupOk4s3h549o3Iwb6VEqojtETrxycIzvzA5tqRypA/3SEY7yYpGAtF/S2vS4R3qIfkaCW4d7nziOB49SfZox+iQikvG951Y0OBfvp/CrRCO+yqGoD/ulgija8ijSU/cPyWIx1s1R+XKk1Y78ZxD+5dNm7wjCZG8CLr1QfJsZNDFim5bDCXsNFIOOq9i2CycQPhOBzKKHSYT+RSH8jqZ5GVqiUfjwQbuQlsrW49GXLbHvCxEshAhlcfeOfW5uTXXbp8KBfH9D6e8C8i4R02vmRuDsGRTp9Hqs+b517x8pV02pbKjBMLaU5FFrYqXLAi2jGtxqSiXXOr8sDhxGLuWH2JhRQVqccFoBVpqb/Fjt40UWn7ThhbKcwdcxiKMKLU4eRtCcnLh+opUd7E1K5oixsj+dOM6pIYrLfnaZPtLybarpytzB0vG3hQxYPeJ5S3tU4fCJ/cc73vHd56SBxEuitd/A0J/I4E/hAaFmse/lQy+VRoKzqt9cRxpnYv3O35VFzd0xiYuSCqEJV/xblCcS4Pfo7XrwlZPpsIDQRrnj0OQ8jT0LtK2QwIfXUw8x2TT0ohmhRLYGu+Y4bif3IQTK/Wl4WkclhmwrVpNWzw3nt7QLSnv9pm1kxf/SWETKxlakk/3D59P6CP8HhJINoGnU1p9CL7eHVM2UhXuQkvmYLuO7D2h11GbhtqiikVSk6iRa1FePnkcCi5ylPkuRr0eET209/WD9RyPj4/EQT2dzahhcxjzH/hMvHrw0pT2IvYcdRNTizlyMm3qXnrcVn/0gnSnKffCZZrUNvkuPaeFmS7ImJ7EN253kDaO3v28mfxm2EquKlzazQnzd0vO6IXjduve35rGDxkd76k935N/QM="
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/01.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/01.htm",
+      "kind": "shitsugi",
+      "no": "01",
+      "title": "土地の評価単位――地目の異なる土地を一団として評価する場合",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/01.htm",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 241.27,
+      "text_ranges": [
+        [
+          0,
+          1015
+        ]
+      ],
+      "text_deflate_base64": "rVbZdtpIEP0VHiev8weZ+TFVgx2BhIVZbSAo2MbIKBYmzoltjOBjSqXlKb8wp7q1sNmZmZMXDmpV13LvrSrRs4jHPTK78WwTdr6TuSTbDl4ndNNF8JKyT88idvSo/apeIUxJXRk+RP0K+VfhiYGiyX/0BsIlCoOGD9LSRaghVBBuUYP8Vrz+RsOH7RNaLMJRb+fkzE4+nZFVQ3gk74TtwYlqP8JHQDCT8ShYrVSsZHAeOZ408GSsPgoTwfgzeJ0EzzUEfhcNPL7Wvw7PJgg9TggqnOiX79TQEaYc+8QJ/BaKZvCs0eAawVGW8V0nWI9VMISWPDepoUeN06hfQXDiWR0FoKhy4MKngzCXbp8CvyUtXT6BO05U6AinCLMiAbhEMFATJZm3geAFSyNYG6Wf/qh07IqLGhRQSgQVXtuI/J6iYM2WmkCYMaMaqNSOZTVH+CyvjCQazQx8j/QJgpvF7eU+S39wzPbiQ0nxTGaXqdK+0aKzQ1WqKU/GGyO4watBQydV3K64ovvqf9TOnjhqKLhOLga8+NYKnTGj7F9FtR9cv1+PfC/pXgUbEd1XmTlRzSD2aGiroMpbsB6HX1ZZf5gSxI7SCgohQRQIgiMWQK8RbJlAS1pWt9yyquLNedKXsdICvWA9TsZ1PvEXib1h6FdPCBZZPYRzSbPNjGpAZzZVP+XpSXgtFKcMo/QWztvhsht2X2hlsc6EjqJ2TDHOHlxkL8PhVymgmbIPuy/hY0fKImtNIahhBs+aFL3Y8sYYspPjilFzRSHgqUOqXwR+XdZuyHGV5ZMRl/PFPu8kODdTerByBnPuEDbM1O/pfFdxpHI4UEVb+jnaCWnHf2Br5UuD0LkMl12FqaInlaNoxloZQUewtwN/zGWSFW1yxdBBsAoJv3EZNfiruF+/iIyvCNNdHDxJ3FzK2MqjOexDWAiDA+B49NLthPzW23Mllbti5Z3s/s6zS6AVP80R3OTzVSFkTqqy1X+zVJhvljLPMpuqu4es7snzo8RIDpc0mYMZuz8AfqWjvA+Oo3NcF+nO5Bo2B4Xl7akenYJ4MJNui6zryLhXjUCTSTw2k84T3TAEh9jl5KiISdkh/TSNK5r5gFWlkn4XtbOZvEsdnTvxeongHSoawQnn7XhVlk4KzvPhRrUXdiuaVAcZ3Q1HQ84KerTuHWEdrqUgVHNVciipYYbTCwR3C9Jpml6jUkye/c6ppJBqsHdxFxPzHVHuyQhFheOK2mGNWWmXuVZkrPpxcRc9VGyKI98KqkalV6tLq47cHXZYPtkegChEtgezzybRpIbLoizGY6Zv0QynhlxqxZpONxqntzno/jcG/r/tn61RKR8M/t2hJK/cTb+MwEn7RDS3P0zkasm2hRD/e2HwMnuPv19siL19gzDfLXWAooWa+Ac="
+    },
+    "tsutatsu:hyoka:7-2": {
+      "id": "tsutatsu:hyoka:7-2",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "7-2",
+      "variant": 0,
+      "title": "財産評価基本通達 （評価単位）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/01.htm",
+      "law_version": "",
+      "score": 238.29,
+      "text_ranges": [
+        [
+          0,
+          1443
+        ]
+      ],
+      "text_deflate_base64": "xVfbVuJKEH3nK3zEN4mXmfm7VA9qgHARuSiiiDgaLkYE1wgY8GMq3R2e+IWzujuBAN7XWWteDHa6dlft2lVdodUarXYRbHdSn9bTCPeoA+vUEdos00PII0l5zaI7qdP0iTtOIxQQLIS2WkQ4RZJCOJaLFkIZdaBzzEESoU3vTtQ2ZjWp0URoI1wjxBFukBCaM9ntibSVUDqZOQYd9mMxr9XzmkVt5qRjGr0ueS9jmrwU8MN+bG/x8ge9LuHvZzrsa78Wqzt79LrECkN215g5icjMMWIzJ7FB7X1a7Ub8p4o2xgvPyl+1Ks43mrxgiRU/aAuhhdAQLkMcSSpGzREvPM9tkORlRAeoE/f5jztI0ZyJcCLDSSDJL3O4CDYSZX1rc8N7NNxBBnWYwogXGtQ4oIkev0sIsoiBJBU4bKtXCKZ302Ll7LR0LLfdenUTSRaJiVCjl480Z0iikz7ROriTFIKB0BUUShA6MRHsIHozOEJmEW6meoUOBnKDNdULCG13cracbxPhFiEtuYnLv03UAeF8yc+jsgTMuoM0zRk8dyCtiMSxvFYaCSBJCM/ligS8X8GhifTCVZJH3VzNGurLvM4cQxMZ54UuzSYR+rx4FFn6b+YYKlWom96kF8LwEykypxTCLioItto0cwxPL7rj6qfk4QN/Wx4bCDWES1VY23szJ70djdIB8eplWu3SI8ubjPwzwOb3cXrW29wURWdXJK+p1/fqsLMVwpkjKD8Egs2qHVY6lPxKKF+JyXDhrwAoane2lJe8UOOFBn86WoVeOLe8JUi60PCF1EP+w0J0Bzo9a4SJfotKKVr71dKIxkTAshKXqAv2es0eHR8H2l9VqLIjeTYqSV9DCtyWPefhgV2UI/4z6Dl3B6LPVLusNORWhvWLUXZyR/OmtkuHj6xfpJMU73Q0bY9mn2ZOgnc62zsxdl6PRunZiNoVr38oqLMyCO1p6UodywuW17oQyYtn+aS5uck7ndgWzT6JIG6yIjKVN9mhvVaPWxma7dJBn2YNhHvRjM/rwij2plGjSvf3w6YIbX76PDV7CEXVf0R0H0gebJ+Oz2p/51dY9z6V39ZrOBef19iHLv8Lje1IjWVq08NMxH8uNCa8UUvv8BymeffnaovxEb9PdcilL1D9kdf/gupdeaEkbgWSbHXs4ZL1nMgra368fuxtNiohVNZmqWX4PQE/TTywfkIOKfOfczCaOJzfz4sML/a9k+SZY/yQ+GdH3LIVfvDzq8mZG4oWljPdgS4unzObV+LBmKA6gW+4OCjUFL5y8fliMkte64UVH6k5orWa+/xHjH5gT3+PxQbLECOBfIVwO9cfr8Tp+Irtp8R1Mr5iRi5oZ125c0k6P7VoNETLl0UfjFA8+Zf1AcGc1i9cx1FvQ8CmJnticn5EwIAPGlAdTkESSXIxFo2vePKvHLa7vCmGI3p9S7tZMeiN03xsy6kwJQYreJHmx/JGFZyHwIWQXpvkTTWpyYSuzmihmltUzbo2Xv9S+AeFK9cjsY23hkap/Zd9UZ9QRkKCvunnUnHYCo68n57m5EoFddD43cE8kesGvuOEyHE3GerJ/lZTUw6tYfipCUpyqZqWUecpa/PiKYtnF3FrMuLw6PpeuMEI+Olw1w3Ww0WYiDKexx3YmBq7qKwh/R9Bb29INVWkrS1x2kjIak+SXyyvaTb0bRr+CNm33PGx+vD4Rptc+jZ5w/P/AA=="
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/02/07.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/02/07.htm",
+      "kind": "shitsugi",
+      "no": "07",
+      "title": "宅地の評価単位－地目の異なる土地が一体として利用されている場合(1)",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/02/07.htm",
+      "text": "甲は、次の図のように建物の敷地部分は乙から、駐車場部分は丙からそれぞれ賃借しています。この場合の甲の有する借地権と賃借権はどのように評価するのでしょうか。 B土地は、スーパーマーケットの買物客の駐車場としてA土地と一体として利用されていることから、A、B土地を一団の土地(宅地)として評価し、その価額をそれぞれの土地の地積の割合に応じてあん分してA土地とB土地の価額を求め、A土地の価額に借地権割合を、B土地の価額に賃借権割合をそれぞれ乗じて借地権の価額及び賃借権の価額を評価します。 なお、乙の貸宅地(底地)の価額を評価する場合には、A土地を1画地の宅地として評価し、丙の貸し付けられている雑種地の価額を評価する場合には、B土地を一団の雑種地として評価します。 (説明) 一体として利用されている一団の土地が2以上の地目からなる場合には、その一団の土地は、そのうちの主たる地目からなるものとして、その一団の土地ごとに評価するものとしています(評基通7)。 また、一団の土地の上に存する権利が借地権及び賃借権と異なっていても、それらの権利に基づき1の者が一団の土地を一体として利用しており、その者にとって一団の土地の価額に差異は生じないものと認められることから、一団の土地の価額をそれぞれの地積の割合に応じてあん分し、借地権及び賃借権の評価の基礎となる土地(自用地)価額を算出します。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 223.29,
+      "text_ranges": [
+        [
+          0,
+          592
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm",
+      "kind": "taxanswer",
+      "no": "4129",
+      "title": "相続財産から控除できる葬式費用",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4129.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税概要 ※ 暮らしの税情報「財産を相続したとき」および確定申告情報（相続税）にも、相続税の仕組みの分かりやすい解説や相続税の申告のしかたなどを掲載していますので、あわせて参照してください。 相続税を計算するときは、一定の相続人および包括受遺者が負担した葬式費用を遺産総額（注）から差し引くことができます。 （注） 相続時精算課税の適用を受けた贈与財産（「相続時精算課税適用財産」といいます。）がある場合には、その相続時精算課税適用財産の贈与時の価額（令和6年1月1日以後の贈与により取得した相続時精算課税適用財産については、贈与を受けた年分ごとに、相続時精算課税適用財産の贈与時の価額の合計額から相続時精算課税に係る基礎控除額を控除した残額）を加算した金額となります。 葬式費用となるもの遺産総額から差し引く葬式費用は、通常次のようなものです。 （1） 葬式や葬送に際し、またはこれらの前において、火葬や埋葬、納骨をするためにかかった費用（仮葬式と本葬式を行ったときにはその両方にかかった費用が控除できます。） （2） 遺体や遺骨の回送にかかった費用 （3） 葬式の前後に生じた費用で通常葬式にかかせない費用（例えば、お通夜などにかかった費用がこれに当たります。） （4） 葬式に当たりお寺などに対して読経料などのお礼をした費用 （5） 死体の捜索または死体や遺骨の運搬にかかった費用葬式費用に含まれないもの次のような費用は、遺産総額から差し引く葬式費用には該当しません。 （1） 香典返しのためにかかった費用 （2） 墓石や墓地の買入れのためにかかった費用や墓地を借りるためにかかった費用 （3） 初七日など法事のためにかかった費用根拠法令等相法13、21の15、21の16、相基通13-4、13-5 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 24.55,
+      "text_ranges": [
+        [
+          0,
+          774
+        ]
+      ]
+    },
+    "tsutatsu:sochi_sozoku:70の6の10-18": {
+      "id": "tsutatsu:sochi_sozoku:70の6の10-18",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "70の6の10-18",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （個人の事業用資産についての納税猶予及び免除、小規模宅地等の特例又は特定計画山林の特例を重複適用する場合に限度面積要件等を満たさないとき）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/70_6/10.htm",
+      "law_version": "",
+      "text": "小規模宅地等、措置法第69条の5第1項に規定する選択特定計画山林（以下70の6の10-18において「選択特定計画山林」という。）又は特例事業用資産のうち宅地等（以下70の6の10-18において「猶予対象宅地等」という。）について、措置法第69条の4第1項、第69条の5第1項又は第70条の6の10第1項の規定の適用を重複して受けようとする場合において、その猶予対象宅地等の面積が同条第2項第1号イに規定する限度面積（70の6の10-17参照）を超えるとき又はその選択特定計画山林の価額が措置法第69条の5第5項（措置法令第40条の2の2第9項の規定の適用がある場合を含む。）に規定する限度額（69の5-12参照）を超えるときは、その猶予対象宅地等の全てについて措置法第70条の6の10第1項の規定の適用はないことに留意する。（令元課資2-10追加、令2課資2-10改正）\n\n(注)\n \n \n1 上記の限度面積を超える場合における当該小規模宅地等又は上記の限度額を超える場合における当該小規模宅地等及び当該選択特定計画山林は、その全てについて措置法第69条の4第1項及び第69条の5第1項の適用もないことに留意する（69の4-12及び69の5-13参照）。\n\n なお、この場合、その小規模宅地等又は選択特定計画山林については、その後の国税通則法第18条第2項に規定する期限後申告書及び同法第19条第3項に規定する修正申告書において、当該限度面積又は当該限度額を超えないこととなったときは、措置法第69条の4第1項又は第69条の5第1項の規定の適用があることに留意する。\n2 上記の「猶予対象宅地等」には、措置法第70条の6の9第1項（同条第2項の規定により読み替えて適用する場合を含む。）の規定により相続又は遺贈により取得をしたものとみなされた特例受贈事業用資産のうち同条第2項第1号イに掲げるものを含むことに留意する。",
+      "score": 310.82,
+      "text_ranges": [
+        [
+          0,
+          809
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm",
+      "kind": "taxanswer",
+      "no": "4609",
+      "title": "地積規模の大きな宅地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 391.08,
+      "text_ranges": [
+        [
+          0,
+          1620
+        ]
+      ],
+      "text_deflate_base64": "1VjbcuI4EP0Vf8DOlLnVzHzL1v6LJTITAwYC4TIhzoAnQJwADgnZ5U7+JW1J9lN+YUuSMTdXLlXZh30JWFK3T3efPmrypztvk7LxhUwfktTUY7TeYcUVMW06qrrzNhtk/lLI7cq7s5hdYOeOws4n7J8GswugIe9BdycFZhcU2sVeFynEHLLrvNctUtsC5JD2FaA8oBvifCfmEJAN6PZNh0BD7iRD2ld+ekkmmJhFQD1AWUBHgLqAblOqSqYjWptC2oL0AtI6pHvuvONOstyneAX/In0eeHPnHdKuyZOk2dxzHvtDfZd7XBamR4BWgM5Aw8rzQqcjO/a8yCi0z6N8Xuj8CVAOcOZ5oSfFgyOMGoANvoF63vU9WZ5yHzi3TgfPxWsp4079s7b4YuygEBDIBHtWnRg17+aRVh+IMSPN5vNCl+nwbJ1V5nRUZf1+IkkvLNbvx1RSHAtHTUC3fCEmFhyvWyROA1CPNGeAOoDyEgPRf3iDe0A99xFz8CeGdLj2F/db33mAgTkP0K/l2NnMswyGZ4DLnmUA+gHoVDDAACRixDmJFnBZBJgPoxMJ7NGMRkx7O2M86jiPei86QA6r2L5WWZfcIOMO7QzIELOKHfKAGscCYVVksssLhHOb3cjXJUSdhSFxpuw6zwrHgIykqkK6xOmD55AeQVrntLi4c2d9P73keDJToneIMdvjXyLCMLPNvpfAcGYp3r3FKpfeddVdWaQ5o2bf1xo+qsTjn+K8eE4DMOJm7SvJKjLukNaDTETAXpHEgy4MulOyOoASyX/BPL9b47ZmkdMOn0lOxCUnEoeUoPXfVD8J6MqJHRCQ00nYJA9tvMeSn85K/xzP5DZkgPdYYtXHd749iFWy7t0AhFnICXcy8NM2MYuS62+DIQHs+APNeE0CHFls0IQuCcUWxbrZkONDvMjye+NbNm5wckWRETAW2tYD1A5J/QYZc4QAWJxeZ46vNUj1B+0MID13l3+ziu0ui4HY8I7JAtYBjeTJ3a1IMDKKbMjRoLYaIhrv1w8NJFLIrwBhISrD3cRuICky+7Q2paNq2EMv55q0HsiJ/p/UlsetIdLpeJbBYbUW3qVJB5dc3fCRO8lzji5/E3O4WUc3gK65/5MjZjusMt/ddQDN+S2lIYmTthZk7Gy5LbvTOqCfgLr0DnONQk13ZflWXoIBdLG5dsOLeMuKy71TB1TfMeRMueS7MgN8d0uphFa8wIKPTfE+l4SS9mjhHlAZcO6p1ALkrKHbTyVr63FnXnCXBUBHO0HibESET6WWsp+38xlxGt7omFUumV2QRtKNzMPLKVWeStaeS4PaZ3RWY40jQDd+7ZQUL73xhX/+O2xUyaNgEZepmYlqj5zIF3+VzDogJ3Y4iYneaorWcbbpESUGzv+dwMF1/LzIhBejt7rnlgM+Se4t8o5dr5CS7a1mEet3d/RXfVOZcL3Q9I8Lh9e5HLX2eBtEcgCJD1avlLT3Ua20LbNiNx9g0wwJ7z2o3kg0Lb+Ti/dGEkxeZR9ds4pEECVLkeyKXt0eyJhTJ4viRg02ZOKOOVuGRVodMjwV42SODyLuMk/NGzrT+JyjHwPO0rwtyrxVfg0r7iTr2T/lG9zJgPeCZigirIBI4fObLvsdiV3rLnk0ZR8EDONK9wuwsaeSnmWvL/WsqM7V3uB5+OsxYlqWEJUXhg0lUJEoaVFSqqrIqVwRvxgVmUZF/fwtpcRTwWJwIrF3QlW+pILF4ERq98TXlBKPp4LV4Ij6+auqJL+kwlvr1Z+1Hx/1K1HFVPXVsFJqRFg8m7Q1pblW+K8HPg+R5szXGnH1Uxw0FI/Jj7j4SHwDDSVV/od/S339lFD+BQ=="
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm",
+      "kind": "shitsugi",
+      "no": "06",
+      "title": "地積規模の大きな宅地の評価－倍率地域に所在する場合の評価方法",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm",
+      "text": "倍率地域に所在する「地積規模の大きな宅地」はどのように評価するのでしょうか。 倍率地域に所在する「地積規模の大きな宅地」については、次のうちいずれか低い方の価額により評価します。 倍率方式により評価した価額その宅地が標準的な間口距離及び奥行距離を有する宅地であるとした場合の1 当たりの価額を路線価とし、かつ、その宅地が普通住宅地区に所在するものとして「地積規模の大きな宅地の評価」に準じて計算した価額 （注）「その宅地が標準的な間口距離及び奥行距離を有する宅地であるとした場合の1 当たりの価額」は、付近にある標準的な画地規模を有する宅地の価額との均衡を考慮して算定する必要があります。具体的には、評価対象となる宅地の近傍の固定資産税評価に係る標準宅地の1 当たりの価額を基に計算することが考えられますが、当該標準宅地が固定資産税評価に係る各種補正の適用を受ける場合には、その適用がないものとしたときの1 当たりの価額に基づき計算します。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 414.25,
+      "text_ranges": [
+        [
+          0,
+          420
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm",
+      "kind": "shitsugi",
+      "no": "12",
+      "title": "地積規模の大きな宅地の評価－計算例&#x2464;（倍率地域に所在する宅地の場合）",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm",
+      "text": "次の図のような倍率地域に所在する宅地（地積3,000 、三大都市圏以外の地域に所在）の価額はどのように評価するのでしょうか（地積規模の大きな宅地の評価における要件は満たしています。）。 宅地の固定資産税評価額：105,000,000円近傍の固定資産税評価に係る標準宅地の1 当たりの価額：50,000円倍率：1.1倍 1 標準的な1 当たりの価額の計算 2 規模格差補正率（小数点以下第2位未満切捨て） 3 評価額 ※1 倍率地域に所在する宅地は、普通住宅地区に所在するものとして計算します。 2 その宅地の固定資産税評価額に倍率を乗じて計算した価額が「地積規模の大きな宅地の評価」（財産評価基本通達20-2）に準じて計算した価額を上回る場合には、「地積規模の大きな宅地の評価」に準じて計算した価額により評価します。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 381.77,
+      "text_ranges": [
+        [
+          0,
+          358
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+      "kind": "shitsugi",
+      "no": "29",
+      "title": "倍率方式によって評価する土地の実際の面積が台帳地積と異なる場合の取扱い",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+      "text": "固定資産課税台帳に登録されている地積が実際の面積と異なる土地を倍率方式で評価する場合には、具体的にはどのように計算するのでしょうか。 土地の価額は、課税時期における実際の面積に基づいて評価します。ところで、固定資産課税台帳に登録されている地積は、原則として、登記簿地積とされていますから、実際の面積と異なる場合があります。このような土地を倍率方式により評価する場合には、土地の実際の面積に対応する固定資産税評価額を仮に求め、その金額に倍率を乗じて計算した価額で評価する必要があります。 この場合、仮に求める固定資産税評価額は、特に支障のない限り次の算式で計算して差し支えありません。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 152.25,
+      "text_ranges": [
+        [
+          0,
+          291
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:25-2": {
+      "id": "tsutatsu:hyoka:25-2",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "25-2",
+      "variant": 0,
+      "title": "財産評価基本通達 （倍率方式により評価する宅地の自用地としての価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/05.htm",
+      "law_version": "",
+      "text": "倍率地域にある区分地上権の目的となっている宅地又は区分地上権に準ずる地役権の目的となっている承役地である宅地の自用地としての価額は、その宅地の固定資産税評価額が地下鉄のずい道の設置、特別高圧架空電線の架設がされていること等に基づく利用価値の低下を考慮したものである場合には、その宅地の利用価値の低下がないものとして評価した価額とする。\nなお、宅地以外の土地を倍率方式により評価する場合の各節に定める土地の自用地としての価額についても、同様とする。（平3課評2-4外追加、平12課評2-4外改正）",
+      "score": 238.81,
+      "text_ranges": [
+        [
+          0,
+          247
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:15": {
+      "id": "tsutatsu:hyoka:15",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "15",
+      "variant": 0,
+      "title": "財産評価基本通達 （奥行価格補正）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/02.htm",
+      "law_version": "",
+      "text": "一方のみが路線に接する宅地の価額は、路線価にその宅地の奥行距離に応じて奥行価格補正率を乗じて求めた価額にその宅地の地積を乗じて計算した価額によって評価する。（昭45直資3－13・昭47直資3－16・平3課評2－4外・平11課評2－12外改正）",
+      "score": 170.22,
+      "text_ranges": [
+        [
+          0,
+          121
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/03/28.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/03/28.htm",
+      "kind": "shitsugi",
+      "no": "28",
+      "title": "側方路線影響加算又は二方路線影響加算の方法――三方路線に面する場合",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/28.htm",
+      "text": "次の図のように、現実に角地としての効用を有しない場合で、三方路線に面しているB宅地の価額を評価する場合の側方路線影響加算又は二方路線影響加算はどのように計算するのでしょうか。 側方路線に接する場合であっても現実に角地としての効用を有しない場合には、側方路線影響加算率に代えて二方路線影響加算率を適用します。これは、側方路線に接することの影響を加算するものですが、角地としての効用を有しないことから加算率の値としては側方路線影響加算率ではなく二方路線影響加算率を使用するという趣旨です。 したがって、この場合の側方路線影響加算及び二方路線影響加算は次のとおりになります。 (注1) 奥行距離は、面積(600 )を間口距離(25m)で除して求めています。 (注2) 側方路線影響加算額は次の計算方法により算出しても差し支えありません。 ※ A土地の奥行距離10mにかかる奥行価格補正率は0.99ですが、0.99とするとAとBを合わせた整形地の奥行価格補正後の単価より、側方路線に接する部分が欠落している不整形地Bの奥行価格補正後の単価が高くなり不合理なので、このように前面宅地の奥行が短いため奥行価格補正率が1.00未満となる場合においては、奥行価格補正率を1.00とします。 ただし、AとBを合わせて評価する場合において奥行距離が短いため奥行価格補正率が1.00未満の数値となる場合には、Aの奥行価格補正率もその数値とします。 (注3) 二方路線影響加算額は、次の計算方法により算出しても差し支えありません。 (注4) 財産評価基本通達20-2の「地積規模の大きな宅地の評価」については、考慮しないこととして計算しています。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 241.46,
+      "text_ranges": [
+        [
+          0,
+          711
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4605.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4605.htm",
+      "kind": "taxanswer",
+      "no": "4605",
+      "title": "地区の異なる2以上の路線に接する宅地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4605.htm",
+      "text": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 地区の異なる2以上の路線に接する宅地を評価する場合において適用すべき奥行価格補正率は、正面路線の地区の奥行価格補正率となります。 また、側方路線影響加算額についても正面路線の地区の奥行価格補正率および側方路線影響加算率を適用して計算します。 なお、借地権の価額を評価する場合において、接する各路線の借地権割合が異なるときには、正面路線の借地権割合を適用して評価します。 具体例 次の図のような宅地の価額は、次のように計算します。 （1） 正面路線価の奥行価格補正 （2） 側方路線影響加算額の計算 （3） 評価対象地の評価額 「奥行価格補正率」および「側方路線影響加算率」が掲載されている調整率表は 国税庁ホームページ に掲載されています。 根拠法令等 評基通15、16 ",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 139.77,
+      "text_ranges": [
+        [
+          0,
+          368
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/03/01.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/03/01.htm",
+      "kind": "shitsugi",
+      "no": "01",
+      "title": "正面路線の判定(1)",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/01.htm",
+      "text": "次の図のように2の路線に面している宅地の価額を評価する場合には、a、bどちらの路線を正面路線として評価するのでしょうか。 原則として、その宅地の接する各路線の路線価に奥行価格補正率を乗じて計算した金額の高い方の路線を正面路線とします。したがって、図の場合には、bの路線を正面路線として評価します。 路線価奥行価格補正率 a路線 4,000,000円 &times; 0.96 = 3,840,000円路線価奥行価格補正率 b路線 3,900,000円 &times; 1.00 = 3,900,000円なお、地区の異なる2以上の路線に接する宅地の場合には、正面路線は、それぞれの路線の路線価に各路線の地区に適用される奥行価格補正率を乗じて計算した金額を基に判定します。この場合、路線価に奥行価格補正率を乗じて計算した金額が同額となる場合には、原則として、路線に接する距離の長い方の路線を正面路線とすることとなります。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 282.57,
+      "text_ranges": [
+        [
+          0,
+          408
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/03/02.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/03/02.htm",
+      "kind": "shitsugi",
+      "no": "02",
+      "title": "正面路線の判定(2)",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/02.htm",
+      "text": "次のような不整形地甲は、いずれの路線が正面路線となるのでしょうか。 正面路線は、原則として、その宅地の接する路線の路線価(一路線に2以上の路線価が付されている場合には、路線に接する距離により加重平均した価額)に奥行価格補正率を乗じて計算した金額の高い方の路線となります。 この場合における奥行価格補正率を適用する際の奥行距離は、不整形地の場合には、その不整形地に係る想定整形地の奥行距離を限度として、不整形地の面積を間口距離で除して得た数値とします。したがって、事例の場合には、A路線からみた場合の奥行距離は20m(500 &divide;25m=20m<30m)、B路線からみた場合の奥行距離は30m(500 &divide;10m=50m>30m)となります。 これらのことから、事例の場合には、次のとおりA路線を正面路線と判定することになります。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 280.02,
+      "text_ranges": [
+        [
+          0,
+          376
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/03/31.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/03/31.htm",
+      "kind": "shitsugi",
+      "no": "31",
+      "title": "正面路線に2以上の路線価が付されている場合の宅地の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/31.htm",
+      "text": "次の図のように、正面路線に2以上の路線価が付されている宅地の価額は、どのように評価するのですか。 上の図のように一の路線に2以上の路線価が付されている場合には、それぞれの路線価に接する距離により加重平均して正面路線価を計算し、その正面路線価を基に画地調整等を行い評価します。 （計算例） 路線価の加重平均宅地の評価額 （注） 設問のように路線価が異なる部分ごと(A,B)に合理的に分けることができる場合には、異なる部分に分けて評価して差し支えありません。 なお、この場合、B部分のみに係る間口狭小補正及び奥行長大補正は行いません。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 273.48,
+      "text_ranges": [
+        [
+          0,
+          265
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+      "kind": "taxanswer",
+      "no": "4176",
+      "title": "遺言書の内容と異なる遺産分割をした場合の相続税と贈与税",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4176.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税、贈与税概要特定の相続人に全部の遺産を与える旨の遺言書がある場合に、相続人全員で遺言書の内容と異なった遺産分割をしたときには、受遺者である相続人が遺贈を事実上放棄し、共同相続人間で遺産分割が行われたとみるのが相当です。したがって、各人の相続税の課税価格は、相続人全員で行われた分割協議の内容によることとなります。 なお、受遺者である相続人から他の相続人に対して贈与があったものとして贈与税が課されることにはなりません。 根拠法令等相法11の2、民法907 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 42.57,
+      "text_ranges": [
+        [
+          0,
+          251
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm",
+      "kind": "taxanswer",
+      "no": "4614",
+      "title": "貸家建付地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 421.8,
+      "text_ranges": [
+        [
+          0,
+          1160
+        ]
+      ],
+      "text_deflate_base64": "lVfdVuJIEH6VvMBe6JlxHmbPvkuq409CAjgqoMBs/EEJMAQFj2JgmIt9lEp3kiteYU91dyCA4+6c40VIV7q++uqrH/+MZx1+5n3hb8+fRNveE437pLrg7UBMavGskwydvww+WqRPN0lQSVqhkbSmyUszCSpoQvpsx9NKElQM8cDSBzDS8ZSHL3wWxbNL3n5ECBBGZCjfI4Si9irfh8lFgDCIFy2EGjIP4QHhEJnLwyMyMCFeuAg2Aj0jfEMI9RE7E44p2g7CFTJX1N8QPD6LkpGD0EDwkd2i9RWtOVo2skO0ztEaIPQResjO4lkdYZCOpwiNeHaJ8HXt+vqZn9oI4cpjjraLwNbY2BnZ098C4Wo5t8UkWM4dNJmx+rFDRJj2avHihsKQbEpq+utLJU3c9Hn4IoIeEdQKk+ahNoO7AkEv/Mn9DSo34VJ40N3iN56aqf1duhsQhvajRjKpIYQZ9KQLTyJRkDYcoeklnQUPj9As/wawgjLeI2qU3njIqghNMjvpJxdBLqmGvCqMFzfZTRmhm39CgkA4lzYy5aykozaZIdGXKFqp+AP+9rynFR/P7vnCQxgocaMJGUTpsy0/9gmKFDpdymxkJV6t80VDy830+NNR/KMqow25F3H7WCk0Hd8kF3dolpdzW0ZeRXZM8dvH6XCM1t9oTZC9otVFa0IKyoMX9TdJ/QChIxl/UGQZyCZS2M6ng4Mv/+15RaZZNpCd8SpLjro5fVWEa0oMHBI7aWAnYUM7tmbqJ59Xd0t6RTshEt9J0sp0D6ErnhgyQPCzk6/SSDOWZ6ixzsdyrl3sLefOL90Yy/k344PsG8t5+cPzfxqGkrQIetwZ81NbFan0qg9lzb13mE4sAlY42aeTtRHlYPN2WQMlihom+rRwvTyVpd76kQQVHgFaLZnSa7Sa9MCmBpqeSqBijfuRiOqiNTXS11Hy2qRXrQklSR2b5aRykt4EMsvQTW6jtF/eLAZP9rDyBvk6GHJWiHIFcNWy+elh4n5PBm5mBdw+pi+7bmZex9OSklxe3b6oPXKTWpOyVN/q560uZDKpd083Vt15B+tev+mUlCxBJqUXMQFqU36EcK+KoyjC/bXkpIRVkerYdkCsRSjzKukqXgQlGhCyw20jIp70dKPp41DPFl1X2Kc5ZD01suYFvwOqFcehztKs8KfOcm7zTi+Oaiut8Ki0nDvJ0NEByJYvp9WKzoCHHj+i3pZBKOrDrba69muCgqqDP4n40T2v3tHozOemGogFswdFsKJf+S307/fExFxkjObJLq26cZqQvFzRtiAnS+6gAHpzWsvgd1O/Pa1UupF1EFxkDlouwkBUxghnEpONcIzQjyOXh35Wv41/Mm1pwv9wF8ZTM7MozrQ/ToKKuGKi7ZNQ1HDIZ0I+IsJcvaP0Vg+QOIpIDcNZHBFU0bhfLUsb9ptTRTdt6tPr8SIa97JSlBZJ7fHUFFdMUZr0Ih52tpcEgjeQs76yGtnUEhgQCcxbZ25nwhRDLjpFxn6RPnWPbru8WkdWEs6TAsNfQ4SGuBjJ3LF8HLeQnUuVsI6xQ/8G69yhEfKhiMoFFLritFDJgzWkHs5NX6UkM01emfGFl5k+7YYgpVN/lJT1i5bc9bOWhKO2EOaRmjXdoWj7Wf08ng7lOqFrJTMv3ll3dALWiKrG1jVUUdvMh9wpy5UkXCl/D8EVbTsJXB49FGKVi63c4XJZ9PN73+HDNTb4lS5yTr3iHQVOR9tBfLwT0PzibblFVkvU2eSzLKwSde7hpV7dgx63e+ul57KSPD+K1lRvK/GPn7IByd70zoK3M9PE9Ztwr1f/txhpr8b9KDOb+5/RhP0Dtfp9TvvjtFfb/+PLJ+Nf"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm",
+      "kind": "shitsugi",
+      "no": "11",
+      "title": "貸家が空き家となっている場合の貸家建付地の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm",
+      "text": "借家人が立ち退いた後、空き家となっている家屋(独立家屋)の敷地についても、貸家建付地として評価することができますか。 貸家建付地の評価をする宅地は、借家権の目的となっている家屋の敷地の用に供されているものに限られます。したがって、以前は貸家であっても空き家となっている家屋の敷地の用に供されている宅地は、自用地価額で評価します。また、その家屋がもっぱら賃貸用として新築されたものであっても、課税時期において現実に貸し付けられていない家屋の敷地については、自用地としての価額で評価します。 (理由) 家屋の借家人は家屋に対する権利を有するほか、その家屋の敷地についても、家屋の賃借権に基づいて、家屋の利用の範囲内で、ある程度支配権を有していると認められ、逆にその範囲において地主は、利用についての受忍義務を負うこととなっています。そこで、貸家の敷地である貸家建付地の価額は、その宅地の自用地としての価額から、その価額にその宅地に係る借地権割合とその貸家に係る借家権割合との相乗積を乗じて計算した価額を控除した価額によって評価することとしています。 しかし、たとえその家屋がもっぱら賃貸用として建築されたものであっても、課税時期において現実に貸し付けられていない家屋の敷地については、土地に対する制約がなく、したがって、貸家建付地としての減価を考慮する必要がないことから、自用地としての価額で評価します。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 363.03,
+      "text_ranges": [
+        [
+          0,
+          600
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:26": {
+      "id": "tsutatsu:hyoka:26",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "26",
+      "variant": 0,
+      "title": "財産評価基本通達 （貸家建付地の評価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/05.htm",
+      "law_version": "",
+      "text": "貸家（94≪借家権の評価≫に定める借家権の目的となっている家屋をいう。以下同じ。）の敷地の用に供されている宅地（以下「貸家建付地」という。）の価額は、次の算式により計算した価額によって評価する。（平3課評2-4外・平11課評2-12外改正）\n\n この算式における「借地権割合」及び「賃貸割合」 は、それぞれ次による。\n\n（1） 「借地権割合」は、27≪借地権の評価≫の定めによるその宅地に係る借地権割合（同項のただし書に定める地域にある宅地については100分の20とする。次項において同じ。）による。\n（2） 「賃貸割合」は、その貸家に係る各独立部分（構造上区分された数個の部分の各部分をいう。以下同じ。）がある場合に、その各独立部分の賃貸の状況に基づいて、次の算式により計算した割合による。\n\n(注)\n1 上記算式の「各独立部分」とは、建物の構成部分である隔壁、扉、階層（天井及び床）等によって他の部分と完全に遮断されている部分で、独立した出入口を有するなど独立して賃貸その他の用に供することができるものをいう。したがって、例えば、ふすま、障子又はベニヤ板等の堅固でないものによって仕切られている部分及び階層で区分されていても、独立した出入口を有しない部分は「各独立部分」には該当しない。\n なお、外部に接する出入口を有しない部分であっても、共同で使用すべき廊下、階段、エレベーター等の共用部分のみを通って外部と出入りすることができる構造となっているものは、上記の「独立した出入口を有するもの」に該当する。\n2 上記算式の「賃貸されている各独立部分」には、継続的に賃貸されていた各独立部分で、課税時期において、一時的に賃貸されていなかったと認められるものを含むこととして差し支えない。",
+      "score": 346.85,
+      "text_ranges": [
+        [
+          0,
+          743
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:501b044063995a97": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "kind": "taxanswer",
+      "no": "4606",
+      "title": "倍率方式による土地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "text": "[令和7年4月1日現在法令等] 対象税目 相続税、贈与税 概要 倍率方式は、路線価が定められていない地域の土地の評価方法です。路線価が定められていない地域の土地を評価する場合には、その土地の固定資産税評価額（注1）に一定の倍率（注2）を乗じて計算した金額で評価します。（路線価方式については、 コード4604「路線価方式による宅地の評価」 を参照してください。） （注1）都税事務所や市（区）役所または町村役場で確認することができます。 （注2）倍率は 「評価倍率表」 で確認することができます。 倍率方式による宅地や農地（田）の評価額の計算例 根拠法令等 評基通21、21－2 ",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 174.11,
+      "text_ranges": [
+        [
+          0,
+          290
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:7d9e4e94fdd4678f": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "kind": "taxanswer",
+      "no": "4604",
+      "title": "路線価方式による宅地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 170.55,
+      "text_ranges": [
+        [
+          0,
+          1027
+        ]
+      ],
+      "text_deflate_base64": "rVZbduJGEN2KljDM2JlkLTnZi6rlsQUIcHCwGB4jZDAjoyA8Aye8BP7wTlLqbumLLczpFgLxMHGc/Oj0EVT1rXtvVenXYN6hZeMjnY7OWEPPMPOel5a04bBhJZh3eD/7m0IHy/CbzZ0ir3sKr0/4XzXuFFGFcKQHkyJ3igrrkrALSjge8HEtWNorX0doIngR3ITjAYIbNe8QTIQuwgWSPHM+s9ktr10g9Kj3iTYeEbwMnQ7Z7RQ1GzUfNR01ly5uECwkOQSPFjR6eUkL1WBRQPCCpR3ZhZWfRTCCeRWhgsRAsGjjkVqW+H+cl5TDh0qwtBE+I8nT1ohe6wguwkCUkP4pwSGxijdxPQjepjAkZWrNEJx1MSqwP20ED4mOcIngJglNhKVIopItK28Aqqx8PbPyswrrt6PmXSqVR+/vQ9sIljZr+WG7wfpt5Zd372KSVr6+F7Dys8/mYQgvXq38JpKOuOi9uIjCiN1O4zi6+BZZTzTX4p4Z2YL00NG5ZyofUxelA05e9Gy+lHuNQusLFB8EimBm/DOKn863KMJ26XXlPpsv5U5QlASKM4Ei1iP2/6ssGntSQdJZ+XnU+vJZklnzIuv58azxGxmp5ZVnU4mad/yhICLY0DnQP7YuLVo0e5W2YtxyGxuz4n3axtI17lFOkJSDqYlQRejG3MqcVnT1e0x45FYRLkThSS8k9yYmlydLwGo8UmOG4PHKI0IPSf59ML8PJrlUqLuBtgV7UJ+oRvTJF/n0doq4vti0ZnKfG8ED/8NZdxfJv6XQdXO7VO9Qr7ZXXw8hJybGfyXToNeGPDgxPXsT6VDWQ9bCcTOq3wldKuN9XUh5l8pdmWJHxY1+FLwKJ5oUVTjRPOuJmvBD60MEl3dmOwPPmPF+VlD31JAUWTLQEHQTQJKV/5RLIsF8FKdM4oW9J1YZ8eJVaDsIA4XWF9wp0hmgVpf92UKtJg5kokj+vodiXVQOL9nqq7zJwEdn90bTXUW2lt0hgZQTBwvdj+yRtDBywcqOg0F69Ml16G66KpiokeYgGBLvdv2uAf7vGUVxL++P9BUnBry8cXBktUq19+2cefXSSjbcq3bLv83Mhs7R2W6kE+wYZ03YVwSC0BZEEoIqiM8vzxLlfi3LDMkgAI/mpsIfpMwaWfmyh3CxPz5OdC+4wbyNoCN0T7XxjhFTTL+evL/V+farh91OqV8SAImemvg5qeswZayc8Fm/GtPDnAeqP2xWalycgqpBG3KOlHIiWJ5PBMdysGqRjx5ZfYKq2M3lYPF00GciDOFG0m1IVQrb4llryvKtzSexUJlas0itZT6gCpkz8ThfLb5kflZ+AA=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:0c09e6fcad771320": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "kind": "taxanswer",
+      "no": "4602",
+      "title": "土地家屋の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 161.58,
+      "text_ranges": [
+        [
+          0,
+          1538
+        ]
+      ],
+      "text_deflate_base64": "nVfbVuJIFP2VfIDTA7aX6W+ZNf+SqoAGuXnhooACXiDgGBVYCjHgQ3/KSV144hdmnaoEAXG0+yWGqkqds3eds3f5d/ByzY4zu2w02OI1O87LNyI/YTWH94vBy7W4S/1jsPuJfGwKJyeqriGqQ/FUEU4OTCIHdjDMCSdn8BaVLbIwSRPzSaDH0rGFWwZyBjQNxAGSBXILJtHr54uBdIF0cIraQA9YvsQmZSBlIHVWq7PaA9AEc5/YYxr37BSDSVPvyV6TskWAZIBQoAdAJjhuUkN/Fv4Bcg8mYbk6S+2rLMpAWjjiJnHWJKKgnsUjHHx85BflKCOX1R5E1QVSUB/eRsHLq6GAuHqOl0a8X0QsKqp8vhfPFT3O/DwQh5lZkduPfr7LHOi1sfLR6u+VnYFkmFsBSoCmgGYQG0kgObUHVq8rDJrDJeqiPNs67sJuzuL+M9+ekhP5fD/zU0Bup+eX4efOGfdKopIA0g15JG6cjfq8NAKrCZYPlg3WLRufAKkrhG4waU6bWSAukBMVpr0Ig1X7mjWWtdjeHsueBuMskLZsOuLaCw+NJN6YesfKLZADIEcKengmUchlwugxkPM3YojLxpfi4EncIUT2WgNyiqV3cyObGdy/4curGr+7Ern9t8I4TAjHXRhv6/ewbCcZXekrgabnl6KTBXocjMoqSitqkYWKAuvOWKwSY7lkvnD4mGTil85/OcQnTK6yV/WYW5H9fVG4Ek5OR5k2s1g71lg4ucBLs/QZT5lAE9hiQzrzbZbxZn6KjUc4jtjrQO5FwePnR2w8Yo0BkLa49GQ3G519HkgDSBEBmlTXYzA0ET5xdf6fELtcaweoNqSv09Xfy6aD3NEUEF2M54rTC/V0ZQtZ0xQYrIrImEfAqqpqb4BVwRc6BDMje01RuAq3rnvcK/HqcDm+9bIa2cwaQNrTUk+22upgsgsqo+TP+IhqILfxb7EP4Nen+0d6jUJ8hbPvdUwvVYp0pfVRH/NCjPuPwzvsMKMCt+fb4cfBS0krWt+SvSEe3pJALWs7En6tyrelSeZOh9mdaekyeKULndlaiJuR3VdeHIQ7o8toablVPXC1qhnYWqH56D5V0qUaPxN4aX5zB8QVBQeTekwG43z4M3KNYPwKNL8EojFgh/Zc76dnh8xrhW2OYdvY9ZbD7L1lfCvUurqSWaqHu9FjPqyqcWzVN3clrkiNgkl6nW9YeUP2GjydDF5OI1ulipEEnpyZDjwPcymdYLvcT7QQBv4AyB46rl/8igFrjZzj+MzsFSVmhQ2HGFRFmResqA6VO+D6L1XozK+xPJWmNfMvwLoAqw/0Gaw2vizbr/FuWpVT8Rk10e6IgsOdDmqQAqePRwmK+1bPGY/Zezxl8loqXKwIWLfYZYe2dOw3BPRg3UUh+RyMT5Rl3kY6OgFSwcz+bSpbdJQqHfxirstt846YcKukEyDbb1/pce4oN4vqbo1+mORXuFhK5n/kKqRpjfuhCDV0YH1J3WGjQTy8pAYvN9pbwy42yZR4cmDPHSQq/TWlDGZGN7XqaHcRldZrMNGzVF/nge5hd9t78q63wqm2nhWtWvGKOc6lKPPbwgdEh8b6YTWdLQjOqgLITl/BDG8IBtC+8qXU1s7O7ufQowZSLkSPWZ6KZHut8xpfr00DzENx9iKd08BLTxtJ6fj8NMerQ7UiDeaR8cH0OyvoF1n6jD2aa+yWuIg3GGZZuoiFpnbEUdSSfKSCBdnvsmJe3KUMdQEsRBCXwc38Gl5X3Lq2nZl/YcQNfnc1Pb+c2/fMr2zHYvqe+ifkmsamodkQB0+8T2Z+RV6GBapENxN5yfwOWwdKgbgz35b7XVFwWO1h5qeM74Z2DkXpg3pJzfzK943tWOxbLIahtoz3fTvzK/GN2HZsIxaLKaNxdza+x2KIRVeXVkWN5asC8SboC805h/2zvJDUzD+Pb+yG8dW0sWn8nuys1NYn6axE/VleRwNmF9uYZ258Xc2wfGW3J5wcP82JwQOvDnH1sqhFH6hqXsP4b13ZIoBbiEXhUei+IZjFMYM3RjzdmP/Tjpcb3i9ubuL/CJ0iq3tTsxIHk+yCSeL4Ev+Ojy0wyWZcPf7AtZvb+NgBk/z1A0zyAxfxXJf3izs/gLi4nI36LGmJ6kB2ittam7dltyc7xc0/dreM/wA="
+    },
+    "tsutatsu:sochi_sozoku:69の5-11:2d09c981ca23a5fb": {
+      "id": "tsutatsu:sochi_sozoku:69の5-11",
+      "kind": "tsutatsu",
+      "circular": "sochi_sozoku",
+      "no": "69の5-11",
+      "variant": 0,
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （申告書の提出期限から3年以内に特定計画山林の特例及び小規模宅地等の特例に係る遺産が分割できない場合の承認申請）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/69_5/01.htm",
+      "law_version": "",
+      "text": "相続税法第27条の規定による申告書の提出期限から3年以内に共同相続人等によって分割されていない特定計画山林及び特例対象宅地等がある場合において、当該分割されていない特定計画山林又は特例対象宅地等が分割された後に、措置法第69条の5第1項又は措置法第69条の4第1項のいずれかの規定の適用を受けるために、当該共同相続人等は、措置法令第40条の2の2第8項及び措置法令第40条の2第23項においてそれぞれ準用する相続税法施行令（昭和25年政令第71号）第4条の2第2項((配偶者に対する相続税額の軽減の場合の財産分割の特例))に規定する承認申請書をそれぞれ同時に提出することができるものとする。（平16課資2-8、平18課資2-4、平20課資2-1、平21課資2-7、平22課資2-14、平29課資2-14、令元課資2-10改正）\r\n(注) 措置法令第40条の2の2第10項各号かっこ書及び措置法令第40条の2第24項かっこ書の所轄税務署長の承認を受けようとする場合の承認申請書の提出についても、上記に準じて取り扱う。",
+      "score": 290.75,
+      "text_ranges": [
+        [
+          0,
+          457
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:21-2:c133dfebad57ebcc": {
+      "id": "tsutatsu:hyoka:21-2",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "21-2",
+      "variant": 0,
+      "title": "財産評価基本通達 （倍率方式による評価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/04.htm",
+      "law_version": "",
+      "text": "倍率方式により評価する宅地の価額は、その宅地の固定資産税評価額に地価事情の類似する地域ごとに、その地域にある宅地の売買実例価額、公示価格、不動産鑑定士等による鑑定評価額、精通者意見価格等を基として国税局長の定める倍率を乗じて計算した金額によって評価する。ただし、倍率方式により評価する地域（以下「倍率地域」という。）に所在する20－2((地積規模の大きな宅地の評価))に定める地積規模の大きな宅地（22－2((大規模工場用地))に定める大規模工場用地を除く。）の価額については、本項本文の定めにより評価した価額が、その宅地が標準的な間口距離及び奥行距離を有する宅地であるとした場合の1平方メートル当たりの価額を14((路線価))に定める路線価とし、かつ、その宅地が14－2((地区))に定める普通住宅地区に所在するものとして20－2の定めに準じて計算した価額を上回る場合には、20－2の定めに準じて計算した価額により評価する。（昭41直資3－19・平3課評2－4外・平11課評2－2外・平29課評2－46外改正）",
+      "score": 158.96,
+      "text_ranges": [
+        [
+          0,
+          456
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4208.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4208.htm",
+      "kind": "taxanswer",
+      "no": "4208",
+      "title": "相続財産が分割されていないときの申告",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4208.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目相続税概要相続税の申告と納税は、被相続人が死亡したことを知った日（通常の場合は、被相続人の死亡の日）の翌日から10か月以内に、被相続人の死亡の時における住所が日本国内にある場合は、被相続人の住所地を所轄する税務署に対して行うことになっています。 相続税の申告は、相続財産が分割されていない場合であっても上記の期限までにしなければなりません。分割されていないということで相続税の申告期限が延びることはありません。 そのため、相続財産の分割協議が成立していないときは、各相続人などが民法に規定する相続分または包括遺贈の割合に従って財産を取得したものとして相続税の計算をし、申告と納税をすることになります。 その際、相続税の特例である小規模宅地等についての相続税の課税価格の計算の特例や配偶者の税額の軽減の特例などが適用できない申告になりますので注意が必要です。 また、民法に規定する相続分または包括遺贈の割合で申告した後に、相続財産の分割が行われ、その分割に基づき計算した税額と申告した税額とが異なるときは、実際に分割した財産の額に基づいて修正申告または更正の請求をすることができます。 修正申告は、初めに申告した税額よりも実際の分割に基づく税額が多い場合にすることができます。 更正の請求は、初めに申告した税額よりも実際の分割に基づく税額が少ない場合にすることができます。ただし、修正申告と異なり、更正の請求ができるのは、分割のあったことを知った日の翌日から4か月以内となっています。 なお、この修正申告または更正の請求において上記の特例を適用することができますが、特例の適用ができるのは、原則として申告期限から3年以内に分割があった場合に限られます。 根拠法令等相法19の2、27、31～33、55、措法69の4 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 260.05,
+      "text_ranges": [
+        [
+          0,
+          777
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:21:d4779ec2704b7c40": {
+      "id": "tsutatsu:hyoka:21",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "21",
+      "variant": 0,
+      "title": "財産評価基本通達 （倍率方式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/04.htm",
+      "law_version": "",
+      "text": "倍率方式とは、固定資産税評価額(地方税法第381条((固定資産課税台帳の登録事項))の規定により土地課税台帳若しくは土地補充課税台帳（同条第8項の規定により土地補充課税台帳とみなされるものを含む。）に登録された基準年度の価格又は比準価格をいう。以下この章において同じ。）に国税局長が一定の地域ごとにその地域の実情に即するように定める倍率を乗じて計算した金額によって評価する方式をいう。（昭41直資3－19・平3課評2－4外・平11課評2－12外改正）",
+      "score": 143,
+      "text_ranges": [
+        [
+          0,
+          225
+        ]
+      ]
+    },
+    "tsutatsu:hyoka:13:fc3c7e8f8abc3d3c": {
+      "id": "tsutatsu:hyoka:13",
+      "kind": "tsutatsu",
+      "circular": "hyoka",
+      "no": "13",
+      "variant": 0,
+      "title": "財産評価基本通達 （路線価方式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/02.htm",
+      "law_version": "",
+      "text": "路線価方式とは、その宅地の面する路線に付された路線価を基とし、15((奥行価格補正))から20－7((容積率の異なる2以上の地域にわたる宅地の評価))までの定めにより計算した金額によって評価する方式をいう。（昭41直資3－19・昭57直評22・平3課評2－4外・平11課評2－12外・平29課評2－46外・平30課評2－49外改正）",
+      "score": 140.95,
+      "text_ranges": [
+        [
+          0,
+          166
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm:1e14f08aa7572acc": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm",
+      "title": "倍率方式による土地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4606.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm:2505112c28e6173a": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm",
+      "title": "路線価方式による宅地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4604.htm"
+    },
+    "tsutatsu:hyoka:21-2:558f6bab694341cf": {
+      "id": "tsutatsu:hyoka:21-2",
+      "title": "財産評価基本通達 （倍率方式による評価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/04.htm"
+    },
+    "tsutatsu:hyoka:13:ec33075c35417534": {
+      "id": "tsutatsu:hyoka:13",
+      "title": "財産評価基本通達 （路線価方式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/02.htm"
+    },
+    "tsutatsu:hyoka:21:1edef1a64b092097": {
+      "id": "tsutatsu:hyoka:21",
+      "title": "財産評価基本通達 （倍率方式）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/04.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm:3fdbedf39ff77070": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm",
+      "title": "土地家屋の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4602.htm"
+    },
+    "tsutatsu:hyoka:14:a16b12986264dfa8": {
+      "id": "tsutatsu:hyoka:14",
+      "title": "財産評価基本通達 （路線価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/02.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm",
+      "title": "私道の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4622.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm:2dd02ebebe80e511": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm",
+      "title": "固定資産税評価額が付されていない土地の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/04.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm:f6bb9f08e838c2c4": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm",
+      "title": "増改築等に係る家屋の状況に応じた固定資産税評価額が付されていない家屋の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/19/01.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm:87663aed6d6f6a5d": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm",
+      "title": "相続した事業の用や居住の用の宅地等の価額の特例（小規模宅地等の特例）",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/sozoku/4124.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm:a04668d5e73bf2ae": {
+      "id": "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm",
+      "title": "特定同族会社に貸し付けられていた建物が相続税の申告期限までに建て替えられた場合の小規模宅地等の特例",
+      "url": "https://www.nta.go.jp/law/shitsugi/sozoku/10/09.htm"
+    },
+    "tsutatsu:sochi_sozoku:69の5-11:6258d23b639d37db": {
+      "id": "tsutatsu:sochi_sozoku:69の5-11",
+      "title": "租税特別措置法（相続税法の特例関係）の取扱いについて （申告書の提出期限から3年以内に特定計画山林の特例及び小規模宅地等の特例に係る遺産が分割できない場合の承認申請）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/sozoku/sochiho/080708/69_5/01.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm:533f89d0b55f3bbb": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm",
+      "title": "貸家建付地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4614.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm:a3ac30f3f7d094ee": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm",
+      "title": "貸家が空き家となっている場合の貸家建付地の評価",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/11.htm"
+    },
+    "tsutatsu:hyoka:26:a9c5c93e9c5004f3": {
+      "id": "tsutatsu:hyoka:26",
+      "title": "財産評価基本通達 （貸家建付地の評価）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/05.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm:7f3deb4bc29ab39a": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm",
+      "title": "地積規模の大きな宅地の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4609.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm:bc20d5b0de75520c": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm",
+      "title": "地積規模の大きな宅地の評価－倍率地域に所在する場合の評価方法",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/06.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm:10e225cdc960394f": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm",
+      "title": "地積規模の大きな宅地の評価－計算例&#x2464;（倍率地域に所在する宅地の場合）",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/20/12.htm"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm:79d5086a6e0f2457": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm",
+      "title": "倍率方式によって評価する土地の実際の面積が台帳地積と異なる場合の取扱い",
+      "url": "https://www.nta.go.jp/law/shitsugi/hyoka/04/29.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm:6167092a0ef2a422": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm",
+      "title": "居住用の区分所有財産の評価",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hyoka/4667.htm"
+    },
+    "tsutatsu:hyoka:25-2:c650bd876ab22ccf": {
+      "id": "tsutatsu:hyoka:25-2",
+      "title": "財産評価基本通達 （倍率方式により評価する宅地の自用地としての価額）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/sisan/hyoka_new/02/05.htm"
+    }
+  }
+}
