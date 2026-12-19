@@ -163,7 +163,10 @@
       "article_type": "comparison_decision",
       "primary_question": "開業届を提出していないフリーランスも確定申告できますか？",
       "reader_problem": "開業届を出さずに仕事を始めたため、確定申告や税務上の手続きに問題がないか不安。",
-      "selected_at": "2026-12-14T08:40:59.650Z"
+      "selected_at": "2026-12-14T08:40:59.650Z",
+      "status": "rejected",
+      "rejected_at": "2026-12-19",
+      "reject_reason": "既存の開業届を出さないとどうなる記事（suggest-kojin-kaigyou-624f45、2026-09-19）が同じ主題を扱う"
     },
     {
       "slug": "gsc-e5a09617",
@@ -179,7 +182,10 @@
       "article_type": "basic_explainer",
       "primary_question": "美容室を経営する個人事業主は、確定申告で何を申告すればよいですか？",
       "reader_problem": "美容室の売上や経費をどのように整理し、確定申告に反映すればよいか分からない。",
-      "selected_at": "2026-12-14T08:40:59.650Z"
+      "selected_at": "2026-12-14T08:40:59.650Z",
+      "status": "rejected",
+      "rejected_at": "2026-12-19",
+      "reject_reason": "既存の美容室を個人で開業したときの税金の基本記事（beauty-salon-sole-proprietor-tax-basics、2026-04-24）と美容室の経費記事（salon-expenses-deductible-list、2026-12-14）が同じ主題を扱う"
     },
     {
       "slug": "gsc-7a266a8a",
@@ -211,7 +217,10 @@
       "article_type": "basic_explainer",
       "primary_question": "美容室の運営で支払った費用は、どこまで必要経費にできますか？",
       "reader_problem": "美容室の支出について、経費にできるものとできないものの区別が分からない。",
-      "selected_at": "2026-12-14T08:40:59.650Z"
+      "selected_at": "2026-12-14T08:40:59.650Z",
+      "status": "rejected",
+      "rejected_at": "2026-12-19",
+      "reject_reason": "既存の美容室の経費記事（salon-expenses-deductible-list、2026-12-14／suggest-salon-biyoushitsu-a6bfe4、2026-09-07）が同じ主題を扱う"
     }
   ],
   "updated_at": "2026-12-14T08:40:59.650Z"
