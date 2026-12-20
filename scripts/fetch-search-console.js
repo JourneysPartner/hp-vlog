@@ -20,16 +20,20 @@
 
 const fs = require('fs');
 const path = require('path');
+const { addDays, monthsBack, isYmd, upsertDays, assertKeepsDates, stringifyDaily } = require('./lib/daily-store');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_ROOT = path.join(ROOT, 'data', 'search-console');
 const PROPERTIES = ['sc-domain:mori-zeirishi.net', 'https://mori-zeirishi.net/'];
 const API = 'https://www.googleapis.com/webmasters/v3/sites';
 const SCOPE = 'https://www.googleapis.com/auth/webmasters.readonly';
-const ROW_LIMIT = 1000;
+const ROW_LIMIT = 25000;
+const MAX_PAGES = 20;
 const DAYS = 28;
 const LAG_DAYS = 3;
 const KEEP_WEEKS = 12;
+const DAILY_FIELDS = ['clicks', 'impressions', 'position'];
+const SITE_URL_PREFIX = 'https://mori-zeirishi.net';
 
 function ymd(d) { return d.toISOString().slice(0, 10); }
 function stamp(d) { return ymd(d).replace(/-/g, ''); }
@@ -153,6 +157,34 @@ async function query({ fetchImpl, token, property, body }) {
   return Array.isArray(data.rows) ? data.rows : [];
 }
 
+/**
+ * ページ送りで全部の行を取る。1 回の rowLimit と maxPages は試験で差し替えられる。
+ * 満杯の行が返り続けて maxPages 回に達したときは、そこで止めて警告を出す。
+ */
+async function queryAll({ fetchImpl, token, property, body, label, log, rowLimit = ROW_LIMIT, maxPages = MAX_PAGES }) {
+  const rows = [];
+  let startRow = 0;
+  let requests = 0;
+  let capped = false;
+  const emit = typeof log === 'function' ? log : () => {};
+  for (;;) {
+    const batch = await query({
+      fetchImpl, token, property,
+      body: { ...body, rowLimit, startRow },
+    });
+    requests++;
+    rows.push(...batch);
+    if (batch.length < rowLimit) break;
+    startRow += batch.length;
+    if (requests >= maxPages) {
+      capped = true;
+      emit(`::warning::[gsc] ${label}: ${rows.length} 行で上限に達したため、残りは取っていません`);
+      break;
+    }
+  }
+  return { rows, capped, requests };
+}
+
 function normalizeRows(rows, dims) {
   return rows.map(r => {
     const out = { clicks: r.clicks || 0, impressions: r.impressions || 0, ctr: r.ctr || 0, position: r.position || 0 };
@@ -168,6 +200,333 @@ function prune(outRoot, keep = KEEP_WEEKS) {
   const removed = dirs.slice(0, Math.max(0, dirs.length - keep));
   for (const d of removed) fs.rmSync(path.join(outRoot, d), { recursive: true, force: true });
   return removed;
+}
+
+function round2(value) {
+  return Math.round(value * 100) / 100;
+}
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isValidDailyValue(value) {
+  return Array.isArray(value) && value.length === 3
+    && value.every(item => typeof item === 'number' && Number.isFinite(item) && item >= 0);
+}
+
+function readAndValidateSiteDaily(sitePath) {
+  const content = JSON.parse(fs.readFileSync(sitePath, 'utf8'));
+  if (!isPlainObject(content) || !isPlainObject(content.days)) {
+    throw new Error('daily/site.json の形が違います（days がオブジェクトではありません）');
+  }
+  for (const [date, value] of Object.entries(content.days)) {
+    if (!isValidDailyValue(value)) {
+      throw new Error(`daily/site.json の値の形が違います（${date}）`);
+    }
+  }
+  return content;
+}
+
+function readAndValidatePagesDaily(monthPath, month) {
+  const content = JSON.parse(fs.readFileSync(monthPath, 'utf8'));
+  if (!isPlainObject(content) || !isPlainObject(content.pages)) {
+    throw new Error(`daily/pages-${month}.json の形が違います（pages がオブジェクトではありません）`);
+  }
+  for (const [page, dates] of Object.entries(content.pages)) {
+    if (!isPlainObject(dates)) {
+      throw new Error(`daily/pages-${month}.json の形が違います（${page}）`);
+    }
+    for (const [date, value] of Object.entries(dates)) {
+      if (!isValidDailyValue(value)) {
+        throw new Error(`daily/pages-${month}.json の値の形が違います（${page} ${date}）`);
+      }
+    }
+  }
+  return content;
+}
+
+/** 行を確かめる。日付が YYYY-MM-DD で start〜end の中、クリック・表示・順位が 0 以上の数。 */
+function parseDailyRow(row, start, end, withPage) {
+  if (!isPlainObject(row) || !Array.isArray(row.keys)) return null;
+  const date = row.keys[0];
+  if (typeof date !== 'string' || !isYmd(date) || date < start || date > end) return null;
+  const numbers = [row.clicks, row.impressions, row.position];
+  if (!numbers.every(v => typeof v === 'number' && Number.isFinite(v) && v >= 0)) return null;
+  const out = { date, clicks: row.clicks, impressions: row.impressions, position: row.position };
+  if (withPage) {
+    const page = row.keys[1];
+    if (typeof page !== 'string' || !page) return null;
+    out.page = page;
+  }
+  return out;
+}
+
+function pageKey(url) {
+  if (url.startsWith(`${SITE_URL_PREFIX}/`)) return url.slice(SITE_URL_PREFIX.length);
+  return url;
+}
+
+function addEntry(map, key, row) {
+  let entry = map.get(key);
+  if (!entry) entry = { clicks: 0, impressions: 0, positionSum: 0, positionWeight: 0, positionSumAll: 0, count: 0 };
+  entry.clicks += row.clicks;
+  entry.impressions += row.impressions;
+  if (row.impressions > 0) {
+    entry.positionSum += row.position * row.impressions;
+    entry.positionWeight += row.impressions;
+  }
+  entry.positionSumAll += row.position;
+  entry.count += 1;
+  map.set(key, entry);
+}
+
+function entryValue(entry) {
+  const position = entry.positionWeight > 0
+    ? entry.positionSum / entry.positionWeight
+    : entry.positionSumAll / Math.max(1, entry.count);
+  return [entry.clicks, entry.impressions, round2(position)];
+}
+
+function sortObject(object) {
+  const out = {};
+  for (const key of Object.keys(object || {}).sort()) out[key] = object[key];
+  return out;
+}
+
+function monthRanges(start, end) {
+  const out = [];
+  let year = Number(start.slice(0, 4));
+  let month = Number(start.slice(5, 7));
+  const endYear = Number(end.slice(0, 4));
+  const endMonth = Number(end.slice(5, 7));
+  while (year < endYear || (year === endYear && month <= endMonth)) {
+    const mm = String(month).padStart(2, '0');
+    const name = `${year}-${mm}`;
+    const monthStart = `${name}-01`;
+    const lastDay = new Date(Date.UTC(year, month, 0)).getUTCDate();
+    const monthEnd = `${name}-${String(lastDay).padStart(2, '0')}`;
+    out.push({
+      month: name,
+      start: start > monthStart ? start : monthStart,
+      end: end < monthEnd ? end : monthEnd,
+    });
+    month += 1;
+    if (month > 12) { month = 1; year += 1; }
+  }
+  return out;
+}
+
+function collectPageDates(pages) {
+  const dates = new Set();
+  for (const dateMap of Object.values(pages || {})) {
+    for (const date of Object.keys(dateMap || {})) dates.add(date);
+  }
+  return dates;
+}
+
+function sanitizeReason(message, token) {
+  let text = String(message == null ? '' : message);
+  if (token) text = text.split(String(token)).join('(token)');
+  return text;
+}
+
+async function updateDaily({ fetchImpl, token, property, now, outRoot, log }) {
+  const dailyRoot = path.join(outRoot, 'daily');
+  const sitePath = path.join(dailyRoot, 'site.json');
+  const end = addDays(ymd(now), -1);
+  const floorStart = monthsBack(end, 16);
+  const existingSite = fs.existsSync(sitePath) ? readAndValidateSiteDaily(sitePath) : null;
+
+  let mode;
+  let start;
+  if (existingSite) {
+    mode = 'recent';
+    let lastDate = isYmd(existingSite.last_date) ? existingSite.last_date : null;
+    if (!lastDate) {
+      const keys = Object.keys(existingSite.days).sort();
+      lastDate = keys.length ? keys[keys.length - 1] : null;
+    }
+    let candidate = addDays(end, -9);
+    if (lastDate) {
+      const next = addDays(lastDate, 1);
+      if (next < candidate) candidate = next;
+    }
+    start = candidate < floorStart ? floorStart : candidate;
+  } else {
+    mode = 'backfill';
+    start = floorStart;
+  }
+
+  if (start > end) {
+    const dates = existingSite ? Object.keys(existingSite.days).sort() : [];
+    const summary = {
+      status: 'up-to-date', mode, start, end,
+      site_rows: 0, page_rows: 0, fragment_rows_skipped: 0, invalid_rows: 0, capped_months: [],
+      first_date: dates.length ? dates[0] : null,
+      last_date: dates.length ? dates[dates.length - 1] : null,
+      files: [],
+    };
+    if (typeof log === 'function') {
+      log(`[gsc] 日別: ${mode} ${start}〜${end}（サイト ${dates.length} 日 ／ ページ別 0 行 ／ # 付きを除外 0 行）`);
+    }
+    return summary;
+  }
+
+  let invalidRows = 0;
+  let fragmentSkipped = 0;
+  let siteRows = 0;
+  let pageRows = 0;
+
+  // サイト全体（dimensions: ["date"]）
+  const siteResult = await queryAll({
+    fetchImpl, token, property,
+    body: { startDate: start, endDate: end, dimensions: ['date'] },
+    label: 'daily-site', log,
+  });
+  const siteEntries = new Map();
+  for (const row of siteResult.rows) {
+    const parsed = parseDailyRow(row, start, end, false);
+    if (!parsed) { invalidRows++; continue; }
+    siteRows++;
+    addEntry(siteEntries, parsed.date, parsed);
+  }
+
+  // ページ別（dimensions: ["date", "page"]）を暦月ごとに
+  const months = monthRanges(start, end);
+  const monthResults = [];
+  const cappedMonths = [];
+  for (const range of months) {
+    const result = await queryAll({
+      fetchImpl, token, property,
+      body: { startDate: range.start, endDate: range.end, dimensions: ['date', 'page'] },
+      label: `daily-pages ${range.month}`, log,
+    });
+    const monthData = { month: range.month, capped: result.capped, newRows: new Map(), presentDates: new Set() };
+    if (result.capped) {
+      cappedMonths.push(range.month);
+      if (typeof log === 'function') {
+        log(`::warning::[gsc] 日別: ${range.month} のページ別が上限に達したため、この月は上書きしません`);
+      }
+    }
+    for (const row of result.rows) {
+      const parsed = parseDailyRow(row, start, end, true);
+      if (!parsed) { invalidRows++; continue; }
+      if (parsed.page.includes('#')) { fragmentSkipped++; continue; }
+      if (result.capped) continue;
+      pageRows++;
+      monthData.presentDates.add(parsed.date);
+      const key = pageKey(parsed.page);
+      let dateMap = monthData.newRows.get(key);
+      if (!dateMap) { dateMap = new Map(); monthData.newRows.set(key, dateMap); }
+      addEntry(dateMap, parsed.date, parsed);
+    }
+    monthResults.push(monthData);
+  }
+
+  const existingDates = existingSite ? Object.keys(existingSite.days) : [];
+  const existingFirst = existingSite ? existingSite.first_date || (existingDates.length ? existingDates.sort()[0] : null) : null;
+  const existingLast = existingSite ? existingSite.last_date || (existingDates.length ? existingDates.sort().slice(-1)[0] : null) : null;
+
+  if (siteRows + pageRows === 0) {
+    return {
+      status: 'empty', mode, start, end,
+      site_rows: 0, page_rows: 0, fragment_rows_skipped: fragmentSkipped, invalid_rows: invalidRows,
+      capped_months: cappedMonths, first_date: existingFirst, last_date: existingLast, files: [],
+    };
+  }
+
+  // サイト全体の新しい内容（前の日付は残す）
+  const newSiteDays = {};
+  for (const [date, entry] of siteEntries) newSiteDays[date] = entryValue(entry);
+  const mergedDays = upsertDays(existingSite ? existingSite.days : {}, newSiteDays);
+  assertKeepsDates(existingDates, Object.keys(mergedDays), 'daily/site.json');
+  const mergedDates = Object.keys(mergedDays).sort();
+  const firstDate = mergedDates[0] || null;
+  const lastDate = mergedDates[mergedDates.length - 1] || null;
+
+  // ページ別の新しい内容（月ごと）
+  const monthOutputs = [];
+  for (const monthData of monthResults) {
+    if (monthData.capped) continue;
+    if (!monthData.newRows.size) continue;
+    const monthPath = path.join(dailyRoot, `pages-${monthData.month}.json`);
+    const existingMonth = fs.existsSync(monthPath)
+      ? readAndValidatePagesDaily(monthPath, monthData.month)
+      : { pages: {} };
+    const beforeDates = collectPageDates(existingMonth.pages);
+    const after = {};
+    for (const [page, dates] of Object.entries(existingMonth.pages)) {
+      const kept = {};
+      for (const [date, value] of Object.entries(dates)) {
+        if (!monthData.presentDates.has(date)) kept[date] = value;
+      }
+      if (Object.keys(kept).length) after[page] = kept;
+    }
+    for (const [page, dateMap] of monthData.newRows) {
+      if (!after[page]) after[page] = {};
+      for (const [date, entry] of dateMap) after[page][date] = entryValue(entry);
+    }
+    const sortedPages = {};
+    for (const page of Object.keys(after).sort()) {
+      const dates = sortObject(after[page]);
+      if (Object.keys(dates).length) sortedPages[page] = dates;
+    }
+    assertKeepsDates(beforeDates, collectPageDates(sortedPages), `daily/pages-${monthData.month}.json`);
+    const content = {
+      version: 1,
+      month: monthData.month,
+      fields: DAILY_FIELDS,
+      pages: sortedPages,
+    };
+    monthOutputs.push({
+      rel: `daily/pages-${monthData.month}.json`,
+      filePath: monthPath,
+      text: stringifyDaily(content, ['pages']),
+    });
+  }
+
+  const siteContent = {
+    version: 1,
+    property,
+    timezone: 'America/Los_Angeles',
+    note: 'GSC の日別の数（サイト全体）。日付は米国太平洋時間。値は [クリック, 表示, 平均順位]。',
+    fields: DAILY_FIELDS,
+    updated_at: now.toISOString(),
+    first_date: firstDate,
+    last_date: lastDate,
+    last_fetch: {
+      mode, start, end,
+      site_rows: siteRows,
+      page_rows: pageRows,
+      fragment_rows_skipped: fragmentSkipped,
+      invalid_rows: invalidRows,
+      capped_months: cappedMonths,
+    },
+    days: mergedDays,
+  };
+  const siteText = stringifyDaily(siteContent, ['days']);
+
+  // すべて作って確かめてからまとめて書く
+  fs.mkdirSync(dailyRoot, { recursive: true });
+  fs.writeFileSync(sitePath, siteText);
+  for (const output of monthOutputs) fs.writeFileSync(output.filePath, output.text);
+
+  const files = ['daily/site.json', ...monthOutputs.map(output => output.rel)];
+  if (typeof log === 'function') {
+    log(`[gsc] 日別: ${mode} ${start}〜${end}（サイト ${mergedDates.length} 日 ／ ページ別 ${pageRows} 行 ／ # 付きを除外 ${fragmentSkipped} 行）`);
+  }
+  return {
+    status: 'updated', mode, start, end,
+    site_rows: siteRows,
+    page_rows: pageRows,
+    fragment_rows_skipped: fragmentSkipped,
+    invalid_rows: invalidRows,
+    capped_months: cappedMonths,
+    first_date: firstDate,
+    last_date: lastDate,
+    files,
+  };
 }
 
 /**
@@ -195,11 +554,17 @@ async function run(options = {}) {
   let property = null;
   let firstError = null;
   const results = {};
+  const capped = [];
   const dims = { queries: ['query'], pages: ['page'], 'query-page': ['query', 'page'] };
   for (const candidate of PROPERTIES) {
     try {
-      results.queries = normalizeRows(await query({ fetchImpl, token, property: candidate,
-        body: { startDate: range.start, endDate: range.end, dimensions: dims.queries, rowLimit: ROW_LIMIT } }), dims.queries);
+      const res = await queryAll({
+        fetchImpl, token, property: candidate,
+        body: { startDate: range.start, endDate: range.end, dimensions: dims.queries },
+        label: 'queries', log,
+      });
+      results.queries = normalizeRows(res.rows, dims.queries);
+      if (res.capped) capped.push('queries');
       property = candidate;
       break;
     } catch (e) {
@@ -211,8 +576,13 @@ async function run(options = {}) {
   log(`[gsc] プロパティ: ${property}（${range.start}〜${range.end}）`);
 
   for (const key of ['pages', 'query-page']) {
-    results[key] = normalizeRows(await query({ fetchImpl, token, property,
-      body: { startDate: range.start, endDate: range.end, dimensions: dims[key], rowLimit: ROW_LIMIT } }), dims[key]);
+    const res = await queryAll({
+      fetchImpl, token, property,
+      body: { startDate: range.start, endDate: range.end, dimensions: dims[key] },
+      label: key, log,
+    });
+    results[key] = normalizeRows(res.rows, dims[key]);
+    if (res.capped) capped.push(key);
   }
 
   const dirName = stamp(now);
@@ -224,14 +594,24 @@ async function run(options = {}) {
     fs.writeFileSync(path.join(outRoot, rel), `${JSON.stringify({ property, range, dimensions: dims[key], rows: results[key] }, null, 2)}\n`);
     files[key] = rel;
   }
+
+  let daily;
+  try {
+    daily = await updateDaily({ fetchImpl, token, property, now, outRoot, log });
+  } catch (error) {
+    const reason = sanitizeReason(error && error.message, token);
+    log(`::warning::[gsc] 日別の取り込みをしませんでした（${reason}）。28 日の取り込みは続けます`);
+    daily = { status: 'failed', reason };
+  }
+
   fs.writeFileSync(path.join(outRoot, 'latest.json'), `${JSON.stringify({
-    fetched_at: now.toISOString(), range, property, files,
+    fetched_at: now.toISOString(), range, property, files, capped, daily,
   }, null, 2)}\n`);
 
   const removed = prune(outRoot);
   const counts = Object.fromEntries(Object.entries(results).map(([k, v]) => [k, v.length]));
   log(`[gsc] 保存: ${dirName}（検索語 ${counts.queries} 行 / ページ ${counts.pages} 行 / 組合せ ${counts['query-page']} 行）${removed.length ? ` 削除: ${removed.join(', ')}` : ''}`);
-  return { status: 'fetched', property, dir: dirName, counts, removed };
+  return { status: 'fetched', property, dir: dirName, counts, removed, capped, daily };
 }
 
 if (require.main === module) {
@@ -248,8 +628,12 @@ module.exports = {
   dateRange,
   prune,
   normalizeRows,
+  queryAll,
   parseServiceAccountJson,
   accessTokenFromServiceAccount,
+  ROW_LIMIT,
+  MAX_PAGES,
+  DAYS,
   OUT_ROOT,
   PROPERTIES,
 };

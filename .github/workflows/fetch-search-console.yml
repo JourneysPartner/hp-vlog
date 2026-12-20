@@ -152,6 +152,7 @@ jobs:
           name: bing-dry-run
           path: |
             data/bing-webmaster/
+            data/search-console/daily/
             data/search-console/report.md
           retention-days: 3
           if-no-files-found: warn
