@@ -1,0 +1,104 @@
+{
+  "_note": "サイトの変更の記録（週次レポートの「変更の前後」で、変更日の前 28 日と後の日を日別データで比べる）。1 行 = 1 ページ。date は本番に出した日（日本時間）で、その日は前後どちらにも入れない。pr は PR 番号の配列。merged_from は統合で 301 転送した旧 URL（前後とも行き先と合算する）。新しい変更は末尾に足す。",
+  "changes": [
+    {
+      "date": "2026-09-27",
+      "page": "/blog/ebay-export-consumption-tax-refund-complete-guide/",
+      "pr": [655],
+      "change": "eBay 輸出の消費税還付の完全ガイドを公開（9/27）し、旧 3 本を 301 で統合（9/28）",
+      "merged_from": [
+        "/blog/ebay-shouhizei-kanpu-kihon/",
+        "/blog/ebay-export-consumption-tax-refund-guide/",
+        "/blog/ebay-tax-refund-required-documents/"
+      ]
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/blog/ebay-taxable-vs-exempt-business/",
+      "pr": [714],
+      "change": "eBay 記事 4 組の統合（旧 URL を 301 で転送）",
+      "merged_from": ["/blog/ebay-just-opened-consumption-tax-judgement-practice/"]
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/blog/ebay-export-invoice-system-impact/",
+      "pr": [714],
+      "change": "eBay 記事 4 組の統合（旧 URL を 301 で転送）",
+      "merged_from": ["/blog/ebay-just-opened-invoice-judgement-guide/"]
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/blog/ebay-growth-incorporation-threshold-guide/",
+      "pr": [714],
+      "change": "eBay 記事 4 組の統合（旧 URL を 301 で転送）",
+      "merged_from": ["/blog/ebay-growth-incorporation-threshold-practice/"]
+    },
+    {
+      "date": "2026-10-28",
+      "page": "/blog/ebay-growth-expense-grayzone-guide/",
+      "pr": [714],
+      "change": "eBay 記事 4 組の統合（旧 URL を 301 で転送）",
+      "merged_from": ["/blog/ebay-growth-expense-grayzone-practice/"]
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-construction_solo-construction-consumables-painting-guide/",
+      "pr": [746],
+      "change": "本文からの指定リンク 2 本"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-retail_store-retail-return-handling-guide/",
+      "pr": [746, 750],
+      "change": "本文からの指定リンク 4 本"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-retail_store-retail-register-sales-guide/",
+      "pr": [746, 750, 751],
+      "change": "題名と冒頭の答えの見直し・誤り 2 件の訂正（#751）、本文からの指定リンク 3 本"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-retail_store-retail-invoice-guide/",
+      "pr": [746, 750],
+      "change": "本文からの指定リンク 2 本"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-construction_solo-construction-vehicle-expense-practice/",
+      "pr": [746],
+      "change": "本文からの指定リンク 2 本"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-construction_solo-construction-material-cost-practice/",
+      "pr": [750],
+      "change": "本文からの指定リンク 2 本"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/deepdive-domestic_ec_seller-travel-expense-input-tax-guide/",
+      "pr": [748],
+      "change": "題名と冒頭の答えの見直し・税務の誤りの訂正"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/newseg-retail_store-retail-gift-certificate-practice/",
+      "pr": [748],
+      "change": "題名と冒頭の答えの見直し・税務の誤りの訂正"
+    },
+    {
+      "date": "2026-11-06",
+      "page": "/blog/shitsugi-shohi-26-01/",
+      "pr": [748],
+      "change": "題名と冒頭の答えの見直し・税務の誤りの訂正"
+    },
+    {
+      "date": "2026-11-09",
+      "page": "/blog/newseg-retail_store-retail-invoice-guide/",
+      "pr": [756],
+      "change": "題名と冒頭の答えの見直し、記載事項の数え方ほかの訂正"
+    }
+  ]
+}
