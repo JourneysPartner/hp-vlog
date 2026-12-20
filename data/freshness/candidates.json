@@ -1,12 +1,69 @@
 {
-  "generatedAt": "2026-12-14T08:40:47.393Z",
+  "generatedAt": "2026-12-20T22:21:41.668Z",
   "candidates": [
+    {
+      "slug": "suggest-kensetsu-hitori-5cdd76",
+      "url": "https://mori-zeirishi.net/blog/suggest-kensetsu-hitori-5cdd76/",
+      "title": "一人親方の確定申告、何をどう準備する？必要書類と手順を解説",
+      "score": 12.11,
+      "impressions28d": 47,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.2020「確定申告」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "fiscal_year",
+          "detail": "「令和6年分」を含む",
+          "where": "## 一人親方は確定申告が必要か"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「一人親方確定申告」（表示11・15位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-09-03-suggest-kensetsu-hitori-5cdd76.md",
+      "refreshable": true
+    },
+    {
+      "slug": "suggest-invoice-menzei-d94411",
+      "url": "https://mori-zeirishi.net/blog/suggest-invoice-menzei-d94411/",
+      "title": "免税事業者はインボイス登録すべきか？登録しない場合の影響と判断ポイント",
+      "score": 11.7,
+      "impressions28d": 193,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.6501「納税義務の免除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "source_as_of_updated",
+          "detail": "No.6401「仕入控除税額の計算方法」の基準日が 2026-10-02 に「令和8年4月1日現在法令等」へ更新（内容の変更なし）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「インボイス制度 免税事業者」（表示17・13.4位）が題名に無い（所在: 本文）",
+          "where": "題名"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「インボイス登録しない」（表示15・11.2位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-09-20-suggest-invoice-menzei-d94411.md",
+      "refreshable": true
+    },
     {
       "slug": "newseg-retail_store-retail-inventory-count-guide",
       "url": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-inventory-count-guide/",
       "title": "小売店で棚卸をしないと税務上どうなる？売上原価と在庫の関係を解説",
-      "score": 9.65,
-      "impressions28d": 146,
+      "score": 9.7,
+      "impressions28d": 189,
       "reasons": [
         {
           "kind": "source_updated",
@@ -15,7 +72,7 @@
         },
         {
           "kind": "seo_growable",
-          "detail": "「白色申告 棚卸」（表示22・19.3位）が題名に無い（所在: h2）",
+          "detail": "「白色申告 棚卸」（表示25・19.4位）が題名に無い（所在: h2）",
           "where": "題名"
         }
       ],
@@ -23,11 +80,32 @@
       "refreshable": true
     },
     {
+      "slug": "shitsugi-shohi-16-24",
+      "url": "https://mori-zeirishi.net/blog/shitsugi-shohi-16-24/",
+      "title": "リース契約を途中解約したときの残存リース料、消費税はどう処理する？分割控除中の3つのケースを解説",
+      "score": 9.6,
+      "impressions28d": 154,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "所有権移転外ファイナンス・リース取引について賃借人が分割控除している場合の残存リース料の取扱いの本文が 2026-12-02 に改訂（令和8年8月1日現在の法令・通達等 に更新）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「リース 途中解約 廃業」（表示25・23.2位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-08-29-shitsugi-shohi-16-24.md",
+      "refreshable": true
+    },
+    {
       "slug": "reselling-tax-declaration-detection",
       "url": "https://mori-zeirishi.net/blog/reselling-tax-declaration-detection/",
       "title": "せどりで確定申告しなくてもバレない？無申告が税務署に気づかれる流れと加算税",
-      "score": 9.05,
-      "impressions28d": 51,
+      "score": 8.85,
+      "impressions28d": 54,
       "reasons": [
         {
           "kind": "source_updated",
@@ -44,137 +122,32 @@
       "refreshable": true
     },
     {
-      "slug": "online-shop-tax-filing-exposure",
-      "url": "https://mori-zeirishi.net/blog/online-shop-tax-filing-exposure/",
-      "title": "ネットショップは確定申告しなかったらバレる？無申告で発覚する理由と加算税",
-      "score": 7.85,
-      "impressions28d": 21,
+      "slug": "tax-consumption-tax-invoice-registration-withholding-treatment-practice",
+      "url": "https://mori-zeirishi.net/blog/tax-consumption-tax-invoice-registration-withholding-treatment-practice/",
+      "title": "インボイス登録後の源泉徴収、どう処理すればいい？サロンオーナーが迷いやすいポイントを整理",
+      "score": 8.85,
+      "impressions28d": 53,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.2026「確定申告を間違えたとき」の本文が 2026-12-02 に改訂",
+          "detail": "No.2792「源泉徴収が必要な報酬・料金等とは」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         },
         {
-          "kind": "fiscal_year",
-          "detail": "「令和5年分」を含む",
-          "where": "## 無申告が分かったときにかかるお金"
+          "kind": "seo_growable",
+          "detail": "「インボイス制度 源泉徴収」（表示12・17.8位）が題名に無い（所在: 本文）",
+          "where": "題名"
         }
       ],
-      "file": "2026-11-23-online-shop-tax-filing-exposure.md",
-      "refreshable": true
-    },
-    {
-      "slug": "solo-proprietor-unfiled-tax-return",
-      "url": "https://mori-zeirishi.net/blog/solo-proprietor-unfiled-tax-return/",
-      "title": "一人親方が確定申告してないとどうなる？期限後申告と加算税の進め方",
-      "score": 7.8,
-      "impressions28d": 21,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2024「確定申告を忘れたとき」の本文が 2026-12-02 に改訂",
-          "where": "出典欄"
-        },
-        {
-          "kind": "fiscal_year",
-          "detail": "「令和5年分」を含む",
-          "where": "## 無申告加算税はどのくらいかかるか"
-        }
-      ],
-      "file": "2026-11-20-solo-proprietor-unfiled-tax-return.md",
-      "refreshable": true
-    },
-    {
-      "slug": "suggest-kojin-kaigyou-624f45",
-      "url": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/",
-      "title": "個人事業主・フリーランスが開業届を出さないとどうなる？税務上の影響と判断基準",
-      "score": 7.76,
-      "impressions28d": 166,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2072「青色申告特別控除」の本文が 2026-12-02 に改訂",
-          "where": "出典欄"
-        },
-        {
-          "kind": "source_as_of_updated",
-          "detail": "No.1300「所得の区分のあらまし」の基準日が 2026-10-02 に「令和8年4月1日現在法令等」へ更新（内容の変更なし）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-09-19-suggest-kojin-kaigyou-624f45.md",
-      "refreshable": true
-    },
-    {
-      "slug": "suggest-kensetsu-hitori-5cdd76",
-      "url": "https://mori-zeirishi.net/blog/suggest-kensetsu-hitori-5cdd76/",
-      "title": "一人親方の確定申告、何をどう準備する？必要書類と手順を解説",
-      "score": 7.7,
-      "impressions28d": 19,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2020「確定申告」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        },
-        {
-          "kind": "fiscal_year",
-          "detail": "「令和6年分」を含む",
-          "where": "## 一人親方は確定申告が必要か"
-        }
-      ],
-      "file": "2026-09-03-suggest-kensetsu-hitori-5cdd76.md",
-      "refreshable": true
-    },
-    {
-      "slug": "suggest-invoice-menzei-d94411",
-      "url": "https://mori-zeirishi.net/blog/suggest-invoice-menzei-d94411/",
-      "title": "免税事業者はインボイス登録すべきか？登録しない場合の影響と判断ポイント",
-      "score": 7.56,
-      "impressions28d": 94,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.6501「納税義務の免除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        },
-        {
-          "kind": "source_as_of_updated",
-          "detail": "No.6401「仕入控除税額の計算方法」の基準日が 2026-10-02 に「令和8年4月1日現在法令等」へ更新（内容の変更なし）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-09-20-suggest-invoice-menzei-d94411.md",
-      "refreshable": true
-    },
-    {
-      "slug": "general-social-insurance-misconception-beauty-salon-owner-growth-guide",
-      "url": "https://mori-zeirishi.net/blog/general-social-insurance-misconception-beauty-salon-owner-growth-guide/",
-      "title": "扶養から外れる？売上が伸びてきたサロンオーナーが確認すべき社会保険と税の違い",
-      "score": 7.4,
-      "impressions28d": 12,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.1190「配偶者の所得がいくらまでなら配偶者控除が受けられるか」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        },
-        {
-          "kind": "fiscal_year",
-          "detail": "「令和7年分」を含む",
-          "where": "## まず結論：2つの「扶養」は別物として管理する"
-        }
-      ],
-      "file": "2026-08-17-general-social-insurance-misconception-beauty-salon-owner-growth-guide.md",
+      "file": "2026-06-06-tax-consumption-tax-invoice-registration-withholding-treatment-practice.md",
       "refreshable": true
     },
     {
       "slug": "suggest-invoice-2wari-f451e6",
       "url": "https://mori-zeirishi.net/blog/suggest-invoice-2wari-f451e6/",
       "title": "インボイス登録で課税事業者になったら知っておきたい2割特例・3割特例の違いと適用期間",
-      "score": 7.05,
-      "impressions28d": 10,
+      "score": 8.4,
+      "impressions28d": 40,
       "reasons": [
         {
           "kind": "source_updated",
@@ -191,43 +164,220 @@
       "refreshable": true
     },
     {
-      "slug": "newseg-wholesale-wholesale-food-loss-food-guide",
-      "url": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/",
-      "title": "食品卸の廃棄・期限切れロスはどう処理する？経費計上と在庫調整の基本",
-      "score": 5.94,
-      "impressions28d": 313,
+      "slug": "online-shop-tax-filing-exposure",
+      "url": "https://mori-zeirishi.net/blog/online-shop-tax-filing-exposure/",
+      "title": "ネットショップは確定申告しなかったらバレる？無申告で発覚する理由と加算税",
+      "score": 8.25,
+      "impressions28d": 33,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "detail": "No.2026「確定申告を間違えたとき」の本文が 2026-12-02 に改訂",
           "where": "出典欄"
+        },
+        {
+          "kind": "fiscal_year",
+          "detail": "「令和5年分」を含む",
+          "where": "## 無申告が分かったときにかかるお金"
         }
       ],
-      "file": "2026-08-23-newseg-wholesale-wholesale-food-loss-food-guide.md",
+      "file": "2026-11-23-online-shop-tax-filing-exposure.md",
       "refreshable": true
     },
     {
-      "slug": "online-shop-tax-return-requirements",
-      "url": "https://mori-zeirishi.net/blog/online-shop-tax-return-requirements/",
-      "title": "ネットショップの確定申告はいくらから？副業の売上と利益で判断する基準",
-      "score": 5.88,
-      "impressions28d": 214,
+      "slug": "suggest-souzoku-ikura-5998df",
+      "url": "https://mori-zeirishi.net/blog/suggest-souzoku-ikura-5998df/",
+      "title": "相続税はいくらからかかる？親子・配偶者・兄弟姉妹や土地・家がある場合の判定方法",
+      "score": 7.7,
+      "impressions28d": 24,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.1199「基礎控除」の本文が 2026-12-02 に改訂",
+          "detail": "No.4152「相続税の計算」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「親名義の家 相続税 いくら」（表示10・18.4位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-08-31-suggest-souzoku-ikura-5998df.md",
+      "refreshable": true
+    },
+    {
+      "slug": "solo-proprietor-unfiled-tax-return",
+      "url": "https://mori-zeirishi.net/blog/solo-proprietor-unfiled-tax-return/",
+      "title": "一人親方が確定申告してないとどうなる？期限後申告と加算税の進め方",
+      "score": 7.7,
+      "impressions28d": 23,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.2024「確定申告を忘れたとき」の本文が 2026-12-02 に改訂",
+          "where": "出典欄"
+        },
+        {
+          "kind": "fiscal_year",
+          "detail": "「令和5年分」を含む",
+          "where": "## 無申告加算税はどのくらいかかるか"
+        }
+      ],
+      "file": "2026-11-20-solo-proprietor-unfiled-tax-return.md",
+      "refreshable": true
+    },
+    {
+      "slug": "electronic-bookkeeping-law-minimum-actions",
+      "url": "https://mori-zeirishi.net/blog/electronic-bookkeeping-law-minimum-actions/",
+      "title": "電子帳簿保存法はいつから？個人事業主・小規模法人がやるべき最低限の対応",
+      "score": 7.64,
+      "impressions28d": 117,
+      "reasons": [
+        {
+          "kind": "fiscal_year",
+          "detail": "「2024年1月1日以後」を含む",
+          "where": "## 電子帳簿保存法はいつから必要か"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「電子帳簿保存法 小規模事業者」（表示14・14.9位）が題名に無い（所在: 本文）",
+          "where": "題名"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「小規模事業者 電子帳簿保存法」（表示10・20.9位）が題名に無い（所在: 本文）",
+          "where": "題名"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「電帳法 個人事業主」（表示10・20.3位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-05-06-electronic-bookkeeping-law-minimum-actions.md",
+      "refreshable": true
+    },
+    {
+      "slug": "general-social-insurance-misconception-beauty-salon-owner-growth-guide",
+      "url": "https://mori-zeirishi.net/blog/general-social-insurance-misconception-beauty-salon-owner-growth-guide/",
+      "title": "扶養から外れる？売上が伸びてきたサロンオーナーが確認すべき社会保険と税の違い",
+      "score": 7.45,
+      "impressions28d": 20,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.1190「配偶者の所得がいくらまでなら配偶者控除が受けられるか」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "fiscal_year",
+          "detail": "「令和7年分」を含む",
+          "where": "## まず結論：2つの「扶養」は別物として管理する"
+        }
+      ],
+      "file": "2026-08-17-general-social-insurance-misconception-beauty-salon-owner-growth-guide.md",
+      "refreshable": true
+    },
+    {
+      "slug": "influencer-unfiled-income-tax-return",
+      "url": "https://mori-zeirishi.net/blog/influencer-unfiled-income-tax-return/",
+      "title": "インフルエンサーが確定申告してないとどうなる？期限後申告と加算税",
+      "score": 7.2,
+      "impressions28d": 14,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.2024「確定申告を忘れたとき」の本文が 2026-12-02 に改訂",
+          "where": "出典欄"
+        },
+        {
+          "kind": "fiscal_year",
+          "detail": "「令和5年分」を含む",
+          "where": "## 無申告加算税はいくらかかるか"
+        }
+      ],
+      "file": "2026-11-27-influencer-unfiled-income-tax-return.md",
+      "refreshable": true
+    },
+    {
+      "slug": "general-sole-proprietor-social-insurance-misconceptions",
+      "url": "https://mori-zeirishi.net/blog/general-sole-proprietor-social-insurance-misconceptions/",
+      "title": "個人事業主の社会保険｜国民健康保険・国民年金と扶養の誤解",
+      "score": 6.85,
+      "impressions28d": 10,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.1191「配偶者控除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "fiscal_year",
+          "detail": "「令和6年分」を含む",
+          "where": "## 正しい理解：税は「所得」、社保は「加入制度」で見る"
+        }
+      ],
+      "file": "2026-05-13-general-sole-proprietor-social-insurance-misconceptions.md",
+      "refreshable": true
+    },
+    {
+      "slug": "suggest-kojin-kaigyou-624f45",
+      "url": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/",
+      "title": "個人事業主・フリーランスが開業届を出さないとどうなる？税務上の影響と判断基準",
+      "score": 6.06,
+      "impressions28d": 1,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.2072「青色申告特別控除」の本文が 2026-12-02 に改訂",
+          "where": "出典欄"
+        },
+        {
+          "kind": "source_as_of_updated",
+          "detail": "No.1300「所得の区分のあらまし」の基準日が 2026-10-02 に「令和8年4月1日現在法令等」へ更新（内容の変更なし）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「個人事業主 開業届出してない」（表示12・24.1位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「個人事業主 活動なし」（表示12・22.3位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「開業届 デメリット」（表示10・24.9位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-09-19-suggest-kojin-kaigyou-624f45.md",
+      "refreshable": true
+    },
+    {
+      "slug": "newseg-retail_store-retail-food-eatin-food-guide",
+      "url": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-food-eatin-food-guide/",
+      "title": "イートインとテイクアウトで消費税率は変わる？食品を扱う小売店の軽減税率判定",
+      "score": 5.94,
+      "impressions28d": 358,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.6102「消費税の軽減税率制度」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-11-16-online-shop-tax-return-requirements.md",
+      "file": "2026-09-06-newseg-retail_store-retail-food-eatin-food-guide.md",
       "refreshable": true
     },
     {
       "slug": "opening-notification-blue-return-submission-guide",
       "url": "https://mori-zeirishi.net/blog/opening-notification-blue-return-submission-guide/",
       "title": "個人事業主の開業届と青色申告承認申請｜出すべきタイミングと提出方法",
-      "score": 5.88,
-      "impressions28d": 208,
+      "score": 5.91,
+      "impressions28d": 302,
       "reasons": [
         {
           "kind": "source_updated",
@@ -242,8 +392,8 @@
       "slug": "newseg-retail_store-retail-reduced-tax-rate-practice",
       "url": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-reduced-tax-rate-practice/",
       "title": "食品小売の軽減税率8%と10%、どう区分する？イートイン・テイクアウト別の仕訳例",
-      "score": 5.79,
-      "impressions28d": 156,
+      "score": 5.91,
+      "impressions28d": 292,
       "reasons": [
         {
           "kind": "source_updated",
@@ -255,112 +405,27 @@
       "refreshable": true
     },
     {
-      "slug": "deepdive-domestic_ec_seller-used-asset-useful-life-practice",
-      "url": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-used-asset-useful-life-practice/",
-      "title": "中古資産の耐用年数、ケース別に計算できていますか？簡便法の判断に迷う場面を整理",
-      "score": 5.76,
-      "impressions28d": 145,
+      "slug": "online-shop-tax-return-requirements",
+      "url": "https://mori-zeirishi.net/blog/online-shop-tax-return-requirements/",
+      "title": "ネットショップの確定申告はいくらから？副業の売上と利益で判断する基準",
+      "score": 5.88,
+      "impressions28d": 263,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "detail": "No.1199「基礎控除」の本文が 2026-12-02 に改訂",
           "where": "出典欄"
         }
       ],
-      "file": "2026-06-09-deepdive-domestic_ec_seller-used-asset-useful-life-practice.md",
-      "refreshable": true
-    },
-    {
-      "slug": "amazon-growth-consumption-tax-judgement-practice",
-      "url": "https://mori-zeirishi.net/blog/amazon-growth-consumption-tax-judgement-practice/",
-      "title": "AmazonセラーがつまずくECの消費税課税事業者の判定｜ケース別の処理ポイント",
-      "score": 5.73,
-      "impressions28d": 118,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.6501「納税義務の免除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-06-12-amazon-growth-consumption-tax-judgement-practice.md",
-      "refreshable": true
-    },
-    {
-      "slug": "deepdive-ebay_export_seller-expense-suit-shoes-practice",
-      "url": "https://mori-zeirishi.net/blog/deepdive-ebay_export_seller-expense-suit-shoes-practice/",
-      "title": "スーツ・ビジネス靴をeBay事業の経費にできる？ケース別の判断基準と証憑のポイント",
-      "score": 5.73,
-      "impressions28d": 113,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-06-16-deepdive-ebay_export_seller-expense-suit-shoes-practice.md",
-      "refreshable": true
-    },
-    {
-      "slug": "newseg-youtuber-youtube-invoice-guide",
-      "url": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-invoice-guide/",
-      "title": "YouTuberはインボイス登録すべき？企業案件がある場合の判断ポイントと2割・3割特例を解説",
-      "score": 5.7,
-      "impressions28d": 103,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.6498「適格請求書等保存方式（インボイス制度）」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-08-18-newseg-youtuber-youtube-invoice-guide.md",
-      "refreshable": true
-    },
-    {
-      "slug": "shitsugi-hojin-04-14",
-      "url": "https://mori-zeirishi.net/blog/shitsugi-hojin-04-14/",
-      "title": "POSレジのソフトウェア修正費用は修繕費か資本的支出か？周波数移行ケースで判断する",
-      "score": 5.64,
-      "impressions28d": 92,
-      "reasons": [
-        {
-          "kind": "source_as_of_updated",
-          "detail": "周波数移行に伴うソフトウェア修正費用の取扱いの基準日が 2026-12-02 に「令和8年8月1日現在の法令・通達等」へ更新（内容の変更なし）",
-          "where": "出典欄"
-        },
-        {
-          "kind": "seo_growable",
-          "detail": "「消費税 システム改修費用」（表示11・15.6位）が題名に無い（所在: 無し）",
-          "where": "題名"
-        }
-      ],
-      "file": "2026-09-01-shitsugi-hojin-04-14.md",
-      "refreshable": false
-    },
-    {
-      "slug": "general-family-employment-domestic-ec-seller-growth-guide",
-      "url": "https://mori-zeirishi.net/blog/general-family-employment-domestic-ec-seller-growth-guide/",
-      "title": "家族を従業員にするとき、個人事業主が知っておくべきこと｜青色専従者給与の基本と注意点",
-      "score": 5.55,
-      "impressions28d": 60,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2075「青色事業専従者給与と事業専従者控除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-06-15-general-family-employment-domestic-ec-seller-growth-guide.md",
+      "file": "2026-11-16-online-shop-tax-return-requirements.md",
       "refreshable": true
     },
     {
       "slug": "deepdive-beauty_salon_owner-simplified-tax-business-category-practice",
       "url": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-simplified-tax-business-category-practice/",
       "title": "美容サロンで簡易課税を使うとき、業種区分はどう判定する？迷いやすいケース別に解説",
-      "score": 5.55,
-      "impressions28d": 56,
+      "score": 5.85,
+      "impressions28d": 210,
       "reasons": [
         {
           "kind": "source_updated",
@@ -372,59 +437,11 @@
       "refreshable": true
     },
     {
-      "slug": "reselling-profit-bookkeeping-beginners",
-      "url": "https://mori-zeirishi.net/blog/reselling-profit-bookkeeping-beginners/",
-      "title": "せどり転売の利益計算と帳簿の付け方｜初心者でもわかる記帳入門",
-      "score": 5.52,
-      "impressions28d": 56,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2080「白色申告者の記帳・帳簿等保存制度」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-04-13-reselling-profit-bookkeeping-beginners.md",
-      "refreshable": true
-    },
-    {
-      "slug": "newseg-retail_store-retail-point-discount-guide",
-      "url": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-point-discount-guide/",
-      "title": "小売店のポイント値引き・値引き販売、売上と消費税はどう仕訳する？",
-      "score": 5.49,
-      "impressions28d": 54,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.6359「値引き、返品、割戻しなどを行った場合の税額の調整(売上げに係る対価の返還等)」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-09-15-newseg-retail_store-retail-point-discount-guide.md",
-      "refreshable": true
-    },
-    {
-      "slug": "newseg-youtuber-youtube-live-costume-live-practice",
-      "url": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-live-costume-live-practice/",
-      "title": "ライブ配信の衣装・メイク代は経費になる？私服兼用の線引きと仕訳例を解説",
-      "score": 5.49,
-      "impressions28d": 53,
-      "reasons": [
-        {
-          "kind": "source_updated",
-          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
-          "where": "出典欄"
-        }
-      ],
-      "file": "2026-09-19-newseg-youtuber-youtube-live-costume-live-practice.md",
-      "refreshable": true
-    },
-    {
       "slug": "deepdive-beauty_salon_owner-acquisition-cost-inclusion-guide",
       "url": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-acquisition-cost-inclusion-guide/",
       "title": "固定資産の取得価額に何を含める？配送費・登録費用の判定を項目別に解説",
-      "score": 5.46,
-      "impressions28d": 51,
+      "score": 5.79,
+      "impressions28d": 155,
       "reasons": [
         {
           "kind": "source_updated",
@@ -436,99 +453,157 @@
       "refreshable": true
     },
     {
-      "slug": "deepdive-general_individual_proprietor-simplified-tax-business-category-guide",
-      "url": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-simplified-tax-business-category-guide/",
-      "title": "簡易課税の業種区分はどう判定する？みなし仕入率の選び方と複数事業の扱い",
-      "score": 5.46,
-      "impressions28d": 51,
+      "slug": "newseg-youtuber-youtube-invoice-guide",
+      "url": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-invoice-guide/",
+      "title": "YouTuberはインボイス登録すべき？企業案件がある場合の判断ポイントと2割・3割特例を解説",
+      "score": 5.76,
+      "impressions28d": 144,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.6509「簡易課税制度の事業区分」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "detail": "No.6498「適格請求書等保存方式（インボイス制度）」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-07-16-deepdive-general_individual_proprietor-simplified-tax-business-category-guide.md",
+      "file": "2026-08-18-newseg-youtuber-youtube-invoice-guide.md",
       "refreshable": true
     },
     {
-      "slug": "newseg-wholesale-wholesale-return-rebate-practice",
-      "url": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-return-rebate-practice/",
-      "title": "卸売業の返品・値引き・リベートはどう仕訳する？消費税の処理も具体例で解説",
-      "score": 5.4,
-      "impressions28d": 50,
+      "slug": "deepdive-domestic_ec_seller-used-asset-useful-life-practice",
+      "url": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-used-asset-useful-life-practice/",
+      "title": "中古資産の耐用年数、ケース別に計算できていますか？簡便法の判断に迷う場面を整理",
+      "score": 5.73,
+      "impressions28d": 136,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.6359「値引き、返品、割戻しなどを行った場合の税額の調整(売上げに係る対価の返還等)」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-07-26-newseg-wholesale-wholesale-return-rebate-practice.md",
+      "file": "2026-06-09-deepdive-domestic_ec_seller-used-asset-useful-life-practice.md",
       "refreshable": true
     },
     {
-      "slug": "deepdive-beauty_salon_owner-high-value-asset-3year-restriction-guide",
-      "url": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-high-value-asset-3year-restriction-guide/",
-      "title": "高額特定資産を取得したら消費税はどうなる？3年縛りの仕組みと注意点",
-      "score": 5.4,
-      "impressions28d": 48,
+      "slug": "newseg-youtuber-youtube-gaming-hardware-gaming-practice",
+      "url": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-gaming-hardware-gaming-practice/",
+      "title": "ゲーム実況のゲーム機・PC・ソフト代は経費になる？減価償却の仕訳と少額特例（最新改正対応）を解説",
+      "score": 5.73,
+      "impressions28d": 132,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.6502「高額特定資産を取得した場合等の納税義務の免除等の特例」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "detail": "No.2100「減価償却のあらまし」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-07-20-deepdive-beauty_salon_owner-high-value-asset-3year-restriction-guide.md",
+      "file": "2026-08-18-newseg-youtuber-youtube-gaming-hardware-gaming-practice.md",
       "refreshable": true
     },
     {
-      "slug": "newseg-retail_store-retail-food-eatin-food-guide",
-      "url": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-food-eatin-food-guide/",
-      "title": "イートインとテイクアウトで消費税率は変わる？食品を扱う小売店の軽減税率判定",
-      "score": 5.37,
-      "impressions28d": 48,
+      "slug": "shitsugi-hojin-04-14",
+      "url": "https://mori-zeirishi.net/blog/shitsugi-hojin-04-14/",
+      "title": "POSレジのソフトウェア修正費用は修繕費か資本的支出か？周波数移行ケースで判断する",
+      "score": 5.7,
+      "impressions28d": 114,
+      "reasons": [
+        {
+          "kind": "source_as_of_updated",
+          "detail": "周波数移行に伴うソフトウェア修正費用の取扱いの基準日が 2026-12-02 に「令和8年8月1日現在の法令・通達等」へ更新（内容の変更なし）",
+          "where": "出典欄"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「posレジ 耐用年数」（表示16・28.5位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        },
+        {
+          "kind": "seo_growable",
+          "detail": "「消費税 システム改修費用」（表示13・15.8位）が題名に無い（所在: 無し）",
+          "where": "題名"
+        }
+      ],
+      "file": "2026-09-01-shitsugi-hojin-04-14.md",
+      "refreshable": false
+    },
+    {
+      "slug": "amazon-growth-consumption-tax-judgement-practice",
+      "url": "https://mori-zeirishi.net/blog/amazon-growth-consumption-tax-judgement-practice/",
+      "title": "AmazonセラーがつまずくECの消費税課税事業者の判定｜ケース別の処理ポイント",
+      "score": 5.67,
+      "impressions28d": 112,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.6102「消費税の軽減税率制度」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "detail": "No.6501「納税義務の免除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-09-06-newseg-retail_store-retail-food-eatin-food-guide.md",
+      "file": "2026-06-12-amazon-growth-consumption-tax-judgement-practice.md",
       "refreshable": true
     },
     {
-      "slug": "shitsugi-shohi-16-24",
-      "url": "https://mori-zeirishi.net/blog/shitsugi-shohi-16-24/",
-      "title": "リース契約を途中解約したときの残存リース料、消費税はどう処理する？分割控除中の3つのケースを解説",
-      "score": 5.37,
-      "impressions28d": 46,
+      "slug": "mercari-just-opened-platform-fee-treatment-practice",
+      "url": "https://mori-zeirishi.net/blog/mercari-just-opened-platform-fee-treatment-practice/",
+      "title": "メルカリの手数料はどう経理する？仕訳と保存資料の基本｜判断に迷うときの整理",
+      "score": 5.64,
+      "impressions28d": 103,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "所有権移転外ファイナンス・リース取引について賃借人が分割控除している場合の残存リース料の取扱いの本文が 2026-12-02 に改訂（令和8年8月1日現在の法令・通達等 に更新）",
+          "detail": "No.6501「納税義務の免除」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-08-29-shitsugi-shohi-16-24.md",
+      "file": "2026-05-27-mercari-just-opened-platform-fee-treatment-practice.md",
       "refreshable": true
     },
     {
-      "slug": "solo-proprietor-white-tax-return",
-      "url": "https://mori-zeirishi.net/blog/solo-proprietor-white-tax-return/",
-      "title": "一人親方の白色申告と青色申告どっちを選ぶ？確定申告の判断基準",
-      "score": 5.34,
-      "impressions28d": 46,
+      "slug": "deepdive-ebay_export_seller-expense-suit-shoes-practice",
+      "url": "https://mori-zeirishi.net/blog/deepdive-ebay_export_seller-expense-suit-shoes-practice/",
+      "title": "スーツ・ビジネス靴をeBay事業の経費にできる？ケース別の判断基準と証憑のポイント",
+      "score": 5.64,
+      "impressions28d": 102,
       "reasons": [
         {
           "kind": "source_updated",
-          "detail": "No.2072「青色申告特別控除」の本文が 2026-12-02 に改訂",
+          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
           "where": "出典欄"
         }
       ],
-      "file": "2026-11-06-solo-proprietor-white-tax-return.md",
+      "file": "2026-06-16-deepdive-ebay_export_seller-expense-suit-shoes-practice.md",
+      "refreshable": true
+    },
+    {
+      "slug": "newseg-youtuber-youtube-live-costume-live-practice",
+      "url": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-live-costume-live-practice/",
+      "title": "ライブ配信の衣装・メイク代は経費になる？私服兼用の線引きと仕訳例を解説",
+      "score": 5.61,
+      "impressions28d": 99,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.2210「必要経費の知識」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        }
+      ],
+      "file": "2026-09-19-newseg-youtuber-youtube-live-costume-live-practice.md",
+      "refreshable": true
+    },
+    {
+      "slug": "suggest-invoice-yametai-dd16cd",
+      "url": "https://mori-zeirishi.net/blog/suggest-invoice-yametai-dd16cd/",
+      "title": "インボイス登録をやめたい——取り消し届出の期限（12月17日）と免税復帰の条件を正しく理解する",
+      "score": 5.58,
+      "impressions28d": 96,
+      "reasons": [
+        {
+          "kind": "source_updated",
+          "detail": "No.6498「適格請求書等保存方式（インボイス制度）」の本文が 2026-10-02 に改訂（令和8年4月1日現在法令等 に更新）",
+          "where": "出典欄"
+        }
+      ],
+      "file": "2026-09-01-suggest-invoice-yametai-dd16cd.md",
       "refreshable": true
     }
   ]

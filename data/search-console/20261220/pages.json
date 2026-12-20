@@ -1,0 +1,2000 @@
+{
+  "property": "https://mori-zeirishi.net/",
+  "range": {
+    "start": "2026-11-20",
+    "end": "2026-12-17"
+  },
+  "dimensions": [
+    "page"
+  ],
+  "rows": [
+    {
+      "clicks": 20,
+      "impressions": 922,
+      "ctr": 0.021691973969631236,
+      "position": 4.181127982646421,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-consumables-painting-guide/"
+    },
+    {
+      "clicks": 18,
+      "impressions": 607,
+      "ctr": 0.029654036243822075,
+      "position": 6.624382207578254,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-ebook-royalty-ebook-practice/"
+    },
+    {
+      "clicks": 17,
+      "impressions": 65,
+      "ctr": 0.26153846153846155,
+      "position": 3.3230769230769233,
+      "page": "https://mori-zeirishi.net/"
+    },
+    {
+      "clicks": 15,
+      "impressions": 315,
+      "ctr": 0.047619047619047616,
+      "position": 7.190476190476191,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/"
+    },
+    {
+      "clicks": 12,
+      "impressions": 340,
+      "ctr": 0.03529411764705882,
+      "position": 15.188235294117646,
+      "page": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-foreign-business-consumption-tax-practice/"
+    },
+    {
+      "clicks": 10,
+      "impressions": 828,
+      "ctr": 0.012077294685990338,
+      "position": 8.683574879227052,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-gift-certificate-practice/"
+    },
+    {
+      "clicks": 6,
+      "impressions": 63,
+      "ctr": 0.09523809523809523,
+      "position": 4.809523809523809,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-material-cost-practice/"
+    },
+    {
+      "clicks": 6,
+      "impressions": 175,
+      "ctr": 0.03428571428571429,
+      "position": 7.988571428571428,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-return-handling-guide/"
+    },
+    {
+      "clicks": 6,
+      "impressions": 383,
+      "ctr": 0.015665796344647518,
+      "position": 6.793733681462141,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/"
+    },
+    {
+      "clicks": 4,
+      "impressions": 132,
+      "ctr": 0.030303030303030304,
+      "position": 7.25,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-gaming-hardware-gaming-practice/"
+    },
+    {
+      "clicks": 4,
+      "impressions": 114,
+      "ctr": 0.03508771929824561,
+      "position": 13.842105263157896,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-hojin-04-14/"
+    },
+    {
+      "clicks": 3,
+      "impressions": 41,
+      "ctr": 0.07317073170731707,
+      "position": 8.78048780487805,
+      "page": "https://mori-zeirishi.net/blog/macro/content/"
+    },
+    {
+      "clicks": 3,
+      "impressions": 224,
+      "ctr": 0.013392857142857142,
+      "position": 6.299107142857143,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-register-sales-guide/"
+    },
+    {
+      "clicks": 3,
+      "impressions": 263,
+      "ctr": 0.011406844106463879,
+      "position": 9.243346007604563,
+      "page": "https://mori-zeirishi.net/blog/online-shop-tax-return-requirements/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 32,
+      "ctr": 0.0625,
+      "position": 6.21875,
+      "page": "https://mori-zeirishi.net/blog/affiliate-pr-growth-invoice-judgement-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 112,
+      "ctr": 0.017857142857142856,
+      "position": 7.794642857142857,
+      "page": "https://mori-zeirishi.net/blog/amazon-growth-consumption-tax-judgement-practice/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 82,
+      "ctr": 0.024390243902439025,
+      "position": 10.74390243902439,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-high-value-asset-3year-restriction-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 14,
+      "ctr": 0.14285714285714285,
+      "position": 8.357142857142858,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-specified-services-practice/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 47,
+      "ctr": 0.0425531914893617,
+      "position": 7.659574468085107,
+      "page": "https://mori-zeirishi.net/blog/deepdive-ebay_export_seller-customs-duty-treatment-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 108,
+      "ctr": 0.018518518518518517,
+      "position": 10.00925925925926,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-invoice-system-impact/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 25,
+      "ctr": 0.08,
+      "position": 5.36,
+      "page": "https://mori-zeirishi.net/blog/ebay-growth-platform-fee-treatment-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 29,
+      "ctr": 0.06896551724137931,
+      "position": 5.758620689655173,
+      "page": "https://mori-zeirishi.net/blog/ebay-growth-platform-fee-treatment-practice/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 29,
+      "ctr": 0.06896551724137931,
+      "position": 14.96551724137931,
+      "page": "https://mori-zeirishi.net/blog/ec-shop-simplified-vs-standard-tax/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 84,
+      "ctr": 0.023809523809523808,
+      "position": 13.44047619047619,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-point-discount-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 48,
+      "ctr": 0.041666666666666664,
+      "position": 7.520833333333333,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-editing-outsource-practice/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 54,
+      "ctr": 0.037037037037037035,
+      "position": 6.203703703703703,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-home-office-practice/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 26,
+      "ctr": 0.07692307692307693,
+      "position": 5.615384615384615,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-review-product-received-review-practice/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 64,
+      "ctr": 0.03125,
+      "position": 8.75,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-sponsorship-withholding-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 154,
+      "ctr": 0.012987012987012988,
+      "position": 13.03896103896104,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-shohi-16-24/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 38,
+      "ctr": 0.05263157894736842,
+      "position": 5.473684210526316,
+      "page": "https://mori-zeirishi.net/blog/youtube-side-business-withholding-treatment-guide/"
+    },
+    {
+      "clicks": 2,
+      "impressions": 28,
+      "ctr": 0.07142857142857142,
+      "position": 20.857142857142858,
+      "page": "https://mori-zeirishi.net/services/ebay-export/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 49,
+      "ctr": 0.02040816326530612,
+      "position": 3.3877551020408165,
+      "page": "https://mori-zeirishi.net/about.html"
+    },
+    {
+      "clicks": 1,
+      "impressions": 3,
+      "ctr": 0.3333333333333333,
+      "position": 4.666666666666666,
+      "page": "https://mori-zeirishi.net/blog/amazon-just-opened-incorporation-threshold-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 43,
+      "ctr": 0.023255813953488372,
+      "position": 5.162790697674419,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-expense-seminar-books-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 210,
+      "ctr": 0.004761904761904762,
+      "position": 8.052380952380952,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-simplified-tax-business-category-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 136,
+      "ctr": 0.007352941176470588,
+      "position": 11.477941176470589,
+      "page": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-used-asset-useful-life-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 30,
+      "ctr": 0.03333333333333333,
+      "position": 7.1,
+      "page": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-capital-expenditure-vs-repair-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 49,
+      "ctr": 0.02040816326530612,
+      "position": 9.653061224489797,
+      "page": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-simplified-tax-business-category-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 99,
+      "ctr": 0.010101010101010102,
+      "position": 6.202020202020202,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-creator-royalty-income-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 27,
+      "ctr": 0.037037037037037035,
+      "position": 6.333333333333333,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-specified-services-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 0.14285714285714285,
+      "position": 6.142857142857143,
+      "page": "https://mori-zeirishi.net/blog/ebay-growth-expense-grayzone-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 36,
+      "ctr": 0.027777777777777776,
+      "position": 6.055555555555555,
+      "page": "https://mori-zeirishi.net/blog/ebay-taxable-vs-exempt-business/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 117,
+      "ctr": 0.008547008547008548,
+      "position": 20.22222222222222,
+      "page": "https://mori-zeirishi.net/blog/electronic-bookkeeping-law-minimum-actions/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 7,
+      "ctr": 0.14285714285714285,
+      "position": 6.714285714285714,
+      "page": "https://mori-zeirishi.net/blog/esthetic-growth-family-employment-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 20,
+      "ctr": 0.05,
+      "position": 10,
+      "page": "https://mori-zeirishi.net/blog/general-social-insurance-misconception-beauty-salon-owner-growth-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 32,
+      "ctr": 0.03125,
+      "position": 8.21875,
+      "page": "https://mori-zeirishi.net/blog/hair-salon-pre-opening-staff-employment-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 31,
+      "ctr": 0.03225806451612903,
+      "position": 5.774193548387097,
+      "page": "https://mori-zeirishi.net/blog/influencer-general-growth-income-classification-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 51,
+      "ctr": 0.0196078431372549,
+      "position": 10.862745098039216,
+      "page": "https://mori-zeirishi.net/blog/inheritance-pre-planning-spouse-reduction-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 14,
+      "ctr": 0.07142857142857142,
+      "position": 10.785714285714286,
+      "page": "https://mori-zeirishi.net/blog/instagram-pr-income-tax-treatment/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 1,
+      "ctr": 1,
+      "position": 42,
+      "page": "https://mori-zeirishi.net/blog/macro/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 24,
+      "ctr": 0.041666666666666664,
+      "position": 4.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-qualification-cost-electrical-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 31,
+      "ctr": 0.03225806451612903,
+      "position": 6.741935483870968,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-vehicle-expense-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 42,
+      "ctr": 0.023809523809523808,
+      "position": 6.904761904761905,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-refund-handling-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 358,
+      "ctr": 0.002793296089385475,
+      "position": 9.35754189944134,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-food-eatin-food-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 189,
+      "ctr": 0.005291005291005291,
+      "position": 11.386243386243386,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-inventory-count-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 292,
+      "ctr": 0.003424657534246575,
+      "position": 11.191780821917808,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-reduced-tax-rate-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 6,
+      "ctr": 0.16666666666666666,
+      "position": 11.833333333333334,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-billing-omission-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 17,
+      "ctr": 0.058823529411764705,
+      "position": 5.176470588235294,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-consignment-general-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 53,
+      "ctr": 0.018867924528301886,
+      "position": 10.452830188679245,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-invoice-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 42,
+      "ctr": 0.023809523809523808,
+      "position": 5.428571428571429,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-gaming-capture-gaming-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 144,
+      "ctr": 0.006944444444444444,
+      "position": 7.277777777777778,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-invoice-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 99,
+      "ctr": 0.010101010101010102,
+      "position": 6.91919191919192,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-live-costume-live-practice/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 41,
+      "ctr": 0.024390243902439025,
+      "position": 16.878048780487806,
+      "page": "https://mori-zeirishi.net/blog/online-shop-tax-filing-guide/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 49,
+      "ctr": 0.02040816326530612,
+      "position": 11.448979591836734,
+      "page": "https://mori-zeirishi.net/blog/reselling-income-tax-classification/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 54,
+      "ctr": 0.018518518518518517,
+      "position": 7.925925925925926,
+      "page": "https://mori-zeirishi.net/blog/reselling-tax-declaration-detection/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 14,
+      "ctr": 0.07142857142857142,
+      "position": 7,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-gensen-01-09/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 15,
+      "ctr": 0.06666666666666667,
+      "position": 5.866666666666666,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-hyoka-08-04/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 25,
+      "ctr": 0.04,
+      "position": 8.879999999999999,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-sozoku-05-03/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 65,
+      "ctr": 0.015384615384615385,
+      "position": 8.8,
+      "page": "https://mori-zeirishi.net/blog/side-youtuber-opening-notification-blue-return/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 193,
+      "ctr": 0.0051813471502590676,
+      "position": 14.896373056994818,
+      "page": "https://mori-zeirishi.net/blog/suggest-invoice-menzei-d94411/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 96,
+      "ctr": 0.010416666666666666,
+      "position": 9.708333333333334,
+      "page": "https://mori-zeirishi.net/blog/suggest-invoice-yametai-dd16cd/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 17,
+      "ctr": 0.058823529411764705,
+      "position": 2.0588235294117645,
+      "page": "https://mori-zeirishi.net/pricing/"
+    },
+    {
+      "clicks": 1,
+      "impressions": 26,
+      "ctr": 0.038461538461538464,
+      "position": 1.8076923076923077,
+      "page": "https://mori-zeirishi.net/services.html"
+    },
+    {
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 1.8947368421052633,
+      "page": "https://mori-zeirishi.net/area/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 3.3333333333333335,
+      "page": "https://mori-zeirishi.net/blog/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.7272727272727275,
+      "page": "https://mori-zeirishi.net/blog/affiliate-pr-income-recognition-timing/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 1.5,
+      "page": "https://mori-zeirishi.net/blog/affiliate-pr-incorporation-incorporation-threshold-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 6.8,
+      "page": "https://mori-zeirishi.net/blog/affiliate-pr-incorporation-platform-fee-treatment-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.142857142857143,
+      "page": "https://mori-zeirishi.net/blog/affiliate-pr-incorporation-platform-fee-treatment-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 8.227272727272727,
+      "page": "https://mori-zeirishi.net/blog/amazon-growth-consumption-tax-judgement-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4,
+      "page": "https://mori-zeirishi.net/blog/amazon-just-opened-incorporation-threshold-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 46,
+      "ctr": 0,
+      "position": 9.565217391304348,
+      "page": "https://mori-zeirishi.net/blog/amazon-just-opened-invoice-judgement-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 41,
+      "ctr": 0,
+      "position": 7.7317073170731705,
+      "page": "https://mori-zeirishi.net/blog/apparel-inventory-lower-of-cost/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 8,
+      "page": "https://mori-zeirishi.net/blog/beauty-salon-consumption-tax-simulation/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 14.5,
+      "page": "https://mori-zeirishi.net/blog/beauty-salon-invoice-btoc-decision/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 155,
+      "ctr": 0,
+      "position": 12.709677419354838,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-acquisition-cost-inclusion-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 14.1,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-foreign-business-consumption-tax-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 32,
+      "ctr": 0,
+      "position": 4.34375,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-simplified-vs-standard-judgment-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 6.75,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-small-depreciation-special-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 19.142857142857142,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-software-depreciation-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 43,
+      "ctr": 0,
+      "position": 8.069767441860465,
+      "page": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-fixed-asset-tax-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 212,
+      "ctr": 0,
+      "position": 9.481132075471699,
+      "page": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-import-tax-refund-detail-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1072,
+      "ctr": 0,
+      "position": 12.360074626865671,
+      "page": "https://mori-zeirishi.net/blog/deepdive-domestic_ec_seller-travel-expense-input-tax-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 102,
+      "ctr": 0,
+      "position": 9.617647058823529,
+      "page": "https://mori-zeirishi.net/blog/deepdive-ebay_export_seller-expense-suit-shoes-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 16.25,
+      "page": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-director-salary-fixed-amount-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 10.166666666666666,
+      "page": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-high-value-asset-3year-restriction-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 48,
+      "ctr": 0,
+      "position": 9.479166666666666,
+      "page": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-import-tax-refund-detail-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 11.23076923076923,
+      "page": "https://mori-zeirishi.net/blog/deepdive-general_individual_proprietor-lease-transaction-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 61,
+      "ctr": 0,
+      "position": 9.868852459016393,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-b2b-electronic-services-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 10.26923076923077,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-b2b-electronic-services-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 11.4,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-b2c-electronic-services-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 14.2,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-residential-rental-input-tax-restriction-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 9.166666666666666,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-stamp-tax-industry-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 9.96551724137931,
+      "page": "https://mori-zeirishi.net/blog/deepdive-influencer_creator-vending-machine-special-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.6,
+      "page": "https://mori-zeirishi.net/blog/deepdive-reseller_marketplace_seller-small-depreciation-special-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 49,
+      "ctr": 0,
+      "position": 8.16326530612245,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/#%E3%81%BE%E3%81%9A%E7%B5%90%E8%AB%96%E8%BC%B8%E5%87%BA%E5%85%8D%E7%A8%8E%E4%BB%95%E5%85%A5%E7%A8%8E%E9%A1%8D%E6%8E%A7%E9%99%A4%E3%81%A7%E9%82%84%E4%BB%98%E3%81%8C%E7%94%9F%E3%81%BE%E3%82%8C%E3%82%8B"
+    },
+    {
+      "clicks": 0,
+      "impressions": 67,
+      "ctr": 0,
+      "position": 7.686567164179104,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/#%E5%85%8D%E7%A8%8E%E4%BA%8B%E6%A5%AD%E8%80%85%E3%81%8C%E9%82%84%E4%BB%98%E3%82%92%E7%8B%99%E3%81%86%E3%81%AA%E3%82%89%E8%AA%B2%E7%A8%8E%E4%BA%8B%E6%A5%AD%E8%80%85%E3%81%AE%E9%81%B8%E6%8A%9E%E3%81%8C%E5%BF%85%E8%A6%81"
+    },
+    {
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 8.204545454545453,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/#%E5%BF%85%E8%A6%81%E6%9B%B8%E9%A1%9E%E3%81%A8%E4%BF%9D%E5%AD%98%E6%9C%9F%E9%96%93"
+    },
+    {
+      "clicks": 0,
+      "impressions": 69,
+      "ctr": 0,
+      "position": 7.768115942028985,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/#%E7%94%B3%E5%91%8A%E3%81%AE%E6%89%8B%E9%A0%86"
+    },
+    {
+      "clicks": 0,
+      "impressions": 44,
+      "ctr": 0,
+      "position": 8.204545454545453,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/#%E8%BC%B8%E5%87%BA%E5%85%8D%E7%A8%8E%E3%81%AE%E4%BB%95%E7%B5%84%E3%81%BF%E3%81%A8%E8%AA%B2%E7%A8%8E%E5%A3%B2%E4%B8%8A%E5%89%B2%E5%90%88"
+    },
+    {
+      "clicks": 0,
+      "impressions": 66,
+      "ctr": 0,
+      "position": 7.848484848484849,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-consumption-tax-refund-complete-guide/#ebay%E6%89%8B%E6%95%B0%E6%96%99%E3%81%AE%E6%B6%88%E8%B2%BB%E7%A8%8E%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E8%AA%A4%E8%A7%A3"
+    },
+    {
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 8,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-exchange-rate-accounting/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 3.2,
+      "page": "https://mori-zeirishi.net/blog/ebay-export-shipping-customs-expenses/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5,
+      "page": "https://mori-zeirishi.net/blog/ebay-growth-expense-grayzone-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 7.333333333333333,
+      "page": "https://mori-zeirishi.net/blog/ebay-growth-incorporation-threshold-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 6.043478260869565,
+      "page": "https://mori-zeirishi.net/blog/ebay-just-opened-consumption-tax-judgement-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 4.5,
+      "page": "https://mori-zeirishi.net/blog/esthetic-growth-family-employment-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 4.05,
+      "page": "https://mori-zeirishi.net/blog/esthetic-growth-return-refund-entry-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 9.5,
+      "page": "https://mori-zeirishi.net/blog/esthetic-growth-return-refund-entry-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 9,
+      "page": "https://mori-zeirishi.net/blog/eyelash-hiring-return-refund-entry-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 16.5,
+      "page": "https://mori-zeirishi.net/blog/eyelash-hiring-return-refund-entry-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.5,
+      "page": "https://mori-zeirishi.net/blog/eyelash-salon-tax-return-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 7.5,
+      "page": "https://mori-zeirishi.net/blog/flea-market-app-shipping-cost-deduction/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 1,
+      "page": "https://mori-zeirishi.net/blog/general-expense-grayzone-beauty-salon-owner-growth-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 94,
+      "ctr": 0,
+      "position": 25.170212765957448,
+      "page": "https://mori-zeirishi.net/blog/general-family-employment-domestic-ec-seller-growth-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6,
+      "page": "https://mori-zeirishi.net/blog/general-family-employment-domestic-ec-seller-growth-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 10.928571428571429,
+      "page": "https://mori-zeirishi.net/blog/general-income-classification-influencer-creator-pre-opening-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 9,
+      "page": "https://mori-zeirishi.net/blog/general-income-classification-reseller-marketplace-seller-growth-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7,
+      "page": "https://mori-zeirishi.net/blog/general-incorporation-threshold-domestic-ec-seller-just-opened-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 29.5,
+      "page": "https://mori-zeirishi.net/blog/general-side-income-business-vs-misc-classification/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11,
+      "page": "https://mori-zeirishi.net/blog/general-social-insurance-misconception-reseller-marketplace-seller-growth-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 10.6,
+      "page": "https://mori-zeirishi.net/blog/general-sole-proprietor-social-insurance-misconceptions/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10,
+      "page": "https://mori-zeirishi.net/blog/general-staff-employment-domestic-ec-seller-growth-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 9.666666666666666,
+      "page": "https://mori-zeirishi.net/blog/gift-cash-procedure-tax-return/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 52,
+      "ctr": 0,
+      "position": 26,
+      "page": "https://mori-zeirishi.net/blog/gift-tax-exemption-filing-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 11.166666666666666,
+      "page": "https://mori-zeirishi.net/blog/hair-removal-incorporation-return-refund-entry-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.857142857142858,
+      "page": "https://mori-zeirishi.net/blog/hair-removal-incorporation-return-refund-entry-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5,
+      "page": "https://mori-zeirishi.net/blog/hair-removal-product-sales-vat-treatment/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.3,
+      "page": "https://mori-zeirishi.net/blog/hair-salon-pre-opening-cash-management-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 12.89655172413793,
+      "page": "https://mori-zeirishi.net/blog/hair-salon-pre-opening-cash-management-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 15.058823529411764,
+      "page": "https://mori-zeirishi.net/blog/hair-salon-pre-opening-expense-grayzone-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 2.5,
+      "page": "https://mori-zeirishi.net/blog/hair-salon-pre-opening-expense-grayzone-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 5.25,
+      "page": "https://mori-zeirishi.net/blog/hair-salon-pre-opening-prepayment-recognition-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 29,
+      "ctr": 0,
+      "position": 8.448275862068964,
+      "page": "https://mori-zeirishi.net/blog/housing-fund-gift-tax-exemption/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 8.777777777777779,
+      "page": "https://mori-zeirishi.net/blog/import-consumption-tax-exempt-journal-entry/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4,
+      "page": "https://mori-zeirishi.net/blog/influencer-general-growth-income-classification-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 5.8,
+      "page": "https://mori-zeirishi.net/blog/influencer-general-growth-recognition-timing-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 4.25,
+      "page": "https://mori-zeirishi.net/blog/influencer-general-growth-recognition-timing-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 8.714285714285715,
+      "page": "https://mori-zeirishi.net/blog/influencer-invoice-system-corporate-deals/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 5.357142857142857,
+      "page": "https://mori-zeirishi.net/blog/influencer-unfiled-income-tax-return/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5,
+      "page": "https://mori-zeirishi.net/blog/inheritance-after-filing-rental-property-amendment-needed-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 14,
+      "page": "https://mori-zeirishi.net/blog/inheritance-cognitive-decline-document-collection-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 59,
+      "ctr": 0,
+      "position": 33.67796610169491,
+      "page": "https://mori-zeirishi.net/blog/inheritance-critical-immediate-initial-immediate-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 15,
+      "page": "https://mori-zeirishi.net/blog/inheritance-pre-planning-business-succession-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 7.666666666666667,
+      "page": "https://mori-zeirishi.net/blog/inheritance-pre-planning-family-dispute-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6,
+      "page": "https://mori-zeirishi.net/blog/inheritance-pre-planning-tax-applicable-or-not-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 8,
+      "page": "https://mori-zeirishi.net/blog/inheritance-pre-planning-valuation-check-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 2,
+      "page": "https://mori-zeirishi.net/blog/inheritance-pre-planning-valuation-check-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 7.2,
+      "page": "https://mori-zeirishi.net/blog/inheritance-procedure-deadline-missed/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 22.5,
+      "page": "https://mori-zeirishi.net/blog/inheritance-spouse-tax-reduction/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 42,
+      "ctr": 0,
+      "position": 25.761904761904763,
+      "page": "https://mori-zeirishi.net/blog/inheritance-tax-basic-deduction-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 61,
+      "ctr": 0,
+      "position": 25.39344262295082,
+      "page": "https://mori-zeirishi.net/blog/inheritance-tax-small-land-eligibility/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 26.75,
+      "page": "https://mori-zeirishi.net/blog/inheritance-within-10months-estate-division-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 18,
+      "ctr": 0,
+      "position": 19,
+      "page": "https://mori-zeirishi.net/blog/inheritance-within-10months-inheritance-filing-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 24.458333333333332,
+      "page": "https://mori-zeirishi.net/blog/land-inheritance-tax-calculation-method/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 23.48148148148148,
+      "page": "https://mori-zeirishi.net/blog/macro/construction/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 37.5,
+      "page": "https://mori-zeirishi.net/blog/macro/construction/page/2/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 16.125,
+      "page": "https://mori-zeirishi.net/blog/macro/general/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "position": 12.605263157894736,
+      "page": "https://mori-zeirishi.net/blog/macro/influencer/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 18.857142857142858,
+      "page": "https://mori-zeirishi.net/blog/macro/influencer/page/4/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 36.25,
+      "page": "https://mori-zeirishi.net/blog/macro/inheritance/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 10.916666666666666,
+      "page": "https://mori-zeirishi.net/blog/macro/retail-store/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 17.1,
+      "page": "https://mori-zeirishi.net/blog/macro/retail/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 15.5,
+      "page": "https://mori-zeirishi.net/blog/macro/retail/page/4/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 59,
+      "page": "https://mori-zeirishi.net/blog/macro/retail/page/6/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 28,
+      "ctr": 0,
+      "position": 19.321428571428573,
+      "page": "https://mori-zeirishi.net/blog/macro/salon/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 17,
+      "page": "https://mori-zeirishi.net/blog/macro/salon/page/2/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 15.11111111111111,
+      "page": "https://mori-zeirishi.net/blog/macro/salon/page/3/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 20,
+      "ctr": 0,
+      "position": 17.45,
+      "page": "https://mori-zeirishi.net/blog/macro/wholesale/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 70,
+      "ctr": 0,
+      "position": 15.7,
+      "page": "https://mori-zeirishi.net/blog/macro/youtube/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 10.875,
+      "page": "https://mori-zeirishi.net/blog/macro/youtube/page/2/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 6.1,
+      "page": "https://mori-zeirishi.net/blog/mercari-growth-inventory-balance-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 6.5,
+      "page": "https://mori-zeirishi.net/blog/mercari-growth-inventory-balance-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 6.833333333333333,
+      "page": "https://mori-zeirishi.net/blog/mercari-just-opened-incorporation-threshold-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 103,
+      "ctr": 0,
+      "position": 8.854368932038835,
+      "page": "https://mori-zeirishi.net/blog/mercari-just-opened-platform-fee-treatment-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 6.666666666666667,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-bookkeeping-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 3,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-consumables-painting-guide/#%E3%81%BE%E3%81%9A%E7%B5%90%E8%AB%96%E5%A1%97%E6%96%99%E3%81%AF%E4%BD%BF%E3%81%84%E5%88%87%E3%81%A3%E3%81%9F%E5%88%86%E3%81%A0%E3%81%91%E3%81%8C%E7%B5%8C%E8%B2%BB"
+    },
+    {
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 3.0384615384615383,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-consumables-painting-guide/#%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E3%82%B1%E3%83%BC%E3%82%B9%E5%B9%B4%E6%9C%AB%E3%81%AB%E5%A1%97%E6%96%99%E3%81%8C%E6%AE%8B%E3%81%A3%E3%81%9F%E3%82%89%E3%81%A9%E3%81%86%E3%81%99%E3%82%8B%E3%81%8B"
+    },
+    {
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 3.04,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-consumables-painting-guide/#%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E9%96%93%E9%81%95%E3%81%84%E3%81%A8%E3%81%9D%E3%81%AE%E5%8E%9F%E5%9B%A0"
+    },
+    {
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 3.5925925925925926,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-consumables-painting-guide/#%E5%A1%97%E6%96%99%E6%B6%88%E8%80%97%E5%93%81%E3%81%AE%E7%B5%8C%E8%B2%BB%E5%8C%BA%E5%88%86%E4%BD%95%E3%81%8C%E6%9D%90%E6%96%99%E8%B2%BB%E3%81%A7%E4%BD%95%E3%81%8C%E6%B6%88%E8%80%97%E5%93%81%E8%B2%BB%E3%81%8B"
+    },
+    {
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 2.75,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-consumables-painting-guide/#%E5%B8%B3%E7%B0%BF%E3%81%AE%E6%9B%B8%E3%81%8D%E6%96%B9%E7%99%BD%E8%89%B2%E7%94%B3%E5%91%8A%E3%81%A8%E9%9D%92%E8%89%B2%E7%94%B3%E5%91%8A%E3%81%AE%E9%81%95%E3%81%84"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 10,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-invoice-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.954545454545454,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-labor-cost-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-material-cost-practice/#%E3%81%BE%E3%81%9A%E7%A2%BA%E8%AA%8D%E8%87%AA%E5%88%86%E6%8C%81%E3%81%A1%E3%81%8B%E5%AE%9F%E8%B2%BB%E7%B2%BE%E7%AE%97%E3%81%8B"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-material-cost-practice/#%E3%82%B1%E3%83%BC%E3%82%B91%E6%9D%90%E5%B7%A5%E4%B8%80%E5%BC%8F%E6%9D%90%E6%96%99%E8%B2%BB%E8%BE%BC%E3%81%BF%E3%81%AE%E8%AB%8B%E8%B2%A0"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 5,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-material-cost-practice/#%E3%82%B1%E3%83%BC%E3%82%B92%E6%9D%90%E6%96%99%E8%B2%BB%E3%82%92%E5%85%83%E8%AB%8B%E3%81%AB%E5%AE%9F%E8%B2%BB%E7%B2%BE%E7%AE%97%E3%81%99%E3%82%8B%E5%A0%B4%E5%90%88"
+    },
+    {
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 6.045454545454546,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-tools-expense-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.75,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-withholding-received-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 80,
+      "ctr": 0,
+      "position": 9.1,
+      "page": "https://mori-zeirishi.net/blog/newseg-construction_solo-construction-workform-judgment-joyou-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 27,
+      "ctr": 0,
+      "position": 6.185185185185185,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-invoice-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 5,
+      "ctr": 0,
+      "position": 11.6,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-membership-tiers-membership-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 8.435897435897436,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-note-revenue-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 3.8333333333333335,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-online-course-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 5.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-platform-fee-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 38,
+      "ctr": 0,
+      "position": 8.052631578947368,
+      "page": "https://mori-zeirishi.net/blog/newseg-content_seller-content-subscription-revenue-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 55,
+      "ctr": 0,
+      "position": 9.563636363636364,
+      "page": "https://mori-zeirishi.net/blog/newseg-retail_store-retail-invoice-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 13,
+      "ctr": 0,
+      "position": 11.384615384615385,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-accounts-receivable-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 9.818181818181818,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-apparel-return-apparel-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E3%81%BE%E3%81%9A%E7%B5%90%E8%AB%96"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E5%AE%9F%E9%9A%9B%E3%81%AE%E3%82%B1%E3%83%BC%E3%82%B9"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E3%82%88%E3%81%8F%E3%81%82%E3%82%8B%E9%96%93%E9%81%95%E3%81%84%E3%81%A8%E3%81%9D%E3%81%AE%E5%8E%9F%E5%9B%A0"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E4%BB%95%E8%A8%B3%E3%81%A8%E5%9C%A8%E5%BA%AB%E8%AA%BF%E6%95%B4%E3%81%AE%E5%85%B7%E4%BD%93%E7%9A%84%E3%81%AA%E6%89%8B%E9%A0%86"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E5%87%A6%E7%90%86%E3%81%AE%E5%88%A4%E6%96%AD%E3%83%9D%E3%82%A4%E3%83%B3%E3%83%88"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E5%BB%83%E6%A3%84%E3%83%AD%E3%82%B9%E3%81%8C%E7%B5%8C%E8%B2%BB%E3%81%AB%E3%81%AA%E3%82%8B%E6%A0%B9%E6%8B%A0"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-food-loss-food-guide/#%E8%A8%98%E9%8C%B2%E8%A8%BC%E6%86%91%E3%81%AE%E4%BF%9D%E5%AD%98%E3%81%AB%E3%81%A4%E3%81%84%E3%81%A6"
+    },
+    {
+      "clicks": 0,
+      "impressions": 25,
+      "ctr": 0,
+      "position": 21.44,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-inventory-valuation-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 87,
+      "ctr": 0,
+      "position": 12.655172413793103,
+      "page": "https://mori-zeirishi.net/blog/newseg-wholesale-wholesale-return-rebate-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 3,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-edu-material-education-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 61,
+      "ctr": 0,
+      "position": 8.147540983606557,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-equipment-expense-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 6.7272727272727275,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-gaming-capture-live-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 6.410256410256411,
+      "page": "https://mori-zeirishi.net/blog/newseg-youtuber-youtube-superchat-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 33,
+      "ctr": 0,
+      "position": 12.515151515151516,
+      "page": "https://mori-zeirishi.net/blog/online-shop-tax-filing-exposure/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 302,
+      "ctr": 0,
+      "position": 22.205298013245034,
+      "page": "https://mori-zeirishi.net/blog/opening-notification-blue-return-submission-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 19.238095238095237,
+      "page": "https://mori-zeirishi.net/blog/reselling-loss-tax-filing/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 56,
+      "ctr": 0,
+      "position": 11.321428571428571,
+      "page": "https://mori-zeirishi.net/blog/reselling-profit-bookkeeping-beginners/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 5.666666666666667,
+      "page": "https://mori-zeirishi.net/blog/reselling-tax-return-expenses/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 113,
+      "ctr": 0,
+      "position": 19.460176991150444,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-gensen-03-35/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 41,
+      "ctr": 0,
+      "position": 10.707317073170731,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-gensen-04-06/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 2.333333333333333,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-hojin-32-01/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 14.125,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-hyoka-05-03/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 13,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-joto-20-05/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 13,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-joto-20-06/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 176,
+      "ctr": 0,
+      "position": 7.517045454545454,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-shohi-26-01/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 6.25,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-shotoku-02-29/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 8.761904761904763,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-shotoku-04-08/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 11,
+      "ctr": 0,
+      "position": 8.09090909090909,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-shotoku-06-21/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 9.5,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-shotoku-07-05/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 30,
+      "ctr": 0,
+      "position": 7.866666666666666,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-sozoku-18-26/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 7.857142857142857,
+      "page": "https://mori-zeirishi.net/blog/shitsugi-sozoku-20-01/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 11,
+      "page": "https://mori-zeirishi.net/blog/shopify-growth-overseas-tax-uncertain-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5,
+      "page": "https://mori-zeirishi.net/blog/shopify-incorporation-inventory-balance-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 39,
+      "ctr": 0,
+      "position": 13.717948717948717,
+      "page": "https://mori-zeirishi.net/blog/side-job-reselling-tax-return-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 66,
+      "ctr": 0,
+      "position": 28.606060606060606,
+      "page": "https://mori-zeirishi.net/blog/small-residential-land-special-provision/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5,
+      "page": "https://mori-zeirishi.net/blog/small-residential-land-special-provision/#%E5%8E%9F%E5%89%87%E3%81%AF%E5%90%8C%E5%B1%85%E8%A6%AA%E6%97%8F%E3%81%8C%E4%BD%BF%E3%81%84%E3%82%84%E3%81%99%E3%81%84%E3%81%8C%E5%90%8C%E5%B1%85%E3%81%A7%E3%82%82%E6%B3%A8%E6%84%8F%E3%81%8C%E5%BF%85%E8%A6%81%E3%81%A7%E3%81%99"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 5,
+      "page": "https://mori-zeirishi.net/blog/small-residential-land-special-provision/#%E5%B0%8F%E8%A6%8F%E6%A8%A1%E5%AE%85%E5%9C%B0%E7%AD%89%E3%81%AE%E7%89%B9%E4%BE%8B%E3%81%AE%E5%9F%BA%E6%9C%AC"
+    },
+    {
+      "clicks": 0,
+      "impressions": 23,
+      "ctr": 0,
+      "position": 9.956521739130435,
+      "page": "https://mori-zeirishi.net/blog/solo-proprietor-unfiled-tax-return/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 71,
+      "ctr": 0,
+      "position": 19.338028169014084,
+      "page": "https://mori-zeirishi.net/blog/solo-proprietor-white-tax-return/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 63,
+      "ctr": 0,
+      "position": 17.92063492063492,
+      "page": "https://mori-zeirishi.net/blog/stock-gift-tax-valuation/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 40,
+      "ctr": 0,
+      "position": 8.775,
+      "page": "https://mori-zeirishi.net/blog/suggest-invoice-2wari-f451e6/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 47,
+      "ctr": 0,
+      "position": 19.04255319148936,
+      "page": "https://mori-zeirishi.net/blog/suggest-kensetsu-hitori-5cdd76/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 261,
+      "ctr": 0,
+      "position": 26.620689655172413,
+      "page": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4,
+      "page": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/#%E9%96%8B%E6%A5%AD%E5%B1%8A%E3%82%92%E5%87%BA%E3%81%95%E3%81%AA%E3%81%84%E3%81%A8%E8%B5%B7%E3%81%8D%E3%82%8B%E3%81%93%E3%81%A8%E7%A8%8E%E5%8B%99%E4%B8%8A%E3%81%AE%E5%BD%B1%E9%9F%BF"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 4,
+      "page": "https://mori-zeirishi.net/blog/suggest-kojin-kaigyou-624f45/#%E9%96%8B%E6%A5%AD%E5%B1%8A%E3%82%92%E5%87%BA%E3%81%95%E3%81%AA%E3%81%91%E3%82%8C%E3%81%B0%E3%81%84%E3%81%91%E3%81%AA%E3%81%84%E4%BA%BA"
+    },
+    {
+      "clicks": 0,
+      "impressions": 811,
+      "ctr": 0,
+      "position": 14.605425400739827,
+      "page": "https://mori-zeirishi.net/blog/suggest-salon-biyoushitsu-a6bfe4/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 24,
+      "ctr": 0,
+      "position": 25.208333333333332,
+      "page": "https://mori-zeirishi.net/blog/suggest-souzoku-ikura-5998df/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 22,
+      "ctr": 0,
+      "position": 20.727272727272727,
+      "page": "https://mori-zeirishi.net/blog/suggest-zouyo-hikazei-5be58f/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/tax-bookkeeping-expenses-bookkeeping-consumption-tax-judgement-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10,
+      "page": "https://mori-zeirishi.net/blog/tax-bookkeeping-expenses-final-return-consumption-tax-judgement-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 11.083333333333334,
+      "page": "https://mori-zeirishi.net/blog/tax-consumption-tax-bookkeeping-withholding-treatment-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 11,
+      "page": "https://mori-zeirishi.net/blog/tax-consumption-tax-bookkeeping-withholding-treatment-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 8,
+      "ctr": 0,
+      "position": 11.25,
+      "page": "https://mori-zeirishi.net/blog/tax-consumption-tax-consumption-tax-judgement-withholding-treatment-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 17,
+      "ctr": 0,
+      "position": 14.882352941176471,
+      "page": "https://mori-zeirishi.net/blog/tax-consumption-tax-invoice-registration-withholding-treatment-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 53,
+      "ctr": 0,
+      "position": 10.79245283018868,
+      "page": "https://mori-zeirishi.net/blog/tax-consumption-tax-invoice-registration-withholding-treatment-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 64,
+      "ctr": 0,
+      "position": 20.390625,
+      "page": "https://mori-zeirishi.net/blog/tax-consumption-tax-taxable-business-threshold/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 8.5,
+      "page": "https://mori-zeirishi.net/blog/tax-withholding-refund-confirmation-by-tax-return/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 14,
+      "ctr": 0,
+      "position": 7.928571428571429,
+      "page": "https://mori-zeirishi.net/blog/tiktok-creator-fund-income-tax/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 32,
+      "ctr": 0,
+      "position": 12.875,
+      "page": "https://mori-zeirishi.net/blog/tip-income-tax-threshold/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 7,
+      "ctr": 0,
+      "position": 6.428571428571429,
+      "page": "https://mori-zeirishi.net/blog/yahoo-auction-just-opened-consumption-tax-judgement-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 7,
+      "page": "https://mori-zeirishi.net/blog/yahoo-auction-side-business-inventory-balance-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 3,
+      "ctr": 0,
+      "position": 4.333333333333334,
+      "page": "https://mori-zeirishi.net/blog/yahoo-auction-side-business-inventory-balance-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 7.5,
+      "page": "https://mori-zeirishi.net/blog/yahoo-flea-just-opened-inventory-balance-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 10,
+      "ctr": 0,
+      "position": 8.3,
+      "page": "https://mori-zeirishi.net/blog/yahoo-shopping-tax-basics-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 2,
+      "ctr": 0,
+      "position": 10,
+      "page": "https://mori-zeirishi.net/blog/youtube-side-business-expense-grayzone-practice/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 57,
+      "ctr": 0,
+      "position": 8.75438596491228,
+      "page": "https://mori-zeirishi.net/blog/youtube-side-business-income-classification-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 34,
+      "ctr": 0,
+      "position": 9.735294117647058,
+      "page": "https://mori-zeirishi.net/blog/youtube-side-business-recognition-timing-guide/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 26,
+      "ctr": 0,
+      "position": 2.6153846153846154,
+      "page": "https://mori-zeirishi.net/contact.html"
+    },
+    {
+      "clicks": 0,
+      "impressions": 12,
+      "ctr": 0,
+      "position": 45.083333333333336,
+      "page": "https://mori-zeirishi.net/services/bookkeeping/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 1,
+      "ctr": 0,
+      "position": 6,
+      "page": "https://mori-zeirishi.net/services/inheritance/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 16,
+      "ctr": 0,
+      "position": 14.625,
+      "page": "https://mori-zeirishi.net/services/online-seller/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 6,
+      "ctr": 0,
+      "position": 52.666666666666664,
+      "page": "https://mori-zeirishi.net/services/startup/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 19,
+      "ctr": 0,
+      "position": 24.210526315789473,
+      "page": "https://mori-zeirishi.net/services/tax-audit/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 9,
+      "ctr": 0,
+      "position": 20.333333333333332,
+      "page": "https://mori-zeirishi.net/services/tax-return/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 4,
+      "ctr": 0,
+      "position": 12,
+      "page": "https://mori-zeirishi.net/tools/shohizei-simulator/"
+    },
+    {
+      "clicks": 0,
+      "impressions": 21,
+      "ctr": 0,
+      "position": 2.333333333333333,
+      "page": "https://mori-zeirishi.net/voice.html"
+    }
+  ]
+}

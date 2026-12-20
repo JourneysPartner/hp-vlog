@@ -1,60 +1,60 @@
 {
-  "fetched_at": "2026-12-14T08:40:44.280Z",
+  "fetched_at": "2026-12-20T22:21:38.568Z",
   "site_url": "https://mori-zeirishi.net/",
   "window": {
-    "start": "2026-11-15",
-    "end": "2026-12-12",
+    "start": "2026-11-21",
+    "end": "2026-12-18",
     "days_reported": 28,
     "conflicting_dates": []
   },
   "totals": {
-    "impressions": 27154,
-    "clicks": 1050
+    "impressions": 26551,
+    "clicks": 1042
   },
   "files": {
-    "traffic": "20261214/traffic.json",
-    "queries": "20261214/queries.json",
-    "pages": "20261214/pages.json",
-    "crawl": "20261214/crawl.json",
-    "feeds": "20261214/feeds.json"
+    "traffic": "20261220/traffic.json",
+    "queries": "20261220/queries.json",
+    "pages": "20261220/pages.json",
+    "crawl": "20261220/crawl.json",
+    "feeds": "20261220/feeds.json"
   },
   "sections": {
     "traffic": {
       "status": "ok",
-      "raw_rows": 29,
+      "raw_rows": 35,
       "dropped_rows": 0,
       "date_min": "2026-11-14",
-      "date_max": "2026-12-12",
+      "date_max": "2026-12-18",
       "weeks": 28,
       "weeks_at_cap": 0,
       "conflicting_dates": []
     },
     "queries": {
       "status": "ok",
-      "raw_rows": 257,
+      "raw_rows": 332,
       "dropped_rows": 0,
-      "used_rows": 257,
+      "used_rows": 281,
       "weeks": 4,
       "weeks_at_cap": 0,
       "date_min": "2026-11-20",
-      "date_max": "2026-12-11"
+      "date_max": "2026-12-18"
     },
     "pages": {
       "status": "ok",
       "raw_rows": 161,
       "dropped_rows": 0,
-      "used_rows": 161,
-      "weeks": 4,
+      "used_rows": 123,
+      "weeks": 3,
       "weeks_at_cap": 0,
       "date_min": "2026-11-20",
       "date_max": "2026-12-11"
     },
     "crawl": {
       "status": "ok",
-      "raw_rows": 29,
+      "raw_rows": 35,
       "dropped_rows": 0,
       "date_min": "2026-11-14",
-      "date_max": "2026-12-13",
+      "date_max": "2026-12-19",
       "weeks": 27,
       "weeks_at_cap": 0,
       "conflicting_dates": []

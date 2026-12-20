@@ -1,0 +1,151 @@
+{
+  "site_url": "https://mori-zeirishi.net/",
+  "window": {
+    "start": "2026-11-21",
+    "end": "2026-12-18",
+    "days_reported": 28,
+    "conflicting_dates": []
+  },
+  "rows": [
+    {
+      "date": "2026-11-21",
+      "impressions": 160,
+      "clicks": 8
+    },
+    {
+      "date": "2026-11-22",
+      "impressions": 266,
+      "clicks": 6
+    },
+    {
+      "date": "2026-11-23",
+      "impressions": 1330,
+      "clicks": 44
+    },
+    {
+      "date": "2026-11-24",
+      "impressions": 1585,
+      "clicks": 48
+    },
+    {
+      "date": "2026-11-25",
+      "impressions": 1353,
+      "clicks": 42
+    },
+    {
+      "date": "2026-11-26",
+      "impressions": 1303,
+      "clicks": 49
+    },
+    {
+      "date": "2026-11-27",
+      "impressions": 311,
+      "clicks": 13
+    },
+    {
+      "date": "2026-11-28",
+      "impressions": 175,
+      "clicks": 7
+    },
+    {
+      "date": "2026-11-29",
+      "impressions": 1098,
+      "clicks": 41
+    },
+    {
+      "date": "2026-11-30",
+      "impressions": 1214,
+      "clicks": 44
+    },
+    {
+      "date": "2026-12-01",
+      "impressions": 1330,
+      "clicks": 48
+    },
+    {
+      "date": "2026-12-02",
+      "impressions": 1346,
+      "clicks": 45
+    },
+    {
+      "date": "2026-12-03",
+      "impressions": 1315,
+      "clicks": 44
+    },
+    {
+      "date": "2026-12-04",
+      "impressions": 326,
+      "clicks": 10
+    },
+    {
+      "date": "2026-12-05",
+      "impressions": 120,
+      "clicks": 9
+    },
+    {
+      "date": "2026-12-06",
+      "impressions": 1278,
+      "clicks": 58
+    },
+    {
+      "date": "2026-12-07",
+      "impressions": 1345,
+      "clicks": 61
+    },
+    {
+      "date": "2026-12-08",
+      "impressions": 1334,
+      "clicks": 38
+    },
+    {
+      "date": "2026-12-09",
+      "impressions": 1368,
+      "clicks": 76
+    },
+    {
+      "date": "2026-12-10",
+      "impressions": 1212,
+      "clicks": 49
+    },
+    {
+      "date": "2026-12-11",
+      "impressions": 271,
+      "clicks": 10
+    },
+    {
+      "date": "2026-12-12",
+      "impressions": 149,
+      "clicks": 4
+    },
+    {
+      "date": "2026-12-13",
+      "impressions": 1301,
+      "clicks": 50
+    },
+    {
+      "date": "2026-12-14",
+      "impressions": 1434,
+      "clicks": 76
+    },
+    {
+      "date": "2026-12-15",
+      "impressions": 895,
+      "clicks": 45
+    },
+    {
+      "date": "2026-12-16",
+      "impressions": 1203,
+      "clicks": 51
+    },
+    {
+      "date": "2026-12-17",
+      "impressions": 1153,
+      "clicks": 48
+    },
+    {
+      "date": "2026-12-18",
+      "impressions": 376,
+      "clicks": 18
+    }
+  ]
+}
