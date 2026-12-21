@@ -1,0 +1,2168 @@
+{
+  "version": 1,
+  "logic_version": "plan2-s12",
+  "status": "revise",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "extract_model": "claude-opus-5-5",
+  "effort": null,
+  "extract_effort": null,
+  "batch": true,
+  "checked_at": "2026-12-21T00:10:17.243Z",
+  "body_sha256": "c32ae88eeb358ddc28f23d35c4c4afb9f1e0ce71a506781bb827931f51edaead",
+  "claims": [
+    {
+      "id": "c1",
+      "sentence": "先に結論を書くと、POSレジは「器具及び備品」として減価償却するのが基本です。",
+      "heading": "",
+      "type": "判定",
+      "subject": "POSレジの減価償却",
+      "claim": "POSレジは器具及び備品として減価償却するのが基本",
+      "s": 7,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "ただし取得価額が10万円未満なら全額をその年に経費にでき、10万円以上40万円未満なら青色申告の少額特例で一括経費にできる場合があります。",
+      "heading": "",
+      "type": "金額",
+      "subject": "少額の減価償却資産",
+      "claim": "取得価額10万円未満なら全額をその年の経費にできる",
+      "s": 8,
+      "status": "裏付けあり",
+      "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "ただし取得価額が10万円未満なら全額をその年に経費にでき、10万円以上40万円未満なら青色申告の少額特例で一括経費にできる場合があります。",
+      "heading": "",
+      "type": "金額",
+      "subject": "少額減価償却資産の特例",
+      "claim": "10万円以上40万円未満は青色申告の少額特例で一括経費にできる場合がある",
+      "s": 8,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "| 耐用年数は何年か | 器具及び備品として減価償却する。年数は耐用年数省令の別表で確認する |",
+      "heading": "この記事でわかること",
+      "type": "判定",
+      "subject": "POSレジの耐用年数",
+      "claim": "器具及び備品として減価償却し、年数は耐用年数省令の別表で確認する",
+      "s": 14,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_rei:39_28",
+        "law:sozeki_hou:67_5",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+        "law:shotokuzei_rei:129",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "| 一括で経費にできる金額 | 10万円未満は全額、10万円以上40万円未満は青色申告の少額特例の対象になりうる |",
+      "heading": "この記事でわかること",
+      "type": "金額",
+      "subject": "少額減価償却資産の特例",
+      "claim": "10万円未満は全額、10万円以上40万円未満は青色申告の少額特例の対象になりうる",
+      "s": 15,
+      "status": "裏付けあり",
+      "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "| 判定に使う金額 | 税込経理なら消費税込み、税抜経理なら消費税抜きの取得価額 |",
+      "heading": "この記事でわかること",
+      "type": "判定",
+      "subject": "取得価額の判定",
+      "claim": "税込経理なら消費税込み、税抜経理なら消費税抜きの取得価額で判定する",
+      "s": 16,
+      "status": "裏付けあり",
+      "quote": "（注5） 取得価額の判定に際し、消費税の額を含めるかどうかは納税者の経理方式によります。すなわち、税込経理であれば消費税を含んだ金額で、税抜経理であれば消費税を含まない金額で判定します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1379.htm",
+        "law:sozeki_rei:18_5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "POSレジは、事業のために使う器具及び備品という減価償却資産に当たります。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "POSレジの減価償却",
+      "claim": "POSレジは器具及び備品という減価償却資産に当たる",
+      "s": 18,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "そのため取得価額が一定以上あると、法定耐用年数にわたって分割して経費にしていきます。",
+      "heading": "まず結論",
+      "type": "要件",
+      "subject": "減価償却",
+      "claim": "取得価額が一定以上なら法定耐用年数にわたって分割して経費にする",
+      "s": 19,
+      "status": "裏付けあり",
+      "quote": "減価償却資産の取得に要した金額は、取得した時に全額必要経費になるのではなく、その資産の使用可能期間の全期間にわたり分割して必要経費としていくべきものです。この使用可能期間に当たるものとして法定耐用年数が財務省令の別表に定められています。減価償却とは、減価償却資産の取得に要した金額を一定の方法によって各年分の必要経費として配分していく手続です。 （注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "何年になるかは、レジの種類ごとに耐用年数省令の別表に定められた年数で決まります。",
+      "heading": "まず結論",
+      "type": "番号",
+      "subject": "POSレジの耐用年数",
+      "claim": "耐用年数はレジの種類ごとに耐用年数省令の別表で定められた年数で決まる",
+      "s": 20,
+      "status": "裏付けあり",
+      "quote": "この使用可能期間に当たるものとして法定耐用年数が財務省令の別表に定められています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_rei:39_28",
+        "law:sozeki_hou:67_5",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+        "law:shotokuzei_rei:129",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "いずれも国税庁タックスアンサー No.2100「減価償却のあらまし」で示されている内容です。",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "番号",
+      "subject": "減価償却のあらまし",
+      "claim": "取得価額による処理の区分はタックスアンサーNo.2100で示されている",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "reject_reason": "数字の主張の根拠が2文を超える",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "basis": "7-9",
+        "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。 （注2） 取得価額が10万円以上20万円未満の減価償却資産については、一定の要件の下でその減価償却資産の全部または特定の一部を一括し、その一括した減価償却資産の取得価額の合計額の3分の1に相当する金額をその業務の用に供した年以後3年間の各年分において必要経費に算入することができます。 （注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+        "title": "減価償却のあらまし",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "| 10万円未満 | その業務の用に供した年分の必要経費に全額算入 | 判定は1台ごと |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "金額",
+      "subject": "少額の減価償却資産",
+      "claim": "10万円未満は業務の用に供した年分の必要経費に全額算入する",
+      "s": 29,
+      "status": "裏付けあり",
+      "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_rei:138",
+        "law:sozeki_rei:18_5"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "| 10万円未満 | その業務の用に供した年分の必要経費に全額算入 | 判定は1台ごと |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "判定",
+      "subject": "少額の減価償却資産",
+      "claim": "10万円未満かどうかの判定は1台ごとに行う",
+      "s": 29,
+      "status": "裏付けあり",
+      "quote": "令第138条又は第139条の規定を適用する場合において、取得価額が10万円未満又は20万円未満であるかどうかは、通常1単位として取引されるその単位、例えば、機械及び装置については1台又は1基ごとに、工具、器具及び備品については1個、1組又は1そろいごとに判定し、構築物のうち例えば枕木、電柱等単体では機能を発揮できないものについては、社会通念上一の効用を有すると認められる単位ごとに判定する。",
+      "correct": "",
+      "evidence_id": "tsutatsu:shotoku:49-39",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_rei:138",
+        "law:sozeki_rei:18_5",
+        "tsutatsu:shotoku:49-39"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "| 10万円以上20万円未満 | 一括償却資産として、3年間で均等に経費算入することも選べる | 全部または特定の一部を一括する |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "金額",
+      "subject": "一括償却資産",
+      "claim": "10万円以上20万円未満は一括償却資産として3年間で均等に経費算入を選べる",
+      "s": 30,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "supported_numbers": [
+        "20万円",
+        "3年"
+      ],
+      "reject_reason": "引用が短い・数字が引用の近くに無い",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "law:shotokuzei_rei:139",
+        "basis": "1-2",
+        "quote": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産で取得価額が二十万円未満であるもの（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるもの並びに前条第一項の規定の適用があるものを除く。以下この項において「対象資産」という。）については、その居住者が当該対象資産（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）の全部又は特定の一部を一括したもの（以下この項及び次項において「一括償却資産」という。）の取得価額の合計額をその業務の用に供した年以後三年間の各年の費用の額とする方法を選択したときは、第四款（減価償却資産の償却）の規定にかかわらず、当該一括償却資産につき当該各年分の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入する金額は、当該一括償却資産の取得価額の合計額（次項及び第三項において「一括償却対象額」という。）を三で除して計算した金額とする。",
+        "title": "所得税法施行令 一括償却資産の必要経費算入",
+        "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_139"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "law:shotokuzei_rei:139",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+        "tsutatsu:shotoku:49-39"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "| 10万円以上20万円未満 | 一括償却資産として、3年間で均等に経費算入することも選べる | 全部または特定の一部を一括する |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "要件",
+      "subject": "一括償却資産",
+      "claim": "一括償却資産は対象資産の全部または特定の一部を一括して扱う",
+      "s": 30,
+      "status": "裏付けあり",
+      "quote": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産で取得価額が二十万円未満であるもの（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるもの並びに前条第一項の規定の適用があるものを除く。以下この項において「対象資産」という。）については、その居住者が当該対象資産（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）の全部又は特定の一部を一括したもの（以下この項及び次項において「一括償却資産」という。）の取得価額の合計額をその業務の用に供した年以後三年間の各年の費用の額とする方法を選択したときは、",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_rei:139",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "law:shotokuzei_rei:139",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+        "tsutatsu:shotoku:49-39"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "| 20万円以上（青色申告） | 少額減価償却資産の特例で一括経費にできる場合がある | 年間300万円が上限 |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "金額",
+      "subject": "少額減価償却資産の特例",
+      "claim": "青色申告なら少額減価償却資産の特例で一括経費にできる場合がある",
+      "s": 31,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "| 20万円以上（青色申告） | 少額減価償却資産の特例で一括経費にできる場合がある | 年間300万円が上限 |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "金額",
+      "subject": "少額減価償却資産の特例",
+      "claim": "少額減価償却資産の特例は年間300万円が上限",
+      "s": 31,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "| 上記以外 | 法定耐用年数にわたって減価償却 | 届出のない場合は法定の償却方法 |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "判定",
+      "subject": "減価償却",
+      "claim": "上記以外は法定耐用年数にわたって減価償却する",
+      "s": 32,
+      "status": "裏付けあり",
+      "quote": "減価償却資産の取得に要した金額は、取得した時に全額必要経費になるのではなく、その資産の使用可能期間の全期間にわたり分割して必要経費としていくべきものです。この使用可能期間に当たるものとして法定耐用年数が財務省令の別表に定められています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "| 上記以外 | 法定耐用年数にわたって減価償却 | 届出のない場合は法定の償却方法 |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "手続",
+      "subject": "償却方法の届出",
+      "claim": "償却方法の届出がない場合は法定の償却方法による",
+      "s": 32,
+      "status": "裏付けあり",
+      "quote": "この届出がない場合には、法定の償却方法で計算することになります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm",
+        "law:sozeki_hou:28_2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "注意したいのは、少額減価償却資産の特例は<strong>青色申告者であることが前提</strong>という点です。",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "要件",
+      "subject": "少額減価償却資産の特例",
+      "claim": "少額減価償却資産の特例は青色申告者であることが前提",
+      "s": 33,
+      "status": "裏付けあり",
+      "quote": "中小事業者（第十条第八項第六号に規定する中小事業者で青色申告書を提出するもののうち、事務負担に配慮する必要があるものとして政令で定めるものをいう。以下この項において同じ。）が、平成十八年四月一日から令和十一年三月三十一日までの間に取得し、又は製作し、若しくは建設し、かつ、当該中小事業者の不動産所得、事業所得又は山林所得を生ずべき業務の用に供した減価償却資産で、その取得価額が四十万円未満であるもの（その取得価額が十万円未満であるもの及び第十九条第一項各号に掲げる規定の適用を受けるものその他政令で定めるものを除く。以下この条において「少額減価償却資産」という。）については、",
+      "correct": "",
+      "evidence_id": "law:sozeki_hou:28_2",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "白色申告の場合はこの特例が使えないため、20万円以上のレジは減価償却になります。",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "判定",
+      "subject": "少額減価償却資産の特例",
+      "claim": "白色申告では特例が使えず、20万円以上のレジは減価償却になる",
+      "s": 34,
+      "status": "裏付けあり",
+      "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。 （注2） 取得価額が10万円以上20万円未満の減価償却資産については、一定の要件の下でその減価償却資産の全部または特定の一部を一括し、その一括した減価償却資産の取得価額の合計額の3分の1に相当する金額をその業務の用に供した年以後3年間の各年分において必要経費に算入することができます。 （注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "開業したばかりで青色申告の承認を受けていない年は、この違いが効いてきます。",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "要件",
+      "subject": "少額減価償却資産の特例",
+      "claim": "青色申告の承認を受けていない年は特例を使えない",
+      "s": 35,
+      "status": "裏付けあり",
+      "quote": "中小事業者（第十条第八項第六号に規定する中小事業者で青色申告書を提出するもののうち、事務負担に配慮する必要があるものとして政令で定めるものをいう。以下この項において同じ。）が、平成十八年四月一日から令和十一年三月三十一日までの間に取得し、又は製作し、若しくは建設し、かつ、当該中小事業者の不動産所得、事業所得又は山林所得を生ずべき業務の用に供した減価償却資産で、その取得価額が四十万円未満であるもの（その取得価額が十万円未満であるもの及び第十九条第一項各号に掲げる規定の適用を受けるものその他政令で定めるものを除く。以下この条において「少額減価償却資産」という。）については、",
+      "correct": "",
+      "evidence_id": "law:sozeki_hou:28_2",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "この特例は令和8年度税制改正で拡充されました。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "少額減価償却資産の特例は令和8年度税制改正で拡充された",
+      "s": 37,
+      "status": "裏付けあり",
+      "quote": "(注) 令和8年度法人税関係法令の改正により、令和8年4月1日以後に取得などをした少額減価償却資産に係る取得価額の基準については、40万円未満（改正前：30万円未満）に引き上げられました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "国税庁の令和8年度法人税関係法令の改正の概要によると、令和8年4月1日以後に取得等をする減価償却資産は、取得価額の基準が30万円未満から<strong>40万円未満</strong>に引き上げられ、適用期限も3年延長されています。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "令和8年4月1日以後取得の資産は基準が30万円未満から40万円未満に引上げ",
+      "s": 38,
+      "status": "裏付けあり",
+      "quote": "(注) 令和8年度法人税関係法令の改正により、令和8年4月1日以後に取得などをした少額減価償却資産に係る取得価額の基準については、40万円未満（改正前：30万円未満）に引き上げられました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "国税庁の令和8年度法人税関係法令の改正の概要によると、令和8年4月1日以後に取得等をする減価償却資産は、取得価額の基準が30万円未満から<strong>40万円未満</strong>に引き上げられ、適用期限も3年延長されています。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "期限",
+      "subject": "少額減価償却資産の特例",
+      "claim": "少額減価償却資産の特例の適用期限が3年延長された",
+      "s": 38,
+      "status": "期限の書き漏れ",
+      "quote": "[令和8年4月1日現在法令等] 対象税目法人税概要中小企業者等が、取得価額が40万円未満である減価償却資産（以下「少額減価償却資産」といいます。）を平成18年4月1日から令和11年3月31日までの間に取得などして事業の用に供した場合には、一定の要件のもとに、その取得価額に相当する金額を損金の額に算入することができます。",
+      "correct": "少額減価償却資産の特例の対象は、平成18年4月1日から令和11年3月31日までの間に取得などして事業の用に供した資産です。",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "年間300万円の上限は変わりません。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "金額",
+      "subject": "少額減価償却資産の特例",
+      "claim": "改正後も年間300万円の上限は変わらない",
+      "s": 39,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "判定は「取得等をした日」で行います。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "判定",
+      "subject": "少額減価償却資産の特例",
+      "claim": "取得価額基準の適用は取得等をした日で判定する",
+      "s": 40,
+      "status": "裏付けあり",
+      "quote": "(注) 令和8年度法人税関係法令の改正により、令和8年4月1日以後に取得などをした少額減価償却資産に係る取得価額の基準については、40万円未満（改正前：30万円未満）に引き上げられました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_rei:39_28",
+        "law:sozeki_hou:67_5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "令和8年3月31日までに買ったものは30万円未満、令和8年4月1日以後に買ったものは40万円未満が対象です。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "令和8年3月31日までの取得は30万円未満が対象",
+      "s": 41,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "令和8年3月31日までに買ったものは30万円未満、令和8年4月1日以後に買ったものは40万円未満が対象です。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "令和8年4月1日以後の取得は40万円未満が対象",
+      "s": 41,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "supported_numbers": [
+        "40万円"
+      ],
+      "reject_reason": "引用が短い・数字が引用の近くに無い",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "basis": "9",
+        "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+        "title": "減価償却のあらまし",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "個人事業者にも同様の措置が講じられています。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "要件",
+      "subject": "少額減価償却資産の特例",
+      "claim": "個人事業者にも法人と同様の拡充措置が講じられている",
+      "s": 42,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "取得価額が20万円未満なので、一括償却資産として3年間で均等に経費算入する方法を選べます。",
+      "heading": "タブレットPOSを一式18万円で購入した",
+      "type": "判定",
+      "subject": "一括償却資産",
+      "claim": "取得価額20万円未満なら一括償却資産として3年均等償却を選べる",
+      "s": 48,
+      "status": "裏付けあり",
+      "quote": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産で取得価額が二十万円未満であるもの（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるもの並びに前条第一項の規定の適用があるものを除く。以下この項において「対象資産」という。）については、その居住者が当該対象資産（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）の全部又は特定の一部を一括したもの（以下この項及び次項において「一括償却資産」という。）の取得価額の合計額をその業務の用に供した年以後三年間の各年の費用の額とする方法を選択したときは、第四款（減価償却資産の償却）の規定にかかわらず、当該一括償却資産につき当該各年分の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入する金額は、当該一括償却資産の取得価額の合計額（次項及び第三項において「一括償却対象額」という。）を三で除して計算した金額とする。",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_rei:139",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+        "law:shotokuzei_rei:139",
+        "tsutatsu:shotoku:49-39"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "青色申告なら少額特例で初年度に一括経費にすることもできます。",
+      "heading": "タブレットPOSを一式18万円で購入した",
+      "type": "判定",
+      "subject": "少額減価償却資産の特例",
+      "claim": "青色申告なら少額特例で初年度に一括経費にすることもできる",
+      "s": 49,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "どちらも可能な場合、どちらを選ぶかは任意です。",
+      "heading": "タブレットPOSを一式18万円で購入した",
+      "type": "手続",
+      "subject": "一括償却資産",
+      "claim": "一括償却資産と少額特例のどちらも可能な場合、選択は任意",
+      "s": 50,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "tsutatsu:shotoku:49-39",
+        "law:shotokuzei_rei:139",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "令和8年4月1日以後の取得なので、青色申告なら40万円未満として少額特例の対象になり、初年度に全額を経費にできます。",
+      "heading": "レジ本体32万円を令和8年5月に購入した",
+      "type": "判定",
+      "subject": "少額減価償却資産の特例",
+      "claim": "令和8年4月1日以後取得で40万円未満なら青色申告は初年度全額経費にできる",
+      "s": 52,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "同じ32万円でも令和8年3月に買っていれば30万円以上なので対象外となり、減価償却に戻ります。",
+      "heading": "レジ本体32万円を令和8年5月に購入した",
+      "type": "判定",
+      "subject": "少額減価償却資産の特例",
+      "claim": "令和8年3月取得で30万円以上なら特例対象外で減価償却になる",
+      "s": 53,
+      "status": "裏付けあり",
+      "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "個人事業主の場合、少額特例を使うときは取得価額をそのまま必要経費に落とします。",
+      "heading": "仕訳の考え方",
+      "type": "判定",
+      "subject": "少額減価償却資産の特例",
+      "claim": "個人事業主が特例を使うときは取得価額をそのまま必要経費にする",
+      "s": 56,
+      "status": "裏付けあり",
+      "quote": "中小事業者（第十条第八項第六号に規定する中小事業者で青色申告書を提出するもののうち、事務負担に配慮する必要があるものとして政令で定めるものをいう。以下この項において同じ。）が、平成十八年四月一日から令和十一年三月三十一日までの間に取得し、又は製作し、若しくは建設し、かつ、当該中小事業者の不動産所得、事業所得又は山林所得を生ずべき業務の用に供した減価償却資産で、その取得価額が四十万円未満であるもの（その取得価額が十万円未満であるもの及び第十九条第一項各号に掲げる規定の適用を受けるものその他政令で定めるものを除く。以下この条において「少額減価償却資産」という。）については、所得税法第四十九条第一項の規定にかかわらず、当該少額減価償却資産の取得価額に相当する金額を、当該中小事業者のその業務の用に供した年分の不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。",
+      "correct": "",
+      "evidence_id": "law:sozeki_hou:28_2",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "減価償却を選ぶ場合は、取得時に資産として計上し、決算で償却費を計上します。",
+      "heading": "仕訳の考え方",
+      "type": "手続",
+      "subject": "減価償却",
+      "claim": "減価償却では取得時に資産計上し、決算で償却費を計上する",
+      "s": 60,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "法人の場合は、少額特例の適用に確定申告書への明細書の添付と損金経理が必要です。",
+      "heading": "仕訳の考え方",
+      "type": "手続",
+      "subject": "少額減価償却資産の特例",
+      "claim": "法人の特例適用には確定申告書への明細書添付と損金経理が必要",
+      "s": 65,
+      "status": "裏付けあり",
+      "quote": "手続きこの特例の適用を受けるためには、事業の用に供した事業年度において、少額減価償却資産の取得価額に相当する金額につき損金経理するとともに、確定申告書等に少額減価償却資産の取得価額に関する明細書（別表16（7））を添付して申告することが必要です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "個人は確定申告書に明細書を添付することが条件になります。",
+      "heading": "仕訳の考え方",
+      "type": "手続",
+      "subject": "少額減価償却資産の特例",
+      "claim": "個人の特例適用には確定申告書への明細書添付が条件",
+      "s": 66,
+      "status": "裏付けあり",
+      "quote": "３　第一項の規定は、確定申告書に少額減価償却資産の取得価額に関する明細書の添付がある場合に限り、適用する。",
+      "correct": "",
+      "evidence_id": "law:sozeki_hou:28_2",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "取得価額には、購入の代価のほか、引取運賃や購入手数料など、その資産の購入のために要した費用も含まれます。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "取得価額",
+      "claim": "取得価額には購入代価のほか引取運賃や購入手数料なども含む",
+      "s": 69,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "税込経理なら消費税を含んだ金額で、税抜経理なら含まない金額で判定します。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "取得価額の判定",
+      "claim": "税込経理なら消費税込み、税抜経理なら消費税抜きの金額で判定する",
+      "s": 72,
+      "status": "裏付けあり",
+      "quote": "（注5） 取得価額の判定に際し、消費税の額を含めるかどうかは納税者の経理方式によります。すなわち、税込経理であれば消費税を含んだ金額で、税抜経理であれば消費税を含まない金額で判定します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1379.htm",
+        "law:sozeki_rei:18_5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "免税事業者の経理方式は税込経理になります。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "免税事業者の経理方式",
+      "claim": "免税事業者の経理方式は税込経理になる",
+      "s": 73,
+      "status": "裏付けあり",
+      "quote": "なお、免税事業者の経理方式は税込経理になります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm",
+        "law:sozeki_hou:28_2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "レジ本体とプリンターは別々の資産として管理するのが基本ですが、一括償却資産は複数の資産を一括して扱えます。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "一括償却資産",
+      "claim": "一括償却資産は複数の資産を一括して扱える",
+      "s": 76,
+      "status": "裏付けあり",
+      "quote": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産で取得価額が二十万円未満であるもの（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるもの並びに前条第一項の規定の適用があるものを除く。以下この項において「対象資産」という。）については、その居住者が当該対象資産（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）の全部又は特定の一部を一括したもの（以下この項及び次項において「一括償却資産」という。）の取得価額の合計額をその業務の用に供した年以後三年間の各年の費用の額とする方法を選択したときは、",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_rei:139",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "tsutatsu:shotoku:49-39",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+        "law:shotokuzei_rei:139"
+      ]
+    },
+    {
+      "id": "c43",
+      "sentence": "リース取引のうち、税務上売買があったものとされるリース資産は、賃借人が取得したものとして扱われ、少額減価償却資産の特例の対象になりえます。",
+      "heading": "リースでPOSレジを借りた場合はどうなりますか？",
+      "type": "判定",
+      "subject": "リース取引",
+      "claim": "売買とされるリース資産は賃借人の取得とされ、少額特例の対象になりうる",
+      "s": 95,
+      "status": "裏付けあり",
+      "quote": "ところで、リース取引により取得したリース資産については、税務上、「リース資産の賃貸人から賃借人への引渡しの時にそのリース資産の売買があったもの」(法法64の2 )とされていることから、そのリース資産は賃借人において取得したものとなりますので本制度の適用対象とすることができます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm"
+      ]
+    },
+    {
+      "id": "c44",
+      "sentence": "ただし取得価額などの要件を満たす必要があります。",
+      "heading": "リースでPOSレジを借りた場合はどうなりますか？",
+      "type": "要件",
+      "subject": "リース取引",
+      "claim": "リース資産に少額特例を適用するには取得価額などの要件を満たす必要がある",
+      "s": 96,
+      "status": "裏付けあり",
+      "quote": "ただし、当然のことながら、取得価額が10万円以上40万円未満であるなどの本制度の適用要件を満たす必要があります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49",
+        "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm"
+      ]
+    },
+    {
+      "id": "c45",
+      "sentence": "所有権が移らないリースは賃借料として経費にします。",
+      "heading": "リースでPOSレジを借りた場合はどうなりますか？",
+      "type": "判定",
+      "subject": "リース取引",
+      "claim": "所有権が移らないリースは賃借料として経費にする",
+      "s": 97,
+      "status": "食い違い",
+      "quote": "2 この特例は、取得価額が40万円未満である減価償却資産について適用がありますので、器具および備品、機械および装置等の有形減価償却資産のほか、ソフトウエア、特許権、商標権等の無形減価償却資産も対象となり、また、所有権移転外リース取引に係る賃借人が取得したとされる資産や、中古資産であっても対象となります。",
+      "correct": "所有権移転外リース取引でも、賃借人が取得したとされる資産として少額減価償却資産の特例の対象になります。",
+      "quote_notes": "（注） 所有権移転外リース取引については、コード5704「所有権移転外リース取引」を参照してください。",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c46",
+      "sentence": "中古資産は、取得後の使用可能期間を見積もって耐用年数を求める方法が認められています。",
+      "heading": "中古のPOSレジを買った場合、耐用年数は短くなりますか？",
+      "type": "要件",
+      "subject": "中古資産の耐用年数",
+      "claim": "中古資産は取得後の使用可能期間を見積もって耐用年数を求められる",
+      "s": 100,
+      "status": "裏付けあり",
+      "quote": "（2）業務の用に供した後の中古資産の耐用年数および償却率の計算中古資産のうち一定のものを取得した場合には、その資産の法定耐用年数によらずに、購入した中古資産の取得の時（業務の用に供した時ではありません。）以後の使用可能期間の年数を耐用年数とすることができます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_rei:39_28",
+        "law:sozeki_hou:67_5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+        "tsutatsu:shotoku:49-30の13",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c47",
+      "sentence": "ただし相続により取得した資産については、この見積もりによる年数を適用できず、被相続人から取得価額や耐用年数、経過年数を引き継いで計算します。",
+      "heading": "中古のPOSレジを買った場合、耐用年数は短くなりますか？",
+      "type": "判定",
+      "subject": "中古資産の耐用年数",
+      "claim": "相続取得資産は見積年数を使えず、被相続人の取得価額等を引き継ぐ",
+      "s": 101,
+      "status": "裏付けあり",
+      "quote": "したがって、相続により取得した本件資産について、耐用年数省令第3条第1項の規定に基づき算出した年数により減価償却費を計算することはできず、被相続人から取得価額、耐用年数、経過年数及び未償却残高を引き継いで減価償却費を計算することになります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+        "law:shotokuzei_rei:129",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c48",
+      "sentence": "取得価額が10万円未満の資産は、その業務の用に供した年分の必要経費に全額算入できます。",
+      "heading": "10万円以下のレジを10台買ったら一度に経費にできますか？",
+      "type": "金額",
+      "subject": "少額の減価償却資産",
+      "claim": "10万円未満の資産は業務の用に供した年分に全額必要経費算入できる",
+      "s": 104,
+      "status": "裏付けあり",
+      "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_rei:138",
+        "law:sozeki_rei:18_5"
+      ]
+    },
+    {
+      "id": "c49",
+      "sentence": "1台ごとに判定するため、台数が多くてもそれぞれが10万円未満であれば全額が対象です。",
+      "heading": "10万円以下のレジを10台買ったら一度に経費にできますか？",
+      "type": "判定",
+      "subject": "少額の減価償却資産",
+      "claim": "1台ごとに判定し、各10万円未満なら台数が多くても全額対象",
+      "s": 105,
+      "status": "裏付けあり",
+      "quote": "令第138条又は第139条の規定を適用する場合において、取得価額が10万円未満又は20万円未満であるかどうかは、通常1単位として取引されるその単位、例えば、機械及び装置については1台又は1基ごとに、工具、器具及び備品については1個、1組又は1そろいごとに判定し、構築物のうち例えば枕木、電柱等単体では機能を発揮できないものについては、社会通念上一の効用を有すると認められる単位ごとに判定する。",
+      "correct": "",
+      "evidence_id": "tsutatsu:shotoku:49-39",
+      "evidence_outside_candidates": true,
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1",
+        "tsutatsu:shotoku:49-39"
+      ]
+    },
+    {
+      "id": "c50",
+      "sentence": "ただし少額特例の年間300万円の上限とは別の制度なので、混同しないようにしてください。",
+      "heading": "10万円以下のレジを10台買ったら一度に経費にできますか？",
+      "type": "判定",
+      "subject": "少額の減価償却資産",
+      "claim": "10万円未満の全額経費算入は少額特例の300万円上限とは別制度",
+      "s": 106,
+      "status": "裏付けあり",
+      "quote": "中小事業者（第十条第八項第六号に規定する中小事業者で青色申告書を提出するもののうち、事務負担に配慮する必要があるものとして政令で定めるものをいう。以下この項において同じ。）が、平成十八年四月一日から令和十一年三月三十一日までの間に取得し、又は製作し、若しくは建設し、かつ、当該中小事業者の不動産所得、事業所得又は山林所得を生ずべき業務の用に供した減価償却資産で、その取得価額が四十万円未満であるもの（その取得価額が十万円未満であるもの及び第十九条第一項各号に掲げる規定の適用を受けるものその他政令で定めるものを除く。以下この条において「少額減価償却資産」という。）については、所得税法第四十九条第一項の規定にかかわらず、当該少額減価償却資産の取得価額に相当する金額を、当該中小事業者のその業務の用に供した年分の不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。この場合において、当該中小事業者のその業務の用に供した年分における少額減価償却資産の取得価額の合計額が三百万円（当該業務の用に供した年がその業務を開始した日の属する年又はその業務を廃止した日の属する年である場合には、これらの年については、三百万円を十二で除し、これにこれらの年において業務を営んでいた期間の月数を乗じて計算した金額。以下この項において同じ。）を超えるときは、その取得価額の合計額のうち三百万円に達するまでの少額減価償却資産の取得価額の合計額を限度とする。",
+      "correct": "",
+      "evidence_id": "law:sozeki_hou:28_2",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_rei:138"
+      ]
+    },
+    {
+      "id": "c51",
+      "sentence": "POSレジは器具及び備品として減価償却するのが原則で、年数は耐用年数省令の別表で決まります。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "POSレジの減価償却",
+      "claim": "POSレジは器具及び備品として減価償却が原則で、年数は省令別表で決まる",
+      "s": 108,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_rei:39_28",
+        "law:sozeki_hou:67_5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53"
+      ]
+    },
+    {
+      "id": "c52",
+      "sentence": "10万円未満なら全額経費、10万円以上40万円未満で青色申告なら令和8年4月1日以後の取得について少額特例が使える場合があります。",
+      "heading": "まとめ",
+      "type": "金額",
+      "subject": "少額の減価償却資産",
+      "claim": "10万円未満なら全額経費にできる",
+      "s": 110,
+      "status": "裏付けあり",
+      "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c53",
+      "sentence": "10万円未満なら全額経費、10万円以上40万円未満で青色申告なら令和8年4月1日以後の取得について少額特例が使える場合があります。",
+      "heading": "まとめ",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "青色申告で令和8年4月1日以後取得の40万円未満は少額特例の対象になりうる",
+      "s": 110,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "supported_numbers": [
+        "40万円"
+      ],
+      "reject_reason": "引用が短い・数字が引用の近くに無い",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "basis": "9",
+        "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+        "title": "減価償却のあらまし",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    },
+    {
+      "id": "c54",
+      "sentence": "判定に使う金額は税込・税抜の経理方式で変わるため、日頃の処理基準を決めておくと迷いません。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "取得価額の判定",
+      "claim": "判定に使う金額は税込・税抜の経理方式で変わる",
+      "s": 111,
+      "status": "裏付けあり",
+      "quote": "（注5） 取得価額の判定に際し、消費税の額を含めるかどうかは納税者の経理方式によります。すなわち、税込経理であれば消費税を含んだ金額で、税抜経理であれば消費税を含まない金額で判定します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1379.htm",
+        "law:sozeki_rei:18_5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:shotokuzei_hou:49"
+      ]
+    }
+  ],
+  "rechecked": [],
+  "corrections": [],
+  "dropped": 0,
+  "discarded": 0,
+  "discarded_claims": [],
+  "calls": [
+    {
+      "task": "extract",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 5129,
+      "output_chars": 4516,
+      "wait_seconds": 151,
+      "usage": {
+        "input_tokens": 4381,
+        "output_tokens": 5021,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "judge",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 48083,
+      "output_chars": 3090,
+      "wait_seconds": 121,
+      "usage": {
+        "input_tokens": 40656,
+        "output_tokens": 6040,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "repair",
+      "model": "claude-opus-5-5",
+      "mode": "batch",
+      "input_chars": 2321,
+      "output_chars": 495,
+      "wait_seconds": 90,
+      "usage": {
+        "input_tokens": 1780,
+        "output_tokens": 838,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "input_chars_total": 55533,
+  "output_chars_total": 8101,
+  "review_items": [
+    {
+      "id": "c13",
+      "sentence": "| 10万円以上20万円未満 | 一括償却資産として、3年間で均等に経費算入することも選べる | 全部または特定の一部を一括する |",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "金額",
+      "subject": "一括償却資産",
+      "claim": "10万円以上20万円未満は一括償却資産として3年間で均等に経費算入を選べる",
+      "s": 30,
+      "status": "AI は裏付けあり（数字は機械で確かめられなかった）",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "supported_numbers": [
+        "20万円",
+        "3年"
+      ],
+      "reject_reason": "引用が短い・数字が引用の近くに無い",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "law:shotokuzei_rei:139",
+        "basis": "1-2",
+        "quote": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産で取得価額が二十万円未満であるもの（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるもの並びに前条第一項の規定の適用があるものを除く。以下この項において「対象資産」という。）については、その居住者が当該対象資産（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）の全部又は特定の一部を一括したもの（以下この項及び次項において「一括償却資産」という。）の取得価額の合計額をその業務の用に供した年以後三年間の各年の費用の額とする方法を選択したときは、第四款（減価償却資産の償却）の規定にかかわらず、当該一括償却資産につき当該各年分の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入する金額は、当該一括償却資産の取得価額の合計額（次項及び第三項において「一括償却対象額」という。）を三で除して計算した金額とする。",
+        "title": "所得税法施行令 一括償却資産の必要経費算入",
+        "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_139"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm:7add40f352820ec9",
+        "law:shotokuzei_rei:139:213d088da23012b1",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm:7787a4630893a0f8",
+        "tsutatsu:shotoku:49-39:2c0c2d7bff2a44cd"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "令和8年3月31日までに買ったものは30万円未満、令和8年4月1日以後に買ったものは40万円未満が対象です。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "令和8年4月1日以後の取得は40万円未満が対象",
+      "s": 41,
+      "status": "AI は裏付けあり（数字は機械で確かめられなかった）",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "supported_numbers": [
+        "40万円"
+      ],
+      "reject_reason": "引用が短い・数字が引用の近くに無い",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "basis": "9",
+        "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+        "title": "減価償却のあらまし",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:sozeki_hou:28_2:461bf90895db8159",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686",
+        "tsutatsu:sochi_hojin:67の5-1:66ad3c876b3c56b9"
+      ]
+    },
+    {
+      "id": "c53",
+      "sentence": "10万円未満なら全額経費、10万円以上40万円未満で青色申告なら令和8年4月1日以後の取得について少額特例が使える場合があります。",
+      "heading": "まとめ",
+      "type": "適用年",
+      "subject": "少額減価償却資産の特例",
+      "claim": "青色申告で令和8年4月1日以後取得の40万円未満は少額特例の対象になりうる",
+      "s": 110,
+      "status": "AI は裏付けあり（数字は機械で確かめられなかった）",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "supported_numbers": [
+        "40万円"
+      ],
+      "reject_reason": "引用が短い・数字が引用の近くに無い",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "basis": "9",
+        "quote": "（注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+        "title": "減価償却のあらまし",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:sozeki_hou:28_2:461bf90895db8159",
+        "law:sozeki_rei:18_5:8de8640aa0e11a20",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686"
+      ]
+    },
+    {
+      "id": "c1",
+      "sentence": "先に結論を書くと、POSレジは「器具及び備品」として減価償却するのが基本です。",
+      "heading": "",
+      "type": "判定",
+      "subject": "POSレジの減価償却",
+      "claim": "POSレジは器具及び備品として減価償却するのが基本",
+      "s": 7,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:sozeki_hou:28_2:461bf90895db8159",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686",
+        "law:sozeki_hou:53:ed702c537bf6f215"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "| 耐用年数は何年か | 器具及び備品として減価償却する。年数は耐用年数省令の別表で確認する |",
+      "heading": "この記事でわかること",
+      "type": "判定",
+      "subject": "POSレジの耐用年数",
+      "claim": "器具及び備品として減価償却し、年数は耐用年数省令の別表で確認する",
+      "s": 14,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm:8e05f20578e4ad86",
+        "law:shotokuzei_rei:129:3637bf7721625368",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "POSレジは、事業のために使う器具及び備品という減価償却資産に当たります。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "POSレジの減価償却",
+      "claim": "POSレジは器具及び備品という減価償却資産に当たる",
+      "s": 18,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:sozeki_hou:28_2:461bf90895db8159",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686",
+        "law:sozeki_hou:53:ed702c537bf6f215"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "どちらも可能な場合、どちらを選ぶかは任意です。",
+      "heading": "タブレットPOSを一式18万円で購入した",
+      "type": "手続",
+      "subject": "一括償却資産",
+      "claim": "一括償却資産と少額特例のどちらも可能な場合、選択は任意",
+      "s": 50,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm:7add40f352820ec9",
+        "tsutatsu:shotoku:49-39:2c0c2d7bff2a44cd",
+        "law:shotokuzei_rei:139:213d088da23012b1",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm:7787a4630893a0f8"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "減価償却を選ぶ場合は、取得時に資産として計上し、決算で償却費を計上します。",
+      "heading": "仕訳の考え方",
+      "type": "手続",
+      "subject": "減価償却",
+      "claim": "減価償却では取得時に資産計上し、決算で償却費を計上する",
+      "s": 60,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:sozeki_hou:28_2:461bf90895db8159",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686",
+        "law:sozeki_hou:53:ed702c537bf6f215"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "取得価額には、購入の代価のほか、引取運賃や購入手数料など、その資産の購入のために要した費用も含まれます。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "取得価額",
+      "claim": "取得価額には購入代価のほか引取運賃や購入手数料なども含む",
+      "s": 69,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm:5dc8917264953b01",
+        "law:sozeki_hou:28_2:461bf90895db8159",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db"
+      ]
+    },
+    {
+      "id": "c51",
+      "sentence": "POSレジは器具及び備品として減価償却するのが原則で、年数は耐用年数省令の別表で決まります。",
+      "heading": "まとめ",
+      "type": "判定",
+      "subject": "POSレジの減価償却",
+      "claim": "POSレジは器具及び備品として減価償却が原則で、年数は省令別表で決まる",
+      "s": 108,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba",
+        "law:sozeki_rei:39_28:5ce7c89deb930874",
+        "law:sozeki_hou:67_5:26f07444cb132e17",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db",
+        "law:sozeki_rei:18_5:8de8640aa0e11a20",
+        "law:shotokuzei_hou:49:d4210fd6fc45c686",
+        "law:sozeki_hou:53:ed702c537bf6f215"
+      ]
+    }
+  ],
+  "summary": "主張 54 件: 裏付けあり 40・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 2・未解決 4・上限で未照合 0・捨てた主張 0・人が確かめる箇所 10 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 4 件",
+  "repair_warning": "修正結果が本文の保全条件を満たさないため、元の本文を維持しました",
+  "remaining": [
+    {
+      "id": "c10",
+      "sentence": "いずれも国税庁タックスアンサー No.2100「減価償却のあらまし」で示されている内容です。",
+      "heading": "金額で決まる3つの分かれ道",
+      "type": "番号",
+      "subject": "減価償却のあらまし",
+      "claim": "取得価額による処理の区分はタックスアンサーNo.2100で示されている",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "reject_reason": "数字の主張の根拠が2文を超える",
+      "rejected_answer": {
+        "status": "裏付けあり",
+        "evidence": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "basis": "7-9",
+        "quote": "（注1） 使用可能期間が1年未満のものまたは取得価額が10万円未満のものは、その取得に要した金額の全額を業務の用に供した年分の必要経費とします。 （注2） 取得価額が10万円以上20万円未満の減価償却資産については、一定の要件の下でその減価償却資産の全部または特定の一部を一括し、その一括した減価償却資産の取得価額の合計額の3分の1に相当する金額をその業務の用に供した年以後3年間の各年分において必要経費に算入することができます。 （注3）一定の要件を満たす青色申告者が、平成18年4月1日から令和11年3月31日までに取得した取得価額10万円以上40万円未満（令和8年3月31日までに取得した場合の取得価額は10万円以上30万円未満）の減価償却資産（上記（注2）の適用を受けるものを除きます。）については、一定の要件の下でその取得価額の合計額のうち300万円に達するまでの取得価額の合計額をその業務の用に供した年分の必要経費に算入できるという特例があります。",
+        "title": "減価償却のあらまし",
+        "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+      },
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "law:shotokuzei_hou:49",
+        "law:sozeki_hou:53",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "国税庁の令和8年度法人税関係法令の改正の概要によると、令和8年4月1日以後に取得等をする減価償却資産は、取得価額の基準が30万円未満から<strong>40万円未満</strong>に引き上げられ、適用期限も3年延長されています。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "期限",
+      "subject": "少額減価償却資産の特例",
+      "claim": "少額減価償却資産の特例の適用期限が3年延長された",
+      "s": 38,
+      "status": "期限の書き漏れ",
+      "quote": "[令和8年4月1日現在法令等] 対象税目法人税概要中小企業者等が、取得価額が40万円未満である減価償却資産（以下「少額減価償却資産」といいます。）を平成18年4月1日から令和11年3月31日までの間に取得などして事業の用に供した場合には、一定の要件のもとに、その取得価額に相当する金額を損金の額に算入することができます。",
+      "correct": "少額減価償却資産の特例の対象は、平成18年4月1日から令和11年3月31日までの間に取得などして事業の用に供した資産です。",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "年間300万円の上限は変わりません。",
+      "heading": "令和8年分の取得は40万円未満まで対象",
+      "type": "金額",
+      "subject": "少額減価償却資産の特例",
+      "claim": "改正後も年間300万円の上限は変わらない",
+      "s": 39,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+        "law:sozeki_hou:28_2",
+        "law:shotokuzei_hou:49",
+        "tsutatsu:sochi_hojin:67の5-1"
+      ]
+    },
+    {
+      "id": "c45",
+      "sentence": "所有権が移らないリースは賃借料として経費にします。",
+      "heading": "リースでPOSレジを借りた場合はどうなりますか？",
+      "type": "判定",
+      "subject": "リース取引",
+      "claim": "所有権が移らないリースは賃借料として経費にする",
+      "s": 97,
+      "status": "食い違い",
+      "quote": "2 この特例は、取得価額が40万円未満である減価償却資産について適用がありますので、器具および備品、機械および装置等の有形減価償却資産のほか、ソフトウエア、特許権、商標権等の無形減価償却資産も対象となり、また、所有権移転外リース取引に係る賃借人が取得したとされる資産や、中古資産であっても対象となります。",
+      "correct": "所有権移転外リース取引でも、賃借人が取得したとされる資産として少額減価償却資産の特例の対象になります。",
+      "quote_notes": "（注） 所有権移転外リース取引については、コード5704「所有権移転外リース取引」を参照してください。",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+        "law:sozeki_hou:67_5",
+        "law:sozeki_rei:39_28",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+        "law:sozeki_hou:28_2",
+        "law:sozeki_rei:18_5",
+        "law:shotokuzei_hou:49"
+      ]
+    }
+  ],
+  "slug": "pos-register-useful-life",
+  "evidence": {
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "kind": "taxanswer",
+      "no": "5408",
+      "title": "中小企業者等の少額減価償却資産の取得価額の損金算入の特例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 37.39,
+      "text_ranges": [
+        [
+          0,
+          2100
+        ]
+      ],
+      "text_deflate_base64": "zVjbUtvKEv0VP+7zcKpiDEnOt5za/6IZfJFt+YKxDb5kG4MvAgdBECG+8zGtmZGe/AunekaSZWGCK0+nypUKI6lnTffq7tXzX2cxYDXjK5s9H/OunuQXQ1FZs67J7YazGIj7/N8J9rB2f/SFWRYdC5fnc2GW+Yi6I+JM79ljxVkSPrx3tYy4zwMxQCOs0mTrC2fd9/olIMbxJ2eaY9ks797xuQZkDIQCLfJpx1n3WbrHSs+unRP1m81SdxZDZ1oEzWCPZ16/9PYd0EpATCBp+VsDaYFGN8s80Bqb2VyvJqOnAVIEmlenTCbZ7DnFu3pKPVlLJJbXPAcyUZCB3AG5BXIBZOTMi3x4D8QSdRPIxFl35HqPXT2zqg5kAuQBNOJMNWa1gVjoj8ULEAsolQgnoBEg34BYu/6YiM6Urc4ROS16OTwm0BqvlrzcGeJR71gXLDNU7wA5lwYNCbgUntoPjatl5FIPyIMfrPytR25F3VR/qqhJK5bIz5x1ETHJR9LuHQbDf0cdaSesm6XObTOJPg62cddPfHjPSnVWNcTPNKvqMvZj0Ij3rebmn0TdZmcF3pniySpVlpv7R0HfWJul7mltYV0EuxaA6kBsoDacLuE0f3KcOgbNiAIRPw3WfGHLX8xoCrPM9Bdkyz4CivyMWW3//UKHVc+cacE17xlt4Qu0FsQ6Gk10DNOHimmsogN5EGYZGVgee60BHh6JN0Gs5AxoUe3i3pUw+mjzAtdJT60r8gSQJu7tUxhx5QL5ywLpK4bsWCMT55WGW7w5iC7qC2SIfMpve/z60b3JiJWlju+aly6GqgHUADLCNAk3pTWvNYhSSAY1QKIRNp3yFnVWr5LziJatzzHS530gFm88ymz+5MznKk8VNY42y/xmqfuAZEjVg5Q0PwEykMk6UvRK7RjA/cNvwuzfE9j38h4XI2cNk8Mnq0YCku0zGgsNKcr0z8r/WEwfMKuNZJXJ5LUGbNAMI3vIt+84HL3Ayj2Wz0n0WG1w5b2KFxQQvzrRmqKuLGJ+5rz7La29V8fk55aorLlNMEhUj5Az9KkPW6b9FX6oEWWQzZ7ZfCR+UmeexRCiNZUdGOk/IFKUPoeTRjUclURRYPjnR+Hm3Z4q/lvYh3eBd4MVR67qLtNfFCrFpW3F+E153xbeROws8n3Jot6cd7+LdhqPZud497uXO9ssz1g6zbJZP51CXyFzIvkjXefe2uL5cQ/sSC0+As3g5TuxkoamhdC5yi6rFIDYcYiYrxZohriqi9sXr1kUrbkq3Ih1VJGVDsOw50P0DhWZsZ8bpCLJ10B8oV+OpF9C/cLmo1CdeM1r55UqDYOnr8/4/U3A8QJS+I3scRZDtjbiQiBItcOjfQDx/eqOoZs3gTzEC6pEy/KlzbJ9Emf9hC0bQEoyqjWg+SBHL2SpC1yDdTexm08+X/h3hJFUsugk0EATXn6S9or7iaLRRDLxNse8ZpGNJb1aNNoaQyIGaiYQJ7m5a+ci60ZS8RRozX3JANFDBImjRFQhyFZfcM3L5F6wb2tsIpVwXr95rTkf3nO7EWOc6Eydec1ZtsVgHZo+OtT0cYIXGnjGP4R24odGdCzRTsdQHGwlKvACMv5O4AXvPHykzxWF/Bq7h/HjsL9uW8LborZbi7fc+LDJBagsVtVdU1cIsfpLiOinHcsGinr0GQ4WPZm26ahCD78EWkseARlLV174dRmzZ7K3efCujslKa7zcUcLOV+oa9R+pfGrj6dj6HMgNkBGKM+tC2cck4109hk1MHpRdUe8BuZTrpoztwxYTrYUfK3ngx10VAlY15JcYiM2qr2afMH92zb2dPqJ+9YXf1kdk4pF6oGf8+ejPIua1qtKRin2FqCy7QzJoxH2aOotLIGeS+wt3RIDcBe3WV0Vu3wBakS4JpcnDXgkba89bth+UFFgNpdliVPQk/uK2+a//gx7jN4yYt/3+Ee9Ab7M50lBSsYfRllLY31J4vihe2tLjO67cJ2R6QMl2Mn5HOu0rDekDJfDvZmjfEyU1SYufhqhmAy6b+KNUDeXieo7lNxhRlTA8fGuvee3rx8uyeH7knelmqTN96PbN5OfNUv8ixyFMSv5rISmOVFbbxQZ69pqRvA9qKrdNnq4486J3lZEt9wOPR4u6GPfwkkaOsTGxFp1t8c3IYItO747F1HLNSza1gZheruQOcv5emEChKO0APZezgD9YxdpIMnbNYwUZ67d/Z6rx4veYb/1gyduOQCMr9b2PYL7BCOVxZZ+TEDgNCo8PPHEU8+iHvfA3d1VRFMGeRmTPlkSKNyKsZbLMr+2oRlvsnGDvkKN7uB6Z4S3ezbPV9V4yAllgmUKBvoLTBpzqQEdATaDXGNr8zDV/cPMW921kudni5q2yKdL9/TYp3a2KBdk5guE5r/FuHo2MF+7img2acHqHgwGdoeewdPjlybVPmdZTI1n0hmU7TIZ8pWn/lqkyiKgKqnroHjyxiQjlzyG43p1ovnzC26WPTXw4ifCrGS9ehZel3G5wu/HlBIh1jL4r33G7cZICjXz+AsQ6UWvOYpD6DxDr6KvqEl9VgeZ2w2ulWT73+WR3XX6hHh19UiY8ra0s/ju5Wf2TSgApsEYFpU9Vx4ZJOiyjs85KmOVowQJSF52pO8n5FUM+jXjJUk/F3Tmr3MjGVHdH4/ihVQ5Jb9pwmpX/pmXCFdhqJi325MVW0ERIcbPsJeQb6eCnA6nj/WGhE+SMIeOdBRQgzWD2kP1iUZBtE3ssa6ZlDqhGY7EKdbVTn2GkE1wBKWFa8V/TSAKT49QG+kMSQMeoWj3eXAVRTUcuOrpAnrbg0AkFr38Z4O5F9dgbu2T6Pw=="
+    },
+    "law:sozeki_hou:67_5": {
+      "id": "law:sozeki_hou:67_5",
+      "kind": "law",
+      "key": "sozeki_hou",
+      "no": "67_5",
+      "title": "租税特別措置法 中小企業者等の少額減価償却資産の取得価額の損金算入の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332AC0000000026#Mp-At_67_5",
+      "score": 210.66,
+      "text_ranges": [
+        [
+          0,
+          987
+        ]
+      ],
+      "text_deflate_base64": "nVZRU+I8FH3fX52bBW2hlVIqiMAgu4BopTqgu6Ug/pibpO2Tf+GbJC0UKI7fzvDApDc3955z7klYOOcvDbYBMZknpBrPzc+NET898V6P28AiSwxGCAHv9eSiDWw1SO+q8dMTC3/yxl8EP5k2eHCL0EVaZ4fZPjcGdywdz6v+aXwKD7E3S7tjPm6zqK53yZiHBX9v6RikFCFA6qbdMUIDCf3cmLxhIDzvkrPV4DR5sl2IyZzbHnes+K3CHSOemwj3SCAduIm5iL0lb9ZEL0TqiobDL6PiiZ8bg0V1Xu8miztRl1WlVVtUAx3DP6rJFBAsBLovEmYIHYSp8D7YeoxwL4uhUAjw065zHE8gJbdx0BHLaxZFvFFDWJZQoP7vuGAhSe+qRy3H5ooHt8mjrc51eaOD0EQYaqBKg3ewK3DKkJe/C4QRf28lD4uDI8BnH7L9L/LHbxZv/+G1HneaLKwlMyP21gj+nrvI0tyJqwWCi7Quwh7bjnhlyO3XZHkZe78RrGR2k2xMhGukFsIUoXJOG0hd+RUukFC2nrCwjtBCCHSFCDX1dcodC+Em2wIWEuCrpTAcboPU6uqV93qib7CQiM4EoY7UZOsxdy1JREj46pWFpgow9YoK20qBQZC2W7LHRptvO5pirdjk9zt77+uVpD5RamlIJa+jZDbX6/IsGMstCnB2MqEIgWYNIYi9mWRh21OphmXQ3aucA6kcVQ/bjtKRjWBlAgsv+cWF6D+KiKjiaXEEyjd+uWsnYBZ5KtIUg9FOsdypHNGdaybQbrDX7V6Bsga2bp8dq4IAioyrwdkzjsTiL810ZJegRGw1jJlstIpE38yG/e6VO8ZhqoydswmPQfPjXribrPSyqRcl0WD/C9GdiQTK8ZESHSMVG02LRQrHTi+b8ZsVOxdqKORG1aaN8LxTRWlYXuHzXocHpwTCJErbQR4ZyNEOOiysIQGdU37VvQcdXp1krkKoZucLVEuhKCtD75VS+TYRAXeMZGZoJbPQjLtbLWZ5W5UcYelhl4qVUh8iPCJUCsVLiIp5JC+ZV98rWeqhbinj8svB7Bvi+gWpy1YdaUow1WAecPF9N6Nu8qeKYEi0T+g+j0bm8we9gJ+ClxGXm9u/QC0n1FHNznYy+PG5cZEQbtqqmRwFVau4lezybUtNSAEOoqy2bxzxEfvPGsHYGyoEj4Su0KduvvegiBYSUrhRg9yQ5M74VyQvsfyloC/J/LoLvrCu7xtD2v6lqxE3V/Hri3yPQCD+rtn6Zve+2MlNPR/khGUnFtrwzrRxUhwMzxenHUm5h3qNxLOrgxKX18qB8+TULdZxNBQnMPlIDaQ17lS+byZnnEQ/A0ps6n8YcpaqoxWkQbzWgmShqQfs5AEXIKzlDU3gK6wzyDr5M/GRRXUVqbR9eo0R+h8="
+    },
+    "law:sozeki_rei:39_28": {
+      "id": "law:sozeki_rei:39_28",
+      "kind": "law",
+      "key": "sozeki_rei",
+      "no": "39_28",
+      "title": "租税特別措置法施行令 中小企業者等の少額減価償却資産の取得価額の損金算入の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_39_28",
+      "text": "法第六十七条の五第一項に規定する事務負担に配慮する必要があるものとして政令で定めるものは、次に掲げる法人とする。一　常時使用する従業員の数が四百人以下の法人（特定法人（法人税法第七十五条の四第二項に規定する特定法人をいう。次号において同じ。）を除く。）\n二　常時使用する従業員の数が三百人以下の特定法人\n２　法第六十七条の五第一項に規定する政令で定める減価償却資産は、次に掲げる規定の適用を受ける減価償却資産及び貸付け（主要な事業として行われるものを除く。）の用に供した減価償却資産とする。一　法人税法施行令第百三十三条又は第百三十三条の二の規定\n二　法第六十一条の三第一項、法第六十四条第一項（法第六十四条の二第七項又は第六十五条第三項において準用する場合を含む。）、法第六十五条の七第一項（法第六十五条の八第七項において準用する場合を含む。）又は法第六十七条の四第二項（同条第九項において準用する場合を含む。）の規定\n三　法第六十四条第九項（法第六十四条の二第八項又は第六十五条第三項において準用する場合を含む。）、法第六十五条の七第九項（法第六十五条の八第八項において準用する場合を含む。）又は法第六十七条の四第三項（同条第十項において準用する場合を含む。）の規定\n３　前項に規定する主要な事業として行われる貸付けに該当するかどうかの判定その他前二項の規定の適用に関し必要な事項は、財務省令で定める。",
+      "score": 210.66,
+      "text_ranges": [
+        [
+          0,
+          603
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "kind": "taxanswer",
+      "no": "2100",
+      "title": "減価償却のあらまし",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 162.6,
+      "text_ranges": [
+        [
+          0,
+          2285
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:sozeki_hou:28_2": {
+      "id": "law:sozeki_hou:28_2",
+      "kind": "law",
+      "key": "sozeki_hou",
+      "no": "28_2",
+      "title": "租税特別措置法 中小事業者の少額減価償却資産の取得価額の必要経費算入の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332AC0000000026#Mp-At_28_2",
+      "score": 205.66,
+      "text_ranges": [
+        [
+          0,
+          899
+        ]
+      ],
+      "text_deflate_base64": "tZbfVuJIEMbv96m7eokGQwyGPxHBAVSQMUNQYGcCKPMw1dVJrnyFPd0dICB43N2z53CBbVf3V1W/+hoRj+nZE0tHDsYps95f7eTHD3JB3vbVFyvMepb+MibvF0KYDj2KbhBayB2xH4vwmN36aXma1Gd0dSHbMXJfelU6X5r9yDlCpD9nCH1kIJYOOa102pOOhRBmliutyGym31Y6BIQKAi/EjhAChKGs/xarB4RHJYbDbgP3EUrqfMbFaiBiB6GGEGU9dT7Chf7vkKoVhGtk/P21rK5gQIuZtKvkAlkhLebUbsuOLWImgwGCg7wsVg/kV8gFETNazEVc1hvKZkVvWyM8qruaNYSQvCatA6WWAXk2wiS9fxNvHbOSOgOdiIcwodUyHY3NuroLHlTIWy39Pv1Q4UjELjmNpH4vy0ydr2soB2Pzp7mIXl7ktyDfwP2k3kW4QVgguHIwJqeFECX1EUIo1m0toyvjtlj3qdQld57OzpP6vcpF6blFiEwuYt3P+i5ChdptnfU5nZ3JzpNcMp34rk3vr/bxwE+jyLtAmBn8xOLWEChilvUsqpYMfvJyiuAjdzYcRhl8V7lwn7wA4aqAihIgVs1PUMlaD6oF+6jI234RFWQVer7K+u6REjFXA5nzplkKVftMIEyQgelCMrqUs4ZKzZRuPzuEaJNOqAFwkHvIy6prGxJOajgscpi0Y3qrmSHKzlWUGorTRJlCnQJDzYJ9dgQ8iPLD9wncrh9BcRsCUTqykygQ8YUSpic9+auSTldKfxSQNcgdg3HTFOrNqWrv9+U/ZmSOUsB8ubYRVe10ZBuYRVxOWmvD8/urbcR8cqm2soIw7mdNhx6dfACVgUT08i13v8XcFPAghFZ/yvHdqZDtQBXKNdFTXENe0URFetshpcVc1C0uiGVF+bkakGB3ggr8eFTekZ3I5k/kNS2mpHR2utoSI9mxZeMZuS8WgbJfGBoMTDobnL7s29xPf1oItuJEjaG7Sfaj8xQbl78+eylDmEE9R25j4/+GCmUpVVoOtZ4c4D/eX31kjMquGfW8CsYdbobqqVjXdD8K5WD6UemoFmqj7CI8IZSScGIqqD39Wq8XMze98TexeyJqyNgxy1GRyd2Sopvduw3h1/0ma96Za+T1ZTJ/1uGR/LUSq+vt673lMWtVkauhz227oK9+Qt8Hh4fuaXE7sLfGuydx1tBvweZw7hd1HEwNVSuH5sxtpd4A9j8b4wlXbOgx3AyL0flPH4j8qMAwZarfMIiKuGxG7vCxVJ+VepkYfNakvNbB5tfbk1g6eqem/eNLzPjf"
+    },
+    "law:shotokuzei_hou:49": {
+      "id": "law:shotokuzei_hou:49",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "49",
+      "title": "所得税法 減価償却資産の償却費の計算及びその償却の方法",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_49",
+      "text": "居住者のその年十二月三十一日において有する減価償却資産につきその償却費として第三十七条（必要経費）の規定によりその者の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入する金額は、その取得をした日及びその種類の区分に応じ、償却費が毎年同一となる償却の方法、償却費が毎年一定の割合で逓減する償却の方法その他の政令で定める償却の方法の中からその者が当該資産について選定した償却の方法（償却の方法を選定しなかつた場合には、償却の方法のうち政令で定める方法）に基づき政令で定めるところにより計算した金額とする。\n２　前項の選定をすることができる償却の方法の特例、償却の方法の選定の手続、償却費の計算の基礎となる減価償却資産の取得価額、減価償却資産について支出する金額のうち使用可能期間を延長させる部分等に対応する金額を減価償却資産の取得価額とする特例その他減価償却資産の償却に関し必要な事項は、政令で定める。",
+      "score": 120.34,
+      "text_ranges": [
+        [
+          0,
+          418
+        ]
+      ]
+    },
+    "law:sozeki_hou:53": {
+      "id": "law:sozeki_hou:53",
+      "kind": "law",
+      "key": "sozeki_hou",
+      "no": "53",
+      "title": "租税特別措置法 特別償却等に関する複数の規定の不適用",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332AC0000000026#Mp-At_53",
+      "text": "法人の有する減価償却資産が当該事業年度において次に掲げる規定のうち二以上の規定の適用を受けることができるものである場合には、当該減価償却資産については、これらの規定のうちいずれか一の規定のみを適用する。一　第四十二条の九の規定\n二　第四十二条の六、第四十二条の十から第四十二条の十二まで、第四十二条の十二の四、第四十二条の十二の六、第四十二条の十二の七又は第四十三条から第四十七条までの規定\n三　前号に掲げる規定に係る前条の規定\n四　前三号に掲げるもののほか、減価償却資産に関する特例を定めている規定として政令で定める規定\n２　法人の有する減価償却資産の取得価額のうちに第四十二条の四第十九項第一号に規定する試験研究費の額が含まれる場合において、当該試験研究費の額につき同条第一項若しくは第四項、第四十二条の四の二第一項又は第四十二条の五第一項の規定の適用を受けたときは、当該減価償却資産については、前項各号に掲げる規定は、適用しない。\n３　法人の有する減価償却資産につき当該事業年度前の各事業年度において第一項各号に掲げる規定のうちいずれか一の規定の適用を受けた場合には、当該減価償却資産については、当該いずれか一の規定以外の同項各号に掲げる規定は、適用しない。\n４　法人が適格合併、適格分割、適格現物出資又は適格現物分配により被合併法人、分割法人、現物出資法人又は現物分配法人において第一項各号に掲げる規定のうちいずれか一の規定の適用を受けた減価償却資産の移転を受けた場合には、当該減価償却資産については、当該法人が当該事業年度前の各事業年度において当該いずれか一の規定の適用を受けたものとみなして、前項の規定を適用する。\n５　前各項の規定の適用に関し必要な事項は、政令で定める。",
+      "score": 58.44,
+      "text_ranges": [
+        [
+          0,
+          742
+        ]
+      ]
+    },
+    "law:sozeki_rei:18_5": {
+      "id": "law:sozeki_rei:18_5",
+      "kind": "law",
+      "key": "sozeki_rei",
+      "no": "18_5",
+      "title": "租税特別措置法施行令 中小事業者の少額減価償却資産の取得価額の必要経費算入の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_18_5",
+      "text": "法第二十八条の二第一項に規定する事務負担に配慮する必要があるものとして政令で定めるものは、常時使用する従業員の数が四百人以下の個人とする。\n２　法第二十八条の二第一項に規定する政令で定める減価償却資産は、次に掲げる規定の適用を受ける減価償却資産及び貸付け（主要な業務として行われるものを除く。）の用に供した減価償却資産とする。一　所得税法施行令第百三十八条又は第百三十九条の規定\n二　法第三十三条の六第一項、第三十七条の三第一項又は第三十七条の五第四項の規定\n三　第十六条の三第六項又は第十八条の七第七項の規定\n３　前項に規定する主要な業務として行われる貸付けに該当するかどうかの判定その他前二項の規定の適用に関し必要な事項は、財務省令で定める。",
+      "score": 256.14,
+      "text_ranges": [
+        [
+          0,
+          323
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+      "kind": "shitsugi",
+      "no": "30",
+      "title": "相続により取得した減価償却資産の耐用年数",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+      "text": "相続（限定承認を除きます。以下同じ。）により取得した賃貸用の建物（以下「本件資産」といいます。）を引き続き賃貸の用に供した場合に、本件資産の減価償却費の計算における耐用年数は、減価償却資産の耐用年数等に関する省令（以下「耐用年数省令」といいます。）第3条第1項《中古資産の耐用年数等》の中古資産に係る見積もりによる使用可能期間に基づく年数とすることができますか。 相続により取得した本件資産の減価償却費の計算における耐用年数は、耐用年数省令第3条第1項の中古資産に係る見積もりによる使用可能期間に基づく年数とすることはできません。 相続等により取得した資産について、所得税法施行令第126条第2項《減価償却資産の取得価額》の規定では、所得税法第60条1項《贈与等により取得した資産の取得費等》に規定する相続等により取得した資産が減価償却資産である場合の取得価額は、その減価償却資産を取得した者が引き続き所有していたものとみなした場合におけるその減価償却資産の取得価額に相当する金額とすることとされています。 また、所得税法第60条1項の規定は、同項に規定する相続等によって取得した資産を譲渡した場合における譲渡所得等の金額の計算については、その取得をした者が引き続きその資産を所有していたものとみなすこととされています。 したがって、相続により取得した本件資産について、耐用年数省令第3条第1項の規定に基づき算出した年数により減価償却費を計算することはできず、被相続人から取得価額、耐用年数、経過年数及び未償却残高を引き継いで減価償却費を計算することになります。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 223.7,
+      "text_ranges": [
+        [
+          0,
+          681
+        ]
+      ]
+    },
+    "law:shotokuzei_rei:129": {
+      "id": "law:shotokuzei_rei:129",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "129",
+      "title": "所得税法施行令 減価償却資産の耐用年数、償却率等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_129",
+      "text": "減価償却資産の第百二十条第一項第一号及び第三号並びに第百二十条の二第一項第一号及び第三号（減価償却資産の償却の方法）に規定する耐用年数、第百二十条第一項第一号及び第百二十条の二第一項第一号に規定する耐用年数に応じた償却率、同号に規定する耐用年数に応じた改定償却率、同条第二項第一号に規定する耐用年数に応じた保証率並びに第百二十条第一項第一号及び第三号に規定する残存価額については、財務省令で定めるところによる。",
+      "score": 200.07,
+      "text_ranges": [
+        [
+          0,
+          205
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1379.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1379.htm",
+      "kind": "taxanswer",
+      "no": "1379",
+      "title": "修繕費とならないものの判定",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1379.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 49.49,
+      "text_ranges": [
+        [
+          0,
+          1162
+        ]
+      ],
+      "text_deflate_base64": "xVdrctpIEL6KL7BVxk5tcpetvYt6BFhCPGwQ+CGyMgaDDLFIDHGEefgwrZmRfvkKWz16gE28yb+tciGVZqbn6+7v627/FS4HvFn9xBfzD6JrFMT5rWxseNcTs3a4HMh78+8DPt1E33rSq0vHF6bGN+fSq4shi4YQPQTh8gLhDFkxfLLE7T2CL20PYRJuHIRzhCFCEZnFl0/SvEMNkpf4ssi//RN595xdogbizhU3X6N+Sa591CBaVsKgF4MlTr/w0g86denx0g/OLnkLEMYIdwh+NDuRdh/BD599uWhHD0uEEWoQa1c8CAjJ472ogvR78rRMCJ99egEfwUUGCBNhT/nJE0IbWRWZhYyp1Sl/LkVDkN+ryuaEbmQVhA3CJWrsQDlm0a8GYaBFxhdyeAvCUz43XhsdIWNbxOtnaXu8MY30tei6caeFrMmXj3H7B6EBR0GsUCzyI5se1wbImvHkQqFXG+ASmRXrHjfIscyfaTQ7Ed0v8qqYffFSJzV4jXPKq0/cuE1Xcw/fPQ9ufHIW92oIU7Klcp6QggIc1LjVlnY//QJ+5BnSPw8D8kQEDvlQdHltTlg7CzFrU3SZgazCT4t8MU/ceBN+6Z/z0q0KOuF7WRnR3UzOvxIGNkN9hbp5VDj8iFr1LW7WjHpVhD6Cy6/n/NSgi3dxaDUKfIPJ0iijawPhWiWh+LIyk3S3KIPMQCgjjHcDuBcnP4vnNA81sqKwF5E5TYkBZX5ak46fuW6l9ICpYnYDNUD4TKZ8N5qN023kw5AbA+5f5ZH4SabEl94u1pwQvO5y80QhIC/3cO9x/GVlFF5W5kEqXPBjeI6dfnxVF/53AtfopNJP5KiBNO/kaVleFUkMaolXrhEM4kxG0IQ8ZPyIjEvbizWbD0zhzHd06QuvJ0YXwnlWx1P7wl7E2rVC6CJMKab9EtHDmYv6bTQE5Zq7veKYrkhKC12tMFD9YE1pLhAmvAUqvplBbRTpa9o5uVACTnQ74Y0OskoGJufRaJunRidb9TN1+Cr+vbwU/WQPa0aPJfqyI+BkKWeYyuZE1B8QmsisnWQNFJOGCc8SGDnlXyuc0p3oMceWqDITR1HePHH/StozflZB1lQ1pYrwdevgL4R5qUjcUtdVFZVr+0RCqNAf0xDuj/liHi5veblEuPP6d+aJrrvlaK+aF9G0dCsSKCUlLWCEwNTdHl1JcNNchoGmYuS/czDPU/XoMAxOeLksumPxpKnEJcZYztLfNpYmHWGypy9rJymWuKgjM1ULGSkjxRxO4tA+x/INf76DN/M82Z53DW7W+GIuupOEg3xzHm56GdhtQgqHqJ9RJWVL1GeoG9IJ+LpFXFzehoG1F2qqimM6rjrg/xieMKhE3kVKsjwKaeroqrsHvm4pRpGl7KiSzX6/AG8HSFLLiffSXIQb62VlkJDcp1i7Ov74R+GD6g+1vIX9p7FJZuyVWKJxjSoeM5Xi1KyUC+c3+kz5ZWWg3kb9HvUVd2bEVkI581TpdmYkZzZFfYy6Ti/p7Z6wenyQdzw7Go6yFvC+kHlJV9PdMv58Q1XJWO6kYop6B/U7ZENkj5RqrZpsSDrsaxBv+yxZF9cLYV3nY6cwNTFrH38kNplauBwUjui98KmQfNlm4RA1oGchfR7lT/Cz9+P0+SF/gn90EHduYq2fjxAHNEPsTT6/nCCgwtsNYtapQeUKHF4yuLOWXh1hEnduspjb0gmiyUlCvWR1p4z7yaoct3ijr4pwkpTXQcomkZkSaVn9FpXoK3y9UBZdpbBN0gsRrJeVe6B2FLM/A8HmNZtXHKWmikq1p7RpI3QyDtL5cFnhm6rqLQveKe62aN5gkaangyHNqwl5XYW3kW7T4ADZDcFk31SQDSrzvis66+0/BxnBELoID1twFIRK3LvIcLuv5p63diH4Fw=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "kind": "taxanswer",
+      "no": "2210",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 51.68,
+      "text_ranges": [
+        [
+          0,
+          2533
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_rei:138": {
+      "id": "law:shotokuzei_rei:138",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "138",
+      "title": "所得税法施行令 少額の減価償却資産の取得価額の必要経費算入",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_138",
+      "text": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるものを除く。）で、取得価額（第百二十六条第一項各号又は第二項（減価償却資産の取得価額）の規定により計算した価額をいう。次条第一項において同じ。）が十万円未満であるもの（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）又は第百八十一条第一号（資本的支出）に規定する使用可能期間が一年未満であるものについては、第四款（減価償却資産の償却）の規定にかかわらず、その取得価額に相当する金額を、その者のその業務の用に供した年分の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上、必要経費に算入する。\n２　前項に規定する主要な業務として行われる貸付けに該当するかどうかの判定その他同項の規定の適用に関し必要な事項は、財務省令で定める。",
+      "score": 292.62,
+      "text_ranges": [
+        [
+          0,
+          423
+        ]
+      ]
+    },
+    "tsutatsu:shotoku:49-39": {
+      "id": "tsutatsu:shotoku:49-39",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "49-39",
+      "variant": 0,
+      "title": "所得税基本通達 （少額の減価償却資産又は一括償却資産であるかどうかの判定）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/12.htm",
+      "law_version": "",
+      "text": "令第138条又は第139条の規定を適用する場合において、取得価額が10万円未満又は20万円未満であるかどうかは、通常1単位として取引されるその単位、例えば、機械及び装置については1台又は1基ごとに、工具、器具及び備品については1個、1組又は1そろいごとに判定し、構築物のうち例えば枕木、電柱等単体では機能を発揮できないものについては、社会通念上一の効用を有すると認められる単位ごとに判定する。（昭51直所3－1、直法6－1、直資3－1、平11課所4－1改正）p>",
+      "score": 267.45,
+      "text_ranges": [
+        [
+          0,
+          231
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+      "kind": "taxanswer",
+      "no": "2108",
+      "title": "中古資産を非業務用から業務用に転用した場合の減価償却",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 105.62,
+      "text_ranges": [
+        [
+          0,
+          3169
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_rei:139": {
+      "id": "law:shotokuzei_rei:139",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "139",
+      "title": "所得税法施行令 一括償却資産の必要経費算入",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_139",
+      "text": "居住者が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の用に供した減価償却資産で取得価額が二十万円未満であるもの（第百二十条第一項第六号及び第百二十条の二第一項第六号（減価償却資産の償却の方法）に掲げるもの並びに前条第一項の規定の適用があるものを除く。以下この項において「対象資産」という。）については、その居住者が当該対象資産（貸付け（主要な業務として行われるものを除く。）の用に供したものを除く。）の全部又は特定の一部を一括したもの（以下この項及び次項において「一括償却資産」という。）の取得価額の合計額をその業務の用に供した年以後三年間の各年の費用の額とする方法を選択したときは、第四款（減価償却資産の償却）の規定にかかわらず、当該一括償却資産につき当該各年分の不動産所得の金額、事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入する金額は、当該一括償却資産の取得価額の合計額（次項及び第三項において「一括償却対象額」という。）を三で除して計算した金額とする。\n２　前項の規定は、一括償却資産を業務の用に供した日の属する年分の確定申告書に一括償却対象額を記載した書類を添付し、かつ、その計算に関する書類を保存している場合に限り、適用する。\n３　居住者は、その年において一括償却対象額につき必要経費に算入した金額がある場合には、その年分の確定申告書に、第一項の規定により必要経費に算入される金額の計算に関する明細書を添付しなければならない。\n４　前二項に定めるもののほか、第一項に規定する主要な業務として行われる貸付けに該当するかどうかの判定その他同項の規定の適用に関し必要な事項は、財務省令で定める。",
+      "score": 291.41,
+      "text_ranges": [
+        [
+          0,
+          716
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+      "kind": "shitsugi",
+      "no": "04",
+      "title": "法人成りした場合の一括償却資産の必要経費算入",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+      "text": "Aは、今般、それまで個人事業として営んできた飲食業を法人成りすることとしました。 ところで、Aの事業の用に供していた資産には一括償却資産があり、前年までに必要経費に算入されていない金額があります。法人成りに当たって、この一括償却資産は法人に引き継ぐこととしていますが、必要経費に算入されていない金額はどのようになりますか。 一括償却資産の取得価額のうち必要経費に算入していない部分は、全て廃業した年分の事業所得の必要経費に算入します。 一括償却資産を構成する個々の減価償却資産について、譲渡、除却等の事実が生じた場合であっても、その個々の減価償却資産の取得価額に対応する金額を譲渡所得等の金額の計算上、取得費として控除したり、損失として計上することはできず、一度一括償却資産としたものについては、3年間にわたりこの均等償却を続けることになっています（所得税法施行令第139条、所得税基本通達49－40の2）。 一方、一括償却資産につき相続があった場合には、一括償却資産の取得価額のうち必要経費に算入されていない部分については、原則として死亡した日の属する年分の事業所得等の必要経費に算入することとし、例外的に死亡した日の属する年の翌年以後の各年分に対応する部分については、相続により業務を承継した者の必要経費に算入することとしても差し支えないものとされています（所得税基本通達49－40の3）。 これらの取扱いからすると、法人成りの場合には、事業が廃止され、その事業を承継する人もいませんので、一括償却資産の取得価額のうち必要経費に算入されていない部分は、全て廃業した日の属する年分の事業所得の必要経費に算入するのが相当です。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 279.53,
+      "text_ranges": [
+        [
+          0,
+          713
+        ]
+      ]
+    },
+    "tsutatsu:sochi_hojin:67の5-1": {
+      "id": "tsutatsu:sochi_hojin:67の5-1",
+      "kind": "tsutatsu",
+      "circular": "sochi_hojin",
+      "no": "67の5-1",
+      "variant": 0,
+      "title": "租税特別措置法関係通達（法人税編） （事務負担に配慮する必要があるものであるかどうかの判定の時期）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/15/15_67_5.htm",
+      "law_version": "",
+      "text": "措置法第67条の５第１項の規定の適用上、法人が中小企業者等（同項に規定する中小企業者等をいう。以下同じ。）に該当するかどうかの判定（措置法第42条の４第19項第８号に規定する適用除外事業者に該当するかどうかの判定を除く。）は、原則として、措置法第67条の５第１項に規定する少額減価償却資産の取得等（取得又は製作若しくは建設をいう。以下同じ。）をした日及び当該少額減価償却資産を事業の用に供した日の現況によるものとする。ただし、当該事業年度終了の日において同項に規定する「事務負担に配慮する必要があるものとして政令で定めるもの」に該当する法人（通算法人を除く。）が、当該事業年度の同項に規定する中小企業者又は農業協同組合等（措置法第42条の12の４第１項に規定する特定認定を受けた同項に規定する特定事業者等に該当するもののうち当該特定認定に係る同項に規定する特定経営力向上計画に同項第２号に掲げる減価償却資産が記載されているものを除く。）に該当する期間において取得等をして事業の用に供した措置法第67条の５第１項に規定する少額減価償却資産を対象として同項の規定の適用を受けている場合には、これを認める。（平28年課法2-11「四十五」により追加、令元年課法2-10「四十一」、令3年課法2-21「二十八」、令4年課法2-14「六十五」、令7年課法2-7「二十三」により改正）",
+      "score": 11.73,
+      "text_ranges": [
+        [
+          0,
+          586
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm",
+      "kind": "taxanswer",
+      "no": "2090",
+      "title": "新たに事業を始めたときの届出など",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2090.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 66.6,
+      "text_ranges": [
+        [
+          0,
+          2135
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+      "kind": "shitsugi",
+      "no": "11",
+      "title": "中小企業者等の少額減価償却資産の取得価額の損金算入の特例(措法67の5)の適用対象資産の範囲について(リース資産)",
+      "url": "https://www.nta.go.jp/law/shitsugi/hojin/04/11.htm",
+      "text": "法人がリース取引（法人税法第64条の2《リース取引に係る所得の金額の計算》第3項に規定するリース取引をいいます。以下同じです。）を行った場合には、税務上、賃借人がリース資産を取得したこととなるところですが、この取得したリース資産は租税特別措置法第67条の5《中小企業者等の少額減価償却資産の取得価額の損金算入の特例》の規定(以下「本制度」といいます。)の適用対象となるのでしょうか。 売買があったものとされるリース資産についても本制度の適用対象となります。ただし、その取得価額が10万円以上30万円未満であるなどの一定の要件を満たす必要があります。 (理由) 本制度は、租税特別措置法第67条の５に規定する中小企業者等が、平成18年4月1日から令和11年3月31日までの間に取得価額が40万円未満であるなどの一定の要件を満たす減価償却資産の取得等をし、かつ、事業の用に供した場合に、その事業の用に供した日を含む事業年度において、損金経理を要件にその取得価額の全額を損金算入できるというものです。 ところで、リース取引により取得したリース資産については、税務上、「リース資産の賃貸人から賃借人への引渡しの時にそのリース資産の売買があったもの」(法法64の2 )とされていることから、そのリース資産は賃借人において取得したものとなりますので本制度の適用対象とすることができます。 ただし、当然のことながら、取得価額が10万円以上40万円未満であるなどの本制度の適用要件を満たす必要があります。 (注) 租税特別措置法の規定による特別償却制度においては、リース資産は原則としてその適用対象から除かれているため、その各制度の適用に当たっては各規定を確認する必要があります。 なお、令和4年度の税制改正において、本制度の適用対象となる減価償却資産から、貸付け（主要な事業として行われるものを除きます。）の用に供したものが除外されています。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 335.51,
+      "text_ranges": [
+        [
+          0,
+          814
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm",
+      "kind": "taxanswer",
+      "no": "1464",
+      "title": "譲渡した株式等の取得費",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 61.09,
+      "text_ranges": [
+        [
+          0,
+          2215
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+      "kind": "taxanswer",
+      "no": "2091",
+      "title": "個人事業者の納税地等に異動があった場合の届出関係",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2091.htm",
+      "law_version": "令和7年4月1日現在法令等",
+      "score": 38.16,
+      "text_ranges": [
+        [
+          0,
+          1287
+        ]
+      ],
+      "text_deflate_base64": "rVfbcuJGEP0VPSZvWeey8bek8i/Tg7ARCAuzgC/gwoANsgliMY4XJIP/Jc3MSE/5hdTMSELCZtdJ5YWipJnu05dzuvXbJrhhdfsjWz7+xDulD/zsVjhr1nH5vLkJbsTE+t1g03U46wn3RLQ9g1uErc+Ee4IEuF/jcyv35KkUPgTCPTH4kIZDMMKgz2ZFMbEQxkhLSMuMVDa+v/Er/HYSkiKCJx6rwj1hnc/6mGh+ZpUmgo1AEQYIXXb9yGolaQGmSEAerlyI1UPU/IIwZtM1whnCkNVM4XpsVmbHPm8vlDWPOzV27CPY7KUYDgHBRbhHWkZYI1wgoXF4CsoaoYswjQO27t6A/02wvLU0uFURT5cIVUM05uy0HENpLfm8aWyCQdhzxaWJcJ+CRZjyP3oIXthzEcahex4+yzsKb1nhHcV4JX4oI4FsvMrD1NCpSdx7vFdiR0UDoYLUwgJBOsTCHAsTLDxjwVI2q5lM/OfSUFPfQlpnQYFP+qoiaeG8TJwuwlVaF97pRhc1HbaRHjLYUZF5SyN7RkwsA0lt22yFIG02JKfG2y8yEcj/Cj5zSrLGNxZvPyKMo1Zfhk8rslTafebO/pAJbFYOtwjSOu9Y2gRvLdVJGaB+q41sggFCSbborBg/pPWMF1df37Wc9qO69Q5HufM7rnWBuEXiZpQH3G8iyZiKjb/bjqQkgqkpkaLN5naLLQ1hPxhD9H3mXWpCqU4aSy2Iy5NErqrK1nbOE60nfJLmED4p06OkBZpI7S0JlKFrCZ8AWz4ieBFpbBYThNHrXtpxHBfHdDi5iltG+nMVy6R0sS/D0D1PO02Gq3tyBzF4qcghjBMNy6K3d8m7JUCCKUeDTPJkSJftOH+ZdP7LXMr6voVsb16V3dc5gGl06fALmtjKh5XjPDnNaZQMpFWRgnM7ERNrqx/p61iMlDwpYYy7VoyCMOi/ZvWrm5mu396n9eS+FDl+dqsF9gNChXdKm+BWiS6pvZqPp4b4c7hZnPDGlFvNHUxRqxK6EywEsfFCoDFsw9KXY94pE7IcPRvhaA++pJSvNPk7JPZ7UomkKnUnLk1G02k9urjJVup7Y49T7ysJyiq4BrIbc3j/INyTzEyyvzJppA3RmCHYotFFOM+qdUS6SE0JBMbbGcrtKW+/6PaWJkt3ouEmravkKxbbkSRLbhqmEpBsBl4vXJnxLNmy104njXL6xj6TI1qW9q3PKpNj5gyYP9JQN+ur6PpZa0eefZUtnb8uBVvKe3H4Txfi6ZItbN5p8z9MpQz2X2dTXfy9fCeQCJypAzGQ2P/jHEZSNXaiTDI33S1d5v7Gr0TXRR2HXLRu/Hg93JfmrP14SdTSXX5DvaLCKoJPzO+Ijq0bU/NOT4vo+DT3pPzIClXW9bnfEu2BuBqI1UOyTdL3bapJzJTmMMnVcKSXwLBn88YLv+uqFCwQGqLvh/dVBEdNsqYsEKHxLsqKJblLcYuEK3Obh3SUFoK3hV+N+uwVg18veeU6/VCQJvm8eXBwiAQOfvxBlsgi4dA5/BUJHB7qzwM+b/78Mf5SGDoHvxgIZdZ0EEwVpIPQZsWSwdqrnbLKsNqLcHwck0YdYDMStYPwbha/ooHcb+kLFp5VUkdKHQfJJpLLnKEdINyod0MZrbIi7j8xZyBbD6ERDkcZ6g5lB+QcyjOJauTTreahh3SuVu4j9auIAmW2WiqjXYSeQnWm/lf+fu4a6oRpKEwmQsmQDqoNVm4n9bdVaxwhNBBaSVzSgrEJyrpsvLFkLVOF2kUKcp45NCQFdbOJ0E53MwXZiY9JCtO+SuFMfSJInWdel7dWmX0u5gRCB+Fhi06mohz1zhPkXXUlJdCOXVj8Aw=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm",
+      "kind": "taxanswer",
+      "no": "6375",
+      "title": "税抜経理方式または税込経理方式による経理処理",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 200.51,
+      "text_ranges": [
+        [
+          0,
+          3302
+        ]
+      ],
+      "text_deflate_base64": "xVrrctpKEn4V/XSqzqkCexPHz3Jq30UzNraEBNhgwBhnMcHGsjkWCRCHm/G77Gh0+eVX2Oq5CAkJsHN2z1alEkoazfR0f/311zP5w5nd0LL5mU5G/3CvtKxbv/VKC3plucOqM7vxHvV/KrS/8L+3PavoNW33SfMHM88qEhW5ukoXdfF7WHWmU88qul3sd9FyGLL9h4FnFZ2p4d4++mqOoDuCMMFG5Ek/NhtaENQiqB/OSZDN3wYnZ0G7AHNammfXCerR5woMxnmYYblonmCNoCG9+ubWJuHz17nmzG6dsUFUM3zoPepELRBkEXTE/iwIahAVv851gnoE3bCHXaIi2F3+yvtheqfHbm1C56XQVM8q+ot5/JVN0D1BbYJ1gssBGrv5fxFUh6kwZuYdEVRh61oEVQk24VXEAIIeYCMqYg8v2QBbTt5jM3T4bN6o4Mwu4CtsxPaFbOauPj012Q8L5sT5cAklbUs2vR7RUy3tFVsVG3wADxuPLu0MnHGeoDJBPecFr7PDmdm0VI+/ssApch5nVqW5W7bVLfO4ejVlHtTlBhNc9ttm1JsKB/pHOhllMwLpBBkQHQ6/CGK5FZ5VDNoFt3gXNG4inhfrENUM0L17Pfd7hvsdu82x96g7L1/o44UYqRaieCP4hhwOyeEV/MATqj3RaRcwthZ7Jv1WBGdwbKgo1aoA3XvnFsFlWqoTdBZ1GHcVUdGqnY2p3zYj2QdOcKY3AKFwHtRa+SqEOn/ufWu7F5XwbXSnSbes36PtWxf+XHemRnCdg3RuTQm6JaggE7wOlois/8JCU4NYnL84sxuC7qh9STAi2GDzVwguSJDm02YIE23BnwMuWBLaMhUZIFSUGi0eD7owo8iPIJbxmszJFC+8b7cmy/8jIAswD1akxRbVT0IIvhEQcmvcwoKYFkgTAaqWODDTUv5OJBQHPdgj038bsJzZLb2BaPlq7nWucVzCQiqiuUK8JMSwtR6ptteYBeYgAlPOmLCj1TKDyyuA4wClpyZBF8wVIQo5C9grAX2da7R04+n3tPbk3j7CorUnglXuK2esAviQ7XYuaWHsD0+88w4zrEYXdc7F8HteZebdQw2AABXeYI/NyP0YoJx08q8CKUmwy9rG0PWL/CLgFFayeIHZWNV7UN/eb8HKTrhH4maJ+s8oYVlLVuQAG9nzmmMmIiBgob6gp5pvadx9acXGjtNJpG5Drt69KzfW4S8ZoU2spBdiuGFkSfsLZ9EOraXmlGrHK2WSY2X9HlP9Y0aZjikUWE6+7a/wFH+7rsDLJFmxtkdPe8BQqPsrwlCU/2OJy94qLpfiKs2nQc2gdwZdmFw0ZPfoZHTgXml7GaYaFixdbfeqFdQqb6mxvxZuuqjwsPIxPCM4bnlQ+JY5E1F9QE+117n2OUMOz8jhnOAZ2xgQ9X7Ks4+JZ9K9e6tvgJRweatCkznxwpzb8H6YASq6xQfv2SbI9K1Hlr56UukqohoDrjpca/OqHJ9iOxWsCHb3vO/q1TiubIaK9qawC5+vywg74eFlNFJcHX2Z8HkkjuucvxyCyxupCFS0axt8pCCA9NwSefk/Sqw6IBz+foCAMjkl1CJvFZirWUvEohkRFklBsEv1wetc22P/6J4+cRaGlM7aNrXAi5FBv5X8bsm12jEhMSoIxEpgJ1sYCWk7bgVBPX/27I6bQk9hI9xSVHHsuEPrw6Yyv9EDUUGd9B7/MBy8TmKzFkRPJygGHd6vMCrTvaM2C6fBCKrEOOryLQ0ep2uZ9nVRxIsngNdJne26m6ZLZOusT6gmyC1oQ8+0NR4bElDOuj4NucJKkxqm/1Bg3QSjqKVwXteef2FsInR0inZOC/CbYgmWxHlNpF2HoJZsviPiSRZgnu5ec+zqBkGJRmw1P8Q5DEHGe6rX8isg4uKQ9kFwSG3R4CCmRsMfXLsGyHCZLPDK7w49PAnbrBRe2J75qX7lc4iKjMtMPKh8B3QyYhOvqk3vqeE9XYY1xf3SdmZPkf7+ryvv9WkFQnHCLNkoAzYci6SUtl42m2FBsLMZSCPmdygTxRNeAvzv7ZAVw74ym/nMP/rMSSnMWc+u05NpbEdbK1AoLCOhYa84RfQFTk+6THximXBbUk0RqPh7miEVRWUHhxSj4zXnR2/RiO9oRldhuqICk/rv/ydH3nNmF55ZrMEPLkvkNOJ4iMgLZDKJ8yO4LHqXR7Dc/NK3NIJ/Ejwhh8fk8JodDk2cFzuhVOwYLaFekCu4OTudlhLxd8aP8Mnfgr63dmH8rCFN3qU0ekKPGbyGyJTkTfe6jO7HT6D+e6rxPYkfnoFXNoryTba+2RpR92mp5urfmR39NeL1CMrTDhSnD1tKEzMrUnQjoWaHhGyw0JGbnQFnaEPrda7DsrFVOU+ohjOdRjUuJ6bXeQMqIOBBnIoIwsrIx7Z3PqRn+ahtMcOYAWx1iLMg8rDpFyP7TBbwTG0SXBF0pmLl3+pMHL4fRG6ZYtyZpZPRHnBnNsqdu3QyAvJUUdAZBJ2WW2vQCoI4Pg7ccXtt2kC5M1liFEBAo7JsOiWq/PshC1BJbCR6G1Q8ofMq/8zTJ9C04h+sWdRAYgOPn/vdO/btNYQJHYl7lOT9T3iPknj1V+9R+DCB63ffncAwmRPsaDJy2LKkiwQR8Vum8ODPu2uBwbk//YdBmHD0Jed3gT/9wWzJD6eF4ORsSWV2nV1r1FPSPHoLw1s0b3FPDaB+miswlR7JjEi/tLNypPwhilGe7pItl6jZdN4tTsbiR97xI36u+leDG6eAd7AlLsuSEa2AiQab5n46zxVI/m8l2hnQaR2cUz2mFQQ5ajXcaY0DOZs84TGlbVXR4jC+5MJv/7dMJkOPj1/n4u6PIN4s3bnFpgAXw0U2s3akV1qwUN/5g3vaGfDqJ51nc9NZ6X5wZlXfGoI//mxLys6zjQoxpGRTbieVnewHRRyHNbCyQ9WWW5vIR4rcgrLjD8bshT/46RabwcmZsv/bPnuXrCHKvvho94PCMys2N9+Tks0mJueDldAfyetNJfxoN4Ujtu5mf+tuft1o+ca9nrjGdXjdH1rvDqviZL32zBKo58xHBB1HEG1HKuUyq+DeZDJ0tVOaOxS8vnvg1m+BPJojV1f3fv9M0IwggxUItH3FSMa8dcXscsFhdff37OtcV4La10DtEDyEnDjUlU8fs3tKWgsaFjWLR4v3K8qng0xWibOgvLfCR5GH9upXH2NIhmkjUGDLwX8O4ItG6qwoIGD6p4PMwfsm4XJgZRLY78ZJnOcfqRvP7ivO9Ca4bEKkeIwYqTvjAqdzIeFFy9iIUCbvZ86S5SgMpfLpYDeryFOY8I5SaNXoOZP3qIN/2Ejez9KbWmKAvmwxUZ5WSwQdgSW4RFCT5jTafOa3T0Htq+Tac6859nsnQvCJu6nwMN7mb72HCi111moAcZEM8BqyZmRIDpmERHn6PGEztuDkObx8hgRoKWzEkfyjEXROC+c035R6ymTUeEzQOUE1qQf5nU2e3UVDw0NrR8vDKHAt9tVDISRRUwrJFrO3FJ5ZKQR/BTPxd5YRGrQUdsutPUfka3jadUXQYGkcOCEftC+k3a14PV+ZF43/Aw=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+      "kind": "taxanswer",
+      "no": "1522",
+      "title": "先物取引に係る雑所得等の課税の特例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1522.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 30.09,
+      "text_ranges": [
+        [
+          0,
+          1989
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:shotoku:49-30の13": {
+      "id": "tsutatsu:shotoku:49-30の13",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "49-30の13",
+      "variant": 0,
+      "title": "所得税基本通達 (リース期間の終了に伴い取得した資産の耐用年数の見積り等)",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/09.htm",
+      "law_version": "",
+      "text": "賃貸人がリース期間の終了に伴いそのリース取引の目的物であった資産を賃借人から取得した場合における当該資産の償却費の計算は、次のいずれかの年数によることができる。（平19課個2－31、課審4－44、令７課個２-10、課法12-５、課審５-10改正追加）>\n(1) 当該資産につき適正に見積もったその取得後の使用可能期間の年数\n(2) 次の場合の区分に応じそれぞれ次に定める年数(1年未満の端数がある場合には、その端数を切り捨て、2年に満たない場合は、2年とする。)\nイ 当該資産に係るリース期間が当該資産について定められている耐用年数以上である場合 当該耐用年数の20％に相当する年数\nロ 当該資産に係るリース期間が当該資産について定められている耐用年数に満たない場合 当該耐用年数から当該リース期間を控除した年数に、当該リース期間の20％に相当する年数を加算した年数\n＜その他＞",
+      "score": 206.08,
+      "text_ranges": [
+        [
+          0,
+          389
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm:b2a408370cf370ba": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm",
+      "title": "中小企業者等の少額減価償却資産の取得価額の損金算入の特例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/hojin/5408.htm"
+    },
+    "law:sozeki_hou:67_5:26f07444cb132e17": {
+      "id": "law:sozeki_hou:67_5",
+      "title": "租税特別措置法 中小企業者等の少額減価償却資産の取得価額の損金算入の特例",
+      "url": "https://laws.e-gov.go.jp/law/332AC0000000026#Mp-At_67_5"
+    },
+    "law:sozeki_rei:39_28:5ce7c89deb930874": {
+      "id": "law:sozeki_rei:39_28",
+      "title": "租税特別措置法施行令 中小企業者等の少額減価償却資産の取得価額の損金算入の特例",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_39_28"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm:7add40f352820ec9": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm",
+      "title": "中古資産を非業務用から業務用に転用した場合の減価償却",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2108.htm"
+    },
+    "law:shotokuzei_rei:139:213d088da23012b1": {
+      "id": "law:shotokuzei_rei:139",
+      "title": "所得税法施行令 一括償却資産の必要経費算入",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_139"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm:7787a4630893a0f8": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm",
+      "title": "法人成りした場合の一括償却資産の必要経費算入",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/04.htm"
+    },
+    "tsutatsu:shotoku:49-39:2c0c2d7bff2a44cd": {
+      "id": "tsutatsu:shotoku:49-39",
+      "title": "所得税基本通達 （少額の減価償却資産又は一括償却資産であるかどうかの判定）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/12.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm:365a2c1ea2a076db": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm",
+      "title": "減価償却のあらまし",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2100.htm"
+    },
+    "law:sozeki_hou:28_2:461bf90895db8159": {
+      "id": "law:sozeki_hou:28_2",
+      "title": "租税特別措置法 中小事業者の少額減価償却資産の取得価額の必要経費算入の特例",
+      "url": "https://laws.e-gov.go.jp/law/332AC0000000026#Mp-At_28_2"
+    },
+    "law:shotokuzei_hou:49:d4210fd6fc45c686": {
+      "id": "law:shotokuzei_hou:49",
+      "title": "所得税法 減価償却資産の償却費の計算及びその償却の方法",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_49"
+    },
+    "tsutatsu:sochi_hojin:67の5-1:66ad3c876b3c56b9": {
+      "id": "tsutatsu:sochi_hojin:67の5-1",
+      "title": "租税特別措置法関係通達（法人税編） （事務負担に配慮する必要があるものであるかどうかの判定の時期）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kobetsu/hojin/sochiho/750214/15/15_67_5.htm"
+    },
+    "law:sozeki_rei:18_5:8de8640aa0e11a20": {
+      "id": "law:sozeki_rei:18_5",
+      "title": "租税特別措置法施行令 中小事業者の少額減価償却資産の取得価額の必要経費算入の特例",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_18_5"
+    },
+    "law:sozeki_hou:53:ed702c537bf6f215": {
+      "id": "law:sozeki_hou:53",
+      "title": "租税特別措置法 特別償却等に関する複数の規定の不適用",
+      "url": "https://laws.e-gov.go.jp/law/332AC0000000026#Mp-At_53"
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm:8e05f20578e4ad86": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm",
+      "title": "相続により取得した減価償却資産の耐用年数",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/30.htm"
+    },
+    "law:shotokuzei_rei:129:3637bf7721625368": {
+      "id": "law:shotokuzei_rei:129",
+      "title": "所得税法施行令 減価償却資産の耐用年数、償却率等",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_129"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm:5dc8917264953b01": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm",
+      "title": "譲渡した株式等の取得費",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1464.htm"
+    }
+  }
+}
