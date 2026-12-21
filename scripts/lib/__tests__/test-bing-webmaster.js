@@ -688,6 +688,8 @@ async function runFetcher(fake, options = {}) {
     assert(byName('Update GSC topics').if === '${{ inputs.dry_run != true }}', 'dry_run では GSC 候補を更新しない');
     assert(byName('Create PR if changed').if === '${{ inputs.dry_run != true }}', 'dry_run では PR を作らない');
     assert(byName('Upload dry-run result').if === '${{ inputs.dry_run == true }}', 'dry_run のとき成果物を置く');
+    assert(String(byName('Upload dry-run result').with.path).includes('data/search-console/daily/'),
+      'Upload dry-run result の path に data/search-console/daily/ がある');
     assert(names[names.length - 1] === 'Upload dry-run result', 'dry-run の手順は最後');
     assert(!byName('Notify freshness candidates').if.includes('dry_run'), '通知の条件は今のまま');
     assert(document.on.schedule[0].cron === '0 19 * * 0', '予定の実行は今のまま');
@@ -944,6 +946,222 @@ async function runFetcher(fake, options = {}) {
     assert(broken2.includes('（Bing の数字を読めませんでした。data/bing-webmaster/ の中身を確かめてください）'),
       'sections が文字列でも止まらず 1 行に閉じ込める');
     assert(broken2.includes('## 更新候補（上位 10）'), '後ろの節はそのまま続く');
+  }
+
+  console.log('');
+  console.log('=== 15. 日別の蓄積: 初回は既存フォルダから集めて今回の値で上書き ===');
+  {
+    const tmp = tempDir('bing-daily-initial');
+    const writeFolder = (stamp, traffic, crawl) => {
+      const dir = path.join(tmp, stamp);
+      fs.mkdirSync(dir, { recursive: true });
+      if (traffic !== undefined) {
+        fs.writeFileSync(path.join(dir, 'traffic.json'),
+          typeof traffic === 'string' ? traffic : JSON.stringify({ rows: traffic }), 'utf8');
+      }
+      if (crawl !== undefined) {
+        fs.writeFileSync(path.join(dir, 'crawl.json'),
+          typeof crawl === 'string' ? crawl : JSON.stringify({ rows: crawl }), 'utf8');
+      }
+    };
+    writeFolder('20260901', [
+      { date: '2026-09-01', impressions: 50, clicks: 2 },
+      { date: '2026-09-02', impressions: 60, clicks: 3 },
+      { date: '2026-09-05', impressions: 'x', clicks: 1 },
+    ], [
+      { date: '2026-09-01', CrawledPages: 5, InIndex: 50 },
+      { date: '2026-09-02', CrawledPages: 6, InIndex: 60 },
+    ]);
+    writeFolder('20260908', [
+      { date: '2026-09-02', impressions: 70, clicks: 4 },
+      { date: '2026-09-03', impressions: 80, clicks: 5 },
+    ], [
+      { date: '2026-09-02', CrawledPages: 7, InIndex: 70 },
+      { date: '2026-09-03', CrawledPages: 8, InIndex: 80 },
+    ]);
+    writeFolder('20260910', '{broken', [
+      { date: '2026-09-04', CrawledPages: 9, InIndex: 90 },
+      { date: 'きのう', CrawledPages: 1 },
+    ]);
+    const result = await runFetcher(fakeFetch(), { outRoot: tmp });
+    const dailyPath = path.join(tmp, 'daily.json');
+    const dailyText = fs.readFileSync(dailyPath, 'utf8');
+    const daily = JSON.parse(dailyText);
+    assert(daily.version === 1 && daily.site_url === 'https://mori-zeirishi.net/'
+      && daily.traffic_fields.join(',') === 'impressions,clicks'
+      && daily.note.includes('Bing の日別の数'), 'daily.json の基本項目');
+    assert(JSON.stringify(daily.traffic['2026-09-01']) === JSON.stringify([50, 2]), '既存フォルダの日付を取り込む');
+    assert(JSON.stringify(daily.traffic['2026-09-02']) === JSON.stringify([70, 4]), '新しいフォルダの値が勝つ');
+    assert(daily.traffic['2026-09-05'] === undefined, '形の違う行は飛ばす');
+    assert(JSON.stringify(daily.traffic['2026-05-15']) === JSON.stringify([3, 0]), '28 日の窓の外の今回の日も入る');
+    assert(JSON.stringify(daily.traffic['2026-11-10']) === JSON.stringify([10, 1]), '今回の値で上書きする');
+    assert(daily.crawl['2026-09-02'].CrawledPages === 7, 'crawl も新しいフォルダの値が勝つ');
+    assert(daily.crawl['2026-09-04'].CrawledPages === 9, '壊れた traffic.json があっても crawl は読む');
+    assert(daily.crawl['2026-10-14'].CrawledPages === 10, '今回の crawl も入る');
+    assert(daily.first_date === '2026-05-15' && daily.last_date === '2026-11-10', 'first_date・last_date は traffic の最小・最大');
+    assert(dailyText.includes('    "2026-09-02": [70,4]'), 'traffic は 1 日 1 行');
+    assert(dailyText.includes('    "2026-09-02": {"CrawledPages":7,"InIndex":70}'), 'crawl は 1 日 1 行');
+    const latest = readJson(path.join(tmp, 'latest.json'));
+    assert(latest.daily.status === 'updated' && latest.daily.first_date === '2026-05-15'
+      && latest.daily.last_date === '2026-11-10' && latest.daily.days === 32,
+    'latest.json の daily に日数を記録する');
+    assert(result.daily && result.daily.status === 'updated', 'run() の戻り値にも daily が入る');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 16. 日別の蓄積: 2 回目は古い日付を残す・食い違う日も残す ===');
+  {
+    const tmp = tempDir('bing-daily-second');
+    fs.writeFileSync(path.join(tmp, 'daily.json'), JSON.stringify({
+      version: 1, site_url: 'https://mori-zeirishi.net/', note: 'x',
+      traffic_fields: ['impressions', 'clicks'], updated_at: '2026-11-01T00:00:00.000Z',
+      first_date: '2026-08-01', last_date: '2026-11-10',
+      traffic: {
+        '2026-08-01': [111, 9],
+        '2026-11-09': [777, 77],
+        '2026-11-10': [999, 99],
+      },
+      crawl: {
+        '2026-08-01': { CrawledPages: 1, InIndex: 2 },
+        '2026-11-09': { CrawledPages: 3, InIndex: 4 },
+      },
+    }), 'utf8');
+    const fake = fakeFetch({
+      GetRankAndTrafficStats: () => response(200, { d: [
+        { Date: bingDate('2026-11-10'), Impressions: 20, Clicks: 2 },
+        { Date: bingDate('2026-11-09'), Impressions: 5, Clicks: 1 },
+        { Date: bingDate('2026-11-09'), Impressions: 6, Clicks: 1 },
+        { Date: bingDate('2026-11-08'), Impressions: 7, Clicks: 1 },
+      ] }),
+    });
+    await runFetcher(fake, { outRoot: tmp });
+    const daily = readJson(path.join(tmp, 'daily.json'));
+    assert(JSON.stringify(daily.traffic['2026-08-01']) === JSON.stringify([111, 9]), '今回の応答に無い古い日付が残る');
+    assert(JSON.stringify(daily.traffic['2026-11-10']) === JSON.stringify([20, 2]), '同じ日付は新しい値になる');
+    assert(JSON.stringify(daily.traffic['2026-11-09']) === JSON.stringify([777, 77]), '食い違った日は前の値が残る');
+    assert(JSON.stringify(daily.traffic['2026-11-08']) === JSON.stringify([7, 1]), '新しい日付を足す');
+    assert(daily.crawl['2026-08-01'].CrawledPages === 1 && daily.crawl['2026-11-09'].CrawledPages === 3,
+      'crawl も古い日付が残る');
+    const latest = readJson(path.join(tmp, 'latest.json'));
+    assert(latest.daily.first_date === '2026-08-01' && latest.daily.days === 4, 'latest.json の daily も更新');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 17. 日別の蓄積: 壊れた daily.json は上書きしない ===');
+  {
+    const tmp = tempDir('bing-daily-broken');
+    const dailyPath = path.join(tmp, 'daily.json');
+    fs.writeFileSync(dailyPath, '{broken', 'utf8');
+    const logs = [];
+    await runFetcher(fakeFetch(), { outRoot: tmp, logs });
+    assert(fs.readFileSync(dailyPath, 'utf8') === '{broken', '壊れた daily.json の中身は変わらない');
+    assert(fs.existsSync(path.join(tmp, '20261115', 'traffic.json')) && fs.existsSync(path.join(tmp, 'latest.json')),
+      '他のファイルは今どおり書く');
+    assert(logs.includes('::warning::[bing] daily.json を読めないため、日別の蓄積を更新しません'),
+      '読めないときは ::warning:: を出す');
+    assert(readJson(path.join(tmp, 'latest.json')).daily.status === 'skipped', 'latest.json の daily は skipped');
+    fs.rmSync(tmp, { recursive: true, force: true });
+
+    const tmp2 = tempDir('bing-daily-shape');
+    const shapePath = path.join(tmp2, 'daily.json');
+    const wrongShape = '{"traffic":[],"crawl":{}}';
+    fs.writeFileSync(shapePath, wrongShape, 'utf8');
+    const logs2 = [];
+    await runFetcher(fakeFetch(), { outRoot: tmp2, logs: logs2 });
+    assert(fs.readFileSync(shapePath, 'utf8') === wrongShape, '形の違う daily.json も上書きしない');
+    assert(logs2.includes('::warning::[bing] daily.json を読めないため、日別の蓄積を更新しません'),
+      '形が違うときも同じ警告');
+    fs.rmSync(tmp2, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 18. 日別の蓄積: 偽の鍵が daily.json にもログにも出ない ===');
+  {
+    const tmp = tempDir('bing-daily-leak');
+    const logs = [];
+    await runFetcher(fakeFetch(), { outRoot: tmp, logs });
+    const dailyText = fs.readFileSync(path.join(tmp, 'daily.json'), 'utf8');
+    assert(!dailyText.includes(KEY) && !dailyText.includes('apikey'), 'daily.json に鍵の文字が入らない');
+    assert(!logs.join('\n').includes(KEY) && !logs.join('\n').includes('apikey'), 'ログにも鍵の文字が出ない');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 19. レポートの Bing の節に日別の比較を出す（02 R4） ===');
+  {
+    const bingDays = (start, count, valueFor) => {
+      const traffic = {};
+      for (let index = 0; index < count; index++) {
+        traffic[day(start, index)] = valueFor(index);
+      }
+      return traffic;
+    };
+    const first56 = day('2026-09-16', 0);
+    const last56 = day('2026-09-16', 55);
+    const daily56 = {
+      version: 1, site_url: 'https://mori-zeirishi.net/', first_date: first56, last_date: last56,
+      traffic_fields: ['impressions', 'clicks'],
+      traffic: bingDays(first56, 56, index => (index < 28 ? [10, 1] : [20, 2])),
+      crawl: {},
+    };
+    const bing = bingFixture();
+    bing.daily = daily56;
+    const text = buildSection({ bing });
+    const line = '- 日別の蓄積: 2026-09-16〜2026-11-10（56 日）。直近 28 日 表示 560 ／ クリック 56、前の 28 日 表示 280 ／ クリック 28（表示 +100.0%、クリック +100.0%）';
+    assert(text.includes(line), '56 日以上のときは直近 28 日と前の 28 日を比べる');
+    assert(text.indexOf(line) > text.indexOf('- 期間:') && text.indexOf(line) < text.indexOf('- AI の回答での引用'),
+      '取得日時の箇条書きで AI の回答の行の直前に入る');
+
+    const shortFirst = day('2026-09-17', 0);
+    const daily55 = {
+      ...daily56, first_date: shortFirst, traffic: bingDays(shortFirst, 55, () => [10, 1]),
+    };
+    const shortText = buildSection({ bing: { ...bingFixture(), daily: daily55 } });
+    assert(shortText.includes('- 日別の蓄積: 2026-09-17〜2026-11-10（55 日。前の 28 日との比較は 56 日分たまってから）'),
+      '56 日未満のときは比較しない案内');
+    assert(!shortText.includes('直近 28 日 表示'), '足りないときは直近 28 日の数を出さない');
+
+    assert(!buildSection().includes('- 日別の蓄積:'), 'daily が無いときは何も足さない（既存の出力のまま）');
+
+    const tmp = tempDir('bing-report-daily');
+    const reportRoot = path.join(tmp, 'report');
+    const bingRoot = path.join(tmp, 'bing');
+    fs.mkdirSync(path.join(reportRoot, '20261101'), { recursive: true });
+    fs.mkdirSync(path.join(bingRoot, '20261115'), { recursive: true });
+    fs.writeFileSync(path.join(reportRoot, 'latest.json'), JSON.stringify({
+      fetched_at: '2026-11-01T04:00:00.000Z', range: { start: '2026-10-02', end: '2026-10-29' },
+      property: 'test', files: { queries: '20261101/queries.json', pages: '20261101/pages.json' },
+    }), 'utf8');
+    for (const name of ['queries', 'pages']) {
+      fs.writeFileSync(path.join(reportRoot, '20261101', `${name}.json`), '{"rows":[]}', 'utf8');
+    }
+    const fixture = bingFixture();
+    fixture.latest.files = {
+      traffic: '20261115/traffic.json', queries: '20261115/queries.json', pages: '20261115/pages.json',
+      crawl: '20261115/crawl.json', feeds: '20261115/feeds.json',
+    };
+    fs.writeFileSync(path.join(bingRoot, 'latest.json'), JSON.stringify(fixture.latest), 'utf8');
+    for (const name of ['traffic', 'queries', 'pages', 'crawl', 'feeds']) {
+      fs.writeFileSync(path.join(bingRoot, '20261115', `${name}.json`), JSON.stringify(fixture[name]), 'utf8');
+    }
+    fs.writeFileSync(path.join(bingRoot, 'daily.json'), JSON.stringify(daily56), 'utf8');
+    assert(reporter.readBingData(bingRoot).daily
+      && reporter.readBingData(bingRoot).daily.traffic['2026-11-10'].join(',') === '20,2',
+    'readBingData が daily.json を bing.daily に入れる');
+    const result = reporter.run({ outRoot: reportRoot, bingRoot, log: () => {} });
+    assert(result.status === 'written', 'run() が daily.json 付きでもレポートを書く');
+    const report = fs.readFileSync(path.join(reportRoot, 'report.md'), 'utf8');
+    assert(report.includes('- 日別の蓄積: 2026-09-16〜2026-11-10（56 日）。直近 28 日 表示 560 ／ クリック 56'),
+      'run() が daily.json を読んで日別の比較を出す');
+
+    fs.writeFileSync(path.join(bingRoot, 'daily.json'), '{broken', 'utf8');
+    const broken = reporter.readBingData(bingRoot);
+    assert(broken && broken.latest && broken.daily === null, 'daily.json が読めなくても他の項目は読める');
+    assert(!buildSection({ bing: { ...bingFixture(), daily: broken.daily } }).includes('- 日別の蓄積:'),
+      'daily.json が読めないときは日別の行を出さない');
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
 
   console.log('');

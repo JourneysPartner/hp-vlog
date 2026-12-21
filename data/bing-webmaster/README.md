@@ -9,3 +9,4 @@ Bing Webmaster Tools の週次取り込み先。中身の説明と設定手順�
 - `YYYYMMDD/crawl.json` … 日ごとの巡回と索引の数
 - `YYYYMMDD/feeds.json` … サイトマップ
 - `YYYYMMDD/` … 取り込み日ごとのデータ（直近12回分を保持）
+- `daily.json` … 日ごとの表示・クリック（traffic）と巡回（crawl）を消さずに貯めたもの（日付で上書き。日付は UTC の暦日）

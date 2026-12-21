@@ -82,7 +82,8 @@ function fakeFetch({ failDomainProperty = false } = {}) {
     assert(q.query === '検索語0' && q.clicks === 10 && q.impressions === 100, '行の項目名が query / clicks / impressions');
     const qp = JSON.parse(fs.readFileSync(path.join(tmp, '20260907', 'query-page.json'), 'utf8')).rows[0];
     assert(qp.query && qp.page, 'query×page は両方の項目を持つ');
-    assert(f.calls.every(c => c.body.rowLimit === 1000), '上位1,000行まで');
+    assert(f.calls.every(c => c.body.rowLimit === 25000), '上位25,000行まで');
+    assert(f.calls.every(c => c.body.startRow === 0), 'startRow は 0 から');
     assert(f.calls.every(c => c.url.includes('/searchAnalytics/query')), '検索アナリティクスの API を呼ぶ');
   }
 
@@ -241,6 +242,812 @@ function fakeFetch({ failDomainProperty = false } = {}) {
       await fetcher.run({ env: { GSC_SERVICE_ACCOUNT_JSON: '{"client_email": "x@y" ' }, fetchImpl: fakeFetch().fetchImpl, outRoot: tmp, log: quiet });
     } catch (e) { runError = e; }
     assert(runError && runError.message.includes('読み取れません'), 'run() でも API を呼ぶ前に同じ案内で止まる');
+  }
+
+  // ---------------------------------------------------------------- 01 R1〜R5（日別・ページ送り）
+  function makeTemp(prefix) {
+    return fs.mkdtempSync(path.join(os.tmpdir(), `${prefix}-`));
+  }
+  function gscRow(keys, clicks, impressions, position) {
+    return { keys, clicks, impressions, ctr: impressions > 0 ? clicks / impressions : 0, position };
+  }
+  function fakeGsc(handler) {
+    const calls = [];
+    const fetchImpl = async (url, init) => {
+      const body = JSON.parse(init.body);
+      calls.push({ url, body });
+      const result = handler ? handler(body, calls) : [];
+      if (result && result.error) {
+        return { ok: false, status: result.error, text: async () => result.text || 'error' };
+      }
+      const rows = Array.isArray(result) ? result : (result && Array.isArray(result.rows) ? result.rows : []);
+      return { ok: true, status: 200, json: async () => ({ rows }), text: async () => '' };
+    };
+    return { calls, fetchImpl };
+  }
+  function weeklyFor(body) {
+    const dims = (body.dimensions || []).join(',');
+    if (dims === 'query') return [gscRow(['検索語0'], 10, 100, 3)];
+    if (dims === 'page') return [gscRow(['https://mori-zeirishi.net/blog/x/'], 5, 50, 5)];
+    if (dims === 'query,page') return [gscRow(['検索語0', 'https://mori-zeirishi.net/blog/x/'], 5, 50, 5)];
+    return [];
+  }
+  async function runGsc(fetchImpl, { outRoot, now, logs }) {
+    return fetcher.run({
+      env: { GSC_SERVICE_ACCOUNT_JSON: '{}' },
+      now: now || new Date('2026-12-21T04:00:00.000Z'),
+      fetchImpl,
+      outRoot,
+      log: message => { if (logs) logs.push(String(message)); },
+      getToken: async () => 'dummy-token',
+    });
+  }
+  function snapshotDir(dir) {
+    const out = {};
+    const walk = (current, prefix) => {
+      if (!fs.existsSync(current)) return;
+      for (const entry of fs.readdirSync(current, { withFileTypes: true })) {
+        const full = path.join(current, entry.name);
+        const rel = prefix ? `${prefix}/${entry.name}` : entry.name;
+        if (entry.isDirectory()) walk(full, rel);
+        else out[rel] = fs.readFileSync(full, 'utf8');
+      }
+    };
+    walk(dir, '');
+    return out;
+  }
+
+  console.log('');
+  console.log('=== 10-1. 日別: ページ送り ===');
+  {
+    const batches = [
+      [gscRow(['a'], 1, 1, 1), gscRow(['b'], 1, 1, 1)],
+      [gscRow(['c'], 1, 1, 1), gscRow(['d'], 1, 1, 1)],
+      [gscRow(['e'], 1, 1, 1)],
+    ];
+    const starts = [];
+    let index = 0;
+    const fetchImpl = async (url, init) => {
+      const body = JSON.parse(init.body);
+      starts.push(body.startRow);
+      const rows = batches[index++] || [];
+      return { ok: true, status: 200, json: async () => ({ rows }), text: async () => '' };
+    };
+    const res = await fetcher.queryAll({
+      fetchImpl, token: 'dummy-token', property: 'https://mori-zeirishi.net/',
+      body: { startDate: '2026-09-01', endDate: '2026-09-28', dimensions: ['query'] },
+      label: 'test', log: () => {}, rowLimit: 2, maxPages: 20,
+    });
+    assert(res.requests === 3 && res.rows.length === 5 && !res.capped, '2・2・1 行なら 3 回で 5 行');
+    assert(starts.join(',') === '0,2,4', 'startRow は 0・2・4');
+
+    const stops = [];
+    const stopBatches = [[gscRow(['a'], 1, 1, 1), gscRow(['b'], 1, 1, 1)], [gscRow(['c'], 1, 1, 1), gscRow(['d'], 1, 1, 1)], []];
+    const stopFetch = async (url, init) => {
+      const body = JSON.parse(init.body);
+      stops.push(body.startRow);
+      const rows = stopBatches[stops.length - 1] || [];
+      return { ok: true, status: 200, json: async () => ({ rows }), text: async () => '' };
+    };
+    const stopRes = await fetcher.queryAll({
+      fetchImpl: stopFetch, token: 'dummy-token', property: 'p',
+      body: { dimensions: ['query'] }, label: 'stop', log: () => {}, rowLimit: 2, maxPages: 20,
+    });
+    assert(stopRes.requests === 3 && stopRes.rows.length === 4, '2・2・0 行なら 3 回で止まる');
+
+    let zeroCalls = 0;
+    const zeroFetch = async () => {
+      zeroCalls++;
+      return { ok: true, status: 200, json: async () => ({ rows: [] }), text: async () => '' };
+    };
+    const zeroRes = await fetcher.queryAll({
+      fetchImpl: zeroFetch, token: 'dummy-token', property: 'p',
+      body: { dimensions: ['query'] }, label: 'zero', log: () => {}, rowLimit: 2, maxPages: 20,
+    });
+    assert(zeroCalls === 1 && zeroRes.rows.length === 0, '最初から 0 行なら 1 回で止まる');
+
+    let capCalls = 0;
+    const capLogs = [];
+    const capFetch = async (url, init) => {
+      capCalls++;
+      const body = JSON.parse(init.body);
+      const rows = [gscRow(['a'], 1, 1, 1), gscRow(['b'], 1, 1, 1)].map(r => ({ ...r, keys: [`q${body.startRow}`] }));
+      return { ok: true, status: 200, json: async () => ({ rows }), text: async () => '' };
+    };
+    const capRes = await fetcher.queryAll({
+      fetchImpl: capFetch, token: 'dummy-token', property: 'p',
+      body: { dimensions: ['query'] }, label: '上限の試験', log: line => capLogs.push(String(line)),
+      rowLimit: 2, maxPages: 3,
+    });
+    assert(capCalls === 3 && capRes.capped === true && capRes.rows.length === 6, '上限で 3 回のまま止まり capped: true');
+    assert(capLogs.some(line => line === '::warning::[gsc] 上限の試験: 6 行で上限に達したため、残りは取っていません'),
+      '上限に達したら ::warning:: を出す');
+
+    assert(fetcher.ROW_LIMIT === 25000 && fetcher.MAX_PAGES === 20, 'ROW_LIMIT は 25000、MAX_PAGES は 20');
+    const tmp = makeTemp('gsc-default');
+    const fake = fakeGsc(weeklyFor);
+    await runGsc(fake.fetchImpl, { outRoot: tmp });
+    const queryCall = fake.calls.find(call => (call.body.dimensions || []).join(',') === 'query');
+    assert(queryCall && queryCall.body.rowLimit === 25000 && queryCall.body.startRow === 0,
+      '28 日の問い合わせは rowLimit 25000・startRow 0');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-2. 日別: 初回のさかのぼり ===');
+  {
+    const tmp = makeTemp('gsc-backfill');
+    const fake = fakeGsc(body => {
+      const dims = (body.dimensions || []).join(',');
+      if (dims === 'query,page') return weeklyFor(body);
+      if (dims === 'query' || dims === 'page') return weeklyFor(body);
+      if (dims === 'date') {
+        return [gscRow(['2025-08-21'], 0, 3, 45.67), gscRow(['2026-12-19'], 1, 10, 30.1)];
+      }
+      if (dims === 'date,page') {
+        const rows = [gscRow([body.startDate, 'https://mori-zeirishi.net/blog/x/'], 2, 20, 2.5)];
+        if (body.startDate.startsWith('2025-08')) {
+          rows.push(gscRow([body.startDate, 'https://mori-zeirishi.net/blog/x/#heading'], 0, 5, 8));
+        }
+        return rows;
+      }
+      return [];
+    });
+    const r = await runGsc(fake.fetchImpl, { outRoot: tmp });
+    const siteCall = fake.calls.find(call => (call.body.dimensions || []).join(',') === 'date');
+    assert(siteCall && siteCall.body.startDate === '2025-08-21' && siteCall.body.endDate === '2026-12-20',
+      'サイト全体は 2025-08-21〜2026-12-20');
+    const pageCalls = fake.calls.filter(call => (call.body.dimensions || []).join(',') === 'date,page');
+    assert(pageCalls.length === 17, `ページ別は月ごとに 17 回（${pageCalls.length}）`);
+    assert(pageCalls[0].body.startDate === '2025-08-21' && pageCalls[0].body.endDate === '2025-08-31'
+      && pageCalls[16].body.startDate === '2026-12-01' && pageCalls[16].body.endDate === '2026-12-20',
+    '各月の範囲は start〜月末・月初〜end');
+    assert(!siteCall.body.dataState && !siteCall.body.type, 'dataState と type は送らない');
+
+    const sitePath = path.join(tmp, 'daily', 'site.json');
+    const siteText = fs.readFileSync(sitePath, 'utf8');
+    const site = JSON.parse(siteText);
+    assert(site.version === 1 && site.timezone === 'America/Los_Angeles' && site.fields.join(',') === 'clicks,impressions,position',
+      'site.json の基本項目');
+    assert(site.last_fetch.mode === 'backfill' && site.last_fetch.start === '2025-08-21' && site.last_fetch.end === '2026-12-20',
+      'last_fetch は backfill の期間');
+    assert(site.last_fetch.fragment_rows_skipped === 1 && site.last_fetch.invalid_rows === 0
+      && site.last_fetch.site_rows === 2 && site.last_fetch.page_rows === 17,
+    '行数の記録（# 付きを 1 行除外）');
+    assert(JSON.stringify(site.days['2025-08-21']) === JSON.stringify([0, 3, 45.67])
+      && JSON.stringify(site.days['2026-12-19']) === JSON.stringify([1, 10, 30.1]), 'days の値は [クリック, 表示, 順位]');
+    assert(site.first_date === '2025-08-21' && site.last_date === '2026-12-19', 'first_date・last_date');
+    assert(siteText.includes('    "2025-08-21": [0,3,45.67]'), 'days は 1 日 1 行');
+    assert(Object.keys(site.days).join(',') === [...Object.keys(site.days)].sort().join(','), 'days は日付順');
+
+    const augText = fs.readFileSync(path.join(tmp, 'daily', 'pages-2025-08.json'), 'utf8');
+    const aug = JSON.parse(augText);
+    assert(aug.pages['/blog/x/'] && JSON.stringify(aug.pages['/blog/x/']['2025-08-21']) === JSON.stringify([2, 20, 2.5]),
+      'パスのキーが /blog/x/ の形で値が入る');
+    assert(!augText.includes('#'), '# 付きの URL は入らない');
+    assert(augText.includes('    "/blog/x/": {"2025-08-21":[2,20,2.5]}'), 'pages は 1 ページ 1 行');
+    assert(aug.month === '2025-08' && fs.existsSync(path.join(tmp, 'daily', 'pages-2026-12.json')),
+      '月ごとのファイルができる');
+    const latest = JSON.parse(fs.readFileSync(path.join(tmp, 'latest.json'), 'utf8'));
+    assert(latest.daily.status === 'updated' && latest.daily.mode === 'backfill'
+      && latest.daily.files.includes('daily/site.json') && latest.daily.files.includes('daily/pages-2025-08.json'),
+    'latest.json に daily が入る');
+    assert(latest.daily.files.length === 18, '書いたファイルは site.json と 17 か月分');
+    assert(r.daily && r.daily.status === 'updated', 'run() の戻り値にも daily が入る');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-3. 日別: 2 回目（直近 10 日を取り直す） ===');
+  {
+    const tmp = makeTemp('gsc-recent');
+    const dailyRoot = path.join(tmp, 'daily');
+    fs.mkdirSync(dailyRoot, { recursive: true });
+    const end = '2026-12-20';
+    const lastDate = '2026-12-17';
+    const oldDate = '2026-02-23';
+    fs.writeFileSync(path.join(dailyRoot, 'site.json'), JSON.stringify({
+      version: 1, property: 'https://mori-zeirishi.net/', timezone: 'America/Los_Angeles', note: 'x',
+      fields: ['clicks', 'impressions', 'position'], updated_at: '2026-12-01T00:00:00.000Z',
+      first_date: oldDate, last_date: lastDate,
+      last_fetch: { mode: 'backfill', start: oldDate, end: lastDate },
+      days: { [oldDate]: [5, 50, 10], [lastDate]: [7, 70, 7] },
+    }), 'utf8');
+    fs.writeFileSync(path.join(dailyRoot, 'pages-2026-12.json'), JSON.stringify({
+      version: 1, month: '2026-12', fields: ['clicks', 'impressions', 'position'],
+      pages: {
+        '/a/': { '2026-12-17': [1, 10, 1], '2026-12-01': [2, 20, 2] },
+        '/b/': { '2026-12-17': [3, 30, 3], '2026-12-15': [4, 40, 4] },
+        '/gone/': { '2026-12-17': [5, 50, 5] },
+      },
+    }), 'utf8');
+    const fake = fakeGsc(body => {
+      const dims = (body.dimensions || []).join(',');
+      if (dims === 'query' || dims === 'page' || dims === 'query,page') return weeklyFor(body);
+      if (dims === 'date') return [gscRow(['2026-12-17'], 8, 80, 6)];
+      if (dims === 'date,page') {
+        return [
+          gscRow(['2026-12-17', 'https://mori-zeirishi.net/b/'], 9, 90, 4),
+          gscRow(['2026-12-17', 'https://mori-zeirishi.net/new/'], 1, 5, 12),
+        ];
+      }
+      return [];
+    });
+    const r = await runGsc(fake.fetchImpl, { outRoot: tmp });
+    const siteCall = fake.calls.find(call => (call.body.dimensions || []).join(',') === 'date');
+    assert(siteCall.body.startDate === '2026-12-11' && siteCall.body.endDate === end,
+      'last_date が 3 日前なら start は end の 9 日前（2026-12-11）');
+    const site = JSON.parse(fs.readFileSync(path.join(dailyRoot, 'site.json'), 'utf8'));
+    assert(JSON.stringify(site.days[oldDate]) === JSON.stringify([5, 50, 10]), '今回返らない 300 日前の日付は残る');
+    assert(JSON.stringify(site.days[lastDate]) === JSON.stringify([8, 80, 6]), '返った日付は新しい値になる');
+    assert(site.last_fetch.mode === 'recent', 'mode は recent');
+    const pages = JSON.parse(fs.readFileSync(path.join(dailyRoot, 'pages-2026-12.json'), 'utf8')).pages;
+    assert(!pages['/a/']['2026-12-17'] && JSON.stringify(pages['/a/']['2026-12-01']) === JSON.stringify([2, 20, 2]),
+      '今回出なかったページの日付 D は消え、他の日付は残る');
+    assert(JSON.stringify(pages['/b/']['2026-12-17']) === JSON.stringify([9, 90, 4])
+      && JSON.stringify(pages['/b/']['2026-12-15']) === JSON.stringify([4, 40, 4]), '同じページの D は新しい値になる');
+    assert(pages['/gone/'] === undefined, '日付が空になったページはキーごと消す');
+    assert(JSON.stringify(pages['/new/']['2026-12-17']) === JSON.stringify([1, 5, 12]), '新しいページが入る');
+    assert(r.daily.status === 'updated' && r.daily.mode === 'recent', 'run() の daily も recent');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-4. 日別: 間が空いた場合は last_date の翌日から ===');
+  {
+    const tmp = makeTemp('gsc-gap');
+    const dailyRoot = path.join(tmp, 'daily');
+    fs.mkdirSync(dailyRoot, { recursive: true });
+    const lastDate = '2026-11-20';
+    fs.writeFileSync(path.join(dailyRoot, 'site.json'), JSON.stringify({
+      version: 1, property: 'https://mori-zeirishi.net/', timezone: 'America/Los_Angeles', note: 'x',
+      fields: ['clicks', 'impressions', 'position'], updated_at: '2026-11-21T00:00:00.000Z',
+      first_date: '2025-08-21', last_date: lastDate,
+      last_fetch: { mode: 'backfill', start: '2025-08-21', end: lastDate },
+      days: { [lastDate]: [1, 10, 5] },
+    }), 'utf8');
+    const fake = fakeGsc(weeklyFor);
+    await runGsc(fake.fetchImpl, { outRoot: tmp });
+    const siteCall = fake.calls.find(call => (call.body.dimensions || []).join(',') === 'date');
+    assert(siteCall.body.startDate === '2026-11-21' && siteCall.body.endDate === '2026-12-20',
+      '30 日前なら start は last_date の翌日');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-5. 日別: 壊れたファイルと HTTP 500 でも 28 日は続ける ===');
+  {
+    const tmp = makeTemp('gsc-broken');
+    const dailyRoot = path.join(tmp, 'daily');
+    fs.mkdirSync(dailyRoot, { recursive: true });
+    fs.writeFileSync(path.join(dailyRoot, 'site.json'), '{broken', 'utf8');
+    const before = snapshotDir(dailyRoot);
+    const logs = [];
+    const fake = fakeGsc(body => {
+      const dims = (body.dimensions || []).join(',');
+      if (dims === 'date') return [gscRow(['2025-08-21'], 1, 10, 5)];
+      if (dims === 'date,page') return [];
+      return weeklyFor(body);
+    });
+    const r = await runGsc(fake.fetchImpl, { outRoot: tmp, logs });
+    assert(JSON.stringify(snapshotDir(dailyRoot)) === JSON.stringify(before), '壊れた site.json は 1 バイトも変わらない');
+    assert(fs.existsSync(path.join(tmp, '20261221', 'queries.json')), '28 日のファイルは書かれる');
+    const latest = JSON.parse(fs.readFileSync(path.join(tmp, 'latest.json'), 'utf8'));
+    assert(latest.daily.status === 'failed' && r.daily.status === 'failed', 'latest と戻り値の daily は failed');
+    assert(logs.some(line => line.startsWith('::warning::[gsc] 日別の取り込みをしませんでした')),
+      '日別の失敗は ::warning:: で出す');
+    assert(!logs.join('\n').includes('dummy-token') && !JSON.stringify(latest.daily).includes('dummy-token'),
+      '理由にトークンを入れない');
+    fs.rmSync(tmp, { recursive: true, force: true });
+
+    const tmp2 = makeTemp('gsc-500');
+    const logs2 = [];
+    const fake2 = fakeGsc(body => {
+      const dims = (body.dimensions || []).join(',');
+      if (dims === 'date') return { error: 500, text: 'server error' };
+      return weeklyFor(body);
+    });
+    const r2 = await runGsc(fake2.fetchImpl, { outRoot: tmp2, logs: logs2 });
+    assert(r2.daily.status === 'failed' && !fs.existsSync(path.join(tmp2, 'daily')),
+      '日別の問い合わせが HTTP 500 なら何も書かない');
+    assert(fs.existsSync(path.join(tmp2, '20261221', 'queries.json'))
+      && fs.existsSync(path.join(tmp2, 'latest.json')), '28 日のファイルと latest.json は書かれる');
+    assert(logs2.some(line => line.includes('HTTP 500')), '失敗の理由に HTTP 500 が入る');
+    fs.rmSync(tmp2, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-6. 日別: 形の違う行は捨てて数える ===');
+  {
+    const tmp = makeTemp('gsc-invalid');
+    const fake = fakeGsc(body => {
+      const dims = (body.dimensions || []).join(',');
+      if (dims === 'date') {
+        return [
+          gscRow(['きのう'], 1, 1, 1),
+          gscRow(['2025-08-20'], 1, 1, 1),
+          { keys: ['2025-08-21'], clicks: 'x', impressions: 1, position: 1 },
+          gscRow(['2025-08-21'], 1, 1, -1),
+        ];
+      }
+      if (dims === 'date,page') return [];
+      return weeklyFor(body);
+    });
+    const r = await runGsc(fake.fetchImpl, { outRoot: tmp });
+    assert(r.daily.status === 'empty' && r.daily.invalid_rows === 4, '全部捨てたら empty・invalid_rows は 4');
+    assert(!fs.existsSync(path.join(tmp, 'daily')), '何も残らなければ日別のファイルを書かない');
+    const latest = JSON.parse(fs.readFileSync(path.join(tmp, 'latest.json'), 'utf8'));
+    assert(latest.daily.status === 'empty', 'latest.json も empty');
+    fs.rmSync(tmp, { recursive: true, force: true });
+
+    const tmp2 = makeTemp('gsc-mixed');
+    const fake2 = fakeGsc(body => {
+      const dims = (body.dimensions || []).join(',');
+      if (dims === 'date') return [gscRow(['2025-08-21'], 2, 20, 5), gscRow(['bad'], 1, 1, 1)];
+      if (dims === 'date,page') return [];
+      return weeklyFor(body);
+    });
+    const r2 = await runGsc(fake2.fetchImpl, { outRoot: tmp2 });
+    assert(r2.daily.status === 'updated' && r2.daily.invalid_rows === 1, '有効な行があれば updated で不正な行は数える');
+    const site = JSON.parse(fs.readFileSync(path.join(tmp2, 'daily', 'site.json'), 'utf8'));
+    assert(Object.keys(site.days).join(',') === '2025-08-21', '有効な行だけが入る');
+    fs.rmSync(tmp2, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-7. 日付を消さない守りと prune ===');
+  {
+    const store = require(path.join(ROOT, 'scripts/lib/daily-store'));
+    let threw = false;
+    try {
+      store.assertKeepsDates(['2026-01-01', '2026-01-02'], ['2026-01-01'], 'test');
+    } catch (error) {
+      threw = /残って/.test(error.message);
+    }
+    assert(threw, 'assertKeepsDates は日付が減ると例外');
+    let ok = true;
+    try {
+      store.assertKeepsDates(['2026-01-01'], ['2026-01-01', '2026-01-02'], 'test');
+    } catch (_) {
+      ok = false;
+    }
+    assert(ok, 'assertKeepsDates は残っていれば通る');
+    assert(store.addDays('2026-12-20', -9) === '2026-12-11' && store.daysBetween('2026-12-11', '2026-12-20') === 9,
+      'addDays・daysBetween は UTC で計算する');
+    assert(store.monthsBack('2026-12-20', 16) === '2025-08-21' && store.isYmd('2026-12-20') && !store.isYmd('2026-2-1'),
+      'monthsBack・isYmd');
+
+    const tmp = makeTemp('gsc-prune-daily');
+    fs.mkdirSync(path.join(tmp, 'daily'), { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'daily', 'site.json'), '{"keep":true}', 'utf8');
+    for (let i = 1; i <= 14; i++) fs.mkdirSync(path.join(tmp, `202601${String(i).padStart(2, '0')}`), { recursive: true });
+    fetcher.prune(tmp, 12);
+    assert(fs.existsSync(path.join(tmp, 'daily', 'site.json')), 'prune() は daily/ を消さない');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 10-8. 日別: 時間帯を変えても同じ start・end ===');
+  {
+    const prevTz = process.env.TZ;
+    const results = {};
+    const temps = [];
+    try {
+      for (const tz of ['Asia/Tokyo', 'America/Los_Angeles']) {
+        process.env.TZ = tz;
+        const range = fetcher.dateRange(new Date('2026-12-21T04:00:00.000Z'));
+        const tmp = makeTemp('gsc-tz');
+        temps.push(tmp);
+        const fake = fakeGsc(weeklyFor);
+        await runGsc(fake.fetchImpl, { outRoot: tmp });
+        const siteCall = fake.calls.find(call => (call.body.dimensions || []).join(',') === 'date');
+        results[tz] = {
+          range,
+          dailyStart: siteCall && siteCall.body.startDate,
+          dailyEnd: siteCall && siteCall.body.endDate,
+        };
+      }
+    } finally {
+      if (prevTz === undefined) delete process.env.TZ;
+      else process.env.TZ = prevTz;
+      for (const tmp of temps) fs.rmSync(tmp, { recursive: true, force: true });
+    }
+    const tokyo = results['Asia/Tokyo'];
+    const la = results['America/Los_Angeles'];
+    assert(tokyo.range.start === la.range.start && tokyo.range.end === la.range.end,
+      'dateRange は時間帯に左右されない');
+    assert(tokyo.dailyStart === '2025-08-21' && tokyo.dailyEnd === '2026-12-20'
+      && la.dailyStart === tokyo.dailyStart && la.dailyEnd === tokyo.dailyEnd,
+    '日別の start・end も時間帯に左右されない');
+  }
+
+  console.log('');
+  console.log('=== 11. 週次レポート: 冒頭の要約と「直近の変化と点検」（02 R1〜R7） ===');
+  {
+    const store = require(path.join(ROOT, 'scripts/lib/daily-store'));
+    const trends = require(path.join(ROOT, 'scripts/lib/search-trends'));
+    const { addDays } = store;
+    const L = '2026-12-17';
+    const FIRST = addDays(L, -55);
+    function fillDays(firstDate, lastDate, fn) {
+      const out = {};
+      const total = store.daysBetween(firstDate, lastDate);
+      for (let i = 0; i <= total; i++) {
+        const date = addDays(firstDate, i);
+        out[date] = fn(date, i);
+      }
+      return out;
+    }
+    function dailyWithPages(siteDays, pageDateValues) {
+      const dates = Object.keys(siteDays).sort();
+      const pages = {};
+      for (const [page, dateMap] of Object.entries(pageDateValues || {})) {
+        for (const [date, value] of Object.entries(dateMap || {})) {
+          const month = date.slice(0, 7);
+          if (!pages[month]) pages[month] = { version: 1, month, fields: ['clicks', 'impressions', 'position'], pages: {} };
+          if (!pages[month].pages[page]) pages[month].pages[page] = {};
+          pages[month].pages[page][date] = value;
+        }
+      }
+      return {
+        site: { version: 1, first_date: dates[0], last_date: dates[dates.length - 1], days: siteDays },
+        pages,
+      };
+    }
+    function sectionOf(markdown, heading) {
+      const start = markdown.indexOf(`### ${heading}`);
+      if (start < 0) return '';
+      const rest = markdown.slice(start + heading.length + 4);
+      const next = rest.search(/\n### /);
+      return next < 0 ? rest : rest.slice(0, next);
+    }
+    const minimalLatest = {
+      fetched_at: '2026-12-21T04:00:00.000Z',
+      range: { start: '2026-11-20', end: '2026-12-17' },
+      property: 'https://mori-zeirishi.net/',
+    };
+    const zeroDaily = dailyWithPages(fillDays(FIRST, L, () => [0, 0, 0]), {});
+
+    assert(typeof trends.buildTrendSummaryLines === 'function' && typeof trends.buildTrendSections === 'function'
+      && typeof trends.aggregateWindow === 'function' && typeof trends.comparePages === 'function'
+      && typeof trends.selectLowCtrPages === 'function' && typeof trends.selectMultiUrlQueries === 'function'
+      && typeof trends.compareChanges === 'function', 'search-trends の関数を export する');
+    assert(trends.DROP_MIN_PREV_IMPRESSIONS === 20 && trends.LOW_CTR_MAX_POSITION === 8
+      && trends.LOW_CTR_MIN_IMPRESSIONS === 50 && trends.LOW_CTR_MAX_CTR === 0.02
+      && trends.MULTI_URL_MIN_IMPRESSIONS === 3 && trends.SITELINK_MAX_POSITION === 1.5
+      && trends.TREND_WINDOW_DAYS === 28 && trends.BING_DAILY_COMPARE_MIN_DAYS === 56,
+    'しきい値の定数を export する');
+
+    // R7-1 (a) 56 日分のサイト全体
+    {
+      const siteDays = fillDays(FIRST, L, date => (date <= addDays(L, -28)
+        ? [2, 10, 10]
+        : (date <= addDays(L, -14) ? [4, 20, 4] : [2, 5, 10])));
+      const daily = dailyWithPages(siteDays, {});
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily });
+      const section = sectionOf(md, 'サイト全体（直近 28 日と前の 28 日）');
+      assert(section.includes('日別データ（米国太平洋時間の暦日）で、最後の確定日 2026-12-17 までの 28 日と、その前の 28 日を比べます。'),
+        '(a) 説明の行');
+      assert(section.includes('| 指標 | 直近 28 日 | 前の 28 日 | 差 | 増減率 |'), '(a) 表の見出し');
+      assert(section.includes('| クリック | 84 | 56 | +28 | +50.0% |'), '(a) クリックの合計・差・増減率');
+      assert(section.includes('| 表示 | 350 | 280 | +70 | +25.0% |'), '(a) 表示の合計・差・増減率');
+      assert(section.includes('| CTR | 24.0% | 20.0% | +4.0pt | — |'), '(a) CTR の差はポイント');
+      assert(section.includes('| 平均順位 | 5.2 | 10.0 | 4.8 位改善 | — |'), '(a) 表示で重み付けした平均順位と改善');
+      const lines = md.split('\n');
+      assert(lines[6] === '- 直近 28 日（2026-11-20〜2026-12-17、日別）: クリック 84（前の 28 日比 +50.0%）／表示 350（+25.0%）／平均順位 5.2（前 10.0）',
+        '要約 7 行目に直近 28 日の数と比');
+
+      const downDays = fillDays(FIRST, L, date => (date <= addDays(L, -28) ? [4, 20, 4] : [2, 10, 10]));
+      const down = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: dailyWithPages(downDays, {}) });
+      const downSection = sectionOf(down, 'サイト全体（直近 28 日と前の 28 日）');
+      assert(downSection.includes('| クリック | 56 | 112 | −56 | −50.0% |'), '(a) 減った差は − で書く');
+      assert(downSection.includes('| 平均順位 | 10.0 | 4.0 | 6.0 位悪化 | — |'), '(a) 順位が大きくなったら悪化');
+
+      const shortStart = addDays(L, -27);
+      const shortDays = fillDays(shortStart, L, () => [1, 10, 5]);
+      const shortDaily = dailyWithPages(shortDays, {});
+      const shortMd = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: shortDaily });
+      const shortSection = sectionOf(shortMd, 'サイト全体（直近 28 日と前の 28 日）');
+      assert(shortSection.includes(`前の 28 日はデータが足りません（日別データは ${shortStart} から）`),
+        '(a) 前の 28 日が足りないときの文');
+      assert(shortSection.includes('直近 28 日: クリック 28 ／ 表示 280 ／ CTR 10.0% ／ 平均順位 5.0'),
+        '(a) 足りないときは直近 28 日の数だけ');
+      const shortLines = shortMd.split('\n');
+      assert(shortLines[6].includes('（前の 28 日はデータ不足）') && shortLines[6].includes('（前 —）'),
+        '要約の比は「前の 28 日はデータ不足」');
+
+      const noDaily = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [] });
+      assert(sectionOf(noDaily, 'サイト全体（直近 28 日と前の 28 日）')
+        .includes('（日別データはまだありません。次の取り込みで最大 16 か月分をさかのぼって取ります）'),
+      '(a) 日別データが無いときの文');
+
+      const weird = trends.aggregateWindow({
+        '2026-12-17': ['x', -5, -2],
+        '2026-12-16': [3, 10, 4],
+      }, '2026-12-16', '2026-12-17');
+      assert(weird.clicks === 3 && weird.impressions === 10 && weird.position === 4 && weird.days === 2,
+        '数でない値・負の数は 0 として扱う');
+    }
+
+    // R7-2 (b) 落ちたページ
+    {
+      const prev = addDays(L, -28);
+      const pageData = {
+        '/blog/drop-big/': { [prev]: [10, 100, 5], [L]: [2, 90, 6] },
+        '/blog/at-threshold/': { [prev]: [4, 20, 5], [L]: [1, 10, 6] },
+        '/blog/drop-mid/': { [prev]: [5, 50, 5], [L]: [3, 30, 6] },
+        '/blog/tie-a/': { [prev]: [5, 40, 5], [L]: [3, 30, 6] },
+        '/blog/tie-b/': { [prev]: [5, 40, 5], [L]: [3, 30, 6] },
+        '/blog/drop-small/': { [prev]: [4, 40, 5], [L]: [2, 35, 6] },
+        '/blog/below/': { [prev]: [5, 19, 5], [L]: [0, 0, 6] },
+        '/blog/no-change/': { [prev]: [5, 50, 5], [L]: [6, 60, 5] },
+      };
+      for (let i = 1; i <= 5; i++) {
+        pageData[`/blog/extra-0${i}/`] = { [prev]: [5, 30, 5], [L]: [4, 25, 6] };
+      }
+      const daily = dailyWithPages(fillDays(FIRST, L, () => [0, 0, 0]), pageData);
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily });
+      const section = sectionOf(md, '落ちたページ（前の 28 日より減った順、上位 10）');
+      assert(section.includes('前の 28 日の表示が 20 回以上で、クリックか表示が減ったページです。'), '(b) 条件の説明');
+      assert(section.includes('| ページ | 種別 | クリック 前→今 | 表示 前→今 | 平均順位 前→今 |'), '(b) 表の見出し');
+      assert(section.includes('| /blog/drop-big/ | 記事 | 10→2 | 100→90 | 5.0→6.0 |'), '(b) 行の形');
+      assert(!section.includes('/blog/below/'), '前の表示 19 回は出ない');
+      assert(section.includes('/blog/at-threshold/'), '前の表示 20 回は出る');
+      assert(!section.includes('/blog/no-change/'), '減っていないページは出ない');
+      const order = ['/blog/drop-big/', '/blog/at-threshold/', '/blog/drop-mid/', '/blog/tie-a/', '/blog/tie-b/', '/blog/drop-small/', '/blog/extra-01/'];
+      const positions = order.map(name => section.indexOf(name));
+      assert(positions.every((value, index) => value >= 0 && (index === 0 || value > positions[index - 1])),
+        '並び: クリックの減少 → 表示の減少 → パスの文字順');
+      const rows = section.split('\n').filter(line => line.startsWith('| /blog/'));
+      assert(rows.length === 10, `上位 10 で切る（${rows.length} 行）`);
+      assert(section.includes('/blog/extra-04/') && !section.includes('/blog/extra-05/'), '11 件目以降は出ない');
+      const summaryLine = md.split('\n')[7];
+      assert(summaryLine.startsWith('- 落ちたページ: 11 件（最も減ったのは /blog/drop-big/ クリック 10→2、表示 100→90）'),
+        '要約 8 行目に落ちたページの数と最も減ったページ');
+
+      const noDropped = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: zeroDaily });
+      assert(sectionOf(noDropped, '落ちたページ（前の 28 日より減った順、上位 10）').includes('（該当なし）'),
+        '(b) 該当なし');
+      assert(noDropped.split('\n')[7] === '- 落ちたページ: なし', '0 件なら要約は「なし」');
+    }
+
+    // R7-3 (c) 上位なのにクリックが少ないページ
+    {
+      const url = slug => `https://mori-zeirishi.net${slug}`;
+      const pages = [
+        { page: url('/blog/pos-8/'), impressions: 100, clicks: 1, position: 8.0 },
+        { page: url('/blog/pos-81/'), impressions: 100, clicks: 1, position: 8.1 },
+        { page: url('/blog/imp-50/'), impressions: 50, clicks: 0, position: 5.0 },
+        { page: url('/blog/imp-49/'), impressions: 49, clicks: 0, position: 5.0 },
+        { page: url('/blog/ctr-20/'), impressions: 100, clicks: 2, position: 5.0 },
+        { page: url('/blog/ctr-199/'), impressions: 10000, clicks: 199, position: 5.0 },
+        { page: url('/blog/hash/#x/'), impressions: 100, clicks: 1, position: 5.0 },
+        { page: url('/blog/no-query/'), impressions: 60, clicks: 0, position: 7.0 },
+      ];
+      const queryPages = [
+        { query: '語A', page: url('/blog/pos-8/'), impressions: 50, clicks: 1, position: 3 },
+        { query: '語B', page: url('/blog/pos-8/'), impressions: 40, clicks: 1, position: 4 },
+        { query: '語C', page: url('/blog/pos-8/'), impressions: 30, clicks: 1, position: 5 },
+        { query: '語D', page: url('/blog/pos-8/'), impressions: 20, clicks: 0, position: 6 },
+        { query: '断片語', page: url('/blog/pos-8/#frag/'), impressions: 999, clicks: 9, position: 2 },
+      ];
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages, queryPages });
+      const section = sectionOf(md, '上位なのにクリックが少ないページ');
+      assert(section.includes('平均順位 8.0 位以内・表示 50 回以上で、CTR が 2.0% 未満のページです。題名と説明文（検索結果に出る文）の見直し候補です。'),
+        '(c) 条件の説明');
+      assert(section.includes('| ページ | 種別 | 表示 | クリック | CTR | 平均順位 | 主な検索語 |'), '(c) 表の見出し');
+      assert(section.includes('/blog/pos-8/'), '順位 8.0 は出る');
+      assert(!section.includes('/blog/pos-81/'), '順位 8.1 は出ない');
+      assert(section.includes('/blog/imp-50/'), '表示 50 回は出る');
+      assert(!section.includes('/blog/imp-49/'), '表示 49 回は出ない');
+      assert(!section.includes('/blog/ctr-20/'), 'CTR 2.0% ちょうどは出ない');
+      assert(section.includes('/blog/ctr-199/'), 'CTR 1.99% は出る');
+      assert(!section.includes('/blog/hash/#x/'), '# 付きは出ない');
+      const posRow = section.split('\n').find(line => line.startsWith('| https://mori-zeirishi.net/blog/pos-8/ |'));
+      assert(posRow && posRow.endsWith('| 記事 | 100 | 1 | 1.0% | 8.0 | 語A、語B、語C |'), '主な検索語は表示の多い順に 3 つ');
+      assert(posRow && !posRow.includes('語D') && !posRow.includes('断片語'), '4 つ目と # 付きの語は出さない');
+      const noQueryRow = section.split('\n').find(line => line.startsWith('| https://mori-zeirishi.net/blog/no-query/ |'));
+      assert(noQueryRow && noQueryRow.endsWith('| （伏せられています） |'), '検索語が無ければ伏せられています');
+      assert(!section.includes('NaN'), 'NaN を出さない');
+    }
+
+    // R7-4 (d) 同じ検索語で複数の URL
+    {
+      const qrow = (query, slug, impressions, position) => ({
+        query, page: `https://mori-zeirishi.net/blog/${slug}/`, impressions, clicks: 0, position,
+      });
+      const queryPages = [
+        qrow('複数語', 'multi-a', 10, 12), qrow('複数語', 'multi-b', 5, 40),
+        qrow('片方2回', 'two-a', 2, 12), qrow('片方2回', 'two-b', 10, 20),
+        { query: '断片', page: 'https://mori-zeirishi.net/blog/frag-a/', impressions: 10, clicks: 0, position: 12 },
+        { query: '断片', page: 'https://mori-zeirishi.net/blog/frag-a/#x/', impressions: 100, clicks: 0, position: 30 },
+        qrow('サイトリンク', 'site-a', 10, 1.0), qrow('サイトリンク', 'site-b', 5, 1.5),
+        qrow('サイトリンク外れ', 'out-a', 10, 1.5), qrow('サイトリンク外れ', 'out-b', 5, 1.6),
+        qrow('断片混じり', 'mix-a', 10, 10), qrow('断片混じり', 'mix-b', 5, 20),
+        { query: '断片混じり', page: 'https://mori-zeirishi.net/blog/mix-c/#x/', impressions: 100, clicks: 0, position: 30 },
+      ];
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], queryPages });
+      const section = sectionOf(md, '同じ検索語で複数の URL が出ている語');
+      assert(section.includes('表示 3 回以上の URL が 2 つ以上ある検索語です（全部 1.5 位以内の語はサイトリンクとみて除きます）。どちらを主にするか、統合や内部リンクで寄せるかの候補です。'),
+        '(d) 説明の行');
+      assert(section.includes('| 検索語 | 表示の合計 | URL の数 | URL（表示・平均順位） |'), '(d) 表の見出し');
+      assert(section.includes('| 複数語 | 15 | 2 | /blog/multi-a/（表示 10・12.0 位）、/blog/multi-b/（表示 5・40.0 位） |'),
+        '2 つの URL の語と URL 列の形');
+      assert(!section.includes('片方2回'), '表示 3 回未満の URL は数えない');
+      assert(!/^\| 断片 \|/m.test(section), '# 付きの URL は数えない');
+      assert(!/^\| サイトリンク \|/m.test(section), '全部 1.5 位以内の語は出ない');
+      assert(/^\| サイトリンク外れ \|/m.test(section), '1.5 位より後ろがあれば出す');
+      const mixRow = section.split('\n').find(line => line.startsWith('| 断片混じり |'));
+      assert(mixRow && mixRow.includes('| 2 |') && !mixRow.includes('#'), '混じっていても # 付きは数えない');
+
+      const noQueryPages = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], queryPages: null });
+      assert(sectionOf(noQueryPages, '同じ検索語で複数の URL が出ている語').includes('（検索語×ページのデータがありません）'),
+        'queryPages が無いときの文');
+      const noMatch = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], queryPages: [qrow('単独', 'only-a', 10, 20)] });
+      assert(sectionOf(noMatch, '同じ検索語で複数の URL が出ている語').includes('（該当なし）'), '(d) 該当なし');
+    }
+
+    // R7-5 (e) 変更の前後
+    {
+      const pageData = {
+        '/blog/changed/': {
+          '2026-11-03': [40, 200, 6],
+          '2026-12-01': [999, 9999, 1],
+          '2026-12-02': [16, 40, 4],
+        },
+        '/blog/old/': {
+          '2026-11-10': [16, 80, 6],
+          '2026-12-02': [8, 24, 6],
+        },
+      };
+      const daily = dailyWithPages(fillDays('2026-09-01', L, () => [0, 0, 0]), pageData);
+      const changes = [
+        { date: '2026-12-01', page: '/blog/changed/', pr: [746, 750], change: '見直し', merged_from: ['/blog/old/'] },
+        { date: '2026-12-07', page: '/blog/ten-days/', pr: [751], change: '10 日だけ' },
+        { date: '2026-12-17', page: '/blog/after-zero/', pr: 752, change: '変更日の直後' },
+        { date: '2026-09-10', page: '/blog/start-edge/', pr: [755], change: '始まりにかかる' },
+        { date: '2026-08-20', page: '/blog/before-zero/', pr: [756], change: '前がゼロ' },
+      ];
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily, changes });
+      const section = sectionOf(md, '変更の前後（data/search-console/changes.json）');
+      assert(section.includes('変更日（本番に出した日、日本時間）の前 28 日と、翌日から最大 28 日を、ページ別の日別データで比べます。変更日そのものは入れません。日数が違うので 1 日あたりで比べます。季節や他の変更の影響も入るため、目安です。'),
+        '(e) 説明 1 行目');
+      assert(section.includes('統合した変更は、転送した旧 URL の数も前後とも合算しています。'), '(e) 説明 2 行目');
+      assert(section.includes('| 変更日 | PR | ページ | 内容 | 前（日数） | 後（日数） | クリック/日 前→後 | 表示/日 前→後 | 平均順位 前→後 |'), '(e) 表の見出し');
+      const row = line => section.split('\n').find(item => item.startsWith(`| ${line} |`));
+      const changed = row('2026-12-01');
+      assert(changed && changed.includes('| #746・#750 | /blog/changed/ | 見直し | 28 日 | 16 日 | 2.0→1.5 | 10.0→4.0 | 6.0→4.8 |'),
+        `前後の窓・merged_from の合算・1 日あたり・PR の書き方（${changed}）`);
+      assert(!section.includes('999') && !section.includes('9,999'), '変更日そのものは前後に入れない');
+      const tenDays = row('2026-12-07');
+      assert(tenDays && tenDays.includes('| 28 日 | 10 日 |'), '後が 10 日しか無いときの日数');
+      const afterZero = row('2026-12-17');
+      assert(afterZero && afterZero.includes('| 28 日 | まだありません |'), '後が 0 日なら「まだありません」');
+      const startEdge = row('2026-09-10');
+      assert(startEdge && startEdge.includes('| 9 日 | 28 日 |'), '前の窓が日別データの始まりにかかると 28 未満');
+      const beforeZero = row('2026-08-20');
+      assert(beforeZero && beforeZero.includes('| データなし | 17 日 |'), '前の日数も 0 なら「データなし」');
+      const dates = ['2026-12-17', '2026-12-07', '2026-12-01', '2026-09-10', '2026-08-20'].map(date => section.indexOf(`| ${date} |`));
+      assert(dates.every((value, index) => value >= 0 && (index === 0 || value > dates[index - 1])), '変更日の新しい順');
+
+      const weirdMd = reporter.buildReport({
+        latest: minimalLatest, queries: [], pages: [], daily,
+        changes: [
+          { date: '2026-12-01', page: '/blog/ok/', pr: 746, change: '正しい行' },
+          { date: '2026-13-40', page: '/blog/bad-date/', pr: [1], change: '日付が悪い' },
+          { date: '2026-12-01', page: 'blog/no-slash/', pr: [2], change: 'ページが悪い' },
+        ],
+      });
+      const weirdSection = sectionOf(weirdMd, '変更の前後（data/search-console/changes.json）');
+      assert(weirdSection.includes('（形の合わない行を 2 行飛ばしました）'), '形の悪い行を飛ばして数を書く');
+      assert(!weirdSection.includes('/blog/bad-date/') && !weirdSection.includes('blog/no-slash'), '飛ばした行は表に出ない');
+      assert(weirdMd.split('\n')[8].includes('変更の記録 1 件'), '要約の変更の記録は有効な行の数');
+
+      const emptyMd = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily });
+      assert(sectionOf(emptyMd, '変更の前後（data/search-console/changes.json）')
+        .includes('（変更の記録はまだありません。data/search-console/changes.json に足します）'), '変更の記録が無いときの文');
+      const noDailyMd = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: null, changes });
+      assert(sectionOf(noDailyMd, '変更の前後（data/search-console/changes.json）').includes('（日別データはまだありません）'),
+        '日別データが無いときの文');
+
+      const sameDay = trends.compareChanges([
+        { date: '2026-12-01', page: '/blog/b/', pr: 1, change: 'b' },
+        { date: '2026-12-01', page: '/blog/a/', pr: 1, change: 'a' },
+      ], daily);
+      assert(sameDay.rows[0].page === '/blog/a/' && sameDay.rows[1].page === '/blog/b/', '同じ変更日ならページの文字順');
+    }
+
+    // R7-6 冒頭 12 行
+    {
+      const latest = { ...minimalLatest, fetched_at: '2026-12-21T04:00:00.000Z' };
+      const queries = [{ query: '検索語', impressions: 10, clicks: 1, position: 5 }];
+      const pages = [{ page: 'https://mori-zeirishi.net/blog/x/', clicks: 1, impressions: 10, position: 5 }];
+      const withDaily = reporter.buildReport({ latest, queries, pages, daily: zeroDaily });
+      const lines = withDaily.split('\n');
+      assert(lines.slice(0, 6).join('\n') === [
+        '# サーチコンソール 週次レポート',
+        '',
+        '- 取得日時: 2026-12-21T04:00:00.000Z',
+        '- 期間: 2026-11-20 〜 2026-12-17（28日）',
+        '- プロパティ: https://mori-zeirishi.net/',
+        '- 検索語 1 行 ／ ページ 1 行',
+      ].join('\n'), '1〜6 行目は今と同じ');
+      assert(lines[6].startsWith('- 直近 28 日（') && lines[7].startsWith('- 落ちたページ:') && lines[8].startsWith('- 上位なのにクリックが少ないページ'),
+        '7〜9 行目は要約');
+      assert(lines[9] === '' && lines[10] === '## 直近の変化と点検' && lines[11] === '', `11 行目が見出し（${lines[10]}）`);
+      assert((withDaily.match(/^## 直近の変化と点検$/gm) || []).length === 1, '見出しは 1 つだけ');
+
+      const withoutDaily = reporter.buildReport({ latest, queries, pages });
+      const noLines = withoutDaily.split('\n');
+      assert(noLines[6] === '- 日別の推移: 日別データはまだありません（次の取り込みで最大 16 か月分をさかのぼって取ります）'
+        && noLines[7] === '- 落ちたページ: 日別データ待ち'
+        && noLines[8].startsWith('- 上位なのにクリックが少ないページ')
+        && noLines[9] === '' && noLines[10] === '## 直近の変化と点検' && noLines[11] === '',
+      '日別データが無いときも 12 行の形が崩れない');
+    }
+
+    // R7-7 run() が日別・変更を読んで report.md に出す／壊れていても書く
+    {
+      const tmp = makeTemp('trend-report-run');
+      const dir = path.join(tmp, '20261214');
+      fs.mkdirSync(path.join(tmp, 'daily'), { recursive: true });
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(tmp, 'latest.json'), JSON.stringify({
+        fetched_at: '2026-12-21T04:00:00.000Z',
+        range: { start: '2026-11-20', end: '2026-12-17' },
+        property: 'https://mori-zeirishi.net/',
+        files: { queries: '20261214/queries.json', pages: '20261214/pages.json', 'query-page': '20261214/query-page.json' },
+      }), 'utf8');
+      fs.writeFileSync(path.join(dir, 'queries.json'), JSON.stringify({ rows: [{ query: '検索語', impressions: 10, clicks: 1, position: 5 }] }), 'utf8');
+      fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify({ rows: [
+        { page: 'https://mori-zeirishi.net/blog/changed/', clicks: 1, impressions: 100, position: 8 },
+      ] }), 'utf8');
+      fs.writeFileSync(path.join(dir, 'query-page.json'), JSON.stringify({ rows: [
+        { query: '検索語', page: 'https://mori-zeirishi.net/blog/changed/', impressions: 100, clicks: 1, position: 8 },
+      ] }), 'utf8');
+      const siteDays = fillDays(FIRST, L, date => (date <= addDays(L, -28) ? [2, 10, 10] : [4, 20, 4]));
+      const daily = dailyWithPages(siteDays, {
+        '/blog/changed/': { [addDays(L, -28)]: [10, 100, 5], [L]: [2, 90, 6] },
+      });
+      fs.writeFileSync(path.join(tmp, 'daily', 'site.json'), JSON.stringify(daily.site), 'utf8');
+      for (const [month, file] of Object.entries(daily.pages)) {
+        fs.writeFileSync(path.join(tmp, 'daily', `pages-${month}.json`), JSON.stringify(file), 'utf8');
+      }
+      fs.writeFileSync(path.join(tmp, 'changes.json'), JSON.stringify({ changes: [
+        { date: '2026-12-01', page: '/blog/changed/', pr: [746], change: '見直し' },
+      ] }), 'utf8');
+      const res = reporter.run({ outRoot: tmp, bingRoot: path.join(tmp, 'no-bing'), log: () => {} });
+      const report = fs.readFileSync(path.join(tmp, 'report.md'), 'utf8');
+      assert(res.status === 'written' && report.includes('## 直近の変化と点検')
+        && report.includes('### サイト全体（直近 28 日と前の 28 日）')
+        && report.includes('| 変更日 | PR | ページ | 内容 |'), 'run() が daily と changes を読んで新しい節を出す');
+      assert(report.includes('| /blog/changed/ | 記事 | 10→2 | 100→90 | 5.0→6.0 |'), 'run() のレポートに落ちたページが出る');
+
+      fs.writeFileSync(path.join(tmp, 'daily', 'site.json'), '{broken', 'utf8');
+      const broken = reporter.run({ outRoot: tmp, bingRoot: path.join(tmp, 'no-bing'), log: () => {} });
+      const brokenReport = fs.readFileSync(path.join(tmp, 'report.md'), 'utf8');
+      assert(broken.status === 'written', 'site.json が壊れていても report.md を書く');
+      assert(brokenReport.includes('## 直近の変化と点検') && brokenReport.includes('読めませんでした')
+        && brokenReport.includes('site.json'), '読めないファイル名を新しい節に書く');
+      assert(brokenReport.includes('## 更新候補（上位 10）'), '壊れていても最後の節まで出る');
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+
+    // R7-8 新しい節の計算が例外を出してもレポートは最後まで出る
+    {
+      const evil = {};
+      Object.defineProperty(evil, 'site', { enumerable: true, get() { throw new Error('trend boom'); } });
+      Object.defineProperty(evil, 'pages', { enumerable: true, get() { throw new Error('trend boom'); } });
+      const md = reporter.buildReport({
+        latest: minimalLatest, queries: [], pages: [], daily: evil,
+        changes: [{ date: '2026-12-01', page: '/blog/x/', pr: [1], change: 'x' }],
+      });
+      assert(md.includes('## 直近の変化と点検'), '例外でも見出しは出る');
+      assert(md.includes('（この節を作れませんでした。data/search-console/daily/ と changes.json の中身を確かめてください）'),
+        '例外のときは決まった 1 行');
+      assert(!md.includes('trend boom') && !md.includes('Error:'), '例外の文は出さない');
+      assert(md.includes('## 更新候補（上位 10）'), '後ろの節まで続く');
+    }
   }
 
   console.log('');

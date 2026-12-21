@@ -20,6 +20,7 @@
 const fs = require('fs');
 const path = require('path');
 const { prune } = require('./fetch-search-console');
+const { isYmd, assertKeepsDates, stringifyDaily } = require('./lib/daily-store');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_ROOT = path.join(ROOT, 'data', 'bing-webmaster');
@@ -112,7 +113,10 @@ function jsonText(value) {
  * 日付フォルダも、確かめが通ったあとに作る。
  */
 function writeJsonFiles(entries, apiKey) {
-  const prepared = entries.map(([filePath, value]) => [filePath, guardJson(jsonText(value), apiKey)]);
+  const prepared = entries.map(([filePath, value]) => {
+    const text = typeof value === 'string' ? value : jsonText(value);
+    return [filePath, guardJson(text, apiKey)];
+  });
   for (const [filePath, text] of prepared) {
     fs.mkdirSync(path.dirname(filePath), { recursive: true });
     fs.writeFileSync(filePath, text);
@@ -436,6 +440,153 @@ function shapeLine(name, rawRows, { dropped = 0, duplicates = 0, conflicts = 0 }
   return parts.join('、');
 }
 
+const DAILY_NOTE = 'Bing の日別の数。日付は UTC の暦日。traffic は [表示, クリック]、crawl は巡回の数。';
+
+function isPlainObject(value) {
+  return Boolean(value) && typeof value === 'object' && !Array.isArray(value);
+}
+
+function isCount(value) {
+  return typeof value === 'number' && Number.isInteger(value) && value >= 0;
+}
+
+function validateDailyDocument(doc) {
+  if (!isPlainObject(doc)) return false;
+  if (!isPlainObject(doc.traffic) || !isPlainObject(doc.crawl)) return false;
+  for (const [date, value] of Object.entries(doc.traffic)) {
+    if (!isYmd(date)) return false;
+    if (!Array.isArray(value) || value.length !== 2 || !value.every(isCount)) return false;
+  }
+  for (const [date, value] of Object.entries(doc.crawl)) {
+    if (!isYmd(date)) return false;
+    if (!isPlainObject(value)) return false;
+    if (!Object.values(value).every(isCount)) return false;
+  }
+  return true;
+}
+
+function sortObject(object) {
+  const out = {};
+  for (const key of Object.keys(object || {}).sort()) out[key] = object[key];
+  return out;
+}
+
+function readJsonQuietly(filePath) {
+  if (!fs.existsSync(filePath)) return null;
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (_) {
+    return null;
+  }
+}
+
+/** 初回だけ、既存の日付フォルダの traffic.json・crawl.json から集める（新しいフォルダが勝つ）。 */
+function collectFolderDaily(outRoot) {
+  const traffic = {};
+  const crawl = {};
+  if (!fs.existsSync(outRoot)) return { traffic, crawl };
+  const dirs = fs.readdirSync(outRoot).filter(name => /^\d{8}$/.test(name)).sort();
+  for (const dir of dirs) {
+    const trafficDoc = readJsonQuietly(path.join(outRoot, dir, 'traffic.json'));
+    if (trafficDoc && Array.isArray(trafficDoc.rows)) {
+      for (const row of trafficDoc.rows) {
+        if (!isPlainObject(row) || !isYmd(row.date)) continue;
+        if (!isCount(row.impressions) || !isCount(row.clicks)) continue;
+        traffic[row.date] = [row.impressions, row.clicks];
+      }
+    }
+    const crawlDoc = readJsonQuietly(path.join(outRoot, dir, 'crawl.json'));
+    if (crawlDoc && Array.isArray(crawlDoc.rows)) {
+      for (const row of crawlDoc.rows) {
+        if (!isPlainObject(row) || !isYmd(row.date)) continue;
+        const rest = {};
+        let valid = true;
+        for (const [key, value] of Object.entries(row)) {
+          if (key === 'date') continue;
+          if (!isCount(value)) { valid = false; break; }
+          rest[key] = value;
+        }
+        if (!valid) continue;
+        crawl[row.date] = rest;
+      }
+    }
+  }
+  return { traffic, crawl };
+}
+
+/**
+ * daily.json の新しい内容を作る。既存の daily.json が読めない・形が違うときは
+ * 書かずに skipped を返す（警告を出す）。
+ */
+function buildDailyUpdate({ outRoot, siteUrl, now, trafficRows, crawlRows, log, apiKey }) {
+  const skipped = { entryText: null, info: { status: 'skipped', first_date: null, last_date: null, days: 0 } };
+  const dailyPath = path.join(outRoot, 'daily.json');
+  let existing = null;
+  if (fs.existsSync(dailyPath)) {
+    let parsed = null;
+    try {
+      parsed = JSON.parse(fs.readFileSync(dailyPath, 'utf8'));
+    } catch (_) {
+      parsed = null;
+    }
+    if (!validateDailyDocument(parsed)) {
+      if (log) emit(log, '::warning::[bing] daily.json を読めないため、日別の蓄積を更新しません', apiKey);
+      return skipped;
+    }
+    existing = parsed;
+  }
+
+  let traffic = {};
+  let crawl = {};
+  if (existing) {
+    for (const [date, value] of Object.entries(existing.traffic)) traffic[date] = value;
+    for (const [date, value] of Object.entries(existing.crawl)) crawl[date] = value;
+  } else {
+    const collected = collectFolderDaily(outRoot);
+    traffic = collected.traffic;
+    crawl = collected.crawl;
+  }
+
+  const beforeTraffic = Object.keys(traffic);
+  const beforeCrawl = Object.keys(crawl);
+  for (const row of trafficRows) traffic[row.date] = [row.impressions, row.clicks];
+  for (const row of crawlRows) {
+    const rest = {};
+    for (const [key, value] of Object.entries(row)) {
+      if (key !== 'date') rest[key] = value;
+    }
+    crawl[row.date] = rest;
+  }
+  traffic = sortObject(traffic);
+  crawl = sortObject(crawl);
+  try {
+    assertKeepsDates(beforeTraffic, Object.keys(traffic), 'daily.json traffic');
+    assertKeepsDates(beforeCrawl, Object.keys(crawl), 'daily.json crawl');
+  } catch (_) {
+    if (log) emit(log, '::warning::[bing] daily.json の日付が減るため、日別の蓄積を更新しません', apiKey);
+    return skipped;
+  }
+
+  const dates = Object.keys(traffic);
+  const firstDate = dates.length ? dates[0] : null;
+  const lastDate = dates.length ? dates[dates.length - 1] : null;
+  const content = {
+    version: 1,
+    site_url: siteUrl,
+    note: DAILY_NOTE,
+    traffic_fields: ['impressions', 'clicks'],
+    updated_at: now.toISOString(),
+    first_date: firstDate,
+    last_date: lastDate,
+    traffic,
+    crawl,
+  };
+  return {
+    entryText: stringifyDaily(content, ['traffic', 'crawl']),
+    info: { status: 'updated', first_date: firstDate, last_date: lastDate, days: dates.length },
+  };
+}
+
 /**
  * @param {object} options
  *   env, now, fetchImpl, outRoot, log, retryDelays, timeoutMs（試験で差し替える）
@@ -599,6 +750,13 @@ async function run(options = {}) {
     };
   }
 
+  const dailyUpdate = buildDailyUpdate({
+    outRoot, siteUrl, now,
+    trafficRows: trafficDedupe.rows,
+    crawlRows: crawlDedupe.rows,
+    log, apiKey,
+  });
+
   const dirName = stamp(now);
   const entries = [];
   const files = {};
@@ -612,6 +770,7 @@ async function run(options = {}) {
   if (normalized.pages) add('pages', { site_url: siteUrl, window, rows: pagesOut });
   if (normalized.crawl) add('crawl', { site_url: siteUrl, window, rows: crawlInWindow });
   if (normalized.feeds) add('feeds', { site_url: siteUrl, rows: normalized.feeds.rows });
+  if (dailyUpdate.entryText) entries.push([path.join(outRoot, 'daily.json'), dailyUpdate.entryText]);
   entries.push([path.join(outRoot, 'latest.json'), {
     fetched_at: now.toISOString(),
     site_url: siteUrl,
@@ -619,6 +778,7 @@ async function run(options = {}) {
     totals,
     files,
     sections,
+    daily: dailyUpdate.info,
   }]);
 
   // 全部の JSON を先に作って確かめてから、日付フォルダを作って書き始める（R13）。
@@ -630,7 +790,7 @@ async function run(options = {}) {
     + `検索語 ${n(queriesOut.length)} 行 ／ ページ ${n(pagesOut.length)} 行）`, apiKey);
 
   return {
-    status: 'fetched', siteUrl, dir: dirName, window, totals, files, sections, removed,
+    status: 'fetched', siteUrl, dir: dirName, window, totals, files, sections, removed, daily: dailyUpdate.info,
   };
 }
 
