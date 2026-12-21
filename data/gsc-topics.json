@@ -221,7 +221,55 @@
       "status": "rejected",
       "rejected_at": "2026-12-19",
       "reject_reason": "既存の美容室の経費記事（salon-expenses-deductible-list、2026-12-14／suggest-salon-biyoushitsu-a6bfe4、2026-09-07）が同じ主題を扱う"
+    },
+    {
+      "slug": "gsc-16d9bce3",
+      "phrases": [
+        "小規模宅地の特例 同居"
+      ],
+      "impressions": 12,
+      "position": 74,
+      "page": "https://mori-zeirishi.net/blog/inheritance-tax-small-land-eligibility/",
+      "persona": "inheritance_client",
+      "tax_domain": "inheritance_tax",
+      "category": "相続",
+      "article_type": "basic_explainer",
+      "primary_question": "小規模宅地等の特例は、相続人が被相続人と同居していた場合に適用できますか？",
+      "reader_problem": "同居していた親族が特例の対象になる条件や、相続後に必要な手続きを知りたい。",
+      "selected_at": "2026-12-20T22:21:51.561Z"
+    },
+    {
+      "slug": "gsc-9a7da91d",
+      "phrases": [
+        "美容室 経費"
+      ],
+      "impressions": 12,
+      "position": 32,
+      "page": "https://mori-zeirishi.net/blog/macro/salon/",
+      "persona": "beauty_salon_owner",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "美容室の経営で、どのような支出を経費にできますか？",
+      "reader_problem": "材料費や備品代など、店の支出をどこまで経費として計上できるか判断に迷っている。",
+      "selected_at": "2026-12-20T22:21:51.561Z"
+    },
+    {
+      "slug": "gsc-aca2b7f3",
+      "phrases": [
+        "土地 取得価額に含めるもの"
+      ],
+      "impressions": 11,
+      "position": 53.1,
+      "page": "https://mori-zeirishi.net/blog/deepdive-beauty_salon_owner-acquisition-cost-inclusion-guide/",
+      "persona": "general_corporation",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "法人税",
+      "article_type": "basic_explainer",
+      "primary_question": "土地の取得価額には、購入代金以外にどのような費用を含めますか？",
+      "reader_problem": "土地の購入に伴う仲介手数料や登記費用などを、取得価額に含めるべきか費用計上できるのか迷っている。",
+      "selected_at": "2026-12-20T22:21:51.561Z"
     }
   ],
-  "updated_at": "2026-12-14T08:40:59.650Z"
+  "updated_at": "2026-12-20T22:21:51.561Z"
 }
