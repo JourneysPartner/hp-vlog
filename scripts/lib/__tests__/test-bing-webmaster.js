@@ -1190,7 +1190,7 @@ async function runFetcher(fake, options = {}) {
     bing.latest.sections.pages = { status: 'ok', weeks: 3, date_max: '2026-12-11' };
     bing.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-18' };
     const text = buildSection({ bing });
-    const expected = 'Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-11）。検索語の表（最新の週の日付 2026-12-18）より新しい週は、Bing がまだ返していません。';
+    const expected = 'Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-11）。検索語の表は 2026-12-18 の週までありますが、ページ別の 2026-12-11 より後の週は、Bing がまだ返していません。';
     const pagePart = text.split('### ページの上位 20（クリック順）')[1].split('### 巡回とサイトマップ')[0];
     assert(pagePart.startsWith(`\n\n${expected}\n\n| ページ |`),
       'ページ別の表の前に注記の 1 行と空行（見出しの空行のあと）');
@@ -1201,21 +1201,21 @@ async function runFetcher(fake, options = {}) {
     sameWeek.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-18' };
     const sameText = buildSection({ bing: sameWeek });
     assert(sameText.includes('Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-18）。')
-      && !sameText.includes('より新しい週は、Bing がまだ返していません。'), '同じ日付なら後半を付けない');
+      && !sameText.includes('Bing がまだ返していません。'), '同じ日付なら後半を付けない');
 
     const olderQueries = bingFixture();
     olderQueries.latest.sections.pages = { status: 'ok', weeks: 3, date_max: '2026-12-18' };
     olderQueries.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-11' };
     const olderText = buildSection({ bing: olderQueries });
     assert(olderText.includes('Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-18）。')
-      && !olderText.includes('より新しい週は、Bing がまだ返していません。'), '検索語のほうが古ければ後半を付けない');
+      && !olderText.includes('Bing がまだ返していません。'), '検索語のほうが古ければ後半を付けない');
 
     const noDate = bingFixture();
     noDate.latest.sections.pages = { status: 'ok', weeks: 3 };
     noDate.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-18' };
     const noDateText = buildSection({ bing: noDate });
     assert(noDateText.includes('Bing のページ別も週ごとの数です（期間内の週 3）。')
-      && !noDateText.includes('、最新の週の日付') && !noDateText.includes('より新しい週は、Bing がまだ返していません。'),
+      && !noDateText.includes('、最新の週の日付') && !noDateText.includes('Bing がまだ返していません。'),
     'pages の date_max が無いときは日付と後半を書かない');
 
     const noWeeks = buildSection();

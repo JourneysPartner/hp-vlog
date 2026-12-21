@@ -484,7 +484,7 @@ function buildBingSection({ bing = null, gscLatest = null, gscPages = null } = {
       const queriesDateMax = typeof queriesSection.date_max === 'string' && isYmd(queriesSection.date_max)
         ? queriesSection.date_max : null;
       if (pagesDateMax && queriesDateMax && queriesDateMax > pagesDateMax) {
-        line += `検索語の表（最新の週の日付 ${queriesDateMax}）より新しい週は、Bing がまだ返していません。`;
+        line += `検索語の表は ${queriesDateMax} の週までありますが、ページ別の ${pagesDateMax} より後の週は、Bing がまだ返していません。`;
       }
       lines.push(line);
       lines.push('');
