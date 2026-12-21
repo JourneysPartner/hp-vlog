@@ -662,6 +662,395 @@ function fakeFetch({ failDomainProperty = false } = {}) {
   }
 
   console.log('');
+  console.log('=== 11. 週次レポート: 冒頭の要約と「直近の変化と点検」（02 R1〜R7） ===');
+  {
+    const store = require(path.join(ROOT, 'scripts/lib/daily-store'));
+    const trends = require(path.join(ROOT, 'scripts/lib/search-trends'));
+    const { addDays } = store;
+    const L = '2026-12-17';
+    const FIRST = addDays(L, -55);
+    function fillDays(firstDate, lastDate, fn) {
+      const out = {};
+      const total = store.daysBetween(firstDate, lastDate);
+      for (let i = 0; i <= total; i++) {
+        const date = addDays(firstDate, i);
+        out[date] = fn(date, i);
+      }
+      return out;
+    }
+    function dailyWithPages(siteDays, pageDateValues) {
+      const dates = Object.keys(siteDays).sort();
+      const pages = {};
+      for (const [page, dateMap] of Object.entries(pageDateValues || {})) {
+        for (const [date, value] of Object.entries(dateMap || {})) {
+          const month = date.slice(0, 7);
+          if (!pages[month]) pages[month] = { version: 1, month, fields: ['clicks', 'impressions', 'position'], pages: {} };
+          if (!pages[month].pages[page]) pages[month].pages[page] = {};
+          pages[month].pages[page][date] = value;
+        }
+      }
+      return {
+        site: { version: 1, first_date: dates[0], last_date: dates[dates.length - 1], days: siteDays },
+        pages,
+      };
+    }
+    function sectionOf(markdown, heading) {
+      const start = markdown.indexOf(`### ${heading}`);
+      if (start < 0) return '';
+      const rest = markdown.slice(start + heading.length + 4);
+      const next = rest.search(/\n### /);
+      return next < 0 ? rest : rest.slice(0, next);
+    }
+    const minimalLatest = {
+      fetched_at: '2026-12-21T04:00:00.000Z',
+      range: { start: '2026-11-20', end: '2026-12-17' },
+      property: 'https://mori-zeirishi.net/',
+    };
+    const zeroDaily = dailyWithPages(fillDays(FIRST, L, () => [0, 0, 0]), {});
+
+    assert(typeof trends.buildTrendSummaryLines === 'function' && typeof trends.buildTrendSections === 'function'
+      && typeof trends.aggregateWindow === 'function' && typeof trends.comparePages === 'function'
+      && typeof trends.selectLowCtrPages === 'function' && typeof trends.selectMultiUrlQueries === 'function'
+      && typeof trends.compareChanges === 'function', 'search-trends の関数を export する');
+    assert(trends.DROP_MIN_PREV_IMPRESSIONS === 20 && trends.LOW_CTR_MAX_POSITION === 8
+      && trends.LOW_CTR_MIN_IMPRESSIONS === 50 && trends.LOW_CTR_MAX_CTR === 0.02
+      && trends.MULTI_URL_MIN_IMPRESSIONS === 3 && trends.SITELINK_MAX_POSITION === 1.5
+      && trends.TREND_WINDOW_DAYS === 28 && trends.BING_DAILY_COMPARE_MIN_DAYS === 56,
+    'しきい値の定数を export する');
+
+    // R7-1 (a) 56 日分のサイト全体
+    {
+      const siteDays = fillDays(FIRST, L, date => (date <= addDays(L, -28)
+        ? [2, 10, 10]
+        : (date <= addDays(L, -14) ? [4, 20, 4] : [2, 5, 10])));
+      const daily = dailyWithPages(siteDays, {});
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily });
+      const section = sectionOf(md, 'サイト全体（直近 28 日と前の 28 日）');
+      assert(section.includes('日別データ（米国太平洋時間の暦日）で、最後の確定日 2026-12-17 までの 28 日と、その前の 28 日を比べます。'),
+        '(a) 説明の行');
+      assert(section.includes('| 指標 | 直近 28 日 | 前の 28 日 | 差 | 増減率 |'), '(a) 表の見出し');
+      assert(section.includes('| クリック | 84 | 56 | +28 | +50.0% |'), '(a) クリックの合計・差・増減率');
+      assert(section.includes('| 表示 | 350 | 280 | +70 | +25.0% |'), '(a) 表示の合計・差・増減率');
+      assert(section.includes('| CTR | 24.0% | 20.0% | +4.0pt | — |'), '(a) CTR の差はポイント');
+      assert(section.includes('| 平均順位 | 5.2 | 10.0 | 4.8 位改善 | — |'), '(a) 表示で重み付けした平均順位と改善');
+      const lines = md.split('\n');
+      assert(lines[6] === '- 直近 28 日（2026-11-20〜2026-12-17、日別）: クリック 84（前の 28 日比 +50.0%）／表示 350（+25.0%）／平均順位 5.2（前 10.0）',
+        '要約 7 行目に直近 28 日の数と比');
+
+      const downDays = fillDays(FIRST, L, date => (date <= addDays(L, -28) ? [4, 20, 4] : [2, 10, 10]));
+      const down = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: dailyWithPages(downDays, {}) });
+      const downSection = sectionOf(down, 'サイト全体（直近 28 日と前の 28 日）');
+      assert(downSection.includes('| クリック | 56 | 112 | −56 | −50.0% |'), '(a) 減った差は − で書く');
+      assert(downSection.includes('| 平均順位 | 10.0 | 4.0 | 6.0 位悪化 | — |'), '(a) 順位が大きくなったら悪化');
+
+      const shortStart = addDays(L, -27);
+      const shortDays = fillDays(shortStart, L, () => [1, 10, 5]);
+      const shortDaily = dailyWithPages(shortDays, {});
+      const shortMd = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: shortDaily });
+      const shortSection = sectionOf(shortMd, 'サイト全体（直近 28 日と前の 28 日）');
+      assert(shortSection.includes(`前の 28 日はデータが足りません（日別データは ${shortStart} から）`),
+        '(a) 前の 28 日が足りないときの文');
+      assert(shortSection.includes('直近 28 日: クリック 28 ／ 表示 280 ／ CTR 10.0% ／ 平均順位 5.0'),
+        '(a) 足りないときは直近 28 日の数だけ');
+      const shortLines = shortMd.split('\n');
+      assert(shortLines[6].includes('（前の 28 日はデータ不足）') && shortLines[6].includes('（前 —）'),
+        '要約の比は「前の 28 日はデータ不足」');
+
+      const noDaily = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [] });
+      assert(sectionOf(noDaily, 'サイト全体（直近 28 日と前の 28 日）')
+        .includes('（日別データはまだありません。次の取り込みで最大 16 か月分をさかのぼって取ります）'),
+      '(a) 日別データが無いときの文');
+
+      const weird = trends.aggregateWindow({
+        '2026-12-17': ['x', -5, -2],
+        '2026-12-16': [3, 10, 4],
+      }, '2026-12-16', '2026-12-17');
+      assert(weird.clicks === 3 && weird.impressions === 10 && weird.position === 4 && weird.days === 2,
+        '数でない値・負の数は 0 として扱う');
+    }
+
+    // R7-2 (b) 落ちたページ
+    {
+      const prev = addDays(L, -28);
+      const pageData = {
+        '/blog/drop-big/': { [prev]: [10, 100, 5], [L]: [2, 90, 6] },
+        '/blog/at-threshold/': { [prev]: [4, 20, 5], [L]: [1, 10, 6] },
+        '/blog/drop-mid/': { [prev]: [5, 50, 5], [L]: [3, 30, 6] },
+        '/blog/tie-a/': { [prev]: [5, 40, 5], [L]: [3, 30, 6] },
+        '/blog/tie-b/': { [prev]: [5, 40, 5], [L]: [3, 30, 6] },
+        '/blog/drop-small/': { [prev]: [4, 40, 5], [L]: [2, 35, 6] },
+        '/blog/below/': { [prev]: [5, 19, 5], [L]: [0, 0, 6] },
+        '/blog/no-change/': { [prev]: [5, 50, 5], [L]: [6, 60, 5] },
+      };
+      for (let i = 1; i <= 5; i++) {
+        pageData[`/blog/extra-0${i}/`] = { [prev]: [5, 30, 5], [L]: [4, 25, 6] };
+      }
+      const daily = dailyWithPages(fillDays(FIRST, L, () => [0, 0, 0]), pageData);
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily });
+      const section = sectionOf(md, '落ちたページ（前の 28 日より減った順、上位 10）');
+      assert(section.includes('前の 28 日の表示が 20 回以上で、クリックか表示が減ったページです。'), '(b) 条件の説明');
+      assert(section.includes('| ページ | 種別 | クリック 前→今 | 表示 前→今 | 平均順位 前→今 |'), '(b) 表の見出し');
+      assert(section.includes('| /blog/drop-big/ | 記事 | 10→2 | 100→90 | 5.0→6.0 |'), '(b) 行の形');
+      assert(!section.includes('/blog/below/'), '前の表示 19 回は出ない');
+      assert(section.includes('/blog/at-threshold/'), '前の表示 20 回は出る');
+      assert(!section.includes('/blog/no-change/'), '減っていないページは出ない');
+      const order = ['/blog/drop-big/', '/blog/at-threshold/', '/blog/drop-mid/', '/blog/tie-a/', '/blog/tie-b/', '/blog/drop-small/', '/blog/extra-01/'];
+      const positions = order.map(name => section.indexOf(name));
+      assert(positions.every((value, index) => value >= 0 && (index === 0 || value > positions[index - 1])),
+        '並び: クリックの減少 → 表示の減少 → パスの文字順');
+      const rows = section.split('\n').filter(line => line.startsWith('| /blog/'));
+      assert(rows.length === 10, `上位 10 で切る（${rows.length} 行）`);
+      assert(section.includes('/blog/extra-04/') && !section.includes('/blog/extra-05/'), '11 件目以降は出ない');
+      const summaryLine = md.split('\n')[7];
+      assert(summaryLine.startsWith('- 落ちたページ: 11 件（最も減ったのは /blog/drop-big/ クリック 10→2、表示 100→90）'),
+        '要約 8 行目に落ちたページの数と最も減ったページ');
+
+      const noDropped = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: zeroDaily });
+      assert(sectionOf(noDropped, '落ちたページ（前の 28 日より減った順、上位 10）').includes('（該当なし）'),
+        '(b) 該当なし');
+      assert(noDropped.split('\n')[7] === '- 落ちたページ: なし', '0 件なら要約は「なし」');
+    }
+
+    // R7-3 (c) 上位なのにクリックが少ないページ
+    {
+      const url = slug => `https://mori-zeirishi.net${slug}`;
+      const pages = [
+        { page: url('/blog/pos-8/'), impressions: 100, clicks: 1, position: 8.0 },
+        { page: url('/blog/pos-81/'), impressions: 100, clicks: 1, position: 8.1 },
+        { page: url('/blog/imp-50/'), impressions: 50, clicks: 0, position: 5.0 },
+        { page: url('/blog/imp-49/'), impressions: 49, clicks: 0, position: 5.0 },
+        { page: url('/blog/ctr-20/'), impressions: 100, clicks: 2, position: 5.0 },
+        { page: url('/blog/ctr-199/'), impressions: 10000, clicks: 199, position: 5.0 },
+        { page: url('/blog/hash/#x/'), impressions: 100, clicks: 1, position: 5.0 },
+        { page: url('/blog/no-query/'), impressions: 60, clicks: 0, position: 7.0 },
+      ];
+      const queryPages = [
+        { query: '語A', page: url('/blog/pos-8/'), impressions: 50, clicks: 1, position: 3 },
+        { query: '語B', page: url('/blog/pos-8/'), impressions: 40, clicks: 1, position: 4 },
+        { query: '語C', page: url('/blog/pos-8/'), impressions: 30, clicks: 1, position: 5 },
+        { query: '語D', page: url('/blog/pos-8/'), impressions: 20, clicks: 0, position: 6 },
+        { query: '断片語', page: url('/blog/pos-8/#frag/'), impressions: 999, clicks: 9, position: 2 },
+      ];
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages, queryPages });
+      const section = sectionOf(md, '上位なのにクリックが少ないページ');
+      assert(section.includes('平均順位 8.0 位以内・表示 50 回以上で、CTR が 2.0% 未満のページです。題名と説明文（検索結果に出る文）の見直し候補です。'),
+        '(c) 条件の説明');
+      assert(section.includes('| ページ | 種別 | 表示 | クリック | CTR | 平均順位 | 主な検索語 |'), '(c) 表の見出し');
+      assert(section.includes('/blog/pos-8/'), '順位 8.0 は出る');
+      assert(!section.includes('/blog/pos-81/'), '順位 8.1 は出ない');
+      assert(section.includes('/blog/imp-50/'), '表示 50 回は出る');
+      assert(!section.includes('/blog/imp-49/'), '表示 49 回は出ない');
+      assert(!section.includes('/blog/ctr-20/'), 'CTR 2.0% ちょうどは出ない');
+      assert(section.includes('/blog/ctr-199/'), 'CTR 1.99% は出る');
+      assert(!section.includes('/blog/hash/#x/'), '# 付きは出ない');
+      const posRow = section.split('\n').find(line => line.startsWith('| https://mori-zeirishi.net/blog/pos-8/ |'));
+      assert(posRow && posRow.endsWith('| 記事 | 100 | 1 | 1.0% | 8.0 | 語A、語B、語C |'), '主な検索語は表示の多い順に 3 つ');
+      assert(posRow && !posRow.includes('語D') && !posRow.includes('断片語'), '4 つ目と # 付きの語は出さない');
+      const noQueryRow = section.split('\n').find(line => line.startsWith('| https://mori-zeirishi.net/blog/no-query/ |'));
+      assert(noQueryRow && noQueryRow.endsWith('| （伏せられています） |'), '検索語が無ければ伏せられています');
+      assert(!section.includes('NaN'), 'NaN を出さない');
+    }
+
+    // R7-4 (d) 同じ検索語で複数の URL
+    {
+      const qrow = (query, slug, impressions, position) => ({
+        query, page: `https://mori-zeirishi.net/blog/${slug}/`, impressions, clicks: 0, position,
+      });
+      const queryPages = [
+        qrow('複数語', 'multi-a', 10, 12), qrow('複数語', 'multi-b', 5, 40),
+        qrow('片方2回', 'two-a', 2, 12), qrow('片方2回', 'two-b', 10, 20),
+        { query: '断片', page: 'https://mori-zeirishi.net/blog/frag-a/', impressions: 10, clicks: 0, position: 12 },
+        { query: '断片', page: 'https://mori-zeirishi.net/blog/frag-a/#x/', impressions: 100, clicks: 0, position: 30 },
+        qrow('サイトリンク', 'site-a', 10, 1.0), qrow('サイトリンク', 'site-b', 5, 1.5),
+        qrow('サイトリンク外れ', 'out-a', 10, 1.5), qrow('サイトリンク外れ', 'out-b', 5, 1.6),
+        qrow('断片混じり', 'mix-a', 10, 10), qrow('断片混じり', 'mix-b', 5, 20),
+        { query: '断片混じり', page: 'https://mori-zeirishi.net/blog/mix-c/#x/', impressions: 100, clicks: 0, position: 30 },
+      ];
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], queryPages });
+      const section = sectionOf(md, '同じ検索語で複数の URL が出ている語');
+      assert(section.includes('表示 3 回以上の URL が 2 つ以上ある検索語です（全部 1.5 位以内の語はサイトリンクとみて除きます）。どちらを主にするか、統合や内部リンクで寄せるかの候補です。'),
+        '(d) 説明の行');
+      assert(section.includes('| 検索語 | 表示の合計 | URL の数 | URL（表示・平均順位） |'), '(d) 表の見出し');
+      assert(section.includes('| 複数語 | 15 | 2 | /blog/multi-a/（表示 10・12.0 位）、/blog/multi-b/（表示 5・40.0 位） |'),
+        '2 つの URL の語と URL 列の形');
+      assert(!section.includes('片方2回'), '表示 3 回未満の URL は数えない');
+      assert(!/^\| 断片 \|/m.test(section), '# 付きの URL は数えない');
+      assert(!/^\| サイトリンク \|/m.test(section), '全部 1.5 位以内の語は出ない');
+      assert(/^\| サイトリンク外れ \|/m.test(section), '1.5 位より後ろがあれば出す');
+      const mixRow = section.split('\n').find(line => line.startsWith('| 断片混じり |'));
+      assert(mixRow && mixRow.includes('| 2 |') && !mixRow.includes('#'), '混じっていても # 付きは数えない');
+
+      const noQueryPages = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], queryPages: null });
+      assert(sectionOf(noQueryPages, '同じ検索語で複数の URL が出ている語').includes('（検索語×ページのデータがありません）'),
+        'queryPages が無いときの文');
+      const noMatch = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], queryPages: [qrow('単独', 'only-a', 10, 20)] });
+      assert(sectionOf(noMatch, '同じ検索語で複数の URL が出ている語').includes('（該当なし）'), '(d) 該当なし');
+    }
+
+    // R7-5 (e) 変更の前後
+    {
+      const pageData = {
+        '/blog/changed/': {
+          '2026-11-03': [40, 200, 6],
+          '2026-12-01': [999, 9999, 1],
+          '2026-12-02': [16, 40, 4],
+        },
+        '/blog/old/': {
+          '2026-11-10': [16, 80, 6],
+          '2026-12-02': [8, 24, 6],
+        },
+      };
+      const daily = dailyWithPages(fillDays('2026-09-01', L, () => [0, 0, 0]), pageData);
+      const changes = [
+        { date: '2026-12-01', page: '/blog/changed/', pr: [746, 750], change: '見直し', merged_from: ['/blog/old/'] },
+        { date: '2026-12-07', page: '/blog/ten-days/', pr: [751], change: '10 日だけ' },
+        { date: '2026-12-17', page: '/blog/after-zero/', pr: 752, change: '変更日の直後' },
+        { date: '2026-09-10', page: '/blog/start-edge/', pr: [755], change: '始まりにかかる' },
+        { date: '2026-08-20', page: '/blog/before-zero/', pr: [756], change: '前がゼロ' },
+      ];
+      const md = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily, changes });
+      const section = sectionOf(md, '変更の前後（data/search-console/changes.json）');
+      assert(section.includes('変更日（本番に出した日、日本時間）の前 28 日と、翌日から最大 28 日を、ページ別の日別データで比べます。変更日そのものは入れません。日数が違うので 1 日あたりで比べます。季節や他の変更の影響も入るため、目安です。'),
+        '(e) 説明 1 行目');
+      assert(section.includes('統合した変更は、転送した旧 URL の数も前後とも合算しています。'), '(e) 説明 2 行目');
+      assert(section.includes('| 変更日 | PR | ページ | 内容 | 前（日数） | 後（日数） | クリック/日 前→後 | 表示/日 前→後 | 平均順位 前→後 |'), '(e) 表の見出し');
+      const row = line => section.split('\n').find(item => item.startsWith(`| ${line} |`));
+      const changed = row('2026-12-01');
+      assert(changed && changed.includes('| #746・#750 | /blog/changed/ | 見直し | 28 日 | 16 日 | 2.0→1.5 | 10.0→4.0 | 6.0→4.8 |'),
+        `前後の窓・merged_from の合算・1 日あたり・PR の書き方（${changed}）`);
+      assert(!section.includes('999') && !section.includes('9,999'), '変更日そのものは前後に入れない');
+      const tenDays = row('2026-12-07');
+      assert(tenDays && tenDays.includes('| 28 日 | 10 日 |'), '後が 10 日しか無いときの日数');
+      const afterZero = row('2026-12-17');
+      assert(afterZero && afterZero.includes('| 28 日 | まだありません |'), '後が 0 日なら「まだありません」');
+      const startEdge = row('2026-09-10');
+      assert(startEdge && startEdge.includes('| 9 日 | 28 日 |'), '前の窓が日別データの始まりにかかると 28 未満');
+      const beforeZero = row('2026-08-20');
+      assert(beforeZero && beforeZero.includes('| データなし | 17 日 |'), '前の日数も 0 なら「データなし」');
+      const dates = ['2026-12-17', '2026-12-07', '2026-12-01', '2026-09-10', '2026-08-20'].map(date => section.indexOf(`| ${date} |`));
+      assert(dates.every((value, index) => value >= 0 && (index === 0 || value > dates[index - 1])), '変更日の新しい順');
+
+      const weirdMd = reporter.buildReport({
+        latest: minimalLatest, queries: [], pages: [], daily,
+        changes: [
+          { date: '2026-12-01', page: '/blog/ok/', pr: 746, change: '正しい行' },
+          { date: '2026-13-40', page: '/blog/bad-date/', pr: [1], change: '日付が悪い' },
+          { date: '2026-12-01', page: 'blog/no-slash/', pr: [2], change: 'ページが悪い' },
+        ],
+      });
+      const weirdSection = sectionOf(weirdMd, '変更の前後（data/search-console/changes.json）');
+      assert(weirdSection.includes('（形の合わない行を 2 行飛ばしました）'), '形の悪い行を飛ばして数を書く');
+      assert(!weirdSection.includes('/blog/bad-date/') && !weirdSection.includes('blog/no-slash'), '飛ばした行は表に出ない');
+      assert(weirdMd.split('\n')[8].includes('変更の記録 1 件'), '要約の変更の記録は有効な行の数');
+
+      const emptyMd = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily });
+      assert(sectionOf(emptyMd, '変更の前後（data/search-console/changes.json）')
+        .includes('（変更の記録はまだありません。data/search-console/changes.json に足します）'), '変更の記録が無いときの文');
+      const noDailyMd = reporter.buildReport({ latest: minimalLatest, queries: [], pages: [], daily: null, changes });
+      assert(sectionOf(noDailyMd, '変更の前後（data/search-console/changes.json）').includes('（日別データはまだありません）'),
+        '日別データが無いときの文');
+
+      const sameDay = trends.compareChanges([
+        { date: '2026-12-01', page: '/blog/b/', pr: 1, change: 'b' },
+        { date: '2026-12-01', page: '/blog/a/', pr: 1, change: 'a' },
+      ], daily);
+      assert(sameDay.rows[0].page === '/blog/a/' && sameDay.rows[1].page === '/blog/b/', '同じ変更日ならページの文字順');
+    }
+
+    // R7-6 冒頭 12 行
+    {
+      const latest = { ...minimalLatest, fetched_at: '2026-12-21T04:00:00.000Z' };
+      const queries = [{ query: '検索語', impressions: 10, clicks: 1, position: 5 }];
+      const pages = [{ page: 'https://mori-zeirishi.net/blog/x/', clicks: 1, impressions: 10, position: 5 }];
+      const withDaily = reporter.buildReport({ latest, queries, pages, daily: zeroDaily });
+      const lines = withDaily.split('\n');
+      assert(lines.slice(0, 6).join('\n') === [
+        '# サーチコンソール 週次レポート',
+        '',
+        '- 取得日時: 2026-12-21T04:00:00.000Z',
+        '- 期間: 2026-11-20 〜 2026-12-17（28日）',
+        '- プロパティ: https://mori-zeirishi.net/',
+        '- 検索語 1 行 ／ ページ 1 行',
+      ].join('\n'), '1〜6 行目は今と同じ');
+      assert(lines[6].startsWith('- 直近 28 日（') && lines[7].startsWith('- 落ちたページ:') && lines[8].startsWith('- 上位なのにクリックが少ないページ'),
+        '7〜9 行目は要約');
+      assert(lines[9] === '' && lines[10] === '## 直近の変化と点検' && lines[11] === '', `11 行目が見出し（${lines[10]}）`);
+      assert((withDaily.match(/^## 直近の変化と点検$/gm) || []).length === 1, '見出しは 1 つだけ');
+
+      const withoutDaily = reporter.buildReport({ latest, queries, pages });
+      const noLines = withoutDaily.split('\n');
+      assert(noLines[6] === '- 日別の推移: 日別データはまだありません（次の取り込みで最大 16 か月分をさかのぼって取ります）'
+        && noLines[7] === '- 落ちたページ: 日別データ待ち'
+        && noLines[8].startsWith('- 上位なのにクリックが少ないページ')
+        && noLines[9] === '' && noLines[10] === '## 直近の変化と点検' && noLines[11] === '',
+      '日別データが無いときも 12 行の形が崩れない');
+    }
+
+    // R7-7 run() が日別・変更を読んで report.md に出す／壊れていても書く
+    {
+      const tmp = makeTemp('trend-report-run');
+      const dir = path.join(tmp, '20261214');
+      fs.mkdirSync(path.join(tmp, 'daily'), { recursive: true });
+      fs.mkdirSync(dir, { recursive: true });
+      fs.writeFileSync(path.join(tmp, 'latest.json'), JSON.stringify({
+        fetched_at: '2026-12-21T04:00:00.000Z',
+        range: { start: '2026-11-20', end: '2026-12-17' },
+        property: 'https://mori-zeirishi.net/',
+        files: { queries: '20261214/queries.json', pages: '20261214/pages.json', 'query-page': '20261214/query-page.json' },
+      }), 'utf8');
+      fs.writeFileSync(path.join(dir, 'queries.json'), JSON.stringify({ rows: [{ query: '検索語', impressions: 10, clicks: 1, position: 5 }] }), 'utf8');
+      fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify({ rows: [
+        { page: 'https://mori-zeirishi.net/blog/changed/', clicks: 1, impressions: 100, position: 8 },
+      ] }), 'utf8');
+      fs.writeFileSync(path.join(dir, 'query-page.json'), JSON.stringify({ rows: [
+        { query: '検索語', page: 'https://mori-zeirishi.net/blog/changed/', impressions: 100, clicks: 1, position: 8 },
+      ] }), 'utf8');
+      const siteDays = fillDays(FIRST, L, date => (date <= addDays(L, -28) ? [2, 10, 10] : [4, 20, 4]));
+      const daily = dailyWithPages(siteDays, {
+        '/blog/changed/': { [addDays(L, -28)]: [10, 100, 5], [L]: [2, 90, 6] },
+      });
+      fs.writeFileSync(path.join(tmp, 'daily', 'site.json'), JSON.stringify(daily.site), 'utf8');
+      for (const [month, file] of Object.entries(daily.pages)) {
+        fs.writeFileSync(path.join(tmp, 'daily', `pages-${month}.json`), JSON.stringify(file), 'utf8');
+      }
+      fs.writeFileSync(path.join(tmp, 'changes.json'), JSON.stringify({ changes: [
+        { date: '2026-12-01', page: '/blog/changed/', pr: [746], change: '見直し' },
+      ] }), 'utf8');
+      const res = reporter.run({ outRoot: tmp, bingRoot: path.join(tmp, 'no-bing'), log: () => {} });
+      const report = fs.readFileSync(path.join(tmp, 'report.md'), 'utf8');
+      assert(res.status === 'written' && report.includes('## 直近の変化と点検')
+        && report.includes('### サイト全体（直近 28 日と前の 28 日）')
+        && report.includes('| 変更日 | PR | ページ | 内容 |'), 'run() が daily と changes を読んで新しい節を出す');
+      assert(report.includes('| /blog/changed/ | 記事 | 10→2 | 100→90 | 5.0→6.0 |'), 'run() のレポートに落ちたページが出る');
+
+      fs.writeFileSync(path.join(tmp, 'daily', 'site.json'), '{broken', 'utf8');
+      const broken = reporter.run({ outRoot: tmp, bingRoot: path.join(tmp, 'no-bing'), log: () => {} });
+      const brokenReport = fs.readFileSync(path.join(tmp, 'report.md'), 'utf8');
+      assert(broken.status === 'written', 'site.json が壊れていても report.md を書く');
+      assert(brokenReport.includes('## 直近の変化と点検') && brokenReport.includes('読めませんでした')
+        && brokenReport.includes('site.json'), '読めないファイル名を新しい節に書く');
+      assert(brokenReport.includes('## 更新候補（上位 10）'), '壊れていても最後の節まで出る');
+      fs.rmSync(tmp, { recursive: true, force: true });
+    }
+
+    // R7-8 新しい節の計算が例外を出してもレポートは最後まで出る
+    {
+      const evil = {};
+      Object.defineProperty(evil, 'site', { enumerable: true, get() { throw new Error('trend boom'); } });
+      Object.defineProperty(evil, 'pages', { enumerable: true, get() { throw new Error('trend boom'); } });
+      const md = reporter.buildReport({
+        latest: minimalLatest, queries: [], pages: [], daily: evil,
+        changes: [{ date: '2026-12-01', page: '/blog/x/', pr: [1], change: 'x' }],
+      });
+      assert(md.includes('## 直近の変化と点検'), '例外でも見出しは出る');
+      assert(md.includes('（この節を作れませんでした。data/search-console/daily/ と changes.json の中身を確かめてください）'),
+        '例外のときは決まった 1 行');
+      assert(!md.includes('trend boom') && !md.includes('Error:'), '例外の文は出さない');
+      assert(md.includes('## 更新候補（上位 10）'), '後ろの節まで続く');
+    }
+  }
+
+  console.log('');
   console.log('=== 結果 ===');
   console.log(`PASS: ${passed} / FAIL: ${failed}`);
   process.exit(failed > 0 ? 1 : 0);

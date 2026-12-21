@@ -507,10 +507,11 @@ async function updateDaily({ fetchImpl, token, property, now, outRoot, log }) {
   };
   const siteText = stringifyDaily(siteContent, ['days']);
 
-  // すべて作って確かめてからまとめて書く
+  // すべて作って確かめてからまとめて書く。
+  // 月のファイルを先に書き、site.json は最後（site.json の有無で初回のさかのぼりか 2 回目以降かを決めるため）。
   fs.mkdirSync(dailyRoot, { recursive: true });
-  fs.writeFileSync(sitePath, siteText);
   for (const output of monthOutputs) fs.writeFileSync(output.filePath, output.text);
+  fs.writeFileSync(sitePath, siteText);
 
   const files = ['daily/site.json', ...monthOutputs.map(output => output.rel)];
   if (typeof log === 'function') {

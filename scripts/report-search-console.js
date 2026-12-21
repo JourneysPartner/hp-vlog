@@ -23,6 +23,8 @@ const { locateQuery } = require('./lib/query-placement');
 const { normalizeBold } = require('./lib/cjk-bold');
 const { hubMacroOf, assignHubMacro } = require('./lib/hub-membership');
 const { linkInternal, blogLinkTargets, readInternalLinkTerms, readInternalLinkPlacements } = require('./lib/internal-linker');
+const { readDailyGsc, addDays, isYmd } = require('./lib/daily-store');
+const { buildTrendSummaryLines, buildTrendSections, BING_DAILY_COMPARE_MIN_DAYS } = require('./lib/search-trends');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_ROOT = path.join(ROOT, 'data', 'search-console');
@@ -61,14 +63,25 @@ function readBingData(bingRoot) {
       if (typeof rel !== 'string' || !rel) return null;
       try { return readJson(path.join(bingRoot, rel)); } catch (_) { return null; }
     };
-    return {
+    const results = {
       latest,
       traffic: read('traffic'),
       queries: read('queries'),
       pages: read('pages'),
       crawl: read('crawl'),
       feeds: read('feeds'),
+      daily: null,
     };
+    const dailyPath = path.join(bingRoot, 'daily.json');
+    if (fs.existsSync(dailyPath)) {
+      try {
+        const parsed = readJson(dailyPath);
+        results.daily = parsed && typeof parsed === 'object' ? parsed : null;
+      } catch (_) {
+        results.daily = null;
+      }
+    }
+    return results;
   } catch (_) {
     return null;
   }
@@ -356,6 +369,45 @@ function bingIsStale(latest, gscLatest) {
   return (gscAt - bingAt) > 3 * 86400000;
 }
 
+function bingDailyRate(current, previous) {
+  const cur = Number(current || 0);
+  const prev = Number(previous || 0);
+  if (!(prev > 0)) return '—';
+  const rounded = Math.round(((cur - prev) / prev) * 1000) / 10;
+  if (rounded > 0) return `+${rounded.toFixed(1)}%`;
+  if (rounded < 0) return `−${Math.abs(rounded).toFixed(1)}%`;
+  return '+0.0%';
+}
+
+function bingDailyLine(daily) {
+  if (!daily || typeof daily !== 'object') return null;
+  const traffic = daily.traffic;
+  if (!traffic || typeof traffic !== 'object') return null;
+  const dates = Object.keys(traffic).filter(isYmd).sort();
+  if (!dates.length) return null;
+  const first = isYmd(daily.first_date) ? daily.first_date : dates[0];
+  const last = isYmd(daily.last_date) ? daily.last_date : dates[dates.length - 1];
+  const dayCount = dates.length;
+  if (dayCount < BING_DAILY_COMPARE_MIN_DAYS) {
+    return `- 日別の蓄積: ${first}〜${last}（${dayCount} 日。前の 28 日との比較は 56 日分たまってから）`;
+  }
+  const sumWindow = (start, end) => {
+    let impressions = 0;
+    let clicks = 0;
+    for (const [date, value] of Object.entries(traffic)) {
+      if (!isYmd(date) || date < start || date > end || !Array.isArray(value)) continue;
+      if (typeof value[0] === 'number' && Number.isFinite(value[0]) && value[0] >= 0) impressions += value[0];
+      if (typeof value[1] === 'number' && Number.isFinite(value[1]) && value[1] >= 0) clicks += value[1];
+    }
+    return { impressions, clicks };
+  };
+  const recent = sumWindow(addDays(last, -27), last);
+  const prev = sumWindow(addDays(last, -55), addDays(last, -28));
+  return `- 日別の蓄積: ${first}〜${last}（${dayCount} 日）。直近 28 日 表示 ${n(recent.impressions)} ／ クリック ${n(recent.clicks)}、`
+    + `前の 28 日 表示 ${n(prev.impressions)} ／ クリック ${n(prev.clicks)}`
+    + `（表示 ${bingDailyRate(recent.impressions, prev.impressions)}、クリック ${bingDailyRate(recent.clicks, prev.clicks)}）`;
+}
+
 /**
  * 「Bing の数字」の節（2026-11-13 bing-weekly R10）。
  * 置き場所は「索引の状態」の後、「更新候補（上位 10）」の前。
@@ -391,6 +443,8 @@ function buildBingSection({ bing = null, gscLatest = null, gscPages = null } = {
     const clicks = gscPages.reduce((sum, row) => sum + Number((row && row.clicks) || 0), 0);
     lines.push(`- 参考: Google（ページ別の合計、${gscLatest.range.start}〜${gscLatest.range.end}）表示 ${n(impressions)} ／ クリック ${n(clicks)}`);
   }
+  const dailyLine = bingDailyLine(bing.daily);
+  if (dailyLine) lines.push(dailyLine);
   lines.push('- AI の回答での引用（AI Performance）は API で取れないため、月 1 回 Bing の画面で確かめます。');
 
   const queryRows = bing.queries && Array.isArray(bing.queries.rows) ? bing.queries.rows : null;
@@ -604,6 +658,7 @@ function buildReport({
   queryPages = null,
   postContents = new Map(),
   linkTerms = [], placements = [], linkConfig = DEFAULT_LINK_CONFIG, bing = null, now = new Date(),
+  daily = null, changes = null, dailyError = null, changesError = null,
 }) {
   const byImp = [...queries].sort((a, b) => b.impressions - a.impressions);
   const top30 = byImp.slice(0, 30);
@@ -632,6 +687,20 @@ function buildReport({
   lines.push(`- 期間: ${latest.range.start} 〜 ${latest.range.end}（28日）`);
   lines.push(`- プロパティ: ${latest.property}`);
   lines.push(`- 検索語 ${n(queries.length)} 行 ／ ページ ${n(pages.length)} 行`);
+  // 冒頭の要約 3 行と新しい節。壊れていてもレポート全体は止めない（R5）。
+  try {
+    lines.push(...buildTrendSummaryLines({ daily, changes, pages, queryPages, dailyError, changesError }));
+  } catch (_) {
+    lines.push('- 日別の推移: —', '- 落ちたページ: —',
+      '- 上位なのにクリックが少ないページ — 件 ／ 同じ検索語で複数の URL — 語 ／ 変更の記録 — 件');
+  }
+  lines.push('');
+  try {
+    lines.push(...buildTrendSections({ daily, changes, pages, queryPages, dailyError, changesError }));
+  } catch (_) {
+    lines.push('## 直近の変化と点検', '',
+      '（この節を作れませんでした。data/search-console/daily/ と changes.json の中身を確かめてください）');
+  }
   lines.push('');
   lines.push('## 検索語の上位30（表示回数順）');
   lines.push('');
@@ -737,6 +806,28 @@ function run(options = {}) {
   const postContents = readPublishedPostContents();
   const bingRoot = options.bingRoot || path.join(ROOT, 'data', 'bing-webmaster');
   const bing = readBingData(bingRoot);
+  const dailyRoot = options.dailyRoot || path.join(outRoot, 'daily');
+  let daily = null;
+  let dailyError = null;
+  try {
+    daily = readDailyGsc(dailyRoot);
+  } catch (error) {
+    dailyError = error && error.message && error.message.includes('読めませんでした')
+      ? error.message : '読めませんでした（daily）';
+  }
+  const changesPath = options.changesPath || path.join(outRoot, 'changes.json');
+  let changes = null;
+  let changesError = null;
+  if (fs.existsSync(changesPath)) {
+    try {
+      const parsed = readJson(changesPath);
+      if (Array.isArray(parsed)) changes = parsed;
+      else if (parsed && Array.isArray(parsed.changes)) changes = parsed.changes;
+      else changesError = `読めませんでした（${path.basename(changesPath)}）`;
+    } catch (_) {
+      changesError = `読めませんでした（${path.basename(changesPath)}）`;
+    }
+  }
   const md = buildReport({
     latest,
     queries,
@@ -751,6 +842,10 @@ function run(options = {}) {
     pickupConfig,
     freshnessCandidates,
     bing,
+    daily,
+    changes,
+    dailyError,
+    changesError,
     linkTerms: readInternalLinkTerms(path.join(ROOT, 'data', 'internal-link-terms.json')),
     placements: readInternalLinkPlacements(path.join(ROOT, 'data', 'internal-link-placements.json')),
     linkConfig: readLinkConfig(options.linkConfigPath),

@@ -108,6 +108,14 @@ function stringifyDaily(object, lineMapKeys = []) {
  * site.json と pages-*.json を読み、{ site, pages } を返す（pages は月ごとのオブジェクト）。
  * ファイルが 1 つも無ければ null。読めない・JSON でないファイルは例外。
  */
+function readDailyFile(filePath, name) {
+  try {
+    return JSON.parse(fs.readFileSync(filePath, 'utf8'));
+  } catch (_) {
+    throw new Error(`読めませんでした（${name}）`);
+  }
+}
+
 function readDailyGsc(dailyRoot) {
   if (!dailyRoot || !fs.existsSync(dailyRoot)) return null;
   const sitePath = path.join(dailyRoot, 'site.json');
@@ -115,7 +123,7 @@ function readDailyGsc(dailyRoot) {
   let found = false;
   if (fs.existsSync(sitePath)) {
     found = true;
-    site = JSON.parse(fs.readFileSync(sitePath, 'utf8'));
+    site = readDailyFile(sitePath, 'site.json');
   }
   const pages = {};
   const names = fs.readdirSync(dailyRoot)
@@ -124,7 +132,7 @@ function readDailyGsc(dailyRoot) {
   for (const name of names) {
     found = true;
     const month = name.slice('pages-'.length, -'.json'.length);
-    pages[month] = JSON.parse(fs.readFileSync(path.join(dailyRoot, name), 'utf8'));
+    pages[month] = readDailyFile(path.join(dailyRoot, name), name);
   }
   if (!found) return null;
   return { site, pages };

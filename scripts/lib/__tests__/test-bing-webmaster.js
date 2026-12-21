@@ -1089,6 +1089,82 @@ async function runFetcher(fake, options = {}) {
   }
 
   console.log('');
+  console.log('=== 19. レポートの Bing の節に日別の比較を出す（02 R4） ===');
+  {
+    const bingDays = (start, count, valueFor) => {
+      const traffic = {};
+      for (let index = 0; index < count; index++) {
+        traffic[day(start, index)] = valueFor(index);
+      }
+      return traffic;
+    };
+    const first56 = day('2026-09-16', 0);
+    const last56 = day('2026-09-16', 55);
+    const daily56 = {
+      version: 1, site_url: 'https://mori-zeirishi.net/', first_date: first56, last_date: last56,
+      traffic_fields: ['impressions', 'clicks'],
+      traffic: bingDays(first56, 56, index => (index < 28 ? [10, 1] : [20, 2])),
+      crawl: {},
+    };
+    const bing = bingFixture();
+    bing.daily = daily56;
+    const text = buildSection({ bing });
+    const line = '- 日別の蓄積: 2026-09-16〜2026-11-10（56 日）。直近 28 日 表示 560 ／ クリック 56、前の 28 日 表示 280 ／ クリック 28（表示 +100.0%、クリック +100.0%）';
+    assert(text.includes(line), '56 日以上のときは直近 28 日と前の 28 日を比べる');
+    assert(text.indexOf(line) > text.indexOf('- 期間:') && text.indexOf(line) < text.indexOf('- AI の回答での引用'),
+      '取得日時の箇条書きで AI の回答の行の直前に入る');
+
+    const shortFirst = day('2026-09-17', 0);
+    const daily55 = {
+      ...daily56, first_date: shortFirst, traffic: bingDays(shortFirst, 55, () => [10, 1]),
+    };
+    const shortText = buildSection({ bing: { ...bingFixture(), daily: daily55 } });
+    assert(shortText.includes('- 日別の蓄積: 2026-09-17〜2026-11-10（55 日。前の 28 日との比較は 56 日分たまってから）'),
+      '56 日未満のときは比較しない案内');
+    assert(!shortText.includes('直近 28 日 表示'), '足りないときは直近 28 日の数を出さない');
+
+    assert(!buildSection().includes('- 日別の蓄積:'), 'daily が無いときは何も足さない（既存の出力のまま）');
+
+    const tmp = tempDir('bing-report-daily');
+    const reportRoot = path.join(tmp, 'report');
+    const bingRoot = path.join(tmp, 'bing');
+    fs.mkdirSync(path.join(reportRoot, '20261101'), { recursive: true });
+    fs.mkdirSync(path.join(bingRoot, '20261115'), { recursive: true });
+    fs.writeFileSync(path.join(reportRoot, 'latest.json'), JSON.stringify({
+      fetched_at: '2026-11-01T04:00:00.000Z', range: { start: '2026-10-02', end: '2026-10-29' },
+      property: 'test', files: { queries: '20261101/queries.json', pages: '20261101/pages.json' },
+    }), 'utf8');
+    for (const name of ['queries', 'pages']) {
+      fs.writeFileSync(path.join(reportRoot, '20261101', `${name}.json`), '{"rows":[]}', 'utf8');
+    }
+    const fixture = bingFixture();
+    fixture.latest.files = {
+      traffic: '20261115/traffic.json', queries: '20261115/queries.json', pages: '20261115/pages.json',
+      crawl: '20261115/crawl.json', feeds: '20261115/feeds.json',
+    };
+    fs.writeFileSync(path.join(bingRoot, 'latest.json'), JSON.stringify(fixture.latest), 'utf8');
+    for (const name of ['traffic', 'queries', 'pages', 'crawl', 'feeds']) {
+      fs.writeFileSync(path.join(bingRoot, '20261115', `${name}.json`), JSON.stringify(fixture[name]), 'utf8');
+    }
+    fs.writeFileSync(path.join(bingRoot, 'daily.json'), JSON.stringify(daily56), 'utf8');
+    assert(reporter.readBingData(bingRoot).daily
+      && reporter.readBingData(bingRoot).daily.traffic['2026-11-10'].join(',') === '20,2',
+    'readBingData が daily.json を bing.daily に入れる');
+    const result = reporter.run({ outRoot: reportRoot, bingRoot, log: () => {} });
+    assert(result.status === 'written', 'run() が daily.json 付きでもレポートを書く');
+    const report = fs.readFileSync(path.join(reportRoot, 'report.md'), 'utf8');
+    assert(report.includes('- 日別の蓄積: 2026-09-16〜2026-11-10（56 日）。直近 28 日 表示 560 ／ クリック 56'),
+      'run() が daily.json を読んで日別の比較を出す');
+
+    fs.writeFileSync(path.join(bingRoot, 'daily.json'), '{broken', 'utf8');
+    const broken = reporter.readBingData(bingRoot);
+    assert(broken && broken.latest && broken.daily === null, 'daily.json が読めなくても他の項目は読める');
+    assert(!buildSection({ bing: { ...bingFixture(), daily: broken.daily } }).includes('- 日別の蓄積:'),
+      'daily.json が読めないときは日別の行を出さない');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
   console.log('=== 結果 ===');
   console.log(`PASS: ${passed} / FAIL: ${failed}`);
   process.exit(failed > 0 ? 1 : 0);
