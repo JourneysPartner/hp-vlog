@@ -701,8 +701,7 @@ async function run(options = {}) {
     dropped_rows: normalized.traffic.dropped,
     date_min: trafficBounds.min,
     date_max: trafficBounds.max,
-    weeks: trafficPerDate.dates,
-    weeks_at_cap: trafficPerDate.atCap,
+    days: trafficPerDate.dates,
     // 期間の外も含む全部の食い違い（latest.json での記録用。レポートには window の分だけ出す）。
     conflicting_dates: [...trafficDedupe.conflicts],
   };
@@ -734,8 +733,7 @@ async function run(options = {}) {
       dropped_rows: normalized.crawl.dropped,
       date_min: bounds.min,
       date_max: bounds.max,
-      weeks: perDate.dates,
-      weeks_at_cap: perDate.atCap,
+      days: perDate.dates,
       // 期間の中の食い違いだけ（レポートの「巡回とサイトマップ」に出す）。
       conflicting_dates: crawlDedupe.conflicts.filter(inRange),
     };

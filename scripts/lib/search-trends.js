@@ -6,6 +6,7 @@
  */
 
 const { addDays, daysBetween, isYmd } = require('./daily-store');
+const { isFragmentUrl } = require('./gsc-page-rows');
 
 const TREND_WINDOW_DAYS = 28;
 const BING_DAILY_COMPARE_MIN_DAYS = 56;
@@ -168,15 +169,53 @@ function windowBounds(lastDate) {
   };
 }
 
+function normalizePageForCompare(page) {
+  let text = String(page == null ? '' : page);
+  if (text.startsWith(SITE_PREFIX)) text = text.slice(SITE_PREFIX.length);
+  text = text.replace(/\/+$/, '');
+  return text || '/';
+}
+
+function buildExcludeSet(excludePages) {
+  const set = new Set();
+  if (!excludePages) return set;
+  if (!(Array.isArray(excludePages) || excludePages instanceof Set)) return set;
+  for (const value of excludePages) {
+    if (typeof value === 'string') set.add(normalizePageForCompare(value));
+  }
+  return set;
+}
+
+/** [[redirects]] の from のうち、301（または status なし = 既定 301）の旧 URL だけを返す。 */
+function parseRedirectSources(tomlText) {
+  if (typeof tomlText !== 'string') return [];
+  const found = new Set();
+  const blocks = tomlText.split(/^\s*\[\[redirects\]\]\s*$/m).slice(1);
+  for (const block of blocks) {
+    const nextTable = block.search(/^\s*\[/m);
+    const body = nextTable >= 0 ? block.slice(0, nextTable) : block;
+    const fromMatch = /^\s*from\s*=\s*"([^"]*)"/m.exec(body);
+    if (!fromMatch) continue;
+    const statusMatch = /^\s*status\s*=\s*(\d+)/m.exec(body);
+    if (statusMatch && Number(statusMatch[1]) !== 301) continue;
+    const from = fromMatch[1];
+    if (!from.startsWith('/') || from.includes('*') || from.includes(':')) continue;
+    found.add(from);
+  }
+  return [...found].sort();
+}
+
 /** ページ別の日別データで、前の 28 日より減ったページを並べる。 */
-function comparePages(pageDays, { lastDate, firstDate } = {}) {
+function comparePages(pageDays, { lastDate, firstDate, excludePages } = {}) {
   if (!lastDate || !isYmd(lastDate)) return [];
   const bounds = windowBounds(lastDate);
   if (firstDate && firstDate > bounds.prevStart) return [];
   const map = pageDays && typeof pageDays === 'object' ? pageDays : {};
+  const excluded = buildExcludeSet(excludePages);
   const rows = [];
   for (const [page, dayMap] of Object.entries(map)) {
     if (!dayMap || typeof dayMap !== 'object') continue;
+    if (excluded.has(normalizePageForCompare(page))) continue;
     const prev = aggregateWindow(dayMap, bounds.prevStart, bounds.prevEnd);
     const cur = aggregateWindow(dayMap, bounds.recentStart, bounds.recentEnd);
     if (prev.impressions < DROP_MIN_PREV_IMPRESSIONS) continue;
@@ -197,7 +236,7 @@ function comparePages(pageDays, { lastDate, firstDate } = {}) {
 
 function topQueriesForPage(page, queryPages) {
   const rows = (Array.isArray(queryPages) ? queryPages : [])
-    .filter(row => row && row.page === page && typeof row.query === 'string' && !String(row.page).includes('#'))
+    .filter(row => row && row.page === page && typeof row.query === 'string' && !isFragmentUrl(row.page))
     .sort((a, b) => Number(b.impressions || 0) - Number(a.impressions || 0) || String(a.query).localeCompare(String(b.query)));
   const seen = new Set();
   const out = [];
@@ -211,9 +250,9 @@ function topQueriesForPage(page, queryPages) {
 }
 
 /** 上位なのにクリックが少ないページ（今回の 28 日のページ別データ）。 */
-function selectLowCtrPages(pages, queryPages) {
+function selectLowCtrPages(pages, queryPages, { limit } = {}) {
   const rows = (Array.isArray(pages) ? pages : [])
-    .filter(row => row && typeof row.page === 'string' && !row.page.includes('#'))
+    .filter(row => row && typeof row.page === 'string' && !isFragmentUrl(row.page))
     .map(row => {
       const impressions = numberOrZero(row.impressions);
       const hasClicks = typeof row.clicks === 'number' && Number.isFinite(row.clicks) && row.clicks >= 0;
@@ -227,7 +266,8 @@ function selectLowCtrPages(pages, queryPages) {
       && item.impressions >= LOW_CTR_MIN_IMPRESSIONS
       && item.ctr !== null && item.ctr < LOW_CTR_MAX_CTR);
   rows.sort((a, b) => b.impressions - a.impressions || a.position - b.position || a.page.localeCompare(b.page));
-  return rows.slice(0, LOW_CTR_LIMIT).map(item => ({
+  const cut = limit === undefined ? LOW_CTR_LIMIT : limit;
+  return rows.slice(0, cut).map(item => ({
     ...item.row,
     page: item.page,
     clicks: item.clicks,
@@ -245,12 +285,12 @@ function displayUrlPath(page) {
 }
 
 /** 同じ検索語で表示 3 回以上の URL が 2 つ以上ある語。 */
-function selectMultiUrlQueries(queryPages) {
+function selectMultiUrlQueries(queryPages, { limit } = {}) {
   if (!Array.isArray(queryPages)) return [];
   const groups = new Map();
   for (const row of queryPages) {
     if (!row || typeof row.query !== 'string' || typeof row.page !== 'string') continue;
-    if (row.page.includes('#')) continue;
+    if (isFragmentUrl(row.page)) continue;
     const impressions = numberOrZero(row.impressions);
     const position = typeof row.position === 'number' && Number.isFinite(row.position) && row.position > 0 ? row.position : null;
     let pagesMap = groups.get(row.query);
@@ -282,7 +322,8 @@ function selectMultiUrlQueries(queryPages) {
     });
   }
   out.sort((a, b) => b.totalImpressions - a.totalImpressions || a.query.localeCompare(b.query));
-  return out.slice(0, MULTI_URL_LIMIT);
+  const cut = limit === undefined ? MULTI_URL_LIMIT : limit;
+  return out.slice(0, cut);
 }
 
 function normalizeChanges(changes) {
@@ -311,6 +352,22 @@ function normalizeChanges(changes) {
     });
   }
   return { valid, skipped };
+}
+
+/** 301 で転送した旧 URL と、統合した変更の merged_from を除く対象にまとめる。 */
+function collectExcludedPages(redirectSources, changes, changesError) {
+  const out = new Set();
+  if (Array.isArray(redirectSources)) {
+    for (const source of redirectSources) {
+      if (typeof source === 'string') out.add(source);
+    }
+  }
+  if (!changesError) {
+    for (const change of normalizeChanges(changes).valid) {
+      for (const merged of change.mergedFrom) out.add(merged);
+    }
+  }
+  return out;
 }
 
 /** 変更日の前 28 日と、翌日から最大 28 日を、ページ別の日別データで比べる。 */
@@ -362,6 +419,7 @@ function noDailyTargetLine(dailyError) {
 
 function buildTrendSummaryLines({
   daily = null, changes = null, pages = [], queryPages = null, dailyError = null, changesError = null,
+  redirectSources = [],
 } = {}) {
   const info = siteInfoOf(daily);
   let line7;
@@ -390,7 +448,8 @@ function buildTrendSummaryLines({
     if (!enoughPrev) {
       line8 = '- 落ちたページ: 前の 28 日が足りません';
     } else {
-      const dropped = comparePages(collectPageDays(daily), { lastDate, firstDate });
+      const excludePages = collectExcludedPages(redirectSources, changes, changesError);
+      const dropped = comparePages(collectPageDays(daily), { lastDate, firstDate, excludePages });
       if (!dropped.length) {
         line8 = '- 落ちたページ: なし';
       } else {
@@ -400,8 +459,8 @@ function buildTrendSummaryLines({
       }
     }
   }
-  const lowCtr = selectLowCtrPages(pages, queryPages);
-  const multi = selectMultiUrlQueries(queryPages);
+  const lowCtr = selectLowCtrPages(pages, queryPages, { limit: Infinity });
+  const multi = selectMultiUrlQueries(queryPages, { limit: Infinity });
   let changeCount = 0;
   if (!changesError) {
     const normalized = normalizeChanges(changes);
@@ -428,6 +487,7 @@ function positionDifference(previous, current) {
 
 function buildTrendSections({
   daily = null, changes = null, pages = [], queryPages = null, dailyError = null, changesError = null,
+  redirectSources = [],
 } = {}) {
   const info = siteInfoOf(daily);
   const lines = ['## 直近の変化と点検', ''];
@@ -462,13 +522,25 @@ function buildTrendSections({
   // (b) 落ちたページ
   lines.push('### 落ちたページ（前の 28 日より減った順、上位 10）', '');
   lines.push(`前の 28 日の表示が ${DROP_MIN_PREV_IMPRESSIONS} 回以上で、クリックか表示が減ったページです。`);
+  const excludePages = collectExcludedPages(redirectSources, changes, changesError);
+  let dropped = null;
+  let excludedDropped = 0;
+  if (info && info.firstDate <= windowBounds(info.lastDate).prevStart) {
+    const pageDays = collectPageDays(daily);
+    const allDropped = comparePages(pageDays, { lastDate: info.lastDate, firstDate: info.firstDate });
+    dropped = comparePages(pageDays, { lastDate: info.lastDate, firstDate: info.firstDate, excludePages });
+    excludedDropped = allDropped.length - dropped.length;
+  }
+  if (excludedDropped > 0) lines.push(`301 で転送した旧 URL は除いています（今回 ${n(excludedDropped)} 件）。`);
+  if (dropped && dropped.length > DROP_LIMIT) {
+    lines.push(`（全 ${n(dropped.length)} 件のうち、減った順に上位 ${n(DROP_LIMIT)} 件を出しています）`);
+  }
   lines.push('');
   if (!info) {
     lines.push(noDailyTargetLine(dailyError));
   } else if (info.firstDate > windowBounds(info.lastDate).prevStart) {
     lines.push(`（前の 28 日はデータが足りません（日別データは ${info.firstDate} から））`);
   } else {
-    const dropped = comparePages(collectPageDays(daily), { lastDate: info.lastDate, firstDate: info.firstDate });
     if (!dropped.length) {
       lines.push('（該当なし）');
     } else {
@@ -487,6 +559,12 @@ function buildTrendSections({
   // (c) 上位なのにクリックが少ないページ
   lines.push('### 上位なのにクリックが少ないページ', '');
   lines.push(`平均順位 ${LOW_CTR_MAX_POSITION.toFixed(1)} 位以内・表示 ${LOW_CTR_MIN_IMPRESSIONS} 回以上で、CTR が ${(LOW_CTR_MAX_CTR * 100).toFixed(1)}% 未満のページです。題名と説明文（検索結果に出る文）の見直し候補です。`);
+  {
+    const allLowCtr = selectLowCtrPages(pages, queryPages, { limit: Infinity });
+    if (allLowCtr.length > LOW_CTR_LIMIT) {
+      lines.push(`（全 ${n(allLowCtr.length)} 件のうち、表示の多い順に上位 ${n(LOW_CTR_LIMIT)} 件を出しています）`);
+    }
+  }
   lines.push('');
   {
     const lowCtr = selectLowCtrPages(pages, queryPages);
@@ -513,6 +591,12 @@ function buildTrendSections({
     lines.push('（検索語×ページのデータがありません）');
   } else {
     lines.push(`表示 ${MULTI_URL_MIN_IMPRESSIONS} 回以上の URL が 2 つ以上ある検索語です（全部 ${SITELINK_MAX_POSITION.toFixed(1)} 位以内の語はサイトリンクとみて除きます）。どちらを主にするか、統合や内部リンクで寄せるかの候補です。`);
+    {
+      const allMulti = selectMultiUrlQueries(queryPages, { limit: Infinity });
+      if (allMulti.length > MULTI_URL_LIMIT) {
+        lines.push(`（全 ${n(allMulti.length)} 語のうち、表示の合計の多い順に上位 ${n(MULTI_URL_LIMIT)} 語を出しています）`);
+      }
+    }
     lines.push('');
     const multi = selectMultiUrlQueries(queryPages);
     if (!multi.length) {
@@ -577,6 +661,7 @@ module.exports = {
   selectLowCtrPages,
   selectMultiUrlQueries,
   compareChanges,
+  parseRedirectSources,
   TREND_WINDOW_DAYS,
   BING_DAILY_COMPARE_MIN_DAYS,
   DROP_MIN_PREV_IMPRESSIONS,
@@ -585,4 +670,7 @@ module.exports = {
   LOW_CTR_MAX_CTR,
   MULTI_URL_MIN_IMPRESSIONS,
   SITELINK_MAX_POSITION,
+  DROP_LIMIT,
+  LOW_CTR_LIMIT,
+  MULTI_URL_LIMIT,
 };

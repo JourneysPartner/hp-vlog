@@ -8,7 +8,8 @@
  *
  * 直近28日（終了日は3日前。データ反映の遅れを吸収）の
  *   query（検索語）／page（URL）／query×page
- * を上位1,000行まで取り、data/search-console/YYYYMMDD/ に保存する。
+ * をページ送りで全部の行（1 回 25,000 行、満杯なら続きを最大 20 回）取り、
+ * data/search-console/YYYYMMDD/ に保存する。
  * 保持は直近12週分。それより古い日付ディレクトリは削除する。
  *
  * 認証: サービスアカウント。鍵の JSON を環境変数 GSC_SERVICE_ACCOUNT_JSON に入れる。
@@ -21,6 +22,7 @@
 const fs = require('fs');
 const path = require('path');
 const { addDays, monthsBack, isYmd, upsertDays, assertKeepsDates, stringifyDaily } = require('./lib/daily-store');
+const { isFragmentUrl } = require('./lib/gsc-page-rows');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_ROOT = path.join(ROOT, 'data', 'search-console');
@@ -412,7 +414,7 @@ async function updateDaily({ fetchImpl, token, property, now, outRoot, log }) {
     for (const row of result.rows) {
       const parsed = parseDailyRow(row, start, end, true);
       if (!parsed) { invalidRows++; continue; }
-      if (parsed.page.includes('#')) { fragmentSkipped++; continue; }
+      if (isFragmentUrl(parsed.page)) { fragmentSkipped++; continue; }
       if (result.capped) continue;
       pageRows++;
       monthData.presentDates.add(parsed.date);
@@ -541,6 +543,7 @@ async function run(options = {}) {
   const fetchImpl = options.fetchImpl || globalThis.fetch;
   const outRoot = options.outRoot || OUT_ROOT;
   const log = options.log || console.log;
+  const rowLimit = options.rowLimit === undefined ? ROW_LIMIT : options.rowLimit;
 
   const keyJson = env.GSC_SERVICE_ACCOUNT_JSON;
   if (!keyJson) {
@@ -562,7 +565,7 @@ async function run(options = {}) {
       const res = await queryAll({
         fetchImpl, token, property: candidate,
         body: { startDate: range.start, endDate: range.end, dimensions: dims.queries },
-        label: 'queries', log,
+        label: 'queries', log, rowLimit,
       });
       results.queries = normalizeRows(res.rows, dims.queries);
       if (res.capped) capped.push('queries');
@@ -580,7 +583,7 @@ async function run(options = {}) {
     const res = await queryAll({
       fetchImpl, token, property,
       body: { startDate: range.start, endDate: range.end, dimensions: dims[key] },
-      label: key, log,
+      label: key, log, rowLimit,
     });
     results[key] = normalizeRows(res.rows, dims[key]);
     if (res.capped) capped.push(key);

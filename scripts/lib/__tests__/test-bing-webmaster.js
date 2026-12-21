@@ -1165,6 +1165,64 @@ async function runFetcher(fake, options = {}) {
   }
 
   console.log('');
+  console.log('=== 20. Bing の sections の days（R8-9） ===');
+  {
+    const tmp = tempDir('bing-section-days');
+    const result = await runFetcher(fakeFetch(), { outRoot: tmp });
+    assert(result.sections.traffic.days === 28 && !('weeks' in result.sections.traffic)
+      && !('weeks_at_cap' in result.sections.traffic), 'traffic は days（28）で weeks・weeks_at_cap が無い');
+    assert(result.sections.crawl.days === 2 && !('weeks' in result.sections.crawl)
+      && !('weeks_at_cap' in result.sections.crawl), 'crawl は days（2）で weeks・weeks_at_cap が無い');
+    assert(result.sections.queries.weeks === 2 && result.sections.queries.weeks_at_cap === 0,
+      'queries は今どおり weeks・weeks_at_cap がある');
+    assert(result.sections.pages.weeks === 1 && result.sections.pages.weeks_at_cap === 0,
+      'pages は今どおり weeks・weeks_at_cap がある');
+    const latest = readJson(path.join(tmp, 'latest.json'));
+    assert(latest.sections.traffic.days === 28 && !('weeks' in latest.sections.traffic),
+      'latest.json にも days で記録する');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 21. Bing のページ別の週の注記（R8-10） ===');
+  {
+    const bing = bingFixture();
+    bing.latest.sections.pages = { status: 'ok', weeks: 3, date_max: '2026-12-11' };
+    bing.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-18' };
+    const text = buildSection({ bing });
+    const expected = 'Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-11）。検索語の表（最新の週の日付 2026-12-18）より新しい週は、Bing がまだ返していません。';
+    const pagePart = text.split('### ページの上位 20（クリック順）')[1].split('### 巡回とサイトマップ')[0];
+    assert(pagePart.startsWith(`\n\n${expected}\n\n| ページ |`),
+      'ページ別の表の前に注記の 1 行と空行（見出しの空行のあと）');
+    assert(text.includes(expected), '検索語の date_max のほうが新しいときだけ後半が付く');
+
+    const sameWeek = bingFixture();
+    sameWeek.latest.sections.pages = { status: 'ok', weeks: 3, date_max: '2026-12-18' };
+    sameWeek.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-18' };
+    const sameText = buildSection({ bing: sameWeek });
+    assert(sameText.includes('Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-18）。')
+      && !sameText.includes('より新しい週は、Bing がまだ返していません。'), '同じ日付なら後半を付けない');
+
+    const olderQueries = bingFixture();
+    olderQueries.latest.sections.pages = { status: 'ok', weeks: 3, date_max: '2026-12-18' };
+    olderQueries.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-11' };
+    const olderText = buildSection({ bing: olderQueries });
+    assert(olderText.includes('Bing のページ別も週ごとの数です（期間内の週 3、最新の週の日付 2026-12-18）。')
+      && !olderText.includes('より新しい週は、Bing がまだ返していません。'), '検索語のほうが古ければ後半を付けない');
+
+    const noDate = bingFixture();
+    noDate.latest.sections.pages = { status: 'ok', weeks: 3 };
+    noDate.latest.sections.queries = { status: 'ok', weeks: 4, weeks_at_cap: 4, date_max: '2026-12-18' };
+    const noDateText = buildSection({ bing: noDate });
+    assert(noDateText.includes('Bing のページ別も週ごとの数です（期間内の週 3）。')
+      && !noDateText.includes('、最新の週の日付') && !noDateText.includes('より新しい週は、Bing がまだ返していません。'),
+    'pages の date_max が無いときは日付と後半を書かない');
+
+    const noWeeks = buildSection();
+    assert(!noWeeks.includes('Bing のページ別も週ごとの数です'), 'sections.pages.weeks が無いときは行を出さない');
+  }
+
+  console.log('');
   console.log('=== 結果 ===');
   console.log(`PASS: ${passed} / FAIL: ${failed}`);
   process.exit(failed > 0 ? 1 : 0);
