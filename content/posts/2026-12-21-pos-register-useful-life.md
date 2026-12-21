@@ -52,24 +52,30 @@ source_alignment_score: 4
 practical_usefulness_score: 5
 lead_value_score: 3
 tax_risk_score: 3
-recommendation: "revise"
+recommendation: "publish"
 review_warning: "出典: 補助出典の確信度が低い論点: 減価償却資産の耐用年数（0.78）、取得価額（0.63） / 計画: 資料が見つからない制度 器具及び備品の耐用年数・ソフトウェアの耐用年数 / 【事実の照合】主張 54 件: 裏付けあり 40・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 2・未解決 4・上限で未照合 0・捨てた主張 0・人が確かめる箇所 10 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 4 件 / 修正結果が本文の保全条件を満たさないため、元の本文を維持しました【/事実の照合】"
 summary: "POSレジは器具備品として減価償却するのが基本で、取得価額10万円未満なら全額経費、10万円以上40万円未満なら青色申告の少額特例で一括経費にできます。判定は取得価額で行います。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ SEO: title_too_short ／ ⚠ SEO: h2_missing_query ／ ⚠ 論点別ルールが未反映: tsutatsu_citation（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: shohi_tsutatsu_bukkin_kitte（該当箇所が現行の制度に合うか確認してください） ／ ⚠ 本文が長い（4113 文字 / 上限 4000 文字） — 内容の圧縮が必要です"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-21T18:31:10.577+09:00"
+publish_at: "2026-12-22T11:10:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-21T00:09:40.794Z"
-updated_at: "2026-12-21T00:09:40.794Z"
+updated_at: "2026-12-21T18:31:10.577+09:00"
 fact_check_version: 1
 fact_check_status: "revise"
 fact_check_summary: "主張 54 件: 裏付けあり 40・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 2・未解決 4・上限で未照合 0・捨てた主張 0・人が確かめる箇所 10 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 4 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: true
+publish_slot: "morning"
+fact_check_override: true
+fact_check_override_at: "2026-12-21T18:31:10.577+09:00"
+fact_check_override_status: "revise"
+fact_check_override_summary: "主張 54 件: 裏付けあり 40・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 2・未解決 4・上限で未照合 0・捨てた主張 0・人が確かめる箇所 10 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 4 件"
+fact_check_override_sha: "bf672a7d9b680c074e4f38d02ee1a75d8cd490c9"
 ---
 
 POSレジを買い替えたとき、レジ本体とタブレット、周辺機器をまとめて買うと数十万円になることがあります。その金額をその年の経費にできるのか、何年かに分けて落とすのかで、申告の手間も納税額も変わってきます。
