@@ -7,6 +7,7 @@ const { resolveTaxDomain } = require('./cluster-taxonomy');
 const { locateQuery } = require('./query-placement');
 const { buildRefreshPlan } = require('./freshness-refresh');
 const { readLatestAudits, auditReason } = require('./fact-audit');
+const { isFragmentUrl } = require('./gsc-page-rows');
 
 const SITE_ORIGIN = 'https://mori-zeirishi.net';
 const SIGNAL_WEIGHTS = Object.freeze({
@@ -331,9 +332,10 @@ function fiscalYearReason(post, taxYear) {
 }
 
 function rowsByUrl(snapshot) {
+  // GSC の `#` 付きの行は同じ検索結果の元の URL と重複するため、足さずに除く。
   const map = new Map();
   for (const row of (snapshot && snapshot.rows) || []) {
-    if (!row || !row.page) continue;
+    if (!row || !row.page || isFragmentUrl(row.page)) continue;
     map.set(normalizeUrl(row.page), Number(row.impressions || 0));
   }
   return map;
@@ -376,7 +378,7 @@ function seoGrowableReasons(posts, latestSnapshot) {
     ? latestSnapshot.queryPageRows : [];
   const topByQuery = new Map();
   for (const row of rows) {
-    if (!row || !String(row.query || '').trim() || !row.page) continue;
+    if (!row || !String(row.query || '').trim() || !row.page || isFragmentUrl(row.page)) continue;
     const key = String(row.query).normalize('NFKC').toLowerCase().trim();
     const current = topByQuery.get(key);
     if (!current
