@@ -68,10 +68,10 @@ fact_check_prev_recommendation: "publish"
 fact_check_blocking: true
 publish_slot: "morning"
 fact_check_override: true
-fact_check_override_at: "2026-12-14T16:48:45.733+09:00"
+fact_check_override_at: "2026-12-22T19:10:20.743+09:00"
 fact_check_override_status: "revise"
 fact_check_override_summary: "主張 71 件: 裏付けあり 61・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 2・上限で未照合 9・捨てた主張 3・人が確かめる箇所 20 件・AI 裏付けあり・数字未確認 2 件・候補の外の資料で裏付け 1 件"
-fact_check_override_sha: "a1412f9667da9a2aacc538080259777e6a2b1d39"
+fact_check_override_sha: "22a80919bf03b29d65afff8a4c289967236ed46d"
 ---
 カラー剤やシャンプーの仕入れ、ハサミやドライヤーの買い替え、店舗の家賃に電気代。美容室は1か月の支出の種類が多く、帳簿をつけながら「これは経費で落とせるのか」と迷う場面が少なくありません。
 
