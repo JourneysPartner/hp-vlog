@@ -20,8 +20,8 @@ published_at: "2026-04-25T17:32:43.883+09:00"
 pr_number: ""
 preview_url: ""
 created_at: "2026-04-24T00:33:41.042Z"
-updated_at: "2026-12-22T04:45:00.000+09:00"
-reviewed_at: "2026-12-22T04:45:00.000+09:00"
+updated_at: "2026-12-22T13:58:00.000+09:00"
+reviewed_at: "2026-12-22T13:58:00.000+09:00"
 publish_slot: "evening"
 ---
 
