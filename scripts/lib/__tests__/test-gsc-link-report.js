@@ -141,6 +141,44 @@ try {
     const text = buildReport({ ...options, latest: { fetched_at: 'today', range: { start: 'a', end: 'b' }, property: 'test' } });
     assert.deepStrictEqual(text.match(/^## .+/gm), ['## 直近の変化と点検', '## 検索語の上位30（表示回数順）', '## 伸ばしやすい語（順位11〜30位で表示回数が多いもの）', '## 狙った語の順位', '## 内部リンクの候補（順位 4〜20 位）', '## 足したリンクのその後', '## 長い質問の検索語', '## 辞書の行き先の点検', '## ページ別の上位30（クリック順）', '## ページ種別ごとの合計', '## 前回との差分（新しく表示され始めた検索語）', '## 索引の状態', '## Bing の数字（Bing Webmaster Tools）', '## 更新候補（上位 10）']);
   });
+  check('R8: # 付きの見出しリンクを除いて A の今の数と主な検索語を出す', () => {
+    const slug = 'sample-painting-guide';
+    const base = url(slug);
+    const headings = ['まず結論', '勘定科目の一覧', '仕訳の例', '注意点', 'まとめ'];
+    const headingUrl = index => `${base}#${encodeURIComponent(headings[index])}`;
+    const paintingPages = [
+      { page: base, clicks: 20, impressions: 922, position: 4.18 },
+      ...[24, 25, 26, 27, 25].map((impressions, index) => ({
+        page: headingUrl(index), clicks: 0, impressions, position: 2.8 + index * 0.2,
+      })),
+    ];
+    const paintingQueryPages = [
+      { query: '塗料 勘定科目', page: base, impressions: 50, clicks: 2, position: 4.2 },
+      { query: '塗料 勘定科目', page: headingUrl(0), impressions: 30, clicks: 0, position: 3.0 },
+      { query: 'ペンキ 勘定科目', page: base, impressions: 20, clicks: 0, position: 4.5 },
+    ];
+    const text = buildInternalLinkSections({
+      pages: paintingPages,
+      queries: [query('塗料 勘定科目', { impressions: 50 })],
+      queryPages: paintingQueryPages,
+      posts: [post(slug, { title: '塗料の記事' }), post('source-placement', { _body: '## 本文\n\n指定の言葉' })],
+      postContents: new Map(),
+      pickupConfig: {},
+      indexStatus: { rows: [{ url: base, verdict: 'PASS' }] },
+      linkTerms: [],
+      placements: [placement('paint', 'source-placement', slug, {
+        baseline: { range_end: '2026-10-29', position: 5.0, impressions: 500, clicks: 10 },
+      })],
+      now: new Date('2026-11-15T12:00:00+09:00'),
+    }).join('\n');
+    const followText = section(text, '足したリンクのその後');
+    assert(row(followText, '塗料の記事').includes('| 4.2 / 922 / 20 |'));
+    const candidatesText = section(text, '内部リンクの候補');
+    const paintingRows = candidatesText.split('\n').filter(line => line.startsWith('| 塗料の記事 |'));
+    assert.strictEqual(paintingRows.length, 1);
+    assert.strictEqual(paintingRows[0].split('塗料 勘定科目').length - 1, 1);
+    assert(paintingRows[0].includes('ペンキ 勘定科目'));
+  });
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'gsc-link-report-'));
   try {
     const missing = path.join(tmp, 'missing.json');

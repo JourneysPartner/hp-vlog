@@ -24,7 +24,8 @@ const { normalizeBold } = require('./lib/cjk-bold');
 const { hubMacroOf, assignHubMacro } = require('./lib/hub-membership');
 const { linkInternal, blogLinkTargets, readInternalLinkTerms, readInternalLinkPlacements } = require('./lib/internal-linker');
 const { readDailyGsc, addDays, isYmd } = require('./lib/daily-store');
-const { buildTrendSummaryLines, buildTrendSections, BING_DAILY_COMPARE_MIN_DAYS } = require('./lib/search-trends');
+const { dropFragmentRows } = require('./lib/gsc-page-rows');
+const { buildTrendSummaryLines, buildTrendSections, parseRedirectSources, BING_DAILY_COMPARE_MIN_DAYS } = require('./lib/search-trends');
 
 const ROOT = path.join(__dirname, '..');
 const OUT_ROOT = path.join(ROOT, 'data', 'search-console');
@@ -473,6 +474,21 @@ function buildBingSection({ bing = null, gscLatest = null, gscPages = null } = {
   } else if (!pageRows || pageRows.length === 0) {
     lines.push('（まだデータがありません）');
   } else {
+    const pagesSection = sections.pages || {};
+    if (typeof pagesSection.weeks === 'number' && Number.isFinite(pagesSection.weeks)) {
+      const pagesDateMax = typeof pagesSection.date_max === 'string' && isYmd(pagesSection.date_max)
+        ? pagesSection.date_max : null;
+      let line = `Bing のページ別も週ごとの数です（期間内の週 ${n(pagesSection.weeks)}`
+        + `${pagesDateMax ? `、最新の週の日付 ${pagesDateMax}` : ''}）。`;
+      const queriesSection = sections.queries || {};
+      const queriesDateMax = typeof queriesSection.date_max === 'string' && isYmd(queriesSection.date_max)
+        ? queriesSection.date_max : null;
+      if (pagesDateMax && queriesDateMax && queriesDateMax > pagesDateMax) {
+        line += `検索語の表は ${queriesDateMax} の週までありますが、ページ別の ${pagesDateMax} より後の週は、Bing がまだ返していません。`;
+      }
+      lines.push(line);
+      lines.push('');
+    }
     const top = [...pageRows]
       .sort((a, b) => Number(b.clicks || 0) - Number(a.clicks || 0)
         || Number(b.impressions || 0) - Number(a.impressions || 0))
@@ -569,14 +585,16 @@ function linkCell(value) {
 function buildInternalLinkSections({ pages, queries, queryPages, posts, postContents, pickupConfig,
   indexStatus, linkTerms = [], placements = [], linkConfig = DEFAULT_LINK_CONFIG, now = new Date() }) {
   const config = { ...DEFAULT_LINK_CONFIG, ...linkConfig };
+  const pageRows = dropFragmentRows(pages).rows;
+  const queryPageRows = Array.isArray(queryPages) ? dropFragmentRows(queryPages).rows : queryPages;
   const { incoming, applied } = calculateBodyLinks({ posts, postContents, terms: linkTerms, placements, pickupConfig, now });
   const postBySlug = new Map(posts.map(post => [post.slug, post]));
-  const pageBySlug = new Map(pages.filter(row => pageKind(row.page) === '記事').map(row => [articleSlug(row.page), row]));
+  const pageBySlug = new Map(pageRows.filter(row => pageKind(row.page) === '記事').map(row => [articleSlug(row.page), row]));
   const indexBySlug = new Map(((indexStatus && indexStatus.rows) || []).map(row => [articleSlug(row.url), row]));
   const today = now.toLocaleDateString('sv-SE', { timeZone: 'Asia/Tokyo' });
   const lines = ['## 内部リンクの候補（順位 4〜20 位）', '',
     'Claude がこの表と本文を読んでリンク案（リンク元・言い回し・行き先）を作り、承認されたものを data/internal-link-placements.json に足します。', ''];
-  const candidates = pages.filter(row => pageKind(row.page) === '記事'
+  const candidates = pageRows.filter(row => pageKind(row.page) === '記事'
     && row.position >= config.position_min && row.position <= config.position_max && row.impressions >= config.min_impressions)
     .sort((a, b) => b.impressions - a.impressions).slice(0, 20);
   lines.push(candidates.length ? table(['記事', '業種', '表示', 'クリック', '順位', 'Google 登録', '本文からのリンク数', '主な検索語', '今回の対象'], candidates.map(row => {
@@ -587,8 +605,17 @@ function buildInternalLinkSections({ pages, queries, queryPages, posts, postCont
     const index = indexBySlug.get(slug);
     const target = today < config.exclude_until && config.exclude_slugs.includes(slug)
       ? 'eBay の確認中' : (config.target_macros.includes(macro) ? '○' : '業種外');
-    const topQueries = (queryPages || []).filter(q => articleSlug(q.page) === slug)
-      .sort((a, b) => b.impressions - a.impressions).slice(0, 3).map(q => linkCell(q.query));
+    const topQueries = [];
+    const seenQueries = new Set();
+    const sortedQueries = (queryPageRows || []).filter(q => q && articleSlug(q.page) === slug)
+      .sort((a, b) => b.impressions - a.impressions);
+    for (const q of sortedQueries) {
+      const label = linkCell(q.query);
+      if (seenQueries.has(label)) continue;
+      seenQueries.add(label);
+      topQueries.push(label);
+      if (topQueries.length >= 3) break;
+    }
     return [linkCell(post && post.title || slug), macro, n(row.impressions), n(row.clicks), pos(row.position),
       !index || index.error ? '不明' : isIndexed(index) ? '○' : '×',
       n((incoming.get(slug) || new Set()).size), topQueries.join('、') || '（伏せられています）', target];
@@ -614,7 +641,7 @@ function buildInternalLinkSections({ pages, queries, queryPages, posts, postCont
       metrics(baseline), metrics(current), delta === null ? '—' : delta > 0 ? `+${pos(delta)} 位改善` : delta < 0 ? `−${pos(-delta)} 位悪化` : '0.0 位（変化なし）'];
   })) : '（まだありません）');
   const queryImpressions = queries.reduce((sum, row) => sum + Number(row.impressions || 0), 0);
-  const pageImpressions = pages.reduce((sum, row) => sum + Number(row.impressions || 0), 0);
+  const pageImpressions = pageRows.reduce((sum, row) => sum + Number(row.impressions || 0), 0);
   lines.push('', '## 長い質問の検索語', '',
     `Google は件数の少ない検索語を伏せるため、ここに出るのは一部です（この期間の表示の約 ${pageImpressions ? (100 * queryImpressions / pageImpressions).toFixed(1) + '%' : '—（ページの表示なし）'}）。`, '');
   const aiQuery = row => Array.from(String(row.query)).length > 60 || /question:/i.test(row.query);
@@ -623,7 +650,7 @@ function buildInternalLinkSections({ pages, queries, queryPages, posts, postCont
     || config.question_words.some(word => String(row.query).includes(word)))
     .sort((a, b) => b.impressions - a.impressions).slice(0, 20);
   const queryTable = rows => rows.length ? table(['検索語', '表示', 'クリック', '順位', '該当ページ'], rows.slice(0, 20).map(row => {
-    const page = bestImpressionPage(row.query, queryPages);
+    const page = bestImpressionPage(row.query, queryPageRows);
     return [linkCell(row.query), n(row.impressions), n(row.clicks), pos(row.position),
       page ? linkCell(pageKind(page.page) === '記事' ? articleSlug(page.page) : page.page) : '—'];
   })) : '（該当なし）';
@@ -658,8 +685,20 @@ function buildReport({
   queryPages = null,
   postContents = new Map(),
   linkTerms = [], placements = [], linkConfig = DEFAULT_LINK_CONFIG, bing = null, now = new Date(),
-  daily = null, changes = null, dailyError = null, changesError = null,
+  daily = null, changes = null, dailyError = null, changesError = null, redirectSources = [],
 }) {
+  const pageFileCount = pages.length;
+  const pageDrop = dropFragmentRows(pages);
+  const queryPageDrop = Array.isArray(queryPages) ? dropFragmentRows(queryPages) : null;
+  const pageDropped = pageDrop.dropped;
+  const queryPageDropped = queryPageDrop ? queryPageDrop.dropped : null;
+  pages = pageDrop.rows;
+  if (queryPageDrop) queryPages = queryPageDrop.rows;
+  const hasDroppedFragments = pageDropped.rows > 0 || (queryPageDropped && queryPageDropped.rows > 0);
+  const fragmentNote = hasDroppedFragments
+    ? `見出しへのリンク（URL に # が付く行）は、同じページの URL と同じ検索結果に並んで出た分の重複なので、このレポートの集計から除いています（今回 ページ別 ${n(pageDropped.rows)} 行・表示 ${n(pageDropped.impressions)}・クリック ${n(pageDropped.clicks)}`
+      + `${queryPageDropped ? `、検索語×ページ ${n(queryPageDropped.rows)} 行` : ''}）。`
+    : null;
   const byImp = [...queries].sort((a, b) => b.impressions - a.impressions);
   const top30 = byImp.slice(0, 30);
   const growable = byImp.filter(q => q.position >= 11 && q.position <= 30).slice(0, 20);
@@ -686,17 +725,17 @@ function buildReport({
   lines.push(`- 取得日時: ${latest.fetched_at}`);
   lines.push(`- 期間: ${latest.range.start} 〜 ${latest.range.end}（28日）`);
   lines.push(`- プロパティ: ${latest.property}`);
-  lines.push(`- 検索語 ${n(queries.length)} 行 ／ ページ ${n(pages.length)} 行`);
+  lines.push(`- 検索語 ${n(queries.length)} 行 ／ ページ ${n(pageFileCount)} 行`);
   // 冒頭の要約 3 行と新しい節。壊れていてもレポート全体は止めない（R5）。
   try {
-    lines.push(...buildTrendSummaryLines({ daily, changes, pages, queryPages, dailyError, changesError }));
+    lines.push(...buildTrendSummaryLines({ daily, changes, pages, queryPages, dailyError, changesError, redirectSources }));
   } catch (_) {
     lines.push('- 日別の推移: —', '- 落ちたページ: —',
       '- 上位なのにクリックが少ないページ — 件 ／ 同じ検索語で複数の URL — 語 ／ 変更の記録 — 件');
   }
   lines.push('');
   try {
-    lines.push(...buildTrendSections({ daily, changes, pages, queryPages, dailyError, changesError }));
+    lines.push(...buildTrendSections({ daily, changes, pages, queryPages, dailyError, changesError, redirectSources }));
   } catch (_) {
     lines.push('## 直近の変化と点検', '',
       '（この節を作れませんでした。data/search-console/daily/ と changes.json の中身を確かめてください）');
@@ -732,6 +771,10 @@ function buildReport({
   lines.push('');
   lines.push('## ページ種別ごとの合計');
   lines.push('');
+  if (fragmentNote) {
+    lines.push(fragmentNote);
+    lines.push('');
+  }
   lines.push(kindRows.length
     ? table(['種別', 'ページ数', 'クリック', '表示'], kindRows.map(([k, v]) => [k, n(v.pages), n(v.clicks), n(v.impressions)]))
     : '（まだデータがありません）');
@@ -828,6 +871,13 @@ function run(options = {}) {
       changesError = `読めませんでした（${path.basename(changesPath)}）`;
     }
   }
+  const netlifyTomlPath = options.netlifyTomlPath || path.join(ROOT, 'netlify.toml');
+  let redirectSources = [];
+  try {
+    redirectSources = parseRedirectSources(fs.readFileSync(netlifyTomlPath, 'utf8'));
+  } catch (_) {
+    redirectSources = [];
+  }
   const md = buildReport({
     latest,
     queries,
@@ -846,6 +896,7 @@ function run(options = {}) {
     changes,
     dailyError,
     changesError,
+    redirectSources,
     linkTerms: readInternalLinkTerms(path.join(ROOT, 'data', 'internal-link-terms.json')),
     placements: readInternalLinkPlacements(path.join(ROOT, 'data', 'internal-link-placements.json')),
     linkConfig: readLinkConfig(options.linkConfigPath),

@@ -1050,6 +1050,398 @@ function fakeFetch({ failDomainProperty = false } = {}) {
     }
   }
 
+  // ---------------------------------------------------------------- 01 R1〜R7 試験（R8）
+  const r8Store = require(path.join(ROOT, 'scripts/lib/daily-store'));
+  const r8Trends = require(path.join(ROOT, 'scripts/lib/search-trends'));
+  const r8Latest = {
+    fetched_at: '2026-12-21T04:00:00.000Z',
+    range: { start: '2026-11-20', end: '2026-12-17' },
+    property: 'https://mori-zeirishi.net/',
+  };
+  const r8L = '2026-12-17';
+  const r8First = r8Store.addDays(r8L, -55);
+  const r8Prev = r8Store.addDays(r8L, -28);
+  const r8SiteDays = {};
+  for (let i = 0; i <= r8Store.daysBetween(r8First, r8L); i++) {
+    r8SiteDays[r8Store.addDays(r8First, i)] = [0, 0, 0];
+  }
+  function r8MakeDaily(pageData) {
+    const pagesByMonth = {};
+    for (const [page, dateMap] of Object.entries(pageData || {})) {
+      for (const [date, value] of Object.entries(dateMap || {})) {
+        const month = date.slice(0, 7);
+        if (!pagesByMonth[month]) pagesByMonth[month] = { version: 1, month, fields: ['clicks', 'impressions', 'position'], pages: {} };
+        if (!pagesByMonth[month].pages[page]) pagesByMonth[month].pages[page] = {};
+        pagesByMonth[month].pages[page][date] = value;
+      }
+    }
+    const dates = Object.keys(r8SiteDays).sort();
+    return {
+      site: { version: 1, first_date: dates[0], last_date: dates[dates.length - 1], days: r8SiteDays },
+      pages: pagesByMonth,
+    };
+  }
+
+  console.log('');
+  console.log('=== 12-1. # 付きの行の共通部品（R8-1） ===');
+  {
+    const { isFragmentUrl, dropFragmentRows } = require(path.join(ROOT, 'scripts/lib/gsc-page-rows'));
+    const url = 'https://mori-zeirishi.net/blog/sample-painting-guide/';
+    const frag = `${url}#%E3%81%BE%E3%81%9A%E7%B5%90%E8%AB%96`;
+    assert(isFragmentUrl(frag) === true && isFragmentUrl(url) === false, '文字列に # があれば true・無ければ false');
+    assert(isFragmentUrl(null) === false && isFragmentUrl(42) === false && isFragmentUrl(undefined) === false,
+      '文字列でなければ false');
+    const input = [
+      { page: url, clicks: 20, impressions: 922, position: 4.18 },
+      { page: frag, clicks: 0, impressions: 24, position: 2.8 },
+      { page: `${url}#%E3%81%BE%E3%81%A8%E3%82%81`, clicks: 'x', impressions: '25', position: 3.0 },
+      { page: `${url}#%E6%B3%A8%E6%84%8F%E7%82%B9`, clicks: -2, impressions: 10, position: 3.2 },
+      { page: null, clicks: 1, impressions: 5, position: 5 },
+      { clicks: 1, impressions: 5, position: 5 },
+    ];
+    const snapshot = JSON.stringify(input);
+    const res = dropFragmentRows(input);
+    assert(res.rows !== input && res.rows.length === 3, '除いた後の rows は新しい配列（3 行残る）');
+    assert(res.dropped.rows === 3 && res.dropped.impressions === 34 && res.dropped.clicks === 0,
+      '除いた行数と、0 以上の有限の数だけの表示・クリックの合計');
+    assert(JSON.stringify(input) === snapshot, '元の配列と行は変えない');
+    assert(res.rows.some(row => row && row.page === null) && res.rows.some(row => row && row.page === undefined),
+      'page が文字列でない行は除かない');
+    const notArray = { a: 1 };
+    const passthrough = dropFragmentRows(notArray);
+    assert(passthrough.rows === notArray && passthrough.dropped.rows === 0
+      && passthrough.dropped.impressions === 0 && passthrough.dropped.clicks === 0,
+      '配列でない入力はそのまま返し、dropped は 0');
+    assert(dropFragmentRows(null).rows === null && dropFragmentRows(null).dropped.rows === 0,
+      'null でも例外にせずそのまま返す');
+  }
+
+  console.log('');
+  console.log('=== 12-2. レポートで # 付きの行を除く（R8-2） ===');
+  {
+    const blog = slug => `https://mori-zeirishi.net/blog/${slug}/`;
+    const headings = ['まず結論', '勘定科目の一覧', '仕訳の例', '注意点', 'まとめ'];
+    const headingUrl = (slug, i) => `${blog(slug)}#${encodeURIComponent(headings[i % headings.length])}`;
+    const painting = 'sample-painting-guide';
+    const other = 'sample-second-article';
+    const plain = 'sample-plain-article';
+    const pages = [
+      { page: blog(painting), clicks: 20, impressions: 922, position: 4.18 },
+      ...[24, 25, 26, 27, 25].map((impressions, i) => ({
+        page: headingUrl(painting, i), clicks: 0, impressions, position: 2.8 + i * 0.2,
+      })),
+      { page: blog(other), clicks: 5, impressions: 200, position: 7.2 },
+      ...[11, 13].map((impressions, i) => ({
+        page: headingUrl(other, i), clicks: 0, impressions, position: 3.1 + i * 0.2,
+      })),
+      { page: blog(plain), clicks: 3, impressions: 100, position: 9.5 },
+      { page: 'https://mori-zeirishi.net/services/bookkeeping/', clicks: 10, impressions: 500, position: 3.0 },
+    ];
+    const queries = [{ query: '塗料 勘定科目', impressions: 50, clicks: 2, ctr: 0.04, position: 4.2 }];
+    const queryPages = [
+      { query: '塗料 勘定科目', page: blog(painting), impressions: 50, clicks: 2, position: 4.2 },
+      { query: '塗料 勘定科目', page: headingUrl(painting, 0), impressions: 6, clicks: 0, position: 3.0 },
+      { query: 'ペンキ 勘定科目', page: headingUrl(other, 0), impressions: 4, clicks: 0, position: 3.5 },
+    ];
+    const bing = {
+      latest: {
+        fetched_at: '2026-12-21T04:00:00.000Z',
+        window: null,
+        totals: { impressions: 0, clicks: 0 },
+        sections: {},
+        files: {},
+      },
+    };
+    const md = reporter.buildReport({ latest: r8Latest, queries, pages, queryPages, bing });
+    const kindSection = md.split('## ページ種別ごとの合計')[1].split('## 前回との差分')[0];
+    assert(kindSection.includes('| 記事 | 3 | 28 | 1,222 |'),
+      'ページ種別ごとの合計の記事は 3 ページ・元の行だけの合計');
+    assert(kindSection.includes('| サービス | 1 | 10 | 500 |'), '記事以外の種別も変わらない');
+    assert(kindSection.includes('見出しへのリンク（URL に # が付く行）は、同じページの URL と同じ検索結果に並んで出た分の重複なので、このレポートの集計から除いています（今回 ページ別 7 行・表示 151・クリック 0、検索語×ページ 2 行）。'),
+      '除いた行の数と表示・クリックの 1 行');
+    const pageTop = md.split('## ページ別の上位30（クリック順）')[1].split('## ページ種別ごとの合計')[0];
+    assert(!pageTop.includes('#') && !pageTop.includes('%E3') && pageTop.includes(plain),
+      'ページ別の上位 30 に # 付きの URL が出ない');
+    const lines = md.split('\n');
+    assert(lines[5] === '- 検索語 1 行 ／ ページ 11 行', '冒頭 6 行目のページ数は除く前の 11 行');
+    assert(md.includes('- 参考: Google（ページ別の合計、2026-11-20〜2026-12-17）表示 1,722 ／ クリック 38'),
+      'Bing の節の参考: Google は # 付きを除いた合計');
+
+    const noFragment = reporter.buildReport({
+      latest: r8Latest,
+      queries,
+      pages: [{ page: blog(plain), clicks: 3, impressions: 100, position: 9.5 }],
+      queryPages: [{ query: '塗料 勘定科目', page: blog(plain), impressions: 10, clicks: 1, position: 9 }],
+    });
+    assert(!noFragment.includes('見出しへのリンク（URL に # が付く行）'), '# 付きの行が無いデータではこの行を出さない');
+    const zeroPageNote = reporter.buildReport({
+      latest: r8Latest,
+      queries: [],
+      pages: [],
+      queryPages: [{ query: '塗料 勘定科目', page: headingUrl(painting, 0), impressions: 6, clicks: 0, position: 3 }],
+    });
+    assert(zeroPageNote.includes('（今回 ページ別 0 行・表示 0・クリック 0、検索語×ページ 1 行）。'),
+      'ページ別 0 行で検索語×ページだけ除いても 0 行と書く');
+    const nullQueryNote = reporter.buildReport({
+      latest: r8Latest,
+      queries: [],
+      pages: [{ page: headingUrl(painting, 0), clicks: 0, impressions: 6, position: 3 }],
+      queryPages: null,
+    });
+    assert(nullQueryNote.includes('（今回 ページ別 1 行・表示 6・クリック 0）。')
+      && !nullQueryNote.includes('、検索語×ページ'), '検索語×ページが配列でないときはその部分を書かない');
+  }
+
+  console.log('');
+  console.log('=== 12-3. ページ送り: run() の rowLimit で境目を確かめる（R8-3） ===');
+  {
+    const tmp = makeTemp('gsc-rowlimit');
+    const calls = [];
+    const totalsByDims = { query: 1000, page: 999, 'query,page': 1001 };
+    const fetchImpl = async (url, init) => {
+      const body = JSON.parse(init.body);
+      calls.push(body);
+      const dims = (body.dimensions || []).join(',');
+      const total = totalsByDims[dims];
+      const rows = [];
+      if (total !== undefined) {
+        const start = body.startRow || 0;
+        const end = Math.min(total, start + body.rowLimit);
+        for (let i = start; i < end; i++) {
+          if (dims === 'query') rows.push(gscRow([`検索語${i}`], 1, 10, 5));
+          else if (dims === 'page') rows.push(gscRow([`https://mori-zeirishi.net/blog/p-${i}/`], 0, 1, 5));
+          else rows.push(gscRow([`検索語${i}`, `https://mori-zeirishi.net/blog/p-${i}/`], 0, 1, 5));
+        }
+      }
+      return { ok: true, status: 200, json: async () => ({ rows }), text: async () => '' };
+    };
+    const r = await fetcher.run({
+      env: { GSC_SERVICE_ACCOUNT_JSON: '{}' },
+      now: new Date('2026-12-21T04:00:00.000Z'),
+      fetchImpl, outRoot: tmp, log: () => {}, getToken: async () => 'dummy-token', rowLimit: 1000,
+    });
+    assert(r.status === 'fetched', 'rowLimit 1000 で取り込める');
+    const readRows = name => JSON.parse(fs.readFileSync(path.join(tmp, '20261221', `${name}.json`), 'utf8')).rows;
+    assert(readRows('queries').length === 1000 && readRows('pages').length === 999
+      && readRows('query-page').length === 1001, '保存は検索語 1,000 行・ページ 999 行・検索語×ページ 1,001 行');
+    const startsFor = dims => calls.filter(body => (body.dimensions || []).join(',') === dims)
+      .map(body => body.startRow).join(',');
+    assert(startsFor('query') === '0,1000', `検索語の startRow は 0,1000（${startsFor('query')}）`);
+    assert(startsFor('page') === '0', `ページの startRow は 0（${startsFor('page')}）`);
+    assert(startsFor('query,page') === '0,1000', `検索語×ページの startRow は 0,1000（${startsFor('query,page')}）`);
+    const latest = JSON.parse(fs.readFileSync(path.join(tmp, 'latest.json'), 'utf8'));
+    assert(Array.isArray(latest.capped) && latest.capped.length === 0, 'latest.json の capped は空');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 12-4. ページ送り: rowLimit を渡さなければ 1 回 25,000 行（R8-4） ===');
+  {
+    const tmp = makeTemp('gsc-default-limit');
+    const calls = [];
+    const fetchImpl = async (url, init) => {
+      const body = JSON.parse(init.body);
+      calls.push(body);
+      const dims = (body.dimensions || []).join(',');
+      const rows = [];
+      if (dims === 'query' || dims === 'query,page') {
+        for (let i = 0; i < 1001; i++) {
+          rows.push(dims === 'query'
+            ? gscRow([`検索語${i}`], 1, 10, 5)
+            : gscRow([`検索語${i}`, `https://mori-zeirishi.net/blog/p-${i}/`], 0, 1, 5));
+        }
+      }
+      return { ok: true, status: 200, json: async () => ({ rows }), text: async () => '' };
+    };
+    await fetcher.run({
+      env: { GSC_SERVICE_ACCOUNT_JSON: '{}' },
+      now: new Date('2026-12-21T04:00:00.000Z'),
+      fetchImpl, outRoot: tmp, log: () => {}, getToken: async () => 'dummy-token',
+    });
+    const queryCalls = calls.filter(body => (body.dimensions || []).join(',') === 'query');
+    const qpCalls = calls.filter(body => (body.dimensions || []).join(',') === 'query,page');
+    assert(queryCalls.length === 1 && qpCalls.length === 1 && queryCalls[0].rowLimit === 25000
+      && qpCalls[0].rowLimit === 25000, 'rowLimit を渡さなければ 1 回 25,000 行で各 1 回');
+    const readRows = name => JSON.parse(fs.readFileSync(path.join(tmp, '20261221', `${name}.json`), 'utf8')).rows;
+    assert(readRows('queries').length === 1001 && readRows('query-page').length === 1001,
+      '1,001 行をそのまま保存する');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 12-5. parseRedirectSources（R8-5） ===');
+  {
+    const toml = [
+      '[[redirects]]',
+      '  from = "/blog/old-a/"',
+      '  to = "/blog/new-a/"',
+      '  status = 301',
+      '',
+      '[[redirects]]',
+      '  from = "/blog/default-status/"',
+      '  to = "/blog/new-b/"',
+      '',
+      '[[redirects]]',
+      '  from = "/blog/temporary/"',
+      '  to = "/blog/new-c/"',
+      '  status = 302',
+      '',
+      '[[redirects]]',
+      '  from = "/blog/ok-status/"',
+      '  to = "/blog/new-d/"',
+      '  status = 200',
+      '',
+      '[[redirects]]',
+      '  from = "/blog/wild/*"',
+      '  to = "/blog/:splat"',
+      '  status = 301',
+      '',
+      '[[redirects]]',
+      '  from = "/blog/colon/:id"',
+      '  to = "/blog/x"',
+      '  status = 301',
+      '',
+      '[[redirects]]',
+      '  from = "blog/no-slash/"',
+      '  to = "/blog/y"',
+      '  status = 301',
+      '',
+      '[[redirects]]',
+      '  from = "/blog/old-a/"',
+      '  to = "/blog/new-a/"',
+      '  status = 301',
+    ].join('\n');
+    const parsed = r8Trends.parseRedirectSources(toml);
+    assert(Array.isArray(parsed) && parsed.join(',') === '/blog/default-status/,/blog/old-a/',
+      `301 と status なしだけを重複なし・文字順で返す（${parsed.join(',')}）`);
+    assert(!parsed.includes('/blog/temporary/') && !parsed.includes('/blog/ok-status/')
+      && !parsed.includes('/blog/wild/*') && !parsed.includes('/blog/colon/:id')
+      && !parsed.includes('blog/no-slash/'), '302・200・*・:・/ で始まらないものは入らない');
+    assert(r8Trends.parseRedirectSources(null).length === 0 && r8Trends.parseRedirectSources(42).length === 0
+      && r8Trends.parseRedirectSources(undefined).length === 0, '文字列でない入力は []');
+  }
+
+  console.log('');
+  console.log('=== 12-6. 落ちたページから転送元を除く（R8-6） ===');
+  {
+    const pageData = {
+      '/blog/old-redirected/': { [r8Prev]: [20, 200, 5], [r8L]: [5, 180, 6] },
+      '/blog/merged-old/': { [r8Prev]: [10, 100, 5], [r8L]: [2, 90, 6] },
+      '/blog/real-drop/': { [r8Prev]: [4, 40, 5], [r8L]: [2, 35, 6] },
+    };
+    const changes = [{ date: '2026-12-01', page: '/blog/real-drop/', pr: [900], change: '見直し', merged_from: ['/blog/merged-old/'] }];
+    const daily = r8MakeDaily(pageData);
+    const excludedMd = reporter.buildReport({
+      latest: r8Latest, queries: [], pages: [], daily, changes, redirectSources: ['/blog/old-redirected/'],
+    });
+    const excludedSection = excludedMd.split('### 落ちたページ')[1].split('### 上位なのに')[0];
+    assert(!excludedSection.includes('/blog/old-redirected/') && !excludedSection.includes('/blog/merged-old/')
+      && excludedSection.includes('/blog/real-drop/'), '節 (b) から転送元 2 つを除き、残りは出す');
+    assert(excludedSection.includes('ページです。\n301 で転送した旧 URL は除いています（今回 2 件）。'),
+      '条件の説明のすぐ次の行に除いた件数を書く（空行を挟まない）');
+    assert(excludedMd.split('\n')[7].startsWith('- 落ちたページ: 1 件（最も減ったのは /blog/real-drop/ クリック 4→2、表示 40→35）'),
+      '要約 8 行目も除いた後の数');
+
+    const plainMd = reporter.buildReport({ latest: r8Latest, queries: [], pages: [], daily });
+    assert(plainMd.split('\n')[7].startsWith('- 落ちたページ: 3 件（最も減ったのは /blog/old-redirected/')
+      && !plainMd.includes('301 で転送した旧 URL は除いています'), 'redirectSources が無ければ今と同じく 3 件');
+
+    const tmp = makeTemp('gsc-redirect-run');
+    const dir = path.join(tmp, '20261214');
+    fs.mkdirSync(path.join(tmp, 'daily'), { recursive: true });
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(tmp, 'latest.json'), JSON.stringify({
+      fetched_at: '2026-12-21T04:00:00.000Z',
+      range: { start: '2026-11-20', end: '2026-12-17' },
+      property: 'https://mori-zeirishi.net/',
+      files: { queries: '20261214/queries.json', pages: '20261214/pages.json', 'query-page': '20261214/query-page.json' },
+    }), 'utf8');
+    fs.writeFileSync(path.join(dir, 'queries.json'), JSON.stringify({ rows: [] }), 'utf8');
+    fs.writeFileSync(path.join(dir, 'pages.json'), JSON.stringify({ rows: [] }), 'utf8');
+    fs.writeFileSync(path.join(dir, 'query-page.json'), JSON.stringify({ rows: [] }), 'utf8');
+    fs.writeFileSync(path.join(tmp, 'daily', 'site.json'), JSON.stringify(daily.site), 'utf8');
+    for (const [month, file] of Object.entries(daily.pages)) {
+      fs.writeFileSync(path.join(tmp, 'daily', `pages-${month}.json`), JSON.stringify(file), 'utf8');
+    }
+    fs.writeFileSync(path.join(tmp, 'changes.json'), JSON.stringify({ changes }), 'utf8');
+    const tomlPath = path.join(tmp, 'netlify.toml');
+    fs.writeFileSync(tomlPath, [
+      '[[redirects]]',
+      '  from = "/blog/old-redirected/"',
+      '  to = "/blog/real-drop/"',
+      '  status = 301',
+      '',
+      '[[redirects]]',
+      '  from = "/admin"',
+      '  to = "/.netlify/functions/admin-home"',
+      '  status = 200',
+    ].join('\n'), 'utf8');
+    const res = reporter.run({
+      outRoot: tmp, bingRoot: path.join(tmp, 'no-bing'), netlifyTomlPath: tomlPath, log: () => {},
+    });
+    const report = fs.readFileSync(path.join(tmp, 'report.md'), 'utf8');
+    assert(res.status === 'written'
+      && report.split('\n')[7].startsWith('- 落ちたページ: 1 件（最も減ったのは /blog/real-drop/')
+      && report.includes('301 で転送した旧 URL は除いています（今回 2 件）。'),
+    'run() が一時の netlifyTomlPath を読んで除く');
+    fs.rmSync(tmp, { recursive: true, force: true });
+  }
+
+  console.log('');
+  console.log('=== 12-7. 要約の件数と表の上限（R8-7） ===');
+  {
+    const url = slug => `https://mori-zeirishi.net/blog/${slug}/`;
+    const lowPages = Array.from({ length: 25 }, (_, i) => ({
+      page: url(`low-ctr-${String(i + 1).padStart(2, '0')}`),
+      impressions: 100 - i, clicks: 0, position: 5.0,
+    }));
+    const md = reporter.buildReport({ latest: r8Latest, queries: [], pages: lowPages });
+    assert(md.split('\n')[8].includes('上位なのにクリックが少ないページ 25 件'),
+      '要約 9 行目は切る前の全 25 件');
+    const cSection = md.split('### 上位なのにクリックが少ないページ')[1]
+      .split('### 同じ検索語で複数の URL が出ている語')[0];
+    const cRows = cSection.split('\n').filter(line => line.startsWith('| https://mori-zeirishi.net/blog/low-ctr-'));
+    assert(cRows.length === 20, `(c) の表は 20 行（${cRows.length}）`);
+    assert(cSection.includes('（全 25 件のうち、表示の多い順に上位 20 件を出しています）'), '(c) の上限の 1 行');
+    const under = reporter.buildReport({ latest: r8Latest, queries: [], pages: lowPages.slice(0, 20) });
+    assert(!under.includes('（全 20 件のうち、表示の多い順に上位 20 件を出しています）'),
+      '上限以下なら (c) の行を出さない');
+
+    const multiQueryPages = [];
+    for (let i = 1; i <= 22; i++) {
+      const query = `複数語${String(i).padStart(2, '0')}`;
+      multiQueryPages.push({ query, page: url(`multi-${i}-a`), impressions: 100 - i, clicks: 0, position: 10 });
+      multiQueryPages.push({ query, page: url(`multi-${i}-b`), impressions: 20, clicks: 0, position: 20 });
+    }
+    const mdm = reporter.buildReport({ latest: r8Latest, queries: [], pages: [], queryPages: multiQueryPages });
+    assert(mdm.split('\n')[8].includes('同じ検索語で複数の URL 22 語'), '要約 9 行目は切る前の全 22 語');
+    const dSection = mdm.split('### 同じ検索語で複数の URL が出ている語')[1];
+    const dRows = dSection.split('\n').filter(line => /^\| 複数語\d\d \|/.test(line));
+    assert(dRows.length === 20, `(d) の表は 20 行（${dRows.length}）`);
+    assert(dSection.includes('（全 22 語のうち、表示の合計の多い順に上位 20 語を出しています）'), '(d) の上限の 1 行');
+    const underMulti = reporter.buildReport({
+      latest: r8Latest, queries: [], pages: [], queryPages: multiQueryPages.slice(0, 40),
+    });
+    assert(!underMulti.includes('（全 20 語のうち、表示の合計の多い順に上位 20 語を出しています）'),
+      '上限以下なら (d) の行を出さない');
+
+    const dropPages = {};
+    for (let i = 1; i <= 11; i++) {
+      dropPages[`/blog/drop-${String(i).padStart(2, '0')}/`] = { [r8Prev]: [10, 100, 5], [r8L]: [2, 80, 6] };
+    }
+    const bMd = reporter.buildReport({ latest: r8Latest, queries: [], pages: [], daily: r8MakeDaily(dropPages) });
+    const bSection = bMd.split('### 落ちたページ')[1].split('### 上位なのに')[0];
+    assert(bSection.includes('（全 11 件のうち、減った順に上位 10 件を出しています）'), '(b) の上限の 1 行');
+    const tenDropPages = {};
+    for (let i = 1; i <= 10; i++) {
+      tenDropPages[`/blog/only-${String(i).padStart(2, '0')}/`] = { [r8Prev]: [10, 100, 5], [r8L]: [2, 80, 6] };
+    }
+    const underB = reporter.buildReport({
+      latest: r8Latest, queries: [], pages: [], daily: r8MakeDaily(tenDropPages),
+    });
+    assert(!underB.includes('（全 10 件のうち'), '上限以下なら (b) の行を出さない');
+  }
+
   console.log('');
   console.log('=== 結果 ===');
   console.log(`PASS: ${passed} / FAIL: ${failed}`);

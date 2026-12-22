@@ -375,5 +375,97 @@ console.log('\n=== 9. reviewed_at と更新案データ ===');
     '週次通知の末尾に更新候補の管理画面を付ける');
 }
 
+console.log('\n=== 10. 見出しへのリンク（# 付きの URL）を数えない ===');
+{
+  const baseUrl = slug => `https://mori-zeirishi.net/blog/${slug}/`;
+  const fragments = [
+    '%E3%81%BE%E3%81%9A%E7%B5%90%E8%AB%96',
+    '%E7%9B%AE%E6%AC%A1',
+    '%E6%89%8B%E9%A0%86',
+    '%E7%A8%8E%E9%87%91',
+    '%E4%BE%8B%E5%A4%96',
+  ];
+  const fragmentUrl = (slug, index) => `${baseUrl(slug)}#${fragments[index % fragments.length]}`;
+  const handSnapshot = rows => ({ range: { start: '2026-08-29', end: '2026-09-25' }, rows });
+
+  const painting = post('painting', { body: '## 手順\n令和7年分です。' });
+  const otherArticle = post('other-article', { body: '## 手順\n令和7年分です。' });
+  const t1Snapshot = handSnapshot([
+    { page: baseUrl(painting.slug), impressions: 922 },
+    { page: fragmentUrl(painting.slug, 0), impressions: 24 },
+    { page: fragmentUrl(painting.slug, 1), impressions: 25 },
+    { page: fragmentUrl(painting.slug, 2), impressions: 26 },
+    { page: fragmentUrl(painting.slug, 3), impressions: 27 },
+    { page: fragmentUrl(painting.slug, 4), impressions: 25 },
+    { page: baseUrl(otherArticle.slug), impressions: 100 },
+  ]);
+  assert(freshness.searchData([t1Snapshot]).latest.get(freshness.normalizeUrl(baseUrl(painting.slug))) === 922,
+    '# 付きの行が元の URL の表示を上書きしない');
+  const t1 = freshness.buildCandidates(inputs([painting, otherArticle], { searchSnapshots: [t1Snapshot] }), { now: NOW });
+  const paintingCandidate = t1.find(item => item.slug === painting.slug);
+  const otherCandidate = t1.find(item => item.slug === otherArticle.slug);
+  assert(paintingCandidate && paintingCandidate.impressions28d === 922 && paintingCandidate.score === 4,
+    '塗料の記事は表示 922・スコア 4（重み 2 × 係数 2.0）');
+  assert(otherCandidate && otherCandidate.score === 2,
+    'もう 1 つの記事はスコア 2（重み 2 × 係数 1.0）');
+
+  const steady = post('steady', { body: '## 本文\n中立です。' });
+  const steadyBase = baseUrl(steady.slug);
+  const t2Snapshots = [
+    handSnapshot([{ page: steadyBase, impressions: 100 }]),
+    handSnapshot([{ page: steadyBase, impressions: 100 }]),
+    handSnapshot([
+      { page: steadyBase, impressions: 100 },
+      { page: fragmentUrl(steady.slug, 0), impressions: 10 },
+    ]),
+    handSnapshot([
+      { page: steadyBase, impressions: 100 },
+      { page: fragmentUrl(steady.slug, 1), impressions: 10 },
+    ]),
+  ];
+  const t2 = freshness.buildCandidates(inputs([steady], { searchSnapshots: t2Snapshots }), { now: NOW });
+  assert(!t2.some(item => item.slug === steady.slug && kinds(item).includes('search_decline')),
+    '# 付きの行が後ろにあっても search_decline にならない');
+
+  const declining = post('declining', { body: '## 本文\n中立です。' });
+  const decliningBase = baseUrl(declining.slug);
+  const t3Snapshots = [
+    handSnapshot([{ page: decliningBase, impressions: 100 }]),
+    handSnapshot([{ page: decliningBase, impressions: 100 }]),
+    handSnapshot([
+      { page: decliningBase, impressions: 40 },
+      { page: fragmentUrl(declining.slug, 0), impressions: 60 },
+    ]),
+    handSnapshot([
+      { page: decliningBase, impressions: 30 },
+      { page: fragmentUrl(declining.slug, 1), impressions: 60 },
+    ]),
+  ];
+  const decliningCandidate = freshness.buildCandidates(inputs([declining], { searchSnapshots: t3Snapshots }), { now: NOW })
+    .find(item => item.slug === declining.slug);
+  assert(decliningCandidate && kinds(decliningCandidate).includes('search_decline'),
+    '# 付きの行があっても実際の低下は search_decline になる');
+  assert(decliningCandidate && decliningCandidate.reasons.some(reason => reason.kind === 'search_decline'
+    && reason.detail === '表示回数が 100 → 100 → 40 → 30 と低下'),
+  '低下の理由は元の URL の 100 → 100 → 40 → 30');
+
+  const seoBasePost = post('seo-base', { body: '## 本文\n見出し勝ち語を解説します。' });
+  const fragmentOnlyPost = post('seo-fragment-only', { body: '## 本文\n中立です。' });
+  const t4Latest = handSnapshot([]);
+  t4Latest.queryPageRows = [
+    { query: '見出し勝ち語', page: baseUrl(seoBasePost.slug), impressions: 20, position: 15 },
+    { query: '見出し勝ち語', page: fragmentUrl(seoBasePost.slug, 0), impressions: 20, position: 3 },
+    { query: '見出しだけ語', page: fragmentUrl(fragmentOnlyPost.slug, 1), impressions: 30, position: 15 },
+  ];
+  const t4 = freshness.buildCandidates(inputs([seoBasePost, fragmentOnlyPost], { searchSnapshots: [t4Latest] }), { now: NOW });
+  const seoBaseCandidate = t4.find(item => item.slug === seoBasePost.slug);
+  const seoReasons = seoBaseCandidate
+    ? seoBaseCandidate.reasons.filter(reason => reason.kind === 'seo_growable') : [];
+  assert(seoReasons.some(reason => reason.detail === '「見出し勝ち語」（表示20・15位）が題名に無い（所在: 本文）'),
+    'seo_growable は元の URL の行（15位）を使う');
+  assert(!t4.some(item => item.slug === fragmentOnlyPost.slug),
+    '# 付きの行しかない検索語では seo_growable を付けない');
+}
+
 console.log(`\n=== 結果 ===\nPASS: ${passed} / FAIL: ${failed}`);
 process.exit(failed === 0 ? 0 : 1);
