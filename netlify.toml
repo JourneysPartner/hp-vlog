@@ -130,6 +130,12 @@
   to = "/blog/ebay-growth-expense-grayzone-guide/"
   status = 301
 
+# 美容室の経費の記事 2 本は、検索の評価がある古い URL に中身を移して 1 本にした（2026-12）。
+[[redirects]]
+  from = "/blog/salon-expenses-deductible-list/"
+  to = "/blog/suggest-salon-biyoushitsu-a6bfe4/"
+  status = 301
+
 # 管理画面の入口: 未ログインならログイン画面（ログイン後は /admin/articles を開く）
 [[redirects]]
   from = "/admin"
