@@ -28,7 +28,7 @@ fact_plan_status: "ok"
 fact_plan: "必要経費 ／ 帳簿書類の保存 ／ 売上原価 ／ 棚卸資産 ／ 仕入税額控除 ／ 家事関連費 ／ 所得税の確定申告 ／ 電子帳簿保存法"
 fact_plan_missing: ""
 fact_materials: "ta:2070;ta:1350;ta:2080;ta:2210;law:shotokuzei_hou:37;law:shotokuzei_hou:45;law:shotokuzei_hou:51;law:shotokuzei_hou:56;law:shotokuzei_hou:57;law:shotokuzei_hou:70;law:shotokuzei_hou:70_2;law:shotokuzei_rei:96;ta:1810;law:shotokuzei_ki:81_31;law:shotokuzei_ki:81_27;tsutatsu:shotoku:37-1;law:shotokuzei_hou:47;https://www.nta.go.jp/law/shitsugi/joto/16/07.htm;law:shotokuzei_rei:3;ta:6467;ta:6451;ta:1900;ta:2020;ta:2072;change:r8_small_depreciable_assets;change:electronic_bookkeeping_law"
-tax_terms: "必要経費 帳簿書類の保存 売上原価 棚卸資産"
+tax_terms: "必要経費 帳簿書類の保存"
 search_intent: "せどり 確定申告 レシート ない"
 reader_problem: "フリマアプリや現金取引で仕入れた商品のレシートがなく、仕入れを経費にできるか不安を感じている。"
 success_outcome: "せどりの仕入れでレシートがない場合、必要経費として確定申告するにはどうすればよいがわかり、自分のケースで判断できる"
@@ -52,26 +52,25 @@ source_alignment_score: 4
 practical_usefulness_score: 5
 lead_value_score: 3
 tax_risk_score: 3
-recommendation: "revise"
-review_warning: "出典: 補助出典の確信度が低い論点: 棚卸資産（0.68） / 【事実の照合】主張 42 件: 裏付けあり 19・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 22 件・直した内容と食い違う箇所 1 件 / 注意: 根拠の基準日が古い【/事実の照合】"
+recommendation: "publish"
+review_warning: "出典: 補助出典の確信度が低い論点: 棚卸資産（0.68） / 【事実の照合】主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件 / 注意: 根拠の基準日が古い【/事実の照合】"
 summary: "レシートがない仕入れも、日付・相手先・金額・商品が分かる記録を残せば必要経費にできます。帳簿の付け方と証拠の残し方を手順で説明します。"
-review_status: "needs_revision"
-review_comment: "「商品と私物を同じ口座で払う。どちらが仕入れか分からなくなり、事業分の切り分けができません。」→「商品と私物を同じ口座で払うと、どちらが仕入れか分かりにくくなり、取引の記録などで事業分を区分する手間が増えます。」に変更して。"
+review_status: "draft"
+review_comment: ""
 approved_at: ""
 publish_at: ""
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-25T00:06:49.003Z"
-updated_at: "2026-12-25T14:51:01.312+09:00"
+updated_at: "2026-12-25T05:51:50.988Z"
 fact_check_version: 1
-fact_check_status: "revise"
-fact_check_summary: "主張 42 件: 裏付けあり 19・修正 1（食い違い 1・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 22 件・直した内容と食い違う箇所 1 件"
+fact_check_status: "ok"
+fact_check_summary: "主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
-fact_check_blocking: true
+fact_check_blocking: false
 ---
-
 メルカリやヤフオクで仕入れた商品を、フリマアプリで売って利益を出している。その年の確定申告の準備を始めて、手元にレシートがないことに気づく。個人から現金で譲ってもらった商品、フリマアプリで買った商品、コンビニで払った送料。どれも領収書は出てきません。
 
 - レシートがない仕入れは経費にできないの？
@@ -154,7 +153,7 @@ fact_check_blocking: true
 ## よくある間違い
 
 - レシートがない仕入れを経費にしない。原因は「レシートがなければ証拠がない」という思い込みです。購入履歴やカード明細で代替できます。経費にしないと、その分が利益として残り、所得税が高くなります。
-- 商品と私物を同じ口座で払う。どちらが仕入れか分からなくなり、事業分の切り分けができません。
+- 商品と私物を同じ口座で払うと、どちらが仕入れか分かりにくくなり、取引の記録などで事業分を区分する手間が増えます。
 - 売上を帳簿に載せない。帳簿の売上げの記載が不十分だと、税務調査で把握された場合に加算税が加重される取扱いがあります（令和5年分の確定申告に対する修正申告等から）。
 - 送料や出品手数料を経費に入れ忘れる。金額は小さくても件数が多く、一年分では無視できません。
 - 家族に支払った分を経費にする。生計を一にする親族への給与や地代家賃は、原則として必要経費になりません。
