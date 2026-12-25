@@ -55,21 +55,22 @@ tax_risk_score: 3
 recommendation: "publish"
 review_warning: "出典: 補助出典の確信度が低い論点: 棚卸資産（0.68） / 【事実の照合】主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件 / 注意: 根拠の基準日が古い【/事実の照合】"
 summary: "レシートがない仕入れも、日付・相手先・金額・商品が分かる記録を残せば必要経費にできます。帳簿の付け方と証拠の残し方を手順で説明します。"
-review_status: "draft"
+review_status: "approved"
 review_comment: ""
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-25T14:52:44.588+09:00"
+publish_at: "2026-12-26T11:49:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-25T00:06:49.003Z"
-updated_at: "2026-12-25T05:51:50.988Z"
+updated_at: "2026-12-25T14:52:44.588+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 メルカリやヤフオクで仕入れた商品を、フリマアプリで売って利益を出している。その年の確定申告の準備を始めて、手元にレシートがないことに気づく。個人から現金で譲ってもらった商品、フリマアプリで買った商品、コンビニで払った送料。どれも領収書は出てきません。
 
