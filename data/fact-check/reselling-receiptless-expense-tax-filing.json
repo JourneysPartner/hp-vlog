@@ -1,0 +1,2603 @@
+{
+  "version": 1,
+  "logic_version": "plan2-s12",
+  "status": "ok",
+  "model": "claude-opus-5-5",
+  "provider": "anthropic",
+  "extract_model": "claude-opus-5-5",
+  "effort": null,
+  "extract_effort": null,
+  "batch": false,
+  "checked_at": "2026-12-25T05:51:51.014Z",
+  "body_sha256": "27521880df6d479779914b4f3419cbff004026059ff66b8a0fbe0c26981c91c6",
+  "claims": [
+    {
+      "id": "c1",
+      "sentence": "- 商品と私物を同じ口座で払うと、どちらが仕入れか分かりにくくなり、取引の記録などで事業分を区分する手間が増えます。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "事業用と私的支出の区分",
+      "claim": "商品と私物を同じ口座で払うと、取引記録などで事業分を区分する手間が増える",
+      "s": 83,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:45",
+        "law:shotokuzei_hou:57",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+        "law:shotokuzei_ki:102",
+        "law:sozeki_rei:25_10",
+        "law:sozeki_rei:25_10_9"
+      ]
+    },
+    {
+      "id": "c2",
+      "sentence": "これに販売時の送料や手数料などの販売費・一般管理費を加えたものが、事業所得の必要経費になります。",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "要件",
+      "subject": "事業所得の必要経費",
+      "claim": "売上原価に販売時の送料・手数料等の販売費・一般管理費を加えたものが必要経費",
+      "s": 35,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目所得税概要事業所得、不動産所得および雑所得の金額を計算する上で、必要経費に算入できる金額は、次の金額です。 （1）総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額 （2）その年に生じた販売費、一般管理費その他業務上の費用の額必要経費の算入時期必要経費となる金額は、その年において債務の確定した金額（債務の確定によらない減価償却費などの費用もあります。）です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:37",
+        "law:shotokuzei_hou:45",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2201.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+        "law:shotokuzei_hou:57",
+        "law:shotokuzei_hou:56"
+      ]
+    },
+    {
+      "id": "c3",
+      "sentence": "- 家族への支払いを経費にしたい（青色事業専従者給与の届出が必要）",
+      "heading": "税理士に相談した方がいいケース",
+      "type": "手続",
+      "subject": "青色事業専従者給与",
+      "claim": "家族への支払いを経費にするには青色事業専従者給与の届出が必要",
+      "s": 105,
+      "status": "裏付けあり",
+      "quote": "青色事業専従者給与青色事業専従者給与として認められる要件は、次のとおりです。\n…\n（2）「青色事業専従者給与に関する届出書」を納税地の所轄税務署長に提出していること。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+        "law:shotokuzei_hou:57",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+        "law:shotokuzei_rei:164",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "結論からいうと、レシートがなくても仕入れは必要経費にできます。",
+      "heading": "",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "レシートがなくても仕入れは必要経費にできる",
+      "s": 9,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "条件は、いつ・誰から・いくらで・何を仕入れたのかを、後から帳簿と照らして説明できる状態にしておくことです。",
+      "heading": "",
+      "type": "要件",
+      "subject": "仕入れの必要経費",
+      "claim": "いつ・誰から・いくらで・何を仕入れたか帳簿と照らして説明できることが条件",
+      "s": 10,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "レシートがなくても、仕入れは必要経費にできます。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "レシートがなくても仕入れは必要経費にできる",
+      "s": 18,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c7",
+      "sentence": "国税庁のタックスアンサー No.2210 では、必要経費を「総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額」と「その年に生じた販売費、一般管理費その他業務上の費用の額」としています。",
+      "heading": "まず結論",
+      "type": "番号",
+      "subject": "必要経費",
+      "claim": "必要経費の範囲はタックスアンサーNo.2210に示されている",
+      "s": 19,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目所得税概要事業所得、不動産所得および雑所得の金額を計算する上で、必要経費に算入できる金額は、次の金額です。 （1）総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額 （2）その年に生じた販売費、一般管理費その他業務上の費用の額必要経費の算入時期必要経費となる金額は、その年において債務の確定した金額（債務の確定によらない減価償却費などの費用もあります。）です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c8",
+      "sentence": "国税庁のタックスアンサー No.2210 では、必要経費を「総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額」と「その年に生じた販売費、一般管理費その他業務上の費用の額」としています。",
+      "heading": "まず結論",
+      "type": "要件",
+      "subject": "必要経費",
+      "claim": "必要経費は売上原価等の直接費用と、その年の販売費・一般管理費等の業務上の費用",
+      "s": 19,
+      "status": "裏付けあり",
+      "quote": "[令和8年4月1日現在法令等] 対象税目所得税概要事業所得、不動産所得および雑所得の金額を計算する上で、必要経費に算入できる金額は、次の金額です。 （1）総収入金額に対応する売上原価その他その総収入金額を得るために直接要した費用の額 （2）その年に生じた販売費、一般管理費その他業務上の費用の額必要経費の算入時期必要経費となる金額は、その年において債務の確定した金額（債務の確定によらない減価償却費などの費用もあります。）です。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "業務のための支出だと説明できなければ、経費として認められにくくなります。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "業務のための支出と説明できなければ経費として認められにくい",
+      "s": 22,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "| 店舗で買い、レシートをなくした | できる | カード明細、購入日のメモ、商品の写真 |",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "店舗購入でレシートを紛失しても、カード明細等があれば経費にできる",
+      "s": 25,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_rei:98_2",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "| フリマアプリで個人から購入した | できる | 購入履歴の画面、送料の記録 |",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "フリマアプリで個人から購入した仕入れは購入履歴等があれば経費にできる",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_rei:98_2",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "| 現金手渡しで買い、記録も残していない | 認められにくい | 相手先と金額が分かる記録が必要 |",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "現金手渡しで記録もない仕入れは経費として認められにくい",
+      "s": 27,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "せどりの場合、仕入代金は「売上原価」として経費に入ります。",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "売上原価",
+      "claim": "せどりの仕入代金は売上原価として経費に入る",
+      "s": 33,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:37-1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "売上原価とは、売れた商品の仕入れに直接かかった金額のことです。",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "売上原価は売れた商品の仕入れに直接かかった金額",
+      "s": 34,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:37-1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "| 仕入れにかかった送料・振込手数料 | 経費 |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "仕入れにかかった送料・振込手数料は経費になる",
+      "s": 39,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "| 販売時の送料・出品手数料 | 経費 |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "販売時の送料・出品手数料は経費になる",
+      "s": 40,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c17",
+      "sentence": "| 自分の私物の購入 | 経費にならない |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "自分の私物の購入は経費にならない",
+      "s": 41,
+      "status": "裏付けあり",
+      "quote": "（1）家事上の費用は必要経費となりませんが、個人の業務においては一つの支出が家事上と業務上の両方にかかわりがある費用（家事関連費といいます。）となるものがあります。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_rei:98_2",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c18",
+      "sentence": "| 所得税・住民税 | 経費にならない |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "所得税・住民税は経費にならない",
+      "s": 42,
+      "status": "裏付けあり",
+      "quote": "ヘ所得税や住民税は必要経費になりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51"
+      ]
+    },
+    {
+      "id": "c19",
+      "sentence": "| 罰金・科料・過料 | 経費にならない |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "罰金・科料・過料は経費にならない",
+      "s": 43,
+      "status": "裏付けあり",
+      "quote": "ト罰金、科料および過料などは必要経費になりません。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "law:shotokuzei_hou:51",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c20",
+      "sentence": "| 生計を一にする家族への給料や地代 | 経費にならない（青色事業専従者給与を除く） |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "生計を一にする親族への支払",
+      "claim": "生計を一にする家族への給料や地代は青色事業専従者給与を除き経費にならない",
+      "s": 44,
+      "status": "裏付けあり",
+      "quote": "ロ事業に専ら従事する親族がある場合の必要経費の特例事業主が生計を一にする配偶者その他の親族に支払う給料などは、原則として必要経費に算入されません。 ただし、一定の要件に該当する場合には、それぞれ次のように取り扱われ、必要経費に算入することができます。詳しくは、コード2075「青色事業専従者給与と事業専従者控除」を参照してください。 （イ） 青色申告者の場合事業主と生計を一にする配偶者その他の親族が、事業主の事業に従事することができると認められる期間の2分の1を超える期間、その事業に専ら従事することにより、税務署長に提出された届出書に記載された範囲内の給与の支払を受けた場合には、事業主はその給与の額のうち労務の対価として適正な金額を事業所得の必要経費に算入することができます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+        "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm:4367795f0dd1fea2",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm:f4d1796832f0cb17",
+        "law:shotokuzei_rei:164:9a8f1711509d38b8"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "次のような記録でも、日付・相手先・金額・商品がたどれれば代わりになります。",
+      "heading": "レシートの代わりになる記録",
+      "type": "要件",
+      "subject": "経費の証拠書類",
+      "claim": "日付・相手先・金額・商品がたどれる記録ならレシートの代わりになる",
+      "s": 49,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+        "law:tsusoku_hou:103",
+        "law:tsusoku_hou:96",
+        "law:shotokuzei_hou:47"
+      ]
+    },
+    {
+      "id": "c22",
+      "sentence": "帳簿には、取引の年月日、売上先・仕入先その他の相手方の名称、金額などを記載します。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "要件",
+      "subject": "帳簿の記載事項",
+      "claim": "帳簿には取引年月日、相手方の名称、金額などを記載する",
+      "s": 64,
+      "status": "裏付けあり",
+      "quote": "（2）記帳する事項売上げなどの収入金額、仕入れや経費に関する事項について、取引の年月日、売上先・仕入先その他の相手方の名称、金額、日々の売上げ・仕入れ・経費の金額等を帳簿に記載します。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_ki:23",
+        "law:shotokuzei_ki:47",
+        "law:shotokuzei_ki:81_7",
+        "law:shotokuzei_hou:37:270b06477c6521ee"
+      ]
+    },
+    {
+      "id": "c23",
+      "sentence": "国税庁のタックスアンサー No.2080 では、一つ一つの取引ごとではなく、日々の合計金額のみをまとめて記載するなど、簡易な方法で記載してもよいとされています。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "番号",
+      "subject": "帳簿の記載事項",
+      "claim": "簡易な記載方法はタックスアンサーNo.2080に示されている",
+      "s": 65,
+      "status": "裏付けあり",
+      "quote": "記帳に当たっては、一つ一つの取引ごとではなく、日々の合計金額のみをまとめて記載するなど、簡易な方法で記載してもよいことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_ki:23",
+        "law:shotokuzei_ki:63",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm:4be2214c8fb70737"
+      ]
+    },
+    {
+      "id": "c24",
+      "sentence": "国税庁のタックスアンサー No.2080 では、一つ一つの取引ごとではなく、日々の合計金額のみをまとめて記載するなど、簡易な方法で記載してもよいとされています。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "要件",
+      "subject": "帳簿の記載事項",
+      "claim": "日々の合計金額のみをまとめて記載する等の簡易な方法でもよい",
+      "s": 65,
+      "status": "裏付けあり",
+      "quote": "記帳に当たっては、一つ一つの取引ごとではなく、日々の合計金額のみをまとめて記載するなど、簡易な方法で記載してもよいことになっています。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_ki:23",
+        "law:shotokuzei_ki:63",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm:4be2214c8fb70737"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "仕入代金は売上原価の計算の基礎になるため、何をいくらで仕入れたかが後からたどれる形にしておく必要があります。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "要件",
+      "subject": "仕入れの記帳",
+      "claim": "仕入代金は何をいくらで仕入れたか後からたどれる形にする必要がある",
+      "s": 67,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:47",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d"
+      ]
+    },
+    {
+      "id": "c26",
+      "sentence": "記帳が必要なのは、不動産所得・事業所得・山林所得がある方です。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "要件",
+      "subject": "記帳義務",
+      "claim": "記帳が必要なのは不動産所得・事業所得・山林所得がある者",
+      "s": 69,
+      "status": "裏付けあり",
+      "quote": "記帳制度 （1）記帳する必要のある方不動産所得、事業所得または山林所得のある方。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+        "law:shotokuzei_ki:102:a66c6e239de15749",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1480.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98"
+      ]
+    },
+    {
+      "id": "c27",
+      "sentence": "業務に係る雑所得がある方でも、その年の前々年分の収入金額が300万円を超える場合は、帳簿書類の保存が必要になります。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "金額",
+      "subject": "業務に係る雑所得の帳簿書類保存",
+      "claim": "前々年分の収入金額が300万円を超えると帳簿書類の保存が必要",
+      "s": 70,
+      "status": "裏付けあり",
+      "quote": "記録保存制度 （1）帳簿などの保存が必要である方イ不動産所得、事業所得または山林所得のある方。 ロ業務に係る雑所得のある方で、その年の前々年分の業務に係る雑所得の収入金額が300万円を超える方。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm",
+        "law:shotokuzei_hou:232",
+        "law:shotokuzei_ki:102:a66c6e239de15749",
+        "law:shotokuzei_ki:63"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "仕入れた商品は棚卸資産です。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "仕入れた商品は棚卸資産である",
+      "s": 72,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:99"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "年末に売れ残った商品は、その年の経費からいったん外して翌年に繰り越します。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "年末に売れ残った商品はその年の経費から外し翌年に繰り越す",
+      "s": 73,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:99"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "売上原価は、期首の在庫にその年の仕入を足し、期末の在庫を差し引いて求めます。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "売上原価は期首在庫＋当年仕入－期末在庫で求める",
+      "s": 74,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:37-1",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "レシートがない仕入れでも、年末に残った分は在庫として数える必要があります。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "レシートがない仕入れでも年末の残りは在庫として数える必要がある",
+      "s": 76,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:99"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "購入履歴やカード明細で代替できます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "経費の証拠書類",
+      "claim": "レシートがない仕入れは購入履歴やカード明細で代替できる",
+      "s": 81,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+        "law:tsusoku_hou:103",
+        "law:tsusoku_hou:96",
+        "law:shotokuzei_hou:47"
+      ]
+    },
+    {
+      "id": "c33",
+      "sentence": "帳簿の売上げの記載が不十分だと、税務調査で把握された場合に加算税が加重される取扱いがあります（令和5年分の確定申告に対する修正申告等から）。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "帳簿不備の加算税加重",
+      "claim": "帳簿の売上げ記載が不十分だと税務調査で把握された場合に加算税が加重される",
+      "s": 85,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:tsusoku_hou:65",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d"
+      ]
+    },
+    {
+      "id": "c34",
+      "sentence": "帳簿の売上げの記載が不十分だと、税務調査で把握された場合に加算税が加重される取扱いがあります（令和5年分の確定申告に対する修正申告等から）。",
+      "heading": "よくある間違い",
+      "type": "適用年",
+      "subject": "帳簿不備の加算税加重",
+      "claim": "令和5年分の確定申告に対する修正申告等から適用される",
+      "s": 85,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:tsusoku_hou:65",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d"
+      ]
+    },
+    {
+      "id": "c35",
+      "sentence": "生計を一にする親族への給与や地代家賃は、原則として必要経費になりません。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "生計を一にする親族への支払",
+      "claim": "生計を一にする親族への給与や地代家賃は原則として必要経費にならない",
+      "s": 89,
+      "status": "裏付けあり",
+      "quote": "居住者と生計を一にする配偶者その他の親族がその居住者の営む不動産所得、事業所得又は山林所得を生ずべき事業に従事したことその他の事由により当該事業から対価の支払を受ける場合には、その対価に相当する金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入しないものとし、かつ、その親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。",
+      "correct": "",
+      "evidence_id": "law:shotokuzei_hou:56",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:57:1e1e1c550e86a28d",
+        "law:shotokuzei_hou:56:3b5168222a03e378",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+        "law:shotokuzei_hou:47",
+        "law:shotokuzei_ki:47_3",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de"
+      ]
+    },
+    {
+      "id": "c36",
+      "sentence": "保存期間は、帳簿が7年、請求書・領収書などの書類が5年です。",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "期限",
+      "subject": "帳簿の保存期間",
+      "claim": "帳簿の保存期間は7年",
+      "s": 98,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+        "law:shotokuzei_ki:102:a66c6e239de15749",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de"
+      ]
+    },
+    {
+      "id": "c37",
+      "sentence": "保存期間は、帳簿が7年、請求書・領収書などの書類が5年です。",
+      "heading": "自分で確認できるチェックリスト",
+      "type": "期限",
+      "subject": "書類の保存期間",
+      "claim": "請求書・領収書などの書類の保存期間は5年",
+      "s": 98,
+      "status": "裏付けあり",
+      "quote": "保存が必要なもの保存期間収入金額や必要経費を記載した帳簿（法定帳簿） 7年業務に関して作成した上記以外の帳簿（任意帳簿） 5年決算に関して作成した棚卸表その他の書類 5年業務に関して作成し、又は受領した請求書、納品書、送り状、領収書などの書類 5年 ※ 令和5年分の確定申告に対する修正申告等から、売上げに関する帳簿を保存していなかったことや帳簿の売上げについて記載が不十分であったことなどが税務調査において把握された場合には、帳簿に記載すべき事項に関する申告漏れに対して通常課される加算税（過少申告加算税・無申告加算税）の割合に5パーセントまたは10パーセントが加重されることとなりました。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+        "law:shotokuzei_ki:102:a66c6e239de15749",
+        "law:shotokuzei_hou:37:270b06477c6521ee"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "スクリーンショットは消えたり見切れたりしやすいので、PDF保存か印刷をおすすめします。",
+      "heading": "メルカリの購入履歴のスクリーンショットでも経費にできますか？",
+      "type": "判定",
+      "subject": "経費の証拠書類",
+      "claim": "メルカリ購入履歴のスクリーンショットでも経費にできる",
+      "s": 112,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+        "law:tsusoku_hou:103",
+        "law:tsusoku_hou:96",
+        "law:shotokuzei_hou:47"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "日付・相手先・金額・商品名が写っていることが条件です。",
+      "heading": "メルカリの購入履歴のスクリーンショットでも経費にできますか？",
+      "type": "要件",
+      "subject": "経費の証拠書類",
+      "claim": "スクリーンショットには日付・相手先・金額・商品名が写っていることが条件",
+      "s": 111,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+        "law:tsusoku_hou:103",
+        "law:tsusoku_hou:96",
+        "law:shotokuzei_hou:47"
+      ]
+    },
+    {
+      "id": "c40",
+      "sentence": "電子取引で受け取ったデータは、電子データのまま保存することが求められています。",
+      "heading": "電子データで届いた請求書はそのまま保存でよいですか？",
+      "type": "要件",
+      "subject": "電子取引データの保存",
+      "claim": "電子取引で受け取ったデータは電子データのまま保存することが求められる",
+      "s": 117,
+      "status": "裏付けあり",
+      "quote": "所得税（源泉徴収に係る所得税を除く。）及び法人税に係る保存義務者は、電子取引を行った場合には、財務省令で定めるところにより、当該電子取引の取引情報に係る電磁的記録を保存しなければならない。",
+      "correct": "",
+      "evidence_id": "law:denshi_choubo:7",
+      "warning": "注意: 根拠の基準日が古い",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1904.htm",
+        "law:denshi_choubo:7",
+        "law:denshi_choubo:8",
+        "law:shotokuzei_ki:102:a66c6e239de15749"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "売れた年分の売上原価として反映されます。",
+      "heading": "売れ残った商品の仕入れ代金はいつ経費になりますか？",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "売れ残った商品の仕入代金は売れた年分の売上原価として反映される",
+      "s": 120,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:99"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "年末に残っている分は翌年へ繰り越すため、仕入れた年に全額を経費にすることはできません。",
+      "heading": "売れ残った商品の仕入れ代金はいつ経費になりますか？",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "年末在庫分は翌年へ繰り越すため仕入れた年に全額を経費にできない",
+      "s": 121,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_hou:45:3373f82689c48a98",
+        "law:shotokuzei_hou:37:270b06477c6521ee",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+        "law:shotokuzei_hou:47",
+        "tsutatsu:shotoku:47-12",
+        "law:shotokuzei_rei:99"
+      ]
+    },
+    {
+      "id": "c43",
+      "sentence": "同じ財布から出たお金で私用と業務用が混ざる支出でも、取引の記録などに基づき業務遂行上直接必要であったことが明らかに区分できる部分の金額は経費にできます。",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "要件",
+      "subject": "家事関連費",
+      "claim": "私用と業務用が混ざる支出は、業務遂行上直接必要と明らかに区分できる部分を必要経費にできる。",
+      "s": 45,
+      "status": "裏付けあり",
+      "quote": "（1）家事上の費用は必要経費となりませんが、個人の業務においては一つの支出が家事上と業務上の両方にかかわりがある費用（家事関連費といいます。）となるものがあります。 （例）店舗併用住宅に係る費用（租税公課、家賃、水道光熱費など） この家事関連費のうち必要経費になるのは、取引の記録などに基づいて、業務遂行上直接必要であったことが明らかに区分できる場合のその区分できる金額に限られます。",
+      "correct": "",
+      "evidence_id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5",
+        "law:shotokuzei_rei:96",
+        "law:shotokuzei_hou:45:2347d5ccb7bfaa27",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:981fc89817c473e3",
+        "law:shotokuzei_hou:37:5dfc5aff927ca056",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:8da457bbcd8326c2",
+        "law:shotokuzei_hou:51:26516d193ce97f49"
+      ]
+    }
+  ],
+  "rechecked": [],
+  "corrections": [],
+  "dropped": 0,
+  "discarded": 0,
+  "discarded_claims": [],
+  "calls": [
+    {
+      "task": "extract",
+      "model": "claude-opus-5-5",
+      "mode": "sync",
+      "input_chars": 499,
+      "output_chars": 104,
+      "usage": {
+        "input_tokens": 436,
+        "output_tokens": 375,
+        "cache_creation_input_tokens": 0,
+        "cache_read_input_tokens": 0
+      }
+    },
+    {
+      "task": "judge",
+      "model": "claude-opus-5-5",
+      "mode": "sync",
+      "input_chars": 29968,
+      "output_chars": 161,
+      "usage": {
+        "input_tokens": 4791,
+        "output_tokens": 618,
+        "cache_creation_input_tokens": 21657,
+        "cache_read_input_tokens": 0
+      }
+    }
+  ],
+  "input_chars_total": 30467,
+  "output_chars_total": 265,
+  "review_items": [
+    {
+      "id": "c1",
+      "sentence": "- 商品と私物を同じ口座で払うと、どちらが仕入れか分かりにくくなり、取引の記録などで事業分を区分する手間が増えます。",
+      "heading": "よくある間違い",
+      "type": "要件",
+      "subject": "事業用と私的支出の区分",
+      "claim": "商品と私物を同じ口座で払うと、取引記録などで事業分を区分する手間が増える",
+      "s": 83,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b",
+        "law:shotokuzei_ki:102:afdb6dc1b549e825",
+        "law:sozeki_rei:25_10:d4d576aac0a12000",
+        "law:sozeki_rei:25_10_9:caa063ec7f857439"
+      ]
+    },
+    {
+      "id": "c4",
+      "sentence": "結論からいうと、レシートがなくても仕入れは必要経費にできます。",
+      "heading": "",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "レシートがなくても仕入れは必要経費にできる",
+      "s": 9,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c5",
+      "sentence": "条件は、いつ・誰から・いくらで・何を仕入れたのかを、後から帳簿と照らして説明できる状態にしておくことです。",
+      "heading": "",
+      "type": "要件",
+      "subject": "仕入れの必要経費",
+      "claim": "いつ・誰から・いくらで・何を仕入れたか帳簿と照らして説明できることが条件",
+      "s": 10,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c6",
+      "sentence": "レシートがなくても、仕入れは必要経費にできます。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "レシートがなくても仕入れは必要経費にできる",
+      "s": 18,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c9",
+      "sentence": "業務のための支出だと説明できなければ、経費として認められにくくなります。",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "業務のための支出と説明できなければ経費として認められにくい",
+      "s": 22,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c10",
+      "sentence": "| 店舗で買い、レシートをなくした | できる | カード明細、購入日のメモ、商品の写真 |",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "店舗購入でレシートを紛失しても、カード明細等があれば経費にできる",
+      "s": 25,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c11",
+      "sentence": "| フリマアプリで個人から購入した | できる | 購入履歴の画面、送料の記録 |",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "フリマアプリで個人から購入した仕入れは購入履歴等があれば経費にできる",
+      "s": 26,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c12",
+      "sentence": "| 現金手渡しで買い、記録も残していない | 認められにくい | 相手先と金額が分かる記録が必要 |",
+      "heading": "まず結論",
+      "type": "判定",
+      "subject": "仕入れの必要経費",
+      "claim": "現金手渡しで記録もない仕入れは経費として認められにくい",
+      "s": 27,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033"
+      ]
+    },
+    {
+      "id": "c13",
+      "sentence": "せどりの場合、仕入代金は「売上原価」として経費に入ります。",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "売上原価",
+      "claim": "せどりの仕入代金は売上原価として経費に入る",
+      "s": 33,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:37-1:dc40aa125b6c3652",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655"
+      ]
+    },
+    {
+      "id": "c14",
+      "sentence": "売上原価とは、売れた商品の仕入れに直接かかった金額のことです。",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "売上原価は売れた商品の仕入れに直接かかった金額",
+      "s": 34,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:37-1:dc40aa125b6c3652",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655"
+      ]
+    },
+    {
+      "id": "c15",
+      "sentence": "| 仕入れにかかった送料・振込手数料 | 経費 |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "仕入れにかかった送料・振込手数料は経費になる",
+      "s": 39,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033",
+        "law:shotokuzei_hou:51:18ecafbff991e82b"
+      ]
+    },
+    {
+      "id": "c16",
+      "sentence": "| 販売時の送料・出品手数料 | 経費 |",
+      "heading": "必要経費にできる支出、できない支出",
+      "type": "判定",
+      "subject": "必要経費",
+      "claim": "販売時の送料・出品手数料は経費になる",
+      "s": 40,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_rei:98_2:8f9825223744633d",
+        "law:shotokuzei_hou:57:58d8069ea5925b01",
+        "law:shotokuzei_hou:56:b7f5b803d4b46033",
+        "law:shotokuzei_hou:51:18ecafbff991e82b"
+      ]
+    },
+    {
+      "id": "c21",
+      "sentence": "次のような記録でも、日付・相手先・金額・商品がたどれれば代わりになります。",
+      "heading": "レシートの代わりになる記録",
+      "type": "要件",
+      "subject": "経費の証拠書類",
+      "claim": "日付・相手先・金額・商品がたどれる記録ならレシートの代わりになる",
+      "s": 49,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm:dfda001c70da1e61",
+        "law:tsusoku_hou:103:d86c1a2b8b46c7bf",
+        "law:tsusoku_hou:96:8ed01be3c80d0799",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187"
+      ]
+    },
+    {
+      "id": "c25",
+      "sentence": "仕入代金は売上原価の計算の基礎になるため、何をいくらで仕入れたかが後からたどれる形にしておく必要があります。",
+      "heading": "【手順②】帳簿に日付・相手先・金額・内容を書く",
+      "type": "要件",
+      "subject": "仕入れの記帳",
+      "claim": "仕入代金は何をいくらで仕入れたか後からたどれる形にする必要がある",
+      "s": 67,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:57:58d8069ea5925b01"
+      ]
+    },
+    {
+      "id": "c28",
+      "sentence": "仕入れた商品は棚卸資産です。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "仕入れた商品は棚卸資産である",
+      "s": 72,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm:8b41b30270cf099e",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:99:110b0cde3a021bec"
+      ]
+    },
+    {
+      "id": "c29",
+      "sentence": "年末に売れ残った商品は、その年の経費からいったん外して翌年に繰り越します。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "年末に売れ残った商品はその年の経費から外し翌年に繰り越す",
+      "s": 73,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm:8b41b30270cf099e",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:99:110b0cde3a021bec"
+      ]
+    },
+    {
+      "id": "c30",
+      "sentence": "売上原価は、期首の在庫にその年の仕入を足し、期末の在庫を差し引いて求めます。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "要件",
+      "subject": "売上原価",
+      "claim": "売上原価は期首在庫＋当年仕入－期末在庫で求める",
+      "s": 74,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:37-1:dc40aa125b6c3652",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655"
+      ]
+    },
+    {
+      "id": "c31",
+      "sentence": "レシートがない仕入れでも、年末に残った分は在庫として数える必要があります。",
+      "heading": "【手順③】売れ残った商品を在庫として分ける",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "レシートがない仕入れでも年末の残りは在庫として数える必要がある",
+      "s": 76,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm:8b41b30270cf099e",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:99:110b0cde3a021bec"
+      ]
+    },
+    {
+      "id": "c32",
+      "sentence": "購入履歴やカード明細で代替できます。",
+      "heading": "よくある間違い",
+      "type": "判定",
+      "subject": "経費の証拠書類",
+      "claim": "レシートがない仕入れは購入履歴やカード明細で代替できる",
+      "s": 81,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm:dfda001c70da1e61",
+        "law:tsusoku_hou:103:d86c1a2b8b46c7bf",
+        "law:tsusoku_hou:96:8ed01be3c80d0799",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187"
+      ]
+    },
+    {
+      "id": "c38",
+      "sentence": "スクリーンショットは消えたり見切れたりしやすいので、PDF保存か印刷をおすすめします。",
+      "heading": "メルカリの購入履歴のスクリーンショットでも経費にできますか？",
+      "type": "判定",
+      "subject": "経費の証拠書類",
+      "claim": "メルカリ購入履歴のスクリーンショットでも経費にできる",
+      "s": 112,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm:dfda001c70da1e61",
+        "law:tsusoku_hou:103:d86c1a2b8b46c7bf",
+        "law:tsusoku_hou:96:8ed01be3c80d0799",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187"
+      ]
+    },
+    {
+      "id": "c39",
+      "sentence": "日付・相手先・金額・商品名が写っていることが条件です。",
+      "heading": "メルカリの購入履歴のスクリーンショットでも経費にできますか？",
+      "type": "要件",
+      "subject": "経費の証拠書類",
+      "claim": "スクリーンショットには日付・相手先・金額・商品名が写っていることが条件",
+      "s": 111,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm:dfda001c70da1e61",
+        "law:tsusoku_hou:103:d86c1a2b8b46c7bf",
+        "law:tsusoku_hou:96:8ed01be3c80d0799",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187"
+      ]
+    },
+    {
+      "id": "c41",
+      "sentence": "売れた年分の売上原価として反映されます。",
+      "heading": "売れ残った商品の仕入れ代金はいつ経費になりますか？",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "売れ残った商品の仕入代金は売れた年分の売上原価として反映される",
+      "s": 120,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm:8b41b30270cf099e",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:99:110b0cde3a021bec"
+      ]
+    },
+    {
+      "id": "c42",
+      "sentence": "年末に残っている分は翌年へ繰り越すため、仕入れた年に全額を経費にすることはできません。",
+      "heading": "売れ残った商品の仕入れ代金はいつ経費になりますか？",
+      "type": "判定",
+      "subject": "棚卸資産",
+      "claim": "年末在庫分は翌年へ繰り越すため仕入れた年に全額を経費にできない",
+      "s": 121,
+      "status": "資料なし",
+      "quote": "",
+      "correct": "",
+      "evidence_id": "",
+      "evidence_ids": [
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e",
+        "law:shotokuzei_hou:45:07924c9b853e8fe9",
+        "law:shotokuzei_hou:37:33fc1caaadcc33a0",
+        "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm:8b41b30270cf099e",
+        "law:shotokuzei_hou:47:f4b5260ccdf18187",
+        "tsutatsu:shotoku:47-12:22324c99d257e5e9",
+        "law:shotokuzei_rei:99:110b0cde3a021bec"
+      ]
+    }
+  ],
+  "summary": "主張 43 件: 裏付けあり 20・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 0・捨てた主張 0・人が確かめる箇所 23 件",
+  "incremental": {
+    "reused": 40,
+    "rejudged": 3,
+    "subjects": [
+      "事業用と私的支出の区分"
+    ]
+  },
+  "remaining": [],
+  "slug": "reselling-receiptless-expense-tax-filing",
+  "evidence": {
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "kind": "taxanswer",
+      "no": "2210",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 83.94,
+      "text_ranges": [
+        [
+          0,
+          2533
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:45": {
+      "id": "law:shotokuzei_hou:45",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "45",
+      "title": "所得税法 家事関連費等の必要経費不算入等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_45",
+      "score": 88.8,
+      "text_ranges": [
+        [
+          0,
+          2716
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:57": {
+      "id": "law:shotokuzei_hou:57",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "57",
+      "title": "所得税法 事業に専従する親族がある場合の必要経費の特例等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_57",
+      "score": 69.88,
+      "text_ranges": [
+        [
+          0,
+          1497
+        ]
+      ],
+      "text_deflate_base64": "3VjLdtpIEN37q7s6gBEShgBGsSHGeHgoYAtiE48sA/6YUrekFb8wp7olIfHw5Mxi5pzZJaK6nrfu7Xb8vRUZz2HnRXytyZ6HvCUbTXHpI9wgNxHaCA7CHGGEUA+dK2HehJvn+PpPBFcaH9GsjrwlGjbCV4QJQgm5KX6Wg00jYmUEJ+wMIqeKvBV4TPkht3G5LuBVGXxHcIP3LoIbTWbSbuzWVfG2ijcPog6B35FPL7I/kz5DmCJw5Cad4q34ZoTQQMZ3awNhKpYcuaG95aK7ovuKnAmjLr8PEebRpCHcW51D4Jty/IQwF9t24JtJvZwjuLt1NXgfB54u39VnEWpUHUyQWbFqmvYgllxs2xSO1VWvSgiVNDFLbNrRj+c0lonckI/D+J5ykz0vHt5RVs63iIyvkVtZD2X3Tb5c6/SUTyrtpGV8+TUe1hHccFESvWdRKeezDX9NAu+KwnUW0rjODWsg7leiWVXGC2SQdslNuzSnhCnnhurtLTLQaWQ+09DTpPO1lTBvci21EQayP4i7bfKf/OpKNo1eZqJRQ3jRB2WjGWx75NkxhT/JAqV9c0PHjYd3+kg0aUhneGTjiKYVOm7uS5JVYg9WPLwL1uv8oBEs2VmEvyb6Y1ZXWHuVL5AHp+x8BO8jQpp7ixzIOLGZh+Wp6o9dbIIrFttgO1SQsGkQPU9s2hmMERy1O0BnuZVLaZGVlkfyQefTtOfBB3kTbytRrdCRAt6SXwOvLszrsPOHNJjY2vvBMdCWB99Fo4qwED9/yjv78AiBsBq6duDVxEc5mkD4y4qe36kPri3KYyqW8jeJMRjofE7vS5ptlryuLo2Ylta4EuVxGt1Jxsf4xW7dQsaSTikXwftYbC36b7OUOdXuQucqYzFh1PUGpkB3Y/gRdpz9bvAq7XAaLDeG3GzeVoFnyH414Sl7jLBFmO7W1ZwB0wai/CTtsU5PdpcIA1qSpqXTSKbFW3HXFNNkbQ6Ws4D1oqUKTcwS+JbsE3OJSlmxzxwZnGu9XDZEs555juDPBLWVsnDf9KYd7HngTdTGzk9iUfYH2cJEz0PSiT4c7Ezgm1Qyb6VEpvLXPMhb4UoJTH+ppxZtSkW9mafKZCPM1JgshCX9m9ZvRnynYNFGxrKZ7dbV8PEx8JjqdUEB9nM91JP/p2r9jl7pbE+C75iN/hPWIVJplo4Anew2MpCPVLi8ekZo5eVRrfRQ1XuroGMGmyuEUmLAW0U+cxA+FKpukHGCAWMHnk/wmeWrhszFRx/hG3WJAt0ht/TZbBPSoKM9heXam0Nagp+DWKI817QSeJeiUrnAL0/kiI/y+UWsTGQw6mbMkZ0P/A4hVR8OfOuASP+FkSqeJJwWqJi3EipOdryEMNWTL7Kie6wHhF/eOp32MftdL+lXj9GR2j1ClYiIPk7VjpJg5+PqcBe7dYe45Zx+6PUhHB7drc4jNpOB/bWLV5HXzqBRX/0Gaf2LTGNPhTgUWNEshY57brnSlBRd/J3n39Pq/QZd7NbXyJjiYqNYMEUKH3zh3u6fITl5PK/SprQdrVT/pIl7apjH3YeMXhM/iUBZGoYH4zwEqSqvS+UVBOtkYW6qYtq1mcdLsi8ZvopJfOrqGHcp8XOeUfjJ0PqNp0MXnxknzAoY4SXkaoO2SSMIJl/KmYzk7rimOpsA9gQI9ouff3Zaiv/q2YXPThFEaq4zzvs6UTxV3lbTNvLoyEuqVnDNffHmgR5tZ0Rc9eKH0hGT7KujDL979qSz6h7mGYpimbTHCdl9mkaO/63MGzG39xSzTr4o+fQe+EMEO4HLpS96G+StTy6O+kjBHlx5o0XfDRtb/ZRRS0O9VvO+13d5TQJpl9LcNm15w6X9QIKT5rP/A0CSw55DUhsKejLixW79DRk7eV3VeR9zUDSB4P2V3K2WYc9NkOVbZ97X1J3sBipGhuytktanqiINM3y9za53n0DtiPo1h9iacBBmKZNQC44fj8j4Xw=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+      "kind": "taxanswer",
+      "no": "2107",
+      "title": "資本的支出を行った場合の減価償却",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 76.45,
+      "text_ranges": [
+        [
+          0,
+          1736
+        ]
+      ],
+      "text_deflate_base64": "1VhrctpIEL6KT7AVcLayOcvW3kU9YCOBeAQbSIANZgNYNkFyAvEig/FhWj0Sv7jC1sxISJhHbKdSu/vPSD39+Prrb1r+3Zv1qGr+Ru7kNW/rKd7o++UFtS0+rnmznj8y/jgiZxF86fpWyW/Z3NBo0fCtEh+wYADeXYH3R+HDkYGs6p93EJoILkKR90dU+ICsGnRNhFP6cuLdlwPtBMHmdRfBRA28B9uvnKIG/NwNDAfhTwTbm9XVH1Qp+i0bWZVqZWRl4VkD9Sp0DrZ/biEMvUUL4QOyArXuyG4G45x//glhiNBDyCIM+LlDuTtls8y9W3aLCJeoQWRpe/cP/rlFZSfI3PN2Z1k/E3Fnt8va3wg1hJY4mLFIP0VYIHQQnPjsoktaT9j/1aD8xZa9LXNoIjMRCgjD4Oor3Z8lk1nNdVVXwnKIjCUtESyEIoIjQYgdUq+JkJWQ2pE30YtgnOPtz34zG9VuITRQAyp1yMiFP2GwhvSxfdi4TwgdPm2JGrMdKk6iqi3fspfdj1TOI4wDrSLQcye8diNwqJgI7xHKKvMdx1mV128kjEMq12nRkMl0kDEJQpxbeOrrTFTXLYqsLN23lf1C+NfYEcI1Qj7ZzqXWpOlU8ON2xE3w7a5fOaWynmwblTp+/pZaH2lx9ZQmITiCr25NZhOnGOErCiB3olpODyfBAPxvpjQe+naDTvobSa/mOh9bq7lx5E21QP8saLzhPis4z0zR+hCWS2Rsk+GHeRsS1Vt0FXQb/BRo58P6IqJGpTi7yFMTyaiZjZN0yLwjvR++lcWt5npwNfYnNyFX2Rgzc8wYqeM3b1EzN89fIzNk+7JRkTbpPbKbqMmMy8w/uQyhFnxS2WdRY4LlGjs6QFu6mFBFF2VtEvBZ9ggO/9wVmTEd4VSKyrVELmpk6ojcMdcrqbfkTo55Wz8WQurN+mQUBZEi91uYvmDqbDUtYUdhuHd6BZlYTF1WpfxFNDaDjfrCiNm4oHSyoOhiEPUszAP1CEKnVnMj0peXa4qYZQH2T5SVPaBFLIdOjNsG4NaTAFzN9fRqbviG6y0KyHoH+ZFMdBcow+8y1pvmA+t9CL8SNtmBoVSygpQRI3l7/mdId4pwJkE1hbiJ221L0qWFHTraMaxCYnYmHXJJgw0WRdRSxrzu8nFNNKFzh9BXu4K4dbbCPSo1VEzGqDJEBjuBoxPLu5fJRzXzxiXZzWW3KIOG6qwe+qWcykSkx/Kb6GxJDmZG8RlW5aWu3IOUSmZ3z8YTiHRo7JM0/Rmx1e29z8Z/MMmdpMKkJCL5dbdeRmpxWw7qvH0dUsEuLIfvEaz90yQ78z2BCfVjO6S4Fh/Pi614pALtScimih5Y+h41EkLoTbXtS+7pcvi8wVyvLYos6WPRlzRv62ui+6WcXCVcPvq0hk0MlTrw+nvsegzmHkatd3sEJ/3qFWbeiTWDzTAzxoyepOhm7OcrsJP+9ZD7JVzJCVBL+r6JlTIW7xAa+EKNrsU3S4yaGfkKC4/cFYSA/1AVq7nuzfretICayRuXO8rUiuHWmbjJJDGHhxr3hHVqGIr0zqgi5O7ppcp6zx/8AMNFV8KLGOwIXgeBRe1pITtTmlqmiulNNXIn3nQkauvleO2GWh8Pq8t6bVRh9jnZvwcqKhcPq2oURXy1KonCzCguSUhDA+Gd2qUfQf9SYf3XpFAOSVcMyXMWwvUXxP9DSdcrTmK+XkQ8Z480yFCXBz9BntPJ3TpsHVSHnxlYFb6W0UNUkTBGpx4k8PH3qugFv3B54WL9by9uaN6sl0q/CXUr8ZPcceqtutzU4+WHLBm5FGqQSqv36eNfUundJumjfwA="
+    },
+    "law:shotokuzei_ki:102": {
+      "id": "law:shotokuzei_ki:102",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "102",
+      "title": "所得税法施行規則 事業所得等に係る取引に関する帳簿の記録の方法及び帳簿書類の保存",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_102",
+      "score": 115.28,
+      "text_ranges": [
+        [
+          0,
+          1580
+        ]
+      ],
+      "text_deflate_base64": "zVjbVuJIFH33q+tEgwkEg9wRVGhvtJEgSLcQQT7mpCrJE78wqy65QaZpZ6bXmhdXrNTlnF377H0Ce2sFLy++ZwW9T39p0ir4nsWuR3xwSaKhvlsbvldhDxNmEvrZCSYmanU2MBF6qFVCoiO4dPkWvG5ZfxmNbvi/Ws//6CJcBhNztzYRnPDRpu6VXEJnur+xQ6JT20CYRtc3ychubQQvL7Tfj4Y6goNQRjhDeERiJXN4AKSKMBavSkg0ccQUCcgwUKtTrYdgIAGEawQ3gu9Bc8zH7Q7CJY9htaBGCcH1l1VaaQXNO5kdn3x+GY2qSCCbdTJO7TLCG53N2E1nfwlYbHIXfPN4vmMjcDsITwhV1CqoGTxUcERIDdQs1EwEV+2g1YPmLcIVwgqhyh4mtNJDcPytxteKFOhqwf/abbpuiW0PNonnB+82tS+o/pALeKuHjxD8sML5B4ITtb/Ju/C9CodaqyMB9jKSsGcvKxx3I2vOT2mv2FsLwaGfDY48AdZaBGc/+UXwpCoI93ywexHcTAQCcmEH4VlgbiG88mce87PYQTvZretICDtGwf2Y5iNa6QUD8D/uEZ74uAY889cR6zYQnuNYOSfkZHr/FJ7fcQTjyQeJjeXmMqzGfxhWXBZTiTGCwy7mCPXMq/Rsf0mQkOyds5knqCQvrYPw6G8GzKiJ51t2d0Wry3A0lkv8jzZfIrY98T0rv1daUF/NLeFkQRAEZCFTuxMNuzKs0Kmwmcb6SyQQLKq0AfI5IoBaOSj/5M/DLrUv+HgaesJqR+DSSzDarY3w/Jm+z/jMTP65QlBoPqmUSz0xx0UQdaRp4lkIxaYRfp+rCVqd1hzUiFSSk926iYTk5EasyUCj9G63Nv44uDzD9GLluaqkzWo01GntjNrvBZzKZJUUdk5PxVbFYirkgAuxPuHBL00ZvNTl3dqIruuhOQ+ab/SyXGgAXBpqJX97TSfdQwMIf7wHbod1HrhqaKa/PKWrRdRuJHh+OVmemsYFCB7lZfleM97TTGxAhupvbK6Yg9ew8iAQtjl3Z7oclFRW19r+iRqRNpDIq+9VaKXHTJJ1iEIGM6/NNT1lnlDqwZgOXsVuHJxf6yPfDVw6XNCakb8+OAbINOM0dXkdilpHz1XR5vSwhYQcEsL3mrIe4tudJpFlBh3uflolJRy4cRCOuDNRM16bW3R85K8yr1nZ0/3lBImVlNYhIlkaJQSNSS8NVqoC34RXbFyrCd3325+YCrEbp3aqGhBw99xFkThfJH9XHlmgVJwia4Uql3pX5kvt9730xYPJEfiNBP2lqZZ4VrpEnJWeIl79E5B/K4Ccnsol4fMEYcv6W97BpcWTo2MbCckbe6zQnlVEvvK+22t1Zc9cX8e8SctXDL0sB/de9sjOkY5AHfzljiC+2C+0yMV6fqQ/tjJ1U3DivzH4/6eRizklhBFnhv0ZnV+KBvqC2p2s8jOzRc89hI6CelgL51M5ORrWqP6Qs4m1mszzuurngWoJLb0tJGy3sKWIpTJ/E7F/p6odG5g8KX8ZrvBRl84UyrJpDLYWXS24UA8MQdOmnBZsrdR3Y4/MEv+rTllIX0UmrR6OLIQSHS7+nEee7NY9JCRbIvwjZfqp4DCrtHaW14T4ezBjP3stntQ7pe9FQiZfiVYod+5eGyIFI+h9SuOk/X5W+KSMHm6SBB8+z4PxRaJa0ioSFaH9DS3pzKuxN3PvG1D+K7+mU5UXhrEvG8c2KdISh25m0a340OaKv0boJYAwqPsrPbg6Y+1NOJ5kfyv4Elb+kmSxSuLfrY3DmAtMtKRHp+PEoblIbBqqIiXV9tUirVfRMyovPARQciNVqSJ6ZDXsOMJFeKog8/af+LE0WhHSaUrXbDqFpM1MSHZQzNQddj0Sv4eYOajzMCaNTqzl5mHvmeugpTCrYBS8fwE="
+    },
+    "law:sozeki_rei:25_10": {
+      "id": "law:sozeki_rei:25_10",
+      "kind": "law",
+      "key": "sozeki_rei",
+      "no": "25_10",
+      "title": "租税特別措置法施行令 金融商品取引業者等の営業所における特定管理口座に関する帳簿書類の整理保存",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_25_10",
+      "text": "金融商品取引業者等の営業所の長は、特定管理口座開設届出書の提出をして開設された特定管理口座に係る特定管理株式等につき帳簿を備え、各人別に、その特定管理株式等の振替口座簿への記載若しくは記録又は保管、受入れ及び譲渡（譲渡以外の払出しを含む。）に関する事項を明らかにし、かつ、当該帳簿を財務省令で定めるところにより保存しなければならない。\n２　金融商品取引業者等の営業所の長は、第二十五条の九の二第九項の規定による通知をしたときは、その旨及びその通知をした事項につき帳簿を備え、各人別に、その事績を明らかにし、かつ、当該帳簿を財務省令で定めるところにより保存しなければならない。\n３　金融商品取引業者等の営業所の長は、特定管理口座開設届出書を受理し、又は法第三十七条の十一の二第三項の財務省令で定める書類に係る財務省令で定める書類を作成した場合には、財務省令で定めるところにより、当該特定管理口座開設届出書又は書類を保存しなければならない。",
+      "score": 113.37,
+      "text_ranges": [
+        [
+          0,
+          418
+        ]
+      ]
+    },
+    "law:sozeki_rei:25_10_9": {
+      "id": "law:sozeki_rei:25_10_9",
+      "kind": "law",
+      "key": "sozeki_rei",
+      "no": "25_10_9",
+      "title": "租税特別措置法施行令 金融商品取引業者等の営業所における特定口座に関する帳簿書類の整理保存",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_25_10_9",
+      "score": 113.37,
+      "text_ranges": [
+        [
+          0,
+          1246
+        ]
+      ],
+      "text_deflate_base64": "xVfbVuJKEH0/X53qEbkkmAwQriLgCDIwRA+4NAaUj6lUJ3niF2Z1dwjhJjhnXOctl0pd9q7a1Ymy38ObItmXVAYyq7SweX8SaplgkkdwqPrM+xOe1xCcyH5BeEANgvwrOU0yf5B3H1X1cDihfwuU9XjLRXC4aVHWQ1ZCqCEMlAGCjcxA6KS/RRj7S4ZMTz+ky4y/bAdOz3cL1H3i3REtzGCSJzOH8EBv5fDndMcJQgHhAmFA2UFgXcq4HX/ZCypDVZGsZYxwh1AkdxY8LpGViDUQcqgBWRe+51GuL2w0QGgjOOekJIo1HnhrqcyEWxAIhMN6uMiHel9mYiI8hMN6ZExVCcqViGvWKNNHZpBZQJiFkyl3e6tFTl348z7dVUWIvC3whJrI2Roj01Bjq0XedwcIM1mXSHg/tz0EnDU+46h6i9BApvueHnUzyEq8foUsj6BLhzWJgy4Q00BhnuAWTnukN4Jr8Od3CPfkNJEBMh1hiFBGVhQeWA5ZwV+2aVKXIIwQvssGeBTXItBIUKaxf1aLEmpa9Add+OuX7xlUBN+r8HZPmBVBlO0Z4tVrO+pmxIWrkfmi7IWxq0XdjGIi5cHYMgYnHJiisLgSPdKaQae/7umOLLWo0lDo89pQsahud+xjlD/Zgr6nB+77/8tN+Su4SWg4BDT48/pBoFWpOwZkCebIupC0jfnVFKGETOctN+rdrBa5qDUPfkDQvODVVz6zk/q5afnvrdiJ9Kw+QRir8RXzAa8IxWRE1BCrTxK38cPt0ZS3G0a5/RTL0rqKONYXEFb5KsLkPAlhvPXCUXFDQPeJrFwszpbB273E1QfE7K2J2I9scJHP+bgkmKrEVCax8/V+ofyU3spKG0Vpa+FNoh/eSlIPVNXxhMnpPBouNe7kdA4M7ofM2X/I3AfLePvtsTUW3M/Fw/d21F3EX503vord1SKXEC9ffVtrXbyVuVcNKkO1b2Kad8Zlrz8UrLtDJnRyE4harVi0VaqxdI/XitLYdNs2DmpJR+2bcDQNhlcbcE7CsueEX494zqLXp1DLfMJPyw2emyfNtorNTD5CNWWpzNIgnBkuXV1gP5JuH2uk4LkRPDcj+CmOFykbynrUevt0s6VbdP6NT26PxVXtHWoZPpn7Xi916JTrcl49phqJ3JJZSw6I/0Vx5BNDDrCTzjZd17qTxalgf12cKedV1DTKF2MROhRJBUj23cnR/cTYnA1r1LgT51yN+fO+7+oCHXB2+pUsA6GeDLwC/dR2jn8aTsIdy/Bf2eCMITiSdQGFoqH2RVt1lwzP2CcjqMzigv9e/8YrbO1Z9dDOQ6HKL3Nx2FrTkF6j3H4Mhwtev1I/fXTZUH8o/ts1z1nps87m1Rkt/xs="
+    },
+    "law:shotokuzei_hou:37": {
+      "id": "law:shotokuzei_hou:37",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "37",
+      "title": "所得税法 必要経費",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_37",
+      "text": "その年分の不動産所得の金額、事業所得の金額又は雑所得の金額（事業所得の金額及び雑所得の金額のうち山林の伐採又は譲渡に係るもの並びに雑所得の金額のうち第三十五条第三項（公的年金等の定義）に規定する公的年金等に係るものを除く。）の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、これらの所得の総収入金額に係る売上原価その他当該総収入金額を得るため直接に要した費用の額及びその年における販売費、一般管理費その他これらの所得を生ずべき業務について生じた費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。\n２　山林につきその年分の事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、その山林の植林費、取得に要した費用、管理費、伐採費その他その山林の育成又は譲渡に要した費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。",
+      "score": 178.48,
+      "text_ranges": [
+        [
+          0,
+          420
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2201.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2201.htm",
+      "kind": "taxanswer",
+      "no": "2201",
+      "title": "個人事業者が事業所得の必要経費を補てんするための損害賠償金を受け取ったとき",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2201.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目所得税概要個人が不法行為その他突発的な事故により資産に加えられた損害について受け取る損害賠償金については、原則として非課税となりますが、個人事業者が受け取る収益補償や必要経費補てんのための損害賠償金などは課税の対象となります。 内容個人事業者が事業所得の必要経費を補てんするために受け取る損害賠償金については、既に必要経費に算入された費用や、将来必要経費に算入される費用を補てんするものですので、事業所得の総収入金額に算入することとなります。 例えば、店舗の隣の建設現場の事故により店舗が損壊し、その店舗の補修期間中に仮店舗を賃借するときの賃借料の補償として受け取った損害賠償金は、事業所得の必要経費を補てんするためのものであり、非課税とはならず、その年の事業所得の収入金額となります。一方、支払った賃借料は、支払った年の事業所得の必要経費となります。 根拠法令等所法9①十八、所令30かっこ書、94 お問い合わせ先国税に関するご相談は、税についての相談窓口をご覧ください。 このコンテンツはお役にたちましたか？ はいいいえご協力ありがとうございました今後の改善のための参考とさせていただくため、 アンケートを実施しています。ぜひご協力をお願いいたします。 アンケートへ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 193.42,
+      "text_ranges": [
+        [
+          0,
+          555
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "kind": "taxanswer",
+      "no": "1350",
+      "title": "事業所得の課税のしくみ(事業所得)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 144.23,
+      "text_ranges": [
+        [
+          0,
+          1347
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:56": {
+      "id": "law:shotokuzei_hou:56",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "56",
+      "title": "所得税法 事業から対価を受ける親族がある場合の必要経費の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_56",
+      "text": "居住者と生計を一にする配偶者その他の親族がその居住者の営む不動産所得、事業所得又は山林所得を生ずべき事業に従事したことその他の事由により当該事業から対価の支払を受ける場合には、その対価に相当する金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入しないものとし、かつ、その親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。この場合において、その親族が支払を受けた対価の額及びその親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、当該各種所得の金額の計算上ないものとみなす。",
+      "score": 132.85,
+      "text_ranges": [
+        [
+          0,
+          341
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
+      "kind": "taxanswer",
+      "no": "2070",
+      "title": "青色申告制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 148.44,
+      "text_ranges": [
+        [
+          0,
+          3489
+        ]
+      ],
+      "text_deflate_base64": "xVrbctpKFv0VHpOHcyq+4OT8x7xNzcM8zD/Mo1rGtsTF2NiAryEkBssQZGyIw834X6ZpXZ78C1N77+5GEuA4lTNnqlyULPVl99prX6W/z8ZXopT/IIb9Te/CWvOqDb84FReO1yvPxld+x/5HStxOg7u67+z7565nG2Ja9Z19r2kGTeZZh5zlxfkjZ/NHnN1yg/n9gu/sB8YOZ/lgr8VNG2b1ypy1xfSIsy+cNWlKuHcY1gucOb6zDxdmyet84azKWTFwLN+tclal1Tg75WaOM4ezDGe7/nFPHGbpkbAexKgJc/frtDiOmcIUw0ytiWE/rBw9T6w1eUzOcty019a9C2uD/p9yds2Zi8Nsztr+cY2zE85qMTGXSoeCKOlq3GSctQkGUdwXOw01NyOedoIm87/lg/sxZ+2w8plmgQAAlSuKFTEpc+b62Qevx7hZEoOe333irB04J2LQg61hWRrWnk36nGVmjxeedYBS1biZFcUqZ4eiWEEk4A498s4HYf0jN0uzp0vROcGbTc6ynBVJMM7ynJk4XiGHaB9xswDoGGw2MIR75nX73qjCmStlMkskFmeX85usLWojzhqoiKZCLSPBgil48soQwbqiYYRanBiuArrF2U10sHdhC+uGs5YoVjz7Dm/m6fDctLmZ52YuvCwF9r3SkCt5snjO2DglHJwczp9HahSUuLcIREHkyv7xF5IV7oxyXqOj/xV3d97HqvyXubgfTb9esmVA2kddSzXBxgAnKStxDoUxcmzY9y7awJD7gTBq4nbq71wHdYczxzso+OdZws87H4DqJVWWH4+bFme7nLW8zpegWQQedp8C5wRQN63oFLFfE/aePAzLg8UXp+Heodgb+f0CyGYw8eXe2z+n6+D+u74m/ssx5yPhngW9Pf/4iyh28VCuFkOS3ywJ85QzazY+Ad2ypt+teydHnLUiBKQTfcIB19w0cZGMEriN9FlwDMjtPLBFoQ/2ADN7Sg3EOgRantkhy3lPTkUZUxRRh7MyrBvdDUFSiyKcUpzbNC2EYqPMpokgmEmS6oGu2lTOmC9L5JzmOLM46wLw7Zx3Z4LyDRY0c/5Nga5BS0eMrkODcTPrZx/UaV82D+b69lDsDBI3Z4MxZy16JO34ax2p7yCo2eXUhwlWw9u/Dk+vuHmVNCwQocbZbcy8zBJ65zPOhpwV6BGwpPLATcQRQMwtGNg1+qi5xtUW7dkTWKf0quji4+x3peoN9jyxZgMjsL76ZxnCO7jaE5MijaTIgaaSjfrrFxxj1HcvGLCi4oIZ+5/BbOhocIe1ve9jNA/06QZLDgALARm84oHYG3kXtfD04HlixYbJm7aKhW0arOIEQCo+9cWBNQ9vcYtYgq1ZCo0zjKNN78II2yfp9GywJ3Z3AUhMPsTOthj2Z+OGsAuc3dKoLT3KxqCO5PihiRlm6nlieT1n7Xli0+rrYtgX1i4sP81DeF/FvGgQIpYwNy7xS7PNkoo7q4IGWH94PhadA/IzZMHPE+s/xlhhDjz/129/++e/tb+lGTosBfX83InNtYG2FsPtxZPGY2QCuvXniR2amdn4RJPH76ASJBlOI3HMlNKYppZgjpY80E8I5obsxj924mjG8ikisRj2wTiXcNfyn/Ji2N+ALC/tVRsxNq+yagX2X2mfdJCofUbxXZmOab4QuzdfyW5Q7YJd/QzcwgLNSUcLT7M0fjYuB04PUZNY+N+LInci3DOwa0RT25XItAL7lrNW1A7ALzbZbPwAEIwM5AxgRGP49h7fnnDzSStJmKcqDZA7ylgorSOjs1QSOPy0A4+ckwCODFoUd1lwga8HHaNiFhhe/QxZ+4IVrzzDr6lDuraa9h/LlG6aWAkU/Iczzgri8Si4uV8qzFIH/mtI3UaQOofIC2Btd2YDCH4Qy8cNcVVJ8BIjcTLj/0E6rVQdS6oXQsvaO+ljfipivOCOgpue3+8uSsvNHrBy215/936dG/mVSxgF1Kbp71wrJRQxRy0jUdXmdFbRNcX0KDB2/G/N2WB/ATPHP64FjgVJ/MBAoeZqDXcKgj3AMDMjy4YxFmjNllctYhK2y1mdqoXw8TNn+bW01+nNxo3ZIKsyo8tlqppbveia3LTF9Gg2ykU3n41G4OCObz27TCUnnUCqdpTDyK6zCVJChFxY2yLp5CNd+fm3GXF+L3Yhd9PwgEfK9kXuFC5up7NpXScgIbvBQrOlVsAYBWtCKpyovn23KnYay0uhRdtfqim9sTqwK1GIuFRdMoqD/GxgkBKj+vLsh/AqqzSFhslaKjIrs3qBKK8kaloTdcUqTuL+azmMUbEkJmXxeBTuHb46UTdW5OeXEc65ITODen42yOp2DFWV4d4hVpWD2fgErmXh4gb3A/zXJakQRhk5vIOCuLpDo8gF0wk1nXRA1lW0jm16Kenqp3UipTiwQIN4nf49zbcPMUSN+XaPb1toUTmQXDWMEvhQdORs4A+70KzZaRDpUZhCNO7qFeLElTIHrQKE6khDTNaNqsrCNT9RARLuHQYfCwSpzhpTG79vJKSXhbKKflTteLmvwU15Nq1DmIrahEZIe5cI6toJHZESsEAFW4vGHP/47kX9LBCaXeJqH/F3voJ4uiB2hKcHYtTEuZj2mSUt1YIG2jENrHICLP88sYSRE1YjgoJS0dn5Cq+SdGWqieWK2si/2seNqCNRUzDeRrFW+czuavZBBxMDVS6Wx/v9Yw2lP+wGD9T+c/xh17PGcG1eLR0TD7my20bDnidW8O1KdKoyU5GnolRJJxVgv5QLh8YZnTZoFgFrsySTGzI3ICpwSEXaKhZKebyZCbcdSjdpF0jqI9KqmzZnee0TlO3E0laaQhZEZQGlTBuqi9LmZhEnQw1DXFBgoUc4yOjMN96RBOAjoi/ECsrT0pGu+mzcCE9BQEgP3LPw8qMYDHz2KFzod3n5PQJJJX41+QgbCfqUizAoAyngptLxJFI8asLMwYjYFGmeTgIVFIAyhwdOqTtOA84cMX4Iy98VtSMlCTevoCR5uvQubGnjSCX/2KHOXtRFLEOgLRFQVqPvJxDQZKRFgs9tnz0u7qWGYVfPvkc08mvvlnnqrMoRFIlVpF+ZrM4r0LZ/OkLRqkuVg8hsd54n9mukfVFU76KFqXxSt69bWPrX5RJ6PUdLGFeKQ3totBOkDT63hdujfMxzboQFf/55VnYndxxqG4jzXqSudFV63PIf3dgbkF5ZTHMgydevz5OSd1nHi0MoSrQX0XxYLi3YbYJIsTHQA8vE27/bnYQnJA8p7AJo2DQXXgssVlL0tmupy23Pxl+wEdtc7pR0SoP9DNp0mb+RgUp6b9ac+x6DLc6S79GYS22cJb0pcL/xNJde8qEyZdtGvvazbxLm4Nk5KjVludPBZl9l6PXKQCfovFFbxat0caV2snd83AvaufgLoNuE2Umo5WsAR1adiJJu7ei+TqIA8+ynoFWgXbC9jVDTW8KLLqEUPGbg39yp/3iPLi3R6ownuM8TC7piXqUbNIthhTJTrI+RAmDmkbYUvmHcIp+PXZk2TYSLRgfKFrMUVnLiOhdfxE4tfazfVa5zlvMuwGthPfSXHHsDDPJ8gAqXtqeF9Own/+E0eoYfoPDSRAxUywb8/44fS5/jFKbNFhs14IgRLayI3R+eODm+M56N6vN8eFRZaCPG+vc6dCkVuZI4ZsmvNSi3RPxc/ymvgdyMAoncnZ9T+ii5en75sSnro1fLYJtPmPeUKYf2qlLdwup6l7q6TpY2idbs/1yZqiVVwrZtW4sl31BJRxOrfdAt5kfC2n1JtLhGUm/W3qbI/f2AMi+6ttSb9bepVe7mza87m7c/42pSbzbepuJMzfunj8lX16+SbbVBRET6sfmn3mwuiLTkbTqJpKzKxbXyCxLqLT6ob0HepuJzFqwm9Sb9p+z/R/xjlHdzAfSo+RcqqTdbf86hV30C8zZFVdK6puHzxNqEeD7ehsyyM3+3mYjV8KmJmYXWIzYkSAbdwoHpnc/zzzcWVqAeoHR688+I3JfXVx/YRB8ljYrSosUXRVHHE90x+bVIZPF5u/LXvRFtIHYsv2MnJktvgu/z/Y6d4tvjF9zP/PGKnt48wdbye5+GXu6T/sDLsw2vV17nBkvjz3tusPfv6Ie5cGtt8x3+buDvJv5+wN8/4De9Rl/szMZX6mma7gTNYnpLrbkFw7ZgjS35WNRGoXG2trn5G66w3wI50nJTb78VNIt/cOZuLX1xKmWG/WC5D6n/Ag=="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "kind": "taxanswer",
+      "no": "2075",
+      "title": "青色事業専従者給与と事業専従者控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 421.75,
+      "text_ranges": [
+        [
+          0,
+          1713
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_rei:164": {
+      "id": "law:shotokuzei_rei:164",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "164",
+      "title": "所得税法施行令 青色事業専従者給与の判定基準等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_164",
+      "text": "法第五十七条第一項（事業に専従する親族がある場合の必要経費の特例等）に規定する政令で定める状況は、次に掲げる状況とする。一　法第五十七条第一項に規定する青色事業専従者の労務に従事した期間、労務の性質及びその提供の程度\n二　その事業に従事する他の使用人が支払を受ける給与の状況及びその事業と同種の事業でその規模が類似するものに従事する者が支払を受ける給与の状況\n三　その事業の種類及び規模並びにその収益の状況\n２　法第五十七条第二項に規定する書類を提出した居住者は、当該書類に記載した事項を変更する場合には、財務省令で定めるところにより、その旨その他必要な事項を記載した書類を納税地の所轄税務署長に提出しなければならない。",
+      "score": 394.13,
+      "text_ranges": [
+        [
+          0,
+          310
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+      "kind": "shitsugi",
+      "no": "10",
+      "title": "年の中途で事業に従事した親族に係る青色事業専従者給与",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+      "text": "会社勤務をしていたAは8月に退職し、父Bの経営する個人事業(青色申告)に専従者として従事しました。その年中におけるAの専従期間は6か月未満ですが、この間に支払ったAに対する青色事業専従者給与は、Bの事業所得の金額の計算上必要経費に算入できますか。 必要経費に算入して差し支えありません。 青色事業専従者の判定に当たって、事業に従事する者が相当の理由により事業主と生計を一にする親族としてその事業に従事することができなかった期間がある場合には、従事可能期間の2分の1を超える期間専ら事業に従事していれば足りるものとされています(所得税法施行令第165条第1項第2号)。この「相当の理由」には就職や退職も含むと解されます。 したがって、照会については、退職したときから年末までを「従事可能期間」とし、その2分の1を超える期間専ら事業に従事している場合には、その間に支払った給与は青色事業専従者給与として必要経費に算入されます。 (注) Bは、Aを青色事業専従者とした日から2か月以内に青色事業専従者に関する届出(変更届出)書を提出しなければなりません(所得税法第57条第2項、所得税法施行規則第36条の4第3項)。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 390.86,
+      "text_ranges": [
+        [
+          0,
+          505
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:d915f7ffd43fa1e5": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "kind": "taxanswer",
+      "no": "2210",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 137.16,
+      "text_ranges": [
+        [
+          0,
+          2533
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:37:270b06477c6521ee": {
+      "id": "law:shotokuzei_hou:37",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "37",
+      "title": "所得税法 必要経費",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_37",
+      "text": "その年分の不動産所得の金額、事業所得の金額又は雑所得の金額（事業所得の金額及び雑所得の金額のうち山林の伐採又は譲渡に係るもの並びに雑所得の金額のうち第三十五条第三項（公的年金等の定義）に規定する公的年金等に係るものを除く。）の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、これらの所得の総収入金額に係る売上原価その他当該総収入金額を得るため直接に要した費用の額及びその年における販売費、一般管理費その他これらの所得を生ずべき業務について生じた費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。\n２　山林につきその年分の事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、その山林の植林費、取得に要した費用、管理費、伐採費その他その山林の育成又は譲渡に要した費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。",
+      "score": 118.88,
+      "text_ranges": [
+        [
+          0,
+          420
+        ]
+      ]
+    },
+    "law:shotokuzei_hou:45:3373f82689c48a98": {
+      "id": "law:shotokuzei_hou:45",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "45",
+      "title": "所得税法 家事関連費等の必要経費不算入等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_45",
+      "score": 115.63,
+      "text_ranges": [
+        [
+          0,
+          2716
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "tsutatsu:shotoku:47-12": {
+      "id": "tsutatsu:shotoku:47-12",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "47-12",
+      "variant": 0,
+      "title": "所得税基本通達 （準棚卸資産に係る必要経費の算入）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/01.htm",
+      "law_version": "",
+      "text": "令第81条第1号又は第2号((譲渡所得の基因とされない棚卸資産に準ずる資産))に掲げる資産（山林を除く。）につきその年分の不動産所得、事業所得、山林所得又は雑所得の金額の計算上必要経費に算入する金額は、当該資産につき法第72条第1項((雑損控除))の規定の適用を受ける損失が生じた場合を除き、次の算式により計算した金額とすることができる。この場合において、その年1月1日及び12月31日における当該資産の取得価額は、それぞれの日において有する当該資産でまだ業務の用に供されていないものにつき令第99条第1項第1号に掲げる評価の方法に準じて計算する。（平11課所4-1、令４課個2-13、課法12-16、課審5-９、令7課個2-10、課法12-5、課審5-10改正）>\n \n\n このページの先頭へ",
+      "score": 132.56,
+      "text_ranges": [
+        [
+          0,
+          347
+        ]
+      ]
+    },
+    "law:shotokuzei_rei:98_2": {
+      "id": "law:shotokuzei_rei:98_2",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "98_2",
+      "title": "所得税法施行令 必要経費に算入される資産の額",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_98_2",
+      "text": "法第四十五条第三項（家事関連費等の必要経費不算入等）に規定する政令で定める額は、同項の資産の販売又は譲渡及び資産の引渡しを要する役務の提供に係る不動産所得、事業所得、山林所得又は雑所得の総収入金額に係る売上原価その他当該総収入金額を得るため直接に要した費用の額のうち、これらの資産（同項各号に掲げる場合に該当する場合における当該各号の取引に係るものを除く。）が次の各号に掲げる資産のいずれに該当するかに応じ当該各号に定める金額とする。一　購入した資産当該資産の購入の代価（引取運賃、荷役費、運送保険料、購入手数料、関税（関税法（昭和二十九年法律第六十一号）第二条第一項第四号の二（定義）に規定する附帯税を除く。）その他当該資産の購入のために要した費用がある場合には、その費用の額を加算した金額）\n二　自己の製造等（製造、採掘、採取、栽培、養殖その他これらに準ずる行為をいう。以下この号において同じ。）に係る資産当該資産の製造等のために直接に要した原材料費の額\n三　前二号に規定する方法以外の方法により取得をした資産（次号に掲げるものを除く。）その取得の時における当該資産の取得のために通常要する価額\n四　贈与、相続又は遺贈により取得をした資産（第百三条第二項第一号（棚卸資産の取得価額）に掲げる棚卸資産又は法第六十条第一項第一号（贈与等により取得した資産の取得費等）に掲げる事由により取得した法第五十九条第一項（贈与等の場合の譲渡所得等の特例）に規定する資産に限る。以下この号において「受贈等資産」という。）当該受贈等資産が当該贈与、相続又は遺贈に係る贈与者又は被相続人において第一号からこの号までに掲げる資産のいずれに該当するかに応じこれらの者におけるそれぞれこれらの号に定める金額",
+      "score": 130.27,
+      "text_ranges": [
+        [
+          0,
+          742
+        ]
+      ]
+    },
+    "law:shotokuzei_hou:57:1e1e1c550e86a28d": {
+      "id": "law:shotokuzei_hou:57",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "57",
+      "title": "所得税法 事業に専従する親族がある場合の必要経費の特例等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_57",
+      "score": 102.62,
+      "text_ranges": [
+        [
+          0,
+          1497
+        ]
+      ],
+      "text_deflate_base64": "3VjLdtpIEN37q7s6gBEShgBGsSHGeHgoYAtiE48sA/6YUrekFb8wp7olIfHw5Mxi5pzZJaK6nrfu7Xb8vRUZz2HnRXytyZ6HvCUbTXHpI9wgNxHaCA7CHGGEUA+dK2HehJvn+PpPBFcaH9GsjrwlGjbCV4QJQgm5KX6Wg00jYmUEJ+wMIqeKvBV4TPkht3G5LuBVGXxHcIP3LoIbTWbSbuzWVfG2ijcPog6B35FPL7I/kz5DmCJw5Cad4q34ZoTQQMZ3awNhKpYcuaG95aK7ovuKnAmjLr8PEebRpCHcW51D4Jty/IQwF9t24JtJvZwjuLt1NXgfB54u39VnEWpUHUyQWbFqmvYgllxs2xSO1VWvSgiVNDFLbNrRj+c0lonckI/D+J5ykz0vHt5RVs63iIyvkVtZD2X3Tb5c6/SUTyrtpGV8+TUe1hHccFESvWdRKeezDX9NAu+KwnUW0rjODWsg7leiWVXGC2SQdslNuzSnhCnnhurtLTLQaWQ+09DTpPO1lTBvci21EQayP4i7bfKf/OpKNo1eZqJRQ3jRB2WjGWx75NkxhT/JAqV9c0PHjYd3+kg0aUhneGTjiKYVOm7uS5JVYg9WPLwL1uv8oBEs2VmEvyb6Y1ZXWHuVL5AHp+x8BO8jQpp7ixzIOLGZh+Wp6o9dbIIrFttgO1SQsGkQPU9s2hmMERy1O0BnuZVLaZGVlkfyQefTtOfBB3kTbytRrdCRAt6SXwOvLszrsPOHNJjY2vvBMdCWB99Fo4qwED9/yjv78AiBsBq6duDVxEc5mkD4y4qe36kPri3KYyqW8jeJMRjofE7vS5ptlryuLo2Ylta4EuVxGt1Jxsf4xW7dQsaSTikXwftYbC36b7OUOdXuQucqYzFh1PUGpkB3Y/gRdpz9bvAq7XAaLDeG3GzeVoFnyH414Sl7jLBFmO7W1ZwB0wai/CTtsU5PdpcIA1qSpqXTSKbFW3HXFNNkbQ6Ws4D1oqUKTcwS+JbsE3OJSlmxzxwZnGu9XDZEs555juDPBLWVsnDf9KYd7HngTdTGzk9iUfYH2cJEz0PSiT4c7Ezgm1Qyb6VEpvLXPMhb4UoJTH+ppxZtSkW9mafKZCPM1JgshCX9m9ZvRnynYNFGxrKZ7dbV8PEx8JjqdUEB9nM91JP/p2r9jl7pbE+C75iN/hPWIVJplo4Anew2MpCPVLi8ekZo5eVRrfRQ1XuroGMGmyuEUmLAW0U+cxA+FKpukHGCAWMHnk/wmeWrhszFRx/hG3WJAt0ht/TZbBPSoKM9heXam0Nagp+DWKI817QSeJeiUrnAL0/kiI/y+UWsTGQw6mbMkZ0P/A4hVR8OfOuASP+FkSqeJJwWqJi3EipOdryEMNWTL7Kie6wHhF/eOp32MftdL+lXj9GR2j1ClYiIPk7VjpJg5+PqcBe7dYe45Zx+6PUhHB7drc4jNpOB/bWLV5HXzqBRX/0Gaf2LTGNPhTgUWNEshY57brnSlBRd/J3n39Pq/QZd7NbXyJjiYqNYMEUKH3zh3u6fITl5PK/SprQdrVT/pIl7apjH3YeMXhM/iUBZGoYH4zwEqSqvS+UVBOtkYW6qYtq1mcdLsi8ZvopJfOrqGHcp8XOeUfjJ0PqNp0MXnxknzAoY4SXkaoO2SSMIJl/KmYzk7rimOpsA9gQI9ouff3Zaiv/q2YXPThFEaq4zzvs6UTxV3lbTNvLoyEuqVnDNffHmgR5tZ0Rc9eKH0hGT7KujDL979qSz6h7mGYpimbTHCdl9mkaO/63MGzG39xSzTr4o+fQe+EMEO4HLpS96G+StTy6O+kjBHlx5o0XfDRtb/ZRRS0O9VvO+13d5TQJpl9LcNm15w6X9QIKT5rP/A0CSw55DUhsKejLixW79DRk7eV3VeR9zUDSB4P2V3K2WYc9NkOVbZ97X1J3sBipGhuytktanqiINM3y9za53n0DtiPo1h9iacBBmKZNQC44fj8j4Xw=="
+    },
+    "law:shotokuzei_hou:56:3b5168222a03e378": {
+      "id": "law:shotokuzei_hou:56",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "56",
+      "title": "所得税法 事業から対価を受ける親族がある場合の必要経費の特例",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_56",
+      "text": "居住者と生計を一にする配偶者その他の親族がその居住者の営む不動産所得、事業所得又は山林所得を生ずべき事業に従事したことその他の事由により当該事業から対価の支払を受ける場合には、その対価に相当する金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入しないものとし、かつ、その親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、その居住者の当該事業に係る不動産所得の金額、事業所得の金額又は山林所得の金額の計算上、必要経費に算入する。この場合において、その親族が支払を受けた対価の額及びその親族のその対価に係る各種所得の金額の計算上必要経費に算入されるべき金額は、当該各種所得の金額の計算上ないものとみなす。",
+      "score": 100.2,
+      "text_ranges": [
+        [
+          0,
+          341
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:8974877022d087de": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "kind": "taxanswer",
+      "no": "1350",
+      "title": "事業所得の課税のしくみ(事業所得)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 114.96,
+      "text_ranges": [
+        [
+          0,
+          1347
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:51": {
+      "id": "law:shotokuzei_hou:51",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "51",
+      "title": "所得税法 資産損失の必要経費算入",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_51",
+      "score": 107.78,
+      "text_ranges": [
+        [
+          0,
+          892
+        ]
+      ],
+      "text_deflate_base64": "1VbbctowFHzvV+sooQGMwzU4QBKgXBNAKZB0HEOSjzk+svXEL3Rk2YYAnV4zbV8YI0tHu2d3JdM84z8XQ5ZBEFT/gpz5rk3WRVDryRyjFwcZ+J4lBzPzl4pZhHuaz+WNE0/glaDWRmgiPCHYZjKCCGpjhIn/0kK4QF5AblHLI9EMl2dBrYdwjSD8VR2hqt/CRHp1XYRbyYSRrL36qz7CiEQTOSC3kHMEgTBB6COcIgyRARXryPNRnSKCBqwafbIfkIFcZag/36yz9FwNbxdJZSFLNvXyug7PIrf8ly6xvh53W/S5jLxCpQlyhoxv1rkdqML3rKA2TxbmI+KXCG1dsD9HEOqsrLr2Zp31X69Vw1NnZQ2jZJNYhssOnbb1yB53nkOYqO4NQuMNx2iLsHelafJq2kZ1Mqbsx3QvKuYRlim1cLaQbjddbvRKm6zqnxTr6S7BMAUf78grqtFHKCas75GBgWrsYZ5TplvuzkCbZx7jp6cHA2/fSAngPUftEDmwVroERDjOBsLx3bxW/DUTDiF4LISLFcIkEA5lBnH3GP+wWVeQMXovZ78xX6xlYnoFPOwWfHfrDOot5HnL+CBcuP7q0jxTzpZu91tuSMNA/FGObzX/hUusEqkYzz+Mxw+687+WtoqMBfBMYmmKBi1HtXqhNYhMXUS4l+M71bncJmDHB/IqFzOJoOxq+S9E+c9H8J3FqO3lbM8Xu6qoVvloquRgRlbj8L54c3DptooUK7U9anUQxgh36X2hD/mIkjkPg+mUMjOywfcK8robTKe+y1Qns1lng1pbPmg+ijXJdQ1JhJGuBqfpQWpMlt4RpumRKpNwWNSZixoRz99XTvxNGzH4/esgbaPp266UetArqE4mTqCec3K01Vr0ki3PR6rRP2zdd+4djfBG/77PWWXAb225o5TuDwjV0dvFgHlFwW1kUcf4BGFkohKNtI8aNQnVOM2MJqj5lsgbRuNO/A0TfZ/8Muafze2FPkQTnYzSlLONqHsiHdwdIqGt3YPgJPm58z0rWq71O/LpxvhX"
+    },
+    "law:shotokuzei_hou:47": {
+      "id": "law:shotokuzei_hou:47",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "47",
+      "title": "所得税法 棚卸資産の売上原価等の計算及びその評価の方法",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_47",
+      "text": "居住者の棚卸資産につき第三十七条第一項（必要経費）の規定によりその者の事業所得の金額の計算上必要経費に算入する金額を算定する場合におけるその算定の基礎となるその年十二月三十一日（その者が年の中途において死亡し又は出国をした場合には、その死亡又は出国の時。以下この条から第五十条までにおいて同じ。）において有する棚卸資産（以下この項において「期末棚卸資産」という。）の価額は、棚卸資産の取得価額の平均額をもつてその年十二月三十一日において有する棚卸資産の評価額とする方法その他の政令で定める評価の方法のうちからその者が当該期末棚卸資産について選定した評価の方法により評価した金額（評価の方法を選定しなかつた場合又は選定した評価の方法により評価しなかつた場合には、評価の方法のうち政令で定める方法により評価した金額）とする。\n２　前項の選定をすることができる評価の方法の特例、評価の方法の選定の手続、棚卸資産の評価額の計算の基礎となる棚卸資産の取得価額その他棚卸資産の評価に関し必要な事項は、政令で定める。",
+      "score": 174.31,
+      "text_ranges": [
+        [
+          0,
+          451
+        ]
+      ]
+    },
+    "tsutatsu:shotoku:37-1": {
+      "id": "tsutatsu:shotoku:37-1",
+      "kind": "tsutatsu",
+      "circular": "shotoku",
+      "no": "37-1",
+      "variant": 0,
+      "title": "所得税基本通達 （売上原価等の費用の範囲）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/05/05.htm",
+      "law_version": "",
+      "text": "法第37条第1項に規定する「売上原価その他当該総収入金額を得るため直接に要した費用」は、別段の定めのあるものを除き、その年において債務の確定しているものに限るものとする。>",
+      "score": 129.32,
+      "text_ranges": [
+        [
+          0,
+          86
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "kind": "taxanswer",
+      "no": "2080",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 66.71,
+      "text_ranges": [
+        [
+          0,
+          1613
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+      "kind": "taxanswer",
+      "no": "1177",
+      "title": "特定親族特別控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1177.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 81.37,
+      "text_ranges": [
+        [
+          0,
+          1307
+        ]
+      ],
+      "text_deflate_base64": "nVfLcuJGFP0VlsMqA/i5TaWyySb7VP5FVzEggXgYYzO2cdl4eMgG5NgwDgjBfMxVd0srfiHV3ZKQMNSkUuUFkm6fe+7r3PYf7qJLGsYJmU8PaFvL0FaP1VakbdLJpbvosrH+Z4q8rLzXDjOr7NaiukJWLWZWaV/1+sCmFWZWPSWPMEQFWPPeMzVUG+5M4W/gGtUymU/95WPmlI4n7qLnzkrZHB1PaPuZ2gqC5fWfaavGxjrCABUgdc0zNenGL577nQqC4c4UYt3IR4FRRrBodeBfdyU5qr/73ZKEQhh6T29keYHQQnhGOPOU/NrRgoOKwfQ5sW4CY6WCYCKcib8VZ6yoa0dHMPgbtUwepqSuiWBeUAHJBMEKuQUZkWQQDFJrIZyjqqNqRIAIF/xRbcRd899aLzy4zSG13zTwLR8FCc4sERVYu/I4RFVDtURHHZ73jolgCcclVEsiwmfxYxeDnYgRg9RR1p0VSaHgvedTJ4fyt8x36ignH6P33Ob0c9ImE9iE74VNEucwsonhZD4ngQ5Co+iDtEpC5TZWcaxMEisbWWXiWJkkVmZjFcfKbgUYGmXjUNlcklZg9IlOzLVznk65s5JnfvH6NdFyov2iac1kg3FFGNKrpdcxEC55k8WNiMaxycqI+pSZVVHprui1vg9PrGkGJ8PCSzja6hGdN7i08a8e3e+qmKenOILkhYoR82r3mVkl2jttzun469rRYr4tcm+zbjXqZeJcurMSQoONdelj7ehr53XtFNZOR4xtiLt2LmlbE5+133/59afs6elvP/NZVSqoNhCa7NH2nisINYQHHhOc8TaW6WykU7HkZWhby32mrR5Pj16R6pXIWzJjFh0vXLsjUnSP8EKKNrldIgxdZ4pQoPYVe7SJdcOaE3JeorczfqRWJ0VbMOMySK/moYTEqqo2whIMECoC/xbVCzGZg2TBP3IOPATVu9/FYrtQOxrIXfT86woqQG+ndPyVS8OwTF/VSC+SbWhtdGdDngfIRY6riRGLZYeOROLMz7i2jWCxlzNy+5Y0M4PGgjveJPMpgiUY5zjltaPFNo8hP7uzsa80EQZhrVofynUdE/QN+p7aWvRabgKL1VZ0ArIggXj2wV28iypdI8xFeociKpFnWIWxDYIc8CHgbaiH6EF8MgxmdVi9IJNBXkth2wTrC2FAbpekwJesu6xRXRGSrSFMyGueP6oN2tZj9rIQphD0sC4cMLlhPmXSKT9fIfDuKXneVN2raB+vHe3I6z+zsS78Wl5HEWUJ/Obi38hgwb99cCCSFyTV/2vpwwWx26xtsPuea5cRyqjqfGurb6g2yKDpma2ol0m+zoa8zmIL11AtoFr2iwYZ1wXsAEHdxMaDyaZTsZ4wP1xFWqI2Z8lDuXRKXk8QjH03lI+uDtIp/67h6W9y0IRDy7XLtDcmf6tkdSEphD7DDlYbvnKD8AWhz68Rdh9VlX3ruzMhMM0Xql/yRMgLhCSbqGeQSna9/JHrQeIgp3woA7262HM1MLaW0Y6w+dCFbBG+c6BwlOR7UquSfE9k8jiOFYn4cSitL5mTk6SFvnb01KejdOq/3+pi0R2nEyLjFZ89e4hg7L1DbZSrtSPTHPIkvaVbfLNKQhKDjfW4zlK7Tid6nH00SJs78+SSjUZZetdho9HaOfcf8mw0yh0gWIek9g8PMRBZLlSB491jZW2TE51NW3zOuVg7Qg4UkLTIakpq1XC4dsZ7yvejmH8hqVyaRFEledln+8OXnXLG1TM/YjdnvNeK5+JSb5Fai33r/whhGImhJLAvnx9CD/r0/4ceoHOv4QaQ//DoT1uVOzmgd1z9s1uV2l2Lqzl9mNPyQ/SfFNUVOrnMogInBwKFN5TiLrrZzDGClUv9Cw=="
+    },
+    "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm:4367795f0dd1fea2": {
+      "id": "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+      "kind": "shitsugi",
+      "no": "10",
+      "title": "年の中途で事業に従事した親族に係る青色事業専従者給与",
+      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/04/10.htm",
+      "text": "会社勤務をしていたAは8月に退職し、父Bの経営する個人事業(青色申告)に専従者として従事しました。その年中におけるAの専従期間は6か月未満ですが、この間に支払ったAに対する青色事業専従者給与は、Bの事業所得の金額の計算上必要経費に算入できますか。 必要経費に算入して差し支えありません。 青色事業専従者の判定に当たって、事業に従事する者が相当の理由により事業主と生計を一にする親族としてその事業に従事することができなかった期間がある場合には、従事可能期間の2分の1を超える期間専ら事業に従事していれば足りるものとされています(所得税法施行令第165条第1項第2号)。この「相当の理由」には就職や退職も含むと解されます。 したがって、照会については、退職したときから年末までを「従事可能期間」とし、その2分の1を超える期間専ら事業に従事している場合には、その間に支払った給与は青色事業専従者給与として必要経費に算入されます。 (注) Bは、Aを青色事業専従者とした日から2か月以内に青色事業専従者に関する届出(変更届出)書を提出しなければなりません(所得税法第57条第2項、所得税法施行規則第36条の4第3項)。",
+      "law_version": "令和8年8月1日現在の法令・通達等",
+      "score": 221.35,
+      "text_ranges": [
+        [
+          0,
+          505
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm:f4d1796832f0cb17": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "kind": "taxanswer",
+      "no": "2075",
+      "title": "青色事業専従者給与と事業専従者控除",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2075.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 208.66,
+      "text_ranges": [
+        [
+          0,
+          1713
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_rei:164:9a8f1711509d38b8": {
+      "id": "law:shotokuzei_rei:164",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "164",
+      "title": "所得税法施行令 青色事業専従者給与の判定基準等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_164",
+      "text": "法第五十七条第一項（事業に専従する親族がある場合の必要経費の特例等）に規定する政令で定める状況は、次に掲げる状況とする。一　法第五十七条第一項に規定する青色事業専従者の労務に従事した期間、労務の性質及びその提供の程度\n二　その事業に従事する他の使用人が支払を受ける給与の状況及びその事業と同種の事業でその規模が類似するものに従事する者が支払を受ける給与の状況\n三　その事業の種類及び規模並びにその収益の状況\n２　法第五十七条第二項に規定する書類を提出した居住者は、当該書類に記載した事項を変更する場合には、財務省令で定めるところにより、その旨その他必要な事項を記載した書類を納税地の所轄税務署長に提出しなければならない。",
+      "score": 197.76,
+      "text_ranges": [
+        [
+          0,
+          310
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+      "kind": "taxanswer",
+      "no": "1521",
+      "title": "外国為替証拠金取引(FX)の課税関係",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 58.63,
+      "text_ranges": [
+        [
+          0,
+          1244
+        ]
+      ],
+      "text_deflate_base64": "rVdtcuLGFt0KK0gV9jiV2UDW8KpS2Yu6hW0JiS97ANt4YvBgkI0RHiC2AAF7yVV3S7/YQup2C1mAncEvqeKHaK7u5znnNr8FszY7s39hk/Enfm1kef1OlBbs2uGjajBri775e4YNFuH3lnCKouFyU2OLunCKvEPDDmHtGmvMBZ3yxjJ0fG41o9MKK9WYX135xq//W/kmEAfIALQN25VvqK+RdhUOHWnmsm/DcPgC9Aw0Engac6+AuInXlW8Ey6+h48tnE+gZt46D5VcgPSB1IB3QCJCv6VeAuMG8ygqEaQWgFEPI1FjhIpgXVr4RnVaiVkFG74YtG8iJMsAcSE5+FkAuQaOZ6LQS/lFg1RN2TpQRdsjLA3FBs5lHWXMM+inoD6CXQT8B+g30WuxOK0hHN7IRNpvWo2b/PeOVb4Bmi8fHwNOE474R964fasdbPsXlLLKHypjf30S1WzSgZ6LhcdPitYkcwyVQK06J9KLLMtB8UmEwuws8i5VtIBdAuuoQW4OBeuH9kM3PYw/7DN1lL5i76Jv8+5R7xso31EOSddiyg/lSzqUOpARkwL8s+Ldc+iTsD7nXAuKKl5LoPm3kRXpADaB58eVGpnzDywXRwIGED0PhFKPabbCkCnv8EZ3IHuRl0bGfTNo0s/KN7Mo3M1upryNZ7MWVAewkJGuOWdkIZjUgMTWAOMyeMuMEa9AIjvvYEOZ90nbMiVpRoxJTqa867CQgTiiWPQK9AroPdAb6CHTsoQzVY9dPvDYRTnHXAluPVC2eIqZldUCqQG016JVviC8jVskz4yRq3CoDOWWaAfKA7flY0oM0WbfeUl0Lpha/66+74yrOgUbUbLfPcT4GkFESK/WTy8pG6Bj4vElQxZn9cnaZ8cymHRyYlDA8RwlpS28dVRHQEbZVN7NHBwd7uV6jDttvToKFpfjHSlQcd+PZIqSbOA2SW3NLgo6PHAm7yYgb5YMjNhkDsYCaSpsPPsuDhQSty8o5NhlLfLnidsrcKzVPWUM+XUOCI4Tk4j40DGFOmHGXnKMIF2+YeZpGn5LQJAS7mfJpLXlFjeHgp+wbuKNnwfxPIA0gnTglfSbGhWB2oWQDyLkM1EOcpYQn85c2U5Viodl4CwWzO7awgfQk166AWms4bM/qzdpSLLCzO+kihXCQhcCzgJwBNZEgGokuhmGrsdsmPi3zkckWY1YqYtJkAqSQjqX6sh1GNDw2P19vGDtpz6a7V3LGcDj4gQbxcuE9DdqfBWtOOUgEKZyRdiXcOpABKw1CfR5rJLH3FwScWTsthf8URfpXO6wB9FwJUB2BL4Xzg/U4G95RHSSecZWgqKlp4wd7/QAkx8sF1v6eSnFDyMIOCWbPeH/wLNCIWNpsMlaQPERunBxvUfHjjUeC82I3umxv0sNONQaFLbwfifET5vffaNKmuB3uONpe3InrpGNi8hQ+5+Pc91Q5NYbMflelHs7tR/ekxHJ9Namrwb5uH5TDiqLMW1T68cXh3VsD0PaH7wieFhqP4ionM0OwpTZcLL/ipYQbbj0zde+Wv6YEExPq4vqUZuKlpJysYdVjy2sVV+kfIuj5OCJFMR5E2nB9aL55O5C16f0Pa4+XD50LoO2Nbkk6pWveLFhGfYU90mGzKa4Y5FhjKLnWTfQDGfS+UCnVYOWccP5/EYpvQbv3pJ2ZWP9Gb18rQZXayYM3J9xqJn/DuKnxUfXwCDTy82fc7sUHPqp+yuLa+QQaUU9HyT4Mhy1xO+WjavYwWWzJ2REQ93Pmbw=="
+    },
+    "law:tsusoku_hou:103": {
+      "id": "law:tsusoku_hou:103",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "103",
+      "title": "国税通則法 証拠書類等の返還",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_103",
+      "text": "国税不服審判所長は、裁決をしたときは、速やかに、第九十六条第一項又は第二項（証拠書類等の提出）の規定により提出された証拠書類若しくは証拠物又は書類その他の物件及び第九十七条第一項第二号（審理のための質問、検査等）の規定による提出要求に応じて提出された帳簿書類その他の物件をその提出人に返還しなければならない。",
+      "score": 139.58,
+      "text_ranges": [
+        [
+          0,
+          154
+        ]
+      ]
+    },
+    "law:tsusoku_hou:96": {
+      "id": "law:tsusoku_hou:96",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "96",
+      "title": "国税通則法 証拠書類等の提出",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_96",
+      "text": "審査請求人又は参加人は、証拠書類又は証拠物を提出することができる。\n２　原処分庁は、当該処分の理由となる事実を証する書類その他の物件を提出することができる。\n３　前二項の場合において、担当審判官が、証拠書類若しくは証拠物又は書類その他の物件を提出すべき相当の期間を定めたときは、その期間内にこれを提出しなければならない。",
+      "score": 127.95,
+      "text_ranges": [
+        [
+          0,
+          160
+        ]
+      ]
+    },
+    "law:shotokuzei_ki:23": {
+      "id": "law:shotokuzei_ki:23",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "23",
+      "title": "所得税法施行規則 棚卸資産の評価の方法の変更申請書の記載事項",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_23",
+      "text": "令第百一条第二項（棚卸資産の評価の方法の変更手続）に規定する財務省令で定める事項は、次に掲げる事項とする。一　令第百一条第二項に規定する申請書を提出する者の氏名及び住所\n二　その評価の方法を変更しようとする事業の種類並びに商品又は製品（副産物及び作業くずを除く。）、半製品、仕掛品（半成工事を含む。）、主要原材料及び補助原材料その他の棚卸資産の区分\n三　現によつている評価の方法及びその評価の方法を採用した年月日\n四　採用しようとする新たな評価の方法\n五　その他参考となるべき事項",
+      "score": 155.13,
+      "text_ranges": [
+        [
+          0,
+          240
+        ]
+      ]
+    },
+    "law:shotokuzei_ki:47": {
+      "id": "law:shotokuzei_ki:47",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "47",
+      "title": "所得税法施行規則 確定所得申告書の記載事項",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_47",
+      "score": 152.97,
+      "text_ranges": [
+        [
+          0,
+          4842
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_ki:81_7": {
+      "id": "law:shotokuzei_ki:81_7",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "81_7",
+      "title": "所得税法施行規則 利子等の受領者の申請により作成する帳簿の記載事項",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_81_7",
+      "score": 150.83,
+      "text_ranges": [
+        [
+          0,
+          2380
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_ki:63": {
+      "id": "law:shotokuzei_ki:63",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "63",
+      "title": "所得税法施行規則 帳簿書類の整理保存",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_63",
+      "score": 141.77,
+      "text_ranges": [
+        [
+          0,
+          1186
+        ]
+      ],
+      "text_deflate_base64": "pVbdWuo6EL33qTM9IC0Fi8iPgm5BBVGgKrC1lIoPM0naXvEK55ukrS24Pe7v3IWS+VuzZk3C2UyU56IO8moYzmbcY/GgvAtM+eKHbncXWAjTaOwIt4dwgYYdXzUjaxG2luK0GrEywhMykLMhwlSeLBCaaNjCW4bPH8KpIixl34uHv9BoyvYqbBwjdJFB9PstdLuyO0Kw0bC4949Yr+LO2S4wVQ6WcN7yDhMn4CIcIwyRQehs48ppPGjElVPhdETQDudW3LnhH0Z6eRo9LMT7mU5bf+SbkbjrkB/DUN6mCAbCHcJYF8L9VpqJhQwQztCoodFEuEJwVb0uf3ekxcTlc2SPqBxwEJ7ES1l/FI5JrtR90XlFg3HflqM5wpR/GGjY3LeFfSEtpsLRX3RW9/mmk0Yk2KXfQeihYafZuirERFw+K29XYn6uEnhEOCUreKYz2T4ilJAZ3GPIGEHqt0QdRHkqr4a7wNSIIUzjzo3GJ9+yaHIeBRb3bcWEfQLom9wbIywRpuL9LHpYHLDCjZaVsHVLvV4MhPE78bysyMuZsnqJrz/QaKrvAcIF95gwKwRaIbcuwpi/X0qzgdBWNV7nsHJ1MkfcryFj8rYn6l40nKionmDX4mkblu+j4SThYqMe9qvRxCTy9b2sBv2FeKw4qluoB+CHeWh6HXHPQsYOKwj7nrRs2Vlrvguni0C0VdS7lsuJ7FRk30MGYnQarkr6HDNAoxpWX+k8OBfOif4eje3woU7nb1mjc0qArzyKtxdFXl1DVxWQWbnp0NwnzD2+UHdcmo9PAj7l/z3aBU2q1qrHA+r4AQfu1QQpg/WKe5a8NEWdRkwN/hShqnhrC6uOrCzWK2EeU4peXdjtsHVLbN9SEjTpw7quJBuZ/F8UomFGEzMe1neByTd34WwWXmz5+iqJmIqbcN6I/89ONHbkZKi9JYwdA9+8fkH41LPSgZKaLJDLdhLCr+2FUGhQm7WUqZ9bhHuKu16pAucxayHcy/mG+0PdDDFYiYaJ4IY3vnB7GkaVjJsm48bwELYmCDXdldRkqrUr387UpFjIS5m/O6rYRIv08H4WCBN9E5mhQtdEo6aluLACFOZ8M+KerRhTpAiDjBJZGgQIYeKo9Hp5YqRMKOUmjGZRT6FwuvHgPIGoUYsH5W8XxFRNVCnT8/1Fk8o7Gs3otYxgUtBESFXhcEYgGM1oDKm0kpAe7YKzREmTBhcQ+cE2miTQ/HcN+0tOaeKJcLr5fSOttqj4CF0NUzxoRIsnfTkeNER5VFhOQXKZNKnX/1rNVP/0jGlVRZjubY4/lX+4TvTyIH1ntjBHSmNpqRRQhinf3OoeUIfUECZcTKeae0zas8SWxi8/KjkFUTwuXM4o/ufcwhs/eqynKV2jAZ9CmIz6se59K997jZGCpnaIRY5xactTNAvcVPSPO1Z8ovYH3XfFy68EUKUT4UftK+Gk73TIq9GX9NfbQbW5OEz/J1yCSLuASKO0x+UvXoApr9Vb0aUtTd3Whi73qnJWynvIvdCyktxUrzKr+Z6VvLym6c5To1Hb1yLDJBYkU7+vGAch7P0QnbVctjM/KZdrSgnrWjw/310Kn5+Mu+i/h5MT4UPcfhPuOWmv2yNKplCkovo12+hlu61RlPWKqP27FsOJHpdM/XRp+yZKEnMm6rVMJltVkashjRZDYV+Iu/uockvJpLlpNPT766/48H05ebk+LEdn/sPcjnZBh54p+/gWF5WiY/ZEOKBLNZOFxDu9nibU78LqbYrTanjnZ0v0aBd0kbFigmSghTUfO2PcfmBNt78M/C8="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm:4be2214c8fb70737": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
+      "kind": "taxanswer",
+      "no": "2070",
+      "title": "青色申告制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2070.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 64.77,
+      "text_ranges": [
+        [
+          0,
+          3489
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+      "kind": "taxanswer",
+      "no": "2010",
+      "title": "納税義務者となる個人",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2010.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 23.98,
+      "text_ranges": [
+        [
+          0,
+          891
+        ]
+      ],
+      "text_deflate_base64": "rVZZctpAEL0KR4hTSSV3SeUu6jEQCYklOJiw2JgYg2wcEYwrZTblMK0ZiS9fIdUtCUks9kfyxww93f1ev37wyVsOZN36KOeP71RXP1HNG7/qyq6tZg1vOfB/Gp9zcuIG075vV/yOowxNuk3frqihCIaQHGcNhBHCBLXkEsHxH8v00L2VZivQCijqclrw1lX6rMHm4jJ9lMWC7Kyp8mJBx8F5cgTnHcIAwUHxC0/HeLrC0ybCWOpFhK8IQ4QLFBbCJQorXZVKOm0UwDF5BBehhZrIIdwhlKjfqMKIb/L+wJWdaxT54KFPH2DkLa+Dvs3t532n79eKHG+p6YLyCoMLc3ZhohDUZchElNmWNQvhOwodoUhNV89RlJQxRVHlt0lPZwxxxviMLaW7NIJNvQozYQ/sDJkwZrbyCMPg7l59ryA0kzKpOCe4e6D58cxoYJO87Dyk80ZQmjeqey87a1mk7N66qgwNwUIQBBpMzt5DmIT64eNIrhoIZf93O2zlRM4fveWN91SS00L6vdRMIkrUOe7QkFIdUTuoWZuLS/XrKbz0ljdycI7gpORUpt6zYXwZSsbM8P680k+eV8bLKV8pmNI+guV/69HEoSevHkOkWwbpVbFAz0VdNqqkAWgTJrhg5bQQ5iwnJ842lhOXBzgMp4XQSLfvPWmBfu+38zz2CcKSoIszhNtYUFMSlJgjjIPbB7k+y8jheaW/3UGfYS3WQFo2LOT+FpM/LfMw7xCqDMUk/WmwgYqsLE/ehINn7Tib8zOE8RFBRSKK9CHqqmuEyFkWPdXt8XNH1vTA1hGs97GmTN6WF9WURZXxKjawcTCskllAi7J01jzi0XaUYfDzSg+/UouamhnxpbGVRDw1myjbi0QY7UAngfN6qG8TZTQiTyASIzJ24jcabL58jTXQiw3nFZHksv7wyt4n+o65zD63D1C7uwpHUB6ms1jYoZOAtmoI10cBhU7Cgvrh/REo6kHf5kou6x/YmGx13+cViLyXjbOU8sIQIDjSWki9KJ22796+TM7LRhDVI6xt7tdMbV0rkWe8QwezBVohh6fL3OEtidaCkh0JPGLC5T0HzqaK35eYrlm8AgeGt29TaRz7TkGC2CVmjEKkidnDQq6yawH0Ex0HHnCXpNXjP1r/w2MisrK7vWcBGR7/0QXiYZgojIMWkF7BY4u8v2rqaq7Mq+3fPWVoatZ4ixq8Rw0+5P4C"
+    },
+    "law:shotokuzei_ki:102:a66c6e239de15749": {
+      "id": "law:shotokuzei_ki:102",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "102",
+      "title": "所得税法施行規則 事業所得等に係る取引に関する帳簿の記録の方法及び帳簿書類の保存",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_102",
+      "score": 131.54,
+      "text_ranges": [
+        [
+          0,
+          1580
+        ]
+      ],
+      "text_deflate_base64": "zVjbVuJIFH33q+tEgwkEg9wRVGhvtJEgSLcQQT7mpCrJE78wqy65QaZpZ6bXmhdXrNTlnF377H0Ce2sFLy++ZwW9T39p0ir4nsWuR3xwSaKhvlsbvldhDxNmEvrZCSYmanU2MBF6qFVCoiO4dPkWvG5ZfxmNbvi/Ws//6CJcBhNztzYRnPDRpu6VXEJnur+xQ6JT20CYRtc3ychubQQvL7Tfj4Y6goNQRjhDeERiJXN4AKSKMBavSkg0ccQUCcgwUKtTrYdgIAGEawQ3gu9Bc8zH7Q7CJY9htaBGCcH1l1VaaQXNO5kdn3x+GY2qSCCbdTJO7TLCG53N2E1nfwlYbHIXfPN4vmMjcDsITwhV1CqoGTxUcERIDdQs1EwEV+2g1YPmLcIVwgqhyh4mtNJDcPytxteKFOhqwf/abbpuiW0PNonnB+82tS+o/pALeKuHjxD8sML5B4ITtb/Ju/C9CodaqyMB9jKSsGcvKxx3I2vOT2mv2FsLwaGfDY48AdZaBGc/+UXwpCoI93ywexHcTAQCcmEH4VlgbiG88mce87PYQTvZretICDtGwf2Y5iNa6QUD8D/uEZ74uAY889cR6zYQnuNYOSfkZHr/FJ7fcQTjyQeJjeXmMqzGfxhWXBZTiTGCwy7mCPXMq/Rsf0mQkOyds5knqCQvrYPw6G8GzKiJ51t2d0Wry3A0lkv8jzZfIrY98T0rv1daUF/NLeFkQRAEZCFTuxMNuzKs0Kmwmcb6SyQQLKq0AfI5IoBaOSj/5M/DLrUv+HgaesJqR+DSSzDarY3w/Jm+z/jMTP65QlBoPqmUSz0xx0UQdaRp4lkIxaYRfp+rCVqd1hzUiFSSk926iYTk5EasyUCj9G63Nv44uDzD9GLluaqkzWo01GntjNrvBZzKZJUUdk5PxVbFYirkgAuxPuHBL00ZvNTl3dqIruuhOQ+ab/SyXGgAXBpqJX97TSfdQwMIf7wHbod1HrhqaKa/PKWrRdRuJHh+OVmemsYFCB7lZfleM97TTGxAhupvbK6Yg9ew8iAQtjl3Z7oclFRW19r+iRqRNpDIq+9VaKXHTJJ1iEIGM6/NNT1lnlDqwZgOXsVuHJxf6yPfDVw6XNCakb8+OAbINOM0dXkdilpHz1XR5vSwhYQcEsL3mrIe4tudJpFlBh3uflolJRy4cRCOuDNRM16bW3R85K8yr1nZ0/3lBImVlNYhIlkaJQSNSS8NVqoC34RXbFyrCd3325+YCrEbp3aqGhBw99xFkThfJH9XHlmgVJwia4Uql3pX5kvt9730xYPJEfiNBP2lqZZ4VrpEnJWeIl79E5B/K4Ccnsol4fMEYcv6W97BpcWTo2MbCckbe6zQnlVEvvK+22t1Zc9cX8e8SctXDL0sB/de9sjOkY5AHfzljiC+2C+0yMV6fqQ/tjJ1U3DivzH4/6eRizklhBFnhv0ZnV+KBvqC2p2s8jOzRc89hI6CelgL51M5ORrWqP6Qs4m1mszzuurngWoJLb0tJGy3sKWIpTJ/E7F/p6odG5g8KX8ZrvBRl84UyrJpDLYWXS24UA8MQdOmnBZsrdR3Y4/MEv+rTllIX0UmrR6OLIQSHS7+nEee7NY9JCRbIvwjZfqp4DCrtHaW14T4ezBjP3stntQ7pe9FQiZfiVYod+5eGyIFI+h9SuOk/X5W+KSMHm6SBB8+z4PxRaJa0ioSFaH9DS3pzKuxN3PvG1D+K7+mU5UXhrEvG8c2KdISh25m0a340OaKv0boJYAwqPsrPbg6Y+1NOJ5kfyv4Elb+kmSxSuLfrY3DmAtMtKRHp+PEoblIbBqqIiXV9tUirVfRMyovPARQciNVqSJ6ZDXsOMJFeKog8/af+LE0WhHSaUrXbDqFpM1MSHZQzNQddj0Sv4eYOajzMCaNTqzl5mHvmeugpTCrYBS8fwE="
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1480.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1480.htm",
+      "kind": "taxanswer",
+      "no": "1480",
+      "title": "山林所得",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1480.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目所得税概要山林所得とは、山林を伐採して譲渡したり、立木のままで譲渡することによって生ずる所得をいいます。ただし、山林を取得してから5年以内に譲渡した場合は、山林所得ではなく事業所得か雑所得になります。また、山林を土地付で譲渡する場合の土地の部分は、譲渡所得になります。 計算方法・計算式所得の計算方法山林所得の金額は、次のように計算します。 総収入金額－必要経費－特別控除額（最高50万円）＝山林所得の金額総収入金額譲渡の対価が収入金額となります。 なお、山林を伐採して自己の家屋を建築するために使用するなど家事のために消費した場合は、その消費したときの時価が総収入金額に算入されます。 必要経費必要経費は、植林費などの取得費のほか、下刈費などの育成費、維持管理のために必要な管理費、さらに、伐採費、運搬費、仲介手数料などの譲渡費用です。 必要経費の特例必要経費には、概算経費控除といわれる特例もあります。伐採または譲渡した年の15年前の12月31日以前から引き続き所有していた山林を伐採または譲渡した場合は、収入金額から伐採費などの譲渡費用を差し引いた金額の50パーセントに相当する金額に伐採費などの譲渡費用を加えた金額を必要経費とすることができます。 税額の計算方法山林所得は、他の所得と合計せず、他の所得と異なった計算方法により税額を計算し確定申告することになります。 これは、5分5乗方式といわれるもので、次のように計算します。 （ 課税山林所得金額 ×5分の1× 税率 ） × 5 根拠法令等所法32、37、39、89、措法30、30の2、措規12、13、所基通32-1、32-2、震災特例法6、7 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 61.44,
+      "text_ranges": [
+        [
+          0,
+          725
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm",
+      "kind": "taxanswer",
+      "no": "1500",
+      "title": "雑所得",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1500.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 130.22,
+      "text_ranges": [
+        [
+          0,
+          1558
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:232": {
+      "id": "law:shotokuzei_hou:232",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "232",
+      "title": "所得税法 事業所得等を有する者の帳簿書類の備付け等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_232",
+      "text": "その年において不動産所得、事業所得若しくは山林所得を生ずべき業務を行う居住者又は第百六十四条第一項各号（非居住者に対する課税の方法）に定める国内源泉所得に係るこれらの業務を行う非居住者（青色申告書を提出することにつき税務署長の承認を受けている者を除く。）は、財務省令で定めるところにより、帳簿を備え付けてこれにこれらの所得を生ずべき業務に係るその年の取引（恒久的施設を有する非居住者にあつては、第百六十一条第一項第一号（国内源泉所得）に規定する内部取引に該当するものを含む。次項において同じ。）のうち総収入金額及び必要経費に関する事項を財務省令で定める簡易な方法により記録し、かつ、当該帳簿（その年においてこれらの業務に関して作成したその他の帳簿及びこれらの業務に関して作成し、又は受領した財務省令で定める書類を含む。第三項において同じ。）を保存しなければならない。\n２　その年において雑所得を生ずべき業務を行う居住者又は第百六十四条第一項各号に定める国内源泉所得に係る雑所得を生ずべき業務を行う非居住者で、その年の前々年分のこれらの雑所得を生ずべき業務に係る収入金額が三百万円を超えるものは、財務省令で定めるところにより、これらの雑所得を生ずべき業務に係るその年の取引のうち総収入金額及び必要経費に関する事項を記載した書類として財務省令で定める書類を保存しなければならない。\n３　国税庁、国税局又は税務署の当該職員は、前二項の規定の適用を受ける者の所得税に係るこれらの規定に規定する総収入金額及び必要経費に関する事項の調査に際しては、第一項の帳簿又は前項の書類を検査するものとする。ただし、当該帳簿又は当該書類の検査を困難とする事情があるときは、この限りでない。",
+      "score": 175.12,
+      "text_ranges": [
+        [
+          0,
+          732
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+      "kind": "taxanswer",
+      "no": "1110",
+      "title": "災害や盗難などで資産に損害を受けたとき(雑損控除)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 37.08,
+      "text_ranges": [
+        [
+          0,
+          1945
+        ]
+      ],
+      "text_deflate_base64": "lVjLcuJKEv0VL9sxc2MM3e7bvZ2YmM1sZj8x/6JUgy2BeJqHAduAeViALdoN1y2eXsyfdKmqpBW/MJFVkhCP9o2OIBQgsrLycTLzVP3HWXRp0fhEZ9MP7EaLsWqP59b0xmSTsrPo8if9vyd0vHaf29zM8obFdIWuq9zMsr7q9oHDiloTAmsCTQJj3qh6jQ5RVQJVAjkCY2YOvdY1gRFRNQIdAn2igGOnXfOagEUUw2sUWD7Dsg9erUvAknuhPAyJmnYnl7zUIWC5fXAWL0TJiL9U1ANj3HcrMyLQJZAg0Gf5DFqlFmmuSqBAoElbU5rXhMxYGKBQq07A8i4LXjtDwPfLNyNcqKYJXBEwCRgEHghkhKc1oqj4XjWIWty13xQGJEKxk3dsYp4eyIyp1kNjFCBwi17PpqENoUk0r7mmJr4bsb+enZ059iW9uHAWPcdOE7Cc+ZyAEWRARqUT8RUdlf8yu0GTGTYp+3lQ02EaMbSLlRQQ1hmoR03h2mmGm1lXSWKcwGapu2B5isCAQJuoOoE0u9GpNiAwZJUZbqEWPbAJzLYx2EuxdJA9tglY72KnBMx38VMEA1ygUoxeHWMLadqtE0iwyiySqQdf6WapxU7xKZMt//6L9Jc/6V7l3lM6rDSml/Nw9W/O661Xm3uXBf6k49t2ZrPUf9ssNf49F40+f9I3S/1/1djZZpnETeJiK6n9V1Sfy5wJGMROiWJErRVoNmWiDiHLaioBizemVJegTwWIRMSEhcFqqrNu48LmXIhVCfRdU+NWVXxv+pqFSdvwHTNlW0BR8IRJd+9HeyY6qxy1kkRNUOvF/dYmCriLlGNjYlF591kCmSgGzWs8f8HrCQJDaZyPFtz3ITC39kbBuYNJ2FRE3Vz5CFSLBEpu/0H81SJQRhfQQ9mUjoU2CJ7B7IazbtNEk2amwcsHUQDpvY6xF3Waq9B11Vm3hYdpoure7R3rPdF0jZfMQMw8ko3ojt8WfDrmgwwirmHT1RVqU4tBpaC8nx6RXt7Nhjp3kqcWj0QQm/BOBAUI4wjCt6tkB5aiSkXvvsASl5IY8t0296PQOtmDC1skafdZeuEDRQEfKDDEDoIZqdBOSsj4E8SrdWl2ETjSJCoQGAUGRgIiNJz8KLRPgpmT2Bk1aurnabdotslTL7RxR9cD0XjkPlawj9CN0Xq/WepEMQ5rOxqjwG/hE4y8yr1MkdyX5iqyLYdK0FRhmztp0QQ6FKy1wnzux/eIBT4s19gtA5AHwUFA0u8WgSpdlhEDChzTYOyj6CVJQDsEv/QQG6Doi8dRc7jpDvA+yFC+0UKjMXXslGteC8BulvqPQuut4EjOIAaVjyKfseiDX2IXbzUKWQfb2TQiqkpXV1Ee4tedP5s2S33bo3WF3ejCwENN6bDlbBUQtbudvl+eIpPY5KWma2pELTq2IhzBSvGSGQovKKAmZKdyFhXh15BVc7jBLtM4HHcEjPNPUYKBk3Vibpb6ZqlJjhinsynVLmSi5auPwau1cGL8YU8FIo1VZiehsi3bjMV9uon1XVm5bQNbt2pg8kOhcDsPBrxk+hJqOoDcmCjGx/gOL1K2Q06qZdWemKCW1OFV7p1XNazWvZGHxb7dfd7nZpZqL6w0Y08ddCJCm2RD3kJrWXbsFIGibKvOqypi97xZXmyW7TCIqPec3WgysP/+xz//Fv/8+V9/F8UhsV3i93N3mNkfZ0hCNkuddeo0Y/vIivBsZ55mvSdeMmljTq26FBB59UsCa6/UZNMFtiilTm2bvibdPohoDQkkfJ1K5hDo7uCbwHp1R/IQtmGaf2WzoOLXaew98BWnhNZzM9cyR+5LhxYm+NIcs97K72Td1HZiFAru5E5QJUsQjAfn9Zbd6LIyHDtD02VewuzR2YRp+fjHyFnHWfTo2sCOkTcIXL+tAoW7lZAGbJYaUafky4h8KTvLOr1qM3MgjcYQqCrNj0RnMMJWJd4n3G9T77JAn+82S83trOgVyPesYfPSgijgDU230JGqYlRJh77G+B8JLG6fdxjv/TOBaNyWwIMll70dfunPkVYakkWabdJG61izssLh4NXygoBt/Qs6n3dzyQFz5d2b7OsUVSpAL77LL15jKL+4+ZXX+O7n+XLIEy88Jxu0xctfaVcPzytybARFwGEk1XMYuZVHry3Sr13wmj+8nfmcq/Pt6vJXatsEhls1ONlxBNdG4fDlpSbXB28twhkm6Qb+Osdy9DnHEOm5Au4gzx7nmErI08ptNFgS5bvzaBwcM8MgNoh6JfKgp/lLnUCGlya0kJIzW1Jmfo8FLt+zho152FEqCYgA7jzttZKCHV67Sz0gVWbADkfhaBf6R3IqS5qFg0RVcBau/ao/mPeW17qmuazQv5TKWcPGZKhF9n3hLK6DHdNIUHJ53pUcrn9I1f34RU4NBu1K9poTC352SsbhEOHLGRFIAfE9CvNq0NlUlvt7Opt6lat37PaZVXvs5pF2HyRiaQ7PzbJTnx9pEyNem/NSU/rF9Rm16t7tHbXtPe4rZK79w5fv0P6oOZdWnKLW2Vc8X72k/PAoQPOJP/P2p4eld3sgk1Rg54IDRjSpiRTgjcwxjaaIorivifQH0dr9Sw3s8YcRiPLiI/Gx5CFSXiowc0A1/PBGCrva6y1NmghFtUgbk8gBwEJVWo9lh3xlRRHOJmW6TvPHxzi7bfPHxxjiHWlPTlzvBNk4YkhwjDIuhaTgFdDckTnsjuGRkv/Rd+ysDKlokDgHxT1FJMsKyIHzPnaIpAMVbJ5nE52upzSX5b0ggvulbqOkX1rBlduejFpkubwoVEEM6w1c4tee4dgZMQZEdlU5Q0W144VWUwCiemRfteisbpiWj+jEspI03+9Tf+KOEUyg6NY1ETskp8iz0jW++iY6kU0grAafqm83fb0WuarLOxFmgLg02m0o0nSaxAML0xV3lQg3YK0ZS7fC202k5pNynCjwER+/x+QDLPELH59+JwrE4mfYnnTFWXQ/4+/fPxEF4mfvxfOD/5Sr4mfn4vkRn0IrAkrcv8VP/g8="
+    },
+    "law:shotokuzei_rei:99": {
+      "id": "law:shotokuzei_rei:99",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "99",
+      "title": "所得税法施行令 棚卸資産の評価の方法",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_99",
+      "score": 130.26,
+      "text_ranges": [
+        [
+          0,
+          1805
+        ]
+      ],
+      "text_deflate_base64": "xVjbVupIEH2fr+5qRQJJCIIcRPEAS1QUjGfAWYSrH1PphDz5C7OqOwlJDBcvs+aFh1DdXbX37rq0N2n4o5G4vhYmuM6Jd9PzRyPXYUG38L7UvNsrYTqbSdG/uEWwxe3Ydcqi0nHXPf+5hGBvBppvN4VVRpgg3NCXx4a77iHY3q+ZN2m8L6XZvSXsK4Qhcg25rizF7JUOnRteW3OdknSAec2796UmqkbQLZDN3wV3ZW1YAcEQs1cE23WeA3ZBW0EZ4RTh3nteuPMeQlNYGsKLKM7F9Qp5DaGJ0BHdV1HVpP0LMlBHqyUpe7C9FkfG3cWd6+gIdfoyWicPElUD4RIZl0ElHGiXEFrI9QxcCoqgZ8ZAuU45AIegIPdaEoo6wgDBQHhAMJHrUezDCDS588Wbu+gjPMi1gFzP4Kyi80Y9hKFXGSPUaFVIgbYFXDujJSUm1k1/UJFR9FUUwU1tUxr7FxNxXvauHeQ1z6qK4jztp7I3/UFF6C1/NQ4aU7nh2+bJRF4TVhPhHOFe7vmEcJrBX6lLWNM8P0vyCHkc467DkDEltmwUebI5yMj7UkuSq0COlyAzvHbHaw9TJDJTunSKcJbgnRDIhRrBJkvoySVXyA0EPcGR1D8tvw9jsX6JdTMUCa/RVSLAm7FQt1+gkzFGztVWYlXfPI5znE8pMAQ29ITklwiK9wlqpgvtTkGdu5soDIKTQVIzsZ+C6cgKHyPKCXOvJ3/hyTO5UtBE4Y5+i/OdDkW7+wM76P1GBqIOm8mTSkbit36Qb7WQElkOzbbf+EMKJulfKOkLYy60uxQ98Q5gh9mBWLEzGO1kKAZop6Z15CWvzZDzzds5wmlG6ApZpY+tM7wWOgNWXmKiPYPumTfqeVqVAgx9HiC8yUu7DTD60pBS7mQF8W2yLWTMn1piNhE3xZDp3RwroH+QmBh9gpugz00kzSifHQ9xBgXbn1oRHPGJz+T5V/jbs7ktqtpmoEV81Ik2TiBkdvCnltf4ExQthIeg1VcxqhqlnMmQSjnbvHRXpljVETrIy59lWiemHxZCb/xfZItVXWhHBmOQ/ZmJMDmWFap9Wy5TVS9xLcI2I69UhUkixdMgvbb54QoS5YrIMO2lb6TozP1+RZoRwalqIlkgHKiL2BYm72Imu47wxufmBndxJ9bG55Ghv4KTlZhTK+U9XGYrIy8fQ80xHn4zrR46Ivx+2Nufuz/XyJjXZv4/3F00qDgmGqODxfG/S5zfL1vR/kdg9HNoXlKTcTsma34qCifH46iGhoBdCcehU6e2f03H+5Xix4EpNtuMH8PjZMaOmsShuvQ7zAjEnKyQvk8yfkAYqk0296C+x5B5lTjDd4LiuXJAmF01RojSmBJVAqA9PVN6APqcnvbg9j2pKffOketHnXWotu6iLCqyQ3XxYsb3Mriz7iuzMBPnJH5bvKzDU3KLe0JCe3uY8x2F5Sv9ySf3SXm7R29y/qi5s6YkJdWEhHL9Qmfpzg1kzF1VPpUjic6SScPpyWVyuMtkirha7ZzOooeOOEnHS3J7rESZbiX68SECj6ZFOTsfo+/0BVaD9o9c4APNlcLtaxPx15AMH0ASSCbkezBZJJbkeOiuKginH2ft5BvXYRW+L2tUZ0pm0C1sHz54P6WtaOr+AhZx+jkKnQ86Uy9N5NjcyJAX3xyZL4fIWSQa+cyUzgEKPiVHerVRN3WZeu8Q/Qc5bcQZRbZQJDKdDBhs7i2vuySDt7bKBOQAfTGiN6+S5EaOYqlLEqlQ+hY/HW7fHOkIHbklJ6ErZBC+weU+wMlHK2T8Xw=="
+    },
+    "law:tsusoku_hou:65": {
+      "id": "law:tsusoku_hou:65",
+      "kind": "law",
+      "key": "tsusoku_hou",
+      "no": "65",
+      "title": "国税通則法 過少申告加算税",
+      "law_version": "2026-11-01",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_65",
+      "score": 127.32,
+      "text_ranges": [
+        [
+          0,
+          3337
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_ki:47_3": {
+      "id": "law:shotokuzei_ki:47_3",
+      "kind": "law",
+      "key": "shotokuzei_ki",
+      "no": "47_3",
+      "title": "所得税法施行規則 事業所得等に係る総収入金額及び必要経費の内訳書",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_47_3",
+      "text": "法第百二十条第六項（確定所得申告）の規定により確定申告書に添付すべき同項の書類は、不動産所得、事業所得若しくは山林所得又は雑所得を生ずべき業務に係る雑所得のそれぞれについて作成するものとし、当該書類には、不動産所得、事業所得若しくは山林所得又は雑所得を生ずべき業務に係る雑所得の金額の計算上総収入金額及び必要経費に算入される金額を、次の各号に規定する項目の別に区分し当該項目別の金額を記載しなければならない。この場合において、その業種、業態、規模等の状況からみて当該項目により難い項目については、当該項目に準ずる他の項目によることができるものとする。一　総収入金額については、商品製品等の売上高（加工その他の役務の給付等売上と同様の性質を有する収入金額を含む。）、農産物（法第四十一条第一項（農産物の収穫の場合の総収入金額算入）に規定する農産物をいう。以下この項において同じ。）の売上高及び年末において有する農産物の収穫した時の価額の合計額、賃貸料、山林の伐採又は譲渡による売上高、家事消費の高並びにその他の収入の別\n二　必要経費については、商品製品等の売上原価、年初において有する農産物の棚卸高、雇人費、小作料、外注工賃、減価償却費、貸倒金、地代家賃、利子割引料及びその他の経費の別\n２　前項の規定は、法第百二十二条第三項（還付等を受けるための申告）、第百二十三条第三項（確定損失申告）、第百二十五条第四項（年の中途で死亡した場合の確定申告）及び第百二十七条第四項（年の中途で出国をする場合の確定申告）において準用する法第百二十条第六項の規定により確定申告書に添付すべき同項の書類について、それぞれ準用する。",
+      "score": 99.54,
+      "text_ranges": [
+        [
+          0,
+          705
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+      "kind": "taxanswer",
+      "no": "2503",
+      "title": "給与所得者の扶養控除等申告書等の保存期間",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/gensen/2503.htm",
+      "text": "[令和8年4月1日現在法令等] 対象税目源泉所得税概要給与所得者が、給与の支払者である源泉徴収義務者を経由して所轄税務署長に提出する扶養控除等申告書などについては、所轄税務署長が提出を求めるまでの間は、その源泉徴収義務者が保存することとされています。 また、その源泉徴収義務者が一定の必要な要件を満たす場合には、書面による申告書等の提出に代えて、申告書等に記載すべき事項等を電子データにより提供することが可能となっています。 その場合において、源泉徴収義務者は書面により提出された各申告書等と同様に給与所得者から提供された電子データを保存します。 保存期間給与所得者の扶養控除等申告書等の提出を受けた源泉徴収義務者は、その申告書等の提出期限の属する年の翌年1月10日の翌日から7年間（令和8年1月1日以後に支払を受けるべき老齢一時金（確定拠出年金法の老齢給付金として支給される一時金をいいます。）にかかる退職所得の受給に関する申告書については、10年間）保存する必要があります。 （注）税務署長から提出を求められた場合には、提出する必要があります。 源泉徴収義務者が保存する申告書 （1） 給与所得者の扶養控除等（異動）申告書 （2） 従たる給与についての扶養控除等（異動）申告書 （3） 給与所得者の配偶者控除等申告書 （4） 給与所得者の特定親族特別控除申告書（令和7年分以降） （5） 給与所得者の基礎控除申告書（令和2年分以降） （6） 給与所得者の保険料控除申告書 （7） 所得金額調整控除申告書（令和2年分以降） （8） 退職所得の受給に関する申告書 （9） 公的年金等の受給者の扶養親族等申告書 （10） 給与所得者の住宅借入金等特別控除申告書根拠法令等所規76の3、77、77の4、措規18の23、18の23の8 ",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 147.29,
+      "text_ranges": [
+        [
+          0,
+          765
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm",
+      "kind": "taxanswer",
+      "no": "1134",
+      "title": "取組を行ったことを明らかにする書類の具体例",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1134.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 37.69,
+      "text_ranges": [
+        [
+          0,
+          1593
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1904.htm": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1904.htm",
+      "kind": "taxanswer",
+      "no": "1904",
+      "title": "給与所得者と電子申告",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1904.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 46.15,
+      "text_ranges": [
+        [
+          0,
+          1730
+        ]
+      ],
+      "text_deflate_base64": "xVjLciLLEf0VLe0IO0LSjCP8FbYXd+fwwgv/g5ed1SBomoeEeIjHXITESyAaaWBGvCQ+Jruqulf8gp1V3U3DoJkbDtt3A3R1VVbmyZMv/uquOryY/SNfzD6KZvpMVLuy8MabAzEtu6uOHFt/O+GTN++5LQd52XCEZfC3qhzkRY95PZBfeu48rxc9I4nQR2AI9wg9ZEy/lWMLweGFPE92/dSV384hZM9/d3p66s5T/OICWdH7mkRII7P57YxfppEl4oIRMsjSCFPfMDx40Yvuqss7FYRAo53gI1IRhggPpIQWDyOECRog75bcqcvSlF9lkBURasiyCE9ykPdTVwhZnyXc1Q1CmdaZLSoLZEW/1kHIHTteVRddaSH0m2UQ3hAayK7RYCfqoXV4Ehy+SXo9QMiq8wm6BvrIGBrAsytZY97nlcj36WKWcF8L3Elyo6XhlGNLWgue7oYbirxQVUqEYAbGk83xe7frtDYvfLRCCGyEa4SB0qdPppLaNTIgfl405hrFf/z+p7//k6Q1Vnx8uZMGI/Ias0XhkqeWCFn3bcPTD0qmkqYOkvnpB8kWwSMr0mNpEGoSuArNK2SvyKZoTkkx1qEfbIPmGs0cmiaaaVl84ncmwkjku/JrnRcmnvkaUHJnlIOwQrDRAHdpcytHVxjgV2zet/lzhqeWyjInUNsAbZc3WIubvH7FCxVFSw1sNnSfsovk99EA72GqCFFAmGjLzIZS9hbNOv1gc4V3yev11a5bohkkdsDsIxE6k8DwUkPuJBFG/DmptMgis0I2hU6LaG+AeGwrVD4jFJHZ7nxFr8w2mkONnDrFQroq52zX6bPt2jqJAh7B2XN/s+VXrt35GGFy/lHUmF+5jjytod+u0/tvQo8M9eF/I8MXs4AnKmfIcjxsSA9SgeTQ9x4HWALZAs2fFaZpNMvIHhQ3bGQWb7zKQZ4v4Qjo4KCRPSCyHFvua1OkL5XwNZoZ+jRyCP1gnVzZiu8nOWZKydwgK8rGTOS7vgHupn0QRBEYIU+G7urGaw+QJcRNXs6eiFQ62JNdnmnsH++Ts+2yrCcQRqEyKh+FEEVZ5V1VWZHnnnj6Rb3qESEac//THUI/9FjsRsYOoj5wwQf6jmeMXT6NCdwFDsV+RlQfRLOFMNIHVVZ1eKHKC5UIGRL+kYTLUotfvbqbT35tKSo1ndBicRckcfn46M4tz0hqe+nq9s9078uKdGuCLHcj4fuLQWAclfAu0ePZgBUPY5MQ9dpZhIsdGPvh9o6+I4QOxTv0ggwHnxAcb3DjrS1+keQO1ZqQEXTLMXLpFJtRx69VkSJiRpBQENg1+foZIWaE5gtMROFSdsimEJ7v5n6FfyZiaaSivFt6w1x4uIUMaM+uouncO1CyyE6eb3ErpVbIKjEt7+WU2qUO4T/wxYxyhAGREX75RQWeraw8Ym5gUMw+7TPxzEgtZukyHjNxL+epdSfYDCO+aSLcKLNtlZ5a8Rx8TIFDl35Do5Gm46EHgsIf3KIi0IkAolBhGWE9IyvEw57CRndmauvwPaapyDps0xzqGZy6KE0UIZygeVDr7huVXXdDjos2RGHIDdtd0grvVHSa9du58HhwKtrsN67EZfQ2JiTsanyjLltdsiRcUaZnZKuroG1s19Z2nRbTgSpGsV3BVe7rRpYGkWA5pu2qYTQQDpOHKiJsheaI6gXVvxSye2TPKo2/oNlHc0p0S3/dXTA3uFPXRV9+SVBbSdGuHBUkzKK4ySttdbtCgRBCT5qr2iU7b+66fpDb9iB5Kni9ghi03TWI7pgnn8U8LceWyDf81NW3+48myz2BzSe/mfrehknCryWOCud2h2dmfNyTpda3b3/QgYbIRRv4YiaaI+HY/ugmEkINI1AKPeeLmWw47qrr13LkfUV/hZniKL+ritJCTixVpL93M3nevKSmht0pBw/RXIvSwt04/KXrLm3dlf562skmIBugmYsrpSj76+rFO3V3XuHzCb/M8ufk/wwyUdrwZF2OrYh6+8TZUcwb5rhT/9Nf/kxj6HL5w/08+SgbGdl54417feSX3KKh8pspCa8imyLYfnTk5DeUi36rp+YPfDHj6QsaRd+y0ShKLURUlY3s4QQHzq7row5z9Mtr/H+znJMd54Ed2/W1tuSg9QlKrZH9fyZNBYrzTqGcRD20mpmiUaGqOmB2oo9FDYEaE9tB4x916/uDaTiG9vcaQG2/AbI09UY2mis9Gupu+qDf4+mub5R884tvgGpQ+mE7HLgu3mUfdEb7CscaiF1PfTBGj9zVPf2tQf+wfMe6zNFZ5JAF8Sk1HOWPz0w0Y5loVg8GKR1s5LDKQtM56PiM7H/gi30EcurPDCaT/WBwORiTxe1C2LfRH1XCMsS0fHZ+igacnZ+pz3OKQTZEc8qzFdkEd9XZrsvks8X0w1k0JvKrjOws5ePj2SkvvGzXabWv+u377brCCy87rUsLMb7Xwb9Lc/8C"
+    },
+    "law:denshi_choubo:7": {
+      "id": "law:denshi_choubo:7",
+      "kind": "law",
+      "key": "denshi_choubo",
+      "no": "7",
+      "title": "電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律 電子取引の取引情報に係る電磁的記録の保存",
+      "law_version": "2025-04-01",
+      "url": "https://laws.e-gov.go.jp/law/410AC0000000025#Mp-At_7",
+      "text": "所得税（源泉徴収に係る所得税を除く。）及び法人税に係る保存義務者は、電子取引を行った場合には、財務省令で定めるところにより、当該電子取引の取引情報に係る電磁的記録を保存しなければならない。",
+      "score": 223.38,
+      "text_ranges": [
+        [
+          0,
+          94
+        ]
+      ]
+    },
+    "law:denshi_choubo:8": {
+      "id": "law:denshi_choubo:8",
+      "kind": "law",
+      "key": "denshi_choubo",
+      "no": "8",
+      "title": "電子計算機を使用して作成する国税関係帳簿書類の保存方法等の特例に関する法律 他の国税に関する法律の規定の適用",
+      "law_version": "2025-04-01",
+      "url": "https://laws.e-gov.go.jp/law/410AC0000000025#Mp-At_8",
+      "score": 134.5,
+      "text_ranges": [
+        [
+          0,
+          2811
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_rei:96": {
+      "id": "law:shotokuzei_rei:96",
+      "kind": "law",
+      "key": "shotokuzei_rei",
+      "no": "96",
+      "title": "所得税法施行令 家事関連費",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_96",
+      "text": "法第四十五条第一項第一号（必要経費とされない家事関連費）に規定する政令で定める経費は、次に掲げる経費以外の経費とする。一　家事上の経費に関連する経費の主たる部分が不動産所得、事業所得、山林所得又は雑所得を生ずべき業務の遂行上必要であり、かつ、その必要である部分を明らかに区分することができる場合における当該部分に相当する経費\n二　前号に掲げるもののほか、青色申告書を提出することにつき税務署長の承認を受けている居住者に係る家事上の経費に関連する経費のうち、取引の記録等に基づいて、不動産所得、事業所得又は山林所得を生ずべき業務の遂行上直接必要であつたことが明らかにされる部分の金額に相当する経費",
+      "score": 304.79,
+      "text_ranges": [
+        [
+          0,
+          297
+        ]
+      ]
+    },
+    "law:shotokuzei_hou:45:2347d5ccb7bfaa27": {
+      "id": "law:shotokuzei_hou:45",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "45",
+      "title": "所得税法 家事関連費等の必要経費不算入等",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_45",
+      "score": 268.86,
+      "text_ranges": [
+        [
+          0,
+          2716
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:981fc89817c473e3": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "kind": "taxanswer",
+      "no": "1350",
+      "title": "事業所得の課税のしくみ(事業所得)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 92.34,
+      "text_ranges": [
+        [
+          0,
+          1347
+        ]
+      ],
+      "text_deflate_base64": "vVfZcuJGFP0V/0AqgzP2jF9TqbzkJe+p/Itus0mIxYMNeGEGMyxmCcIGzADCzMdcdbf05F9I3W6J1ZPU5CFVFCVafddz7sIfntvkxex7Pp+8FVUzJiotWVjxakeMS57blAPrzyM+XPmPddnJy1tHWAZfVWQnL9rMb4O3sEVroA8ROghDNMBfjURrgAaIJegHv/EcGHf6medmvBFe4A+F9TOyJ4wvMX6BbE4n8BHB8dwyfSsryIq8PEV2gXCPkEBme4sFghPe1HfARmbJyxrCDTI7dIwV6T59VgjXaLAjhBrCHUIFDTjyZjlul+RlA8HxRzPPvUL4gCzBHx/FpwodDkZiVkfoIzM3WmG4G/09RQ89hAJFlq9xK61SUkFor01EHoXKI9k+CbLMxkG/Y0qnIspzMS5h3NU/+bIQCTjbF3b9cIL0h6Ce01iIv+qUImYipBD6Wkr5FFmSXwq8kOfJlhb7gX9N+m2QT1l/5L4sP76qe09m76cKh4wTMiyL8El9vw4Rb4y8WSYSdBBcugB9NMBb2QgmwsNBHD1kTP1k/LxPoZD+NbasSeoyA89t8SbxR1pdZAnR6XKzu80r+ZQVM1PeJLjZlbcZOl/VyY/4gJdS/AKQFf10jztTedlB6Iup6Y9clb0av5vwcxNZwp+Y3iy/cxhxMlSyUVuITnoIXQRHNG54buaP04p8fYSmYmlbnOd485EIX6gQF4mtF4pMmoIZcTkUVmlzgdne14/B9SJIE3FJ3Bn74zueqAXpD3JgYdyW3YV0HpElvOeqgqFAAESe8MaI5yae2yAN8VvPLfFki1sjviwhS2C8h/FrVZ6mRnqbJdvP6yagr5GHRHebQmCA0Je3E5EPxRF6Gn6er3mrOiVz1OWNEekxQDp1eZ5SOkPI/JGrgHDCbKzr+hWu9EV+hFAk03ukgSwC2yk2lYUMOe1MvYXtzTKaHMr2cDe87Uq9Vc0o+w3BflD+HBgNssHs6NBRrtTJ4+3CYsWwIGCOkBOtAbevqdqA+fUsJSjM171y3Q7iHW6mkBXFVR6ZpSuGZxd0qMxFdMkqkRzV2S41Qw2Ex4w/X+w5ue4gB9DudilkzR0A4wP51KZqMMAfxxWVCrz64LkNnSN/HMe4LWa33qrOEzWemxzQx5HWnMBkTe5MeSrJMxMez/lGklgMzquXX7u5KaaQj7uCKrzs6Zk3S/NU6mVpinHnZUlyYmGoeushJKKkhf1MVI2gf3Ug9LI09RQ95vOJyip1OH10Gh0NT060GEGvXr1bvzo9iTRaKrf3B2l/HdMwVYeEXrt2tBnvseNwvlOM5We/nkUoUeOM/Hm/7X0AXVVq6gazI0LcawNaXlRa3MopmtLloPzZ+8qijrKffzSyW2YWbdnJc3MqLudi0CB3o72CMK4tZDMv8vfBdZN+LkuqsIpyYGkbKuePL8vUy7K+Tj7pPRFVUwPy+y+//nh8dvbbz5RTI6daxaX8vPB7OdX57ig06hzsCOODaDL1+QNDZvHVhbewddb9dk9UClGON2X0KhG1Hm/mImTlZc3vmMiK3sxQ6SBtQTLHYeobye0xFJnoh10dUvKpLcrXUSqHh/vEXk+i3SDZCtFad6a9PcebGdy5UfbAc6e0DXRH69rfo/r26N7bIXihTBPIekRW0Pz5hjevkTaiqN8dq0gKoTk2VtPFOn7z7gSNbPCx6FsjnU7+wPjqgupa9xbo7J2HTFEo8wKTyXudpH2gX5YmsiZVhVYvL8f8Q0aB4ejwt/DrfD9+2XVXVxqcDau2+HRYxQgdYiUD6uSq2kS1FpQvEJxjVY9OjPaQaZIG3PqlhmjbyAF193YGGqmdPLev5fMoKH0hvhXOeXoR0abGHzM8vRC3M7UoXvnUjcJXcpjgtyOeSqr5pmFw9peQzf4TkmgrGUPt7Vo22vZoGFLjVuOOD1c0RSKSB9AVgwZCL+w+rLi3jP4H3ikSxAdEAnn9/H+SIFwJ5xNkxcC4QbhCaJ8i2KJqfj++lX/JtgHaoZj6j6SbcU7Pr5M36/m1FYmzrU1ffH+6GUuseDCTvqr+pAptb5uJ/p2orvuPaIi7ubDv1v81hWWIcen4HRrw0yl9qaczNODtG/o6QQNO6ExYhuc2z96iAbFTOhX5XiQp8j3PbcbeU/2gAUE1LeFZ92cxLpFauhV7Q+9fnj/FYgjOT0d/Aw=="
+    },
+    "law:shotokuzei_hou:37:5dfc5aff927ca056": {
+      "id": "law:shotokuzei_hou:37",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "37",
+      "title": "所得税法 必要経費",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_37",
+      "text": "その年分の不動産所得の金額、事業所得の金額又は雑所得の金額（事業所得の金額及び雑所得の金額のうち山林の伐採又は譲渡に係るもの並びに雑所得の金額のうち第三十五条第三項（公的年金等の定義）に規定する公的年金等に係るものを除く。）の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、これらの所得の総収入金額に係る売上原価その他当該総収入金額を得るため直接に要した費用の額及びその年における販売費、一般管理費その他これらの所得を生ずべき業務について生じた費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。\n２　山林につきその年分の事業所得の金額、山林所得の金額又は雑所得の金額の計算上必要経費に算入すべき金額は、別段の定めがあるものを除き、その山林の植林費、取得に要した費用、管理費、伐採費その他その山林の育成又は譲渡に要した費用（償却費以外の費用でその年において債務の確定しないものを除く。）の額とする。",
+      "score": 78.57,
+      "text_ranges": [
+        [
+          0,
+          420
+        ]
+      ]
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:8da457bbcd8326c2": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "kind": "taxanswer",
+      "no": "2080",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "law_version": "令和8年4月1日現在法令等",
+      "score": 74.98,
+      "text_ranges": [
+        [
+          0,
+          1613
+        ]
+      ],
+      "text_deflate_base64": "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"
+    },
+    "law:shotokuzei_hou:51:26516d193ce97f49": {
+      "id": "law:shotokuzei_hou:51",
+      "kind": "law",
+      "key": "shotokuzei_hou",
+      "no": "51",
+      "title": "所得税法 資産損失の必要経費算入",
+      "law_version": "2026-12-01",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_51",
+      "score": 68.05,
+      "text_ranges": [
+        [
+          0,
+          892
+        ]
+      ],
+      "text_deflate_base64": "1VbbctowFHzvV+sooQGMwzU4QBKgXBNAKZB0HEOSjzk+svXEL3Rk2YYAnV4zbV8YI0tHu2d3JdM84z8XQ5ZBEFT/gpz5rk3WRVDryRyjFwcZ+J4lBzPzl4pZhHuaz+WNE0/glaDWRmgiPCHYZjKCCGpjhIn/0kK4QF5AblHLI9EMl2dBrYdwjSD8VR2hqt/CRHp1XYRbyYSRrL36qz7CiEQTOSC3kHMEgTBB6COcIgyRARXryPNRnSKCBqwafbIfkIFcZag/36yz9FwNbxdJZSFLNvXyug7PIrf8ly6xvh53W/S5jLxCpQlyhoxv1rkdqML3rKA2TxbmI+KXCG1dsD9HEOqsrLr2Zp31X69Vw1NnZQ2jZJNYhssOnbb1yB53nkOYqO4NQuMNx2iLsHelafJq2kZ1Mqbsx3QvKuYRlim1cLaQbjddbvRKm6zqnxTr6S7BMAUf78grqtFHKCas75GBgWrsYZ5TplvuzkCbZx7jp6cHA2/fSAngPUftEDmwVroERDjOBsLx3bxW/DUTDiF4LISLFcIkEA5lBnH3GP+wWVeQMXovZ78xX6xlYnoFPOwWfHfrDOot5HnL+CBcuP7q0jxTzpZu91tuSMNA/FGObzX/hUusEqkYzz+Mxw+687+WtoqMBfBMYmmKBi1HtXqhNYhMXUS4l+M71bncJmDHB/IqFzOJoOxq+S9E+c9H8J3FqO3lbM8Xu6qoVvloquRgRlbj8L54c3DptooUK7U9anUQxgh36X2hD/mIkjkPg+mUMjOywfcK8robTKe+y1Qns1lng1pbPmg+ijXJdQ1JhJGuBqfpQWpMlt4RpumRKpNwWNSZixoRz99XTvxNGzH4/esgbaPp266UetArqE4mTqCec3K01Vr0ki3PR6rRP2zdd+4djfBG/77PWWXAb225o5TuDwjV0dvFgHlFwW1kUcf4BGFkohKNtI8aNQnVOM2MJqj5lsgbRuNO/A0TfZ/8Muafze2FPkQTnYzSlLONqHsiHdwdIqGt3YPgJPm58z0rWq71O/LpxvhX"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm:6c006a4b48f75d4e": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm",
+      "title": "必要経費の知識",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2210.htm"
+    },
+    "law:shotokuzei_hou:45:07924c9b853e8fe9": {
+      "id": "law:shotokuzei_hou:45",
+      "title": "所得税法 家事関連費等の必要経費不算入等",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_45"
+    },
+    "law:shotokuzei_hou:57:58d8069ea5925b01": {
+      "id": "law:shotokuzei_hou:57",
+      "title": "所得税法 事業に専従する親族がある場合の必要経費の特例等",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_57"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm:9d736c3c34a5144b": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm",
+      "title": "資本的支出を行った場合の減価償却",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2107.htm"
+    },
+    "law:shotokuzei_ki:102:afdb6dc1b549e825": {
+      "id": "law:shotokuzei_ki:102",
+      "title": "所得税法施行規則 事業所得等に係る取引に関する帳簿の記録の方法及び帳簿書類の保存",
+      "url": "https://laws.e-gov.go.jp/law/340M50000040011#Mp-At_102"
+    },
+    "law:sozeki_rei:25_10:d4d576aac0a12000": {
+      "id": "law:sozeki_rei:25_10",
+      "title": "租税特別措置法施行令 金融商品取引業者等の営業所における特定管理口座に関する帳簿書類の整理保存",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_25_10"
+    },
+    "law:sozeki_rei:25_10_9:caa063ec7f857439": {
+      "id": "law:sozeki_rei:25_10_9",
+      "title": "租税特別措置法施行令 金融商品取引業者等の営業所における特定口座に関する帳簿書類の整理保存",
+      "url": "https://laws.e-gov.go.jp/law/332CO0000000043#Mp-At_25_10_9"
+    },
+    "law:shotokuzei_hou:37:33fc1caaadcc33a0": {
+      "id": "law:shotokuzei_hou:37",
+      "title": "所得税法 必要経費",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_37"
+    },
+    "tsutatsu:shotoku:47-12:22324c99d257e5e9": {
+      "id": "tsutatsu:shotoku:47-12",
+      "title": "所得税基本通達 （準棚卸資産に係る必要経費の算入）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/08/01.htm"
+    },
+    "law:shotokuzei_rei:98_2:8f9825223744633d": {
+      "id": "law:shotokuzei_rei:98_2",
+      "title": "所得税法施行令 必要経費に算入される資産の額",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_98_2"
+    },
+    "law:shotokuzei_hou:56:b7f5b803d4b46033": {
+      "id": "law:shotokuzei_hou:56",
+      "title": "所得税法 事業から対価を受ける親族がある場合の必要経費の特例",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_56"
+    },
+    "law:shotokuzei_hou:47:f4b5260ccdf18187": {
+      "id": "law:shotokuzei_hou:47",
+      "title": "所得税法 棚卸資産の売上原価等の計算及びその評価の方法",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_47"
+    },
+    "tsutatsu:shotoku:37-1:dc40aa125b6c3652": {
+      "id": "tsutatsu:shotoku:37-1",
+      "title": "所得税基本通達 （売上原価等の費用の範囲）",
+      "url": "https://www.nta.go.jp/law/tsutatsu/kihon/shotoku/05/05.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm:7e5c7e30d7953a8d": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm",
+      "title": "事業所得の課税のしくみ(事業所得)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1350.htm"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm:be7077affe404655": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm",
+      "title": "白色申告者の記帳・帳簿等保存制度",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/2080.htm"
+    },
+    "law:shotokuzei_hou:51:18ecafbff991e82b": {
+      "id": "law:shotokuzei_hou:51",
+      "title": "所得税法 資産損失の必要経費算入",
+      "url": "https://laws.e-gov.go.jp/law/340AC0000000033#Mp-At_51"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm:dfda001c70da1e61": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm",
+      "title": "外国為替証拠金取引(FX)の課税関係",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1521.htm"
+    },
+    "law:tsusoku_hou:103:d86c1a2b8b46c7bf": {
+      "id": "law:tsusoku_hou:103",
+      "title": "国税通則法 証拠書類等の返還",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_103"
+    },
+    "law:tsusoku_hou:96:8ed01be3c80d0799": {
+      "id": "law:tsusoku_hou:96",
+      "title": "国税通則法 証拠書類等の提出",
+      "url": "https://laws.e-gov.go.jp/law/337AC0000000066#Mp-At_96"
+    },
+    "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm:8b41b30270cf099e": {
+      "id": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm",
+      "title": "災害や盗難などで資産に損害を受けたとき(雑損控除)",
+      "url": "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shotoku/1110.htm"
+    },
+    "law:shotokuzei_rei:99:110b0cde3a021bec": {
+      "id": "law:shotokuzei_rei:99",
+      "title": "所得税法施行令 棚卸資産の評価の方法",
+      "url": "https://laws.e-gov.go.jp/law/340CO0000000096#Mp-At_99"
+    }
+  }
+}
