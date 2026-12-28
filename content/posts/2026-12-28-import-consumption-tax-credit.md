@@ -59,21 +59,22 @@ tax_risk_score: 3
 recommendation: "publish"
 review_warning: "出典: 補助出典の確信度が低い論点: 輸入許可書（0.83）、課税仕入れの時期（0.68） / 計画: 資料が見つからない制度 輸入品の引取り"
 summary: "輸入消費税は、保税地域から貨物を引き取った日の属する課税期間に仕入税額控除できます。控除には輸入許可書と帳簿の保存が必要で、通関業者に委託しても控除できるのは委託した本人です。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ 論点別ルールが未反映: invoice_transition（表の該当行が現行の制度に合うか確認してください） / 論点別ルールが未反映: invoice_small_business_special（表の該当行が現行の制度に合うか確認してください） / 論点別ルールが未反映: overseas_platform_fee（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: invoice_registration_cancel（表の該当行が現行の制度に合うか確認してください） / 論点別ルールが未反映: invoice_tax_reform_2026（表の該当行が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-28T18:55:21.007+09:00"
+publish_at: "2026-12-29T11:34:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-28T00:07:27.591Z"
-updated_at: "2026-12-28T00:07:27.591Z"
+updated_at: "2026-12-28T18:55:21.007+09:00"
 fact_check_version: 1
 fact_check_status: "ok"
 fact_check_summary: "主張 48 件: 裏付けあり 44・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 0・未解決 0・上限で未照合 25・捨てた主張 0・人が確かめる箇所 29 件・候補の外の資料で裏付け 4 件"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: false
+publish_slot: "morning"
 ---
 
 中国や韓国の仕入先から商品を輸入して国内で販売していると、通関のときに税関へ支払う消費税を、売上の消費税から差し引けるのかどうかで迷います。決算が近づいて輸入許可書がたまってくると、次のような疑問が出てきます。
