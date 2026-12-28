@@ -241,6 +241,16 @@
       "target_query": "不動産 生前贈与 やり方",
       "date": "2026-12-09",
       "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/48192767633"
+    },
+    {
+      "topic_id": "suggest-furima-sedori-fd204c",
+      "stage": "pregen-dedup",
+      "similar_to": "reselling-profit-bookkeeping-beginners",
+      "reason": "せどりでどんな帳簿を作り売上・仕入れを記録するかという記帳・帳簿付けの論点が、既存の「せどり転売の利益計算と帳簿の付け方（記帳入門）」と実質的に同一のため。",
+      "url_slug": "reselling-bookkeeping-tax-records",
+      "target_query": "せどり 確定申告 帳簿",
+      "date": "2026-12-28",
+      "run_url": "https://github.com/JourneysPartner/hp-vlog/actions/runs/52192311594"
     }
   ]
 }
