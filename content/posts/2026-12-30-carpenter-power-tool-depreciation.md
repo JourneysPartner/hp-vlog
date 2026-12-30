@@ -44,24 +44,30 @@ source_alignment_score: 5
 practical_usefulness_score: 5
 lead_value_score: 4
 tax_risk_score: 3
-recommendation: "revise"
+recommendation: "publish"
 review_warning: "計画: 資料が見つからない制度 減価償却資産の取得価額と耐用年数・工具器具備品の耐用年数・少額減価償却資産の取得価額の判定単位・事業専用割合 / 【事実の照合】主張 67 件: 裏付けあり 58・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 1・未解決 4・上限で未照合 0・元の文に戻した 1・捨てた主張 0・人が確かめる箇所 8 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 2 件 / 照合の入力が多い（188633 字）【/事実の照合】"
 summary: "電動工具は10万円未満なら全額経費、10万円以上20万円未満は一括償却か少額特例、それ以上は減価償却です。令和8年4月1日以後の取得は少額特例が40万円未満まで使えます。青色申告かどうかで選択肢が変わります。"
-review_status: "draft"
+review_status: "approved"
 review_comment: "⚠ 論点別ルールが未反映: withholding_scope（該当箇所が現行の制度に合うか確認してください） / 論点別ルールが未反映: shotoku_tsutatsu_shihonteki_shishutsu（該当箇所が現行の制度に合うか確認してください）"
-approved_at: ""
-publish_at: ""
+approved_at: "2026-12-30T16:33:09.156+09:00"
+publish_at: "2026-12-31T11:46:00.000+09:00"
 published_at: ""
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-30T00:07:09.362Z"
-updated_at: "2026-12-30T00:07:09.362Z"
+updated_at: "2026-12-30T16:33:09.156+09:00"
 fact_check_version: 1
 fact_check_status: "revise"
 fact_check_summary: "主張 67 件: 裏付けあり 58・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 1・未解決 4・上限で未照合 0・元の文に戻した 1・捨てた主張 0・人が確かめる箇所 8 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 2 件 / 照合の入力が多い（188633 字）"
 fact_check_model: "claude-opus-5-5"
 fact_check_prev_recommendation: "publish"
 fact_check_blocking: true
+publish_slot: "morning"
+fact_check_override: true
+fact_check_override_at: "2026-12-30T16:33:09.156+09:00"
+fact_check_override_status: "revise"
+fact_check_override_summary: "主張 67 件: 裏付けあり 58・修正 0（食い違い 0・期限 0・具体を外した 0）・残った食い違い 1・未解決 4・上限で未照合 0・元の文に戻した 1・捨てた主張 0・人が確かめる箇所 8 件・AI 裏付けあり・数字未確認 3 件・候補の外の資料で裏付け 2 件 / 照合の入力が多い（188633 字）"
+fact_check_override_sha: "9c673cb3b9410a373ba92f4c7c3c02810d432ebb"
 ---
 
 電動工具を買うとき、迷うのが「これは一括で経費にしていいのか、何年かかけて落とすのか」という点です。丸ノコ、インパクト、集塵機を何台もそろえると、レシートの金額は数万円から数十万円までばらつきます。決算前に帳簿を見返して、どこから減価償却になるのか分からなくなる1人親方は少なくありません。
