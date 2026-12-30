@@ -1,0 +1,2003 @@
+{
+  "site_url": "https://mori-zeirishi.net/",
+  "window": {
+    "start": "2026-11-28",
+    "end": "2026-12-25",
+    "days_reported": 28,
+    "conflicting_dates": []
+  },
+  "rows": [
+    {
+      "query": "商品券 消費税",
+      "impressions": 660,
+      "clicks": 37,
+      "position": 2,
+      "click_position": null,
+      "weeks": 4
+    },
+    {
+      "query": "高額特定資産",
+      "impressions": 430,
+      "clicks": 4,
+      "position": 6.22,
+      "click_position": null,
+      "weeks": 4
+    },
+    {
+      "query": "ギフトカード 消費税",
+      "impressions": 232,
+      "clicks": 15,
+      "position": 2.02,
+      "click_position": null,
+      "weeks": 4
+    },
+    {
+      "query": "少額資産 10 万円以上 20 万円未満",
+      "impressions": 148,
+      "clicks": 23,
+      "position": 3.71,
+      "click_position": null,
+      "weeks": 4
+    },
+    {
+      "query": "自動販売機特例",
+      "impressions": 78,
+      "clicks": 1,
+      "position": 4.69,
+      "click_position": null,
+      "weeks": 4
+    },
+    {
+      "query": "ギフト券 消費税",
+      "impressions": 45,
+      "clicks": 0,
+      "position": 2.36,
+      "click_position": null,
+      "weeks": 3
+    },
+    {
+      "query": "輸入消費税 仕訳",
+      "impressions": 40,
+      "clicks": 1,
+      "position": 7.55,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "商品券 非課税",
+      "impressions": 39,
+      "clicks": 4,
+      "position": 1.51,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "一括償却資産",
+      "impressions": 39,
+      "clicks": 0,
+      "position": 8.05,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "特定課税仕入れとは",
+      "impressions": 33,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "イートイン 消費税",
+      "impressions": 25,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "一括償却",
+      "impressions": 24,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外出張 日当 消費税",
+      "impressions": 22,
+      "clicks": 1,
+      "position": 9,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "商品券　消費税",
+      "impressions": 21,
+      "clicks": 4,
+      "position": 2.29,
+      "click_position": null,
+      "weeks": 3
+    },
+    {
+      "query": "リース料 勘定科目",
+      "impressions": 16,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "自販機特例",
+      "impressions": 13,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "10万円以上20万円未満の償却資産",
+      "impressions": 12,
+      "clicks": 7,
+      "position": 1,
+      "click_position": null,
+      "weeks": 3
+    },
+    {
+      "query": "販売値引に係る対価の返還等として取り扱う場合の仕訳例",
+      "impressions": 12,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "固定資産 10 万円以上 20 万円未満",
+      "impressions": 11,
+      "clicks": 3,
+      "position": 4,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "商品券 非課税 不課税 どっち",
+      "impressions": 11,
+      "clicks": 2,
+      "position": 1.73,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "nhk杯 フィギュアの外国からの選手の経費は,個人負担になるのですか？教えて下さい。",
+      "impressions": 11,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "特定課税仕入れ",
+      "impressions": 11,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "毛利順活税理士事務所",
+      "impressions": 6,
+      "clicks": 4,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券の購入 消費税",
+      "impressions": 6,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "消費税法 第12条の4 高額特定資産 1,000万円 調整対象固定資産 100万円 みなし課税事業者",
+      "impressions": 6,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外からの仕入れ 消費税",
+      "impressions": 5,
+      "clicks": 4,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "旅費 消費税",
+      "impressions": 5,
+      "clicks": 1,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外事業者 インボイス",
+      "impressions": 4,
+      "clicks": 2,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "amazon で海外出品者から購入した場合消費税はどうなるのか",
+      "impressions": 4,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券 課税区分",
+      "impressions": 4,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフト商品券 売上になる？",
+      "impressions": 4,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "輸入消費税 還付",
+      "impressions": 4,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "自動販売機特例とは",
+      "impressions": 3,
+      "clicks": 4,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "国外事業者 消費税 課税仕入れ",
+      "impressions": 3,
+      "clicks": 2,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券　科目　非課税",
+      "impressions": 3,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "特定高額資産 消費税",
+      "impressions": 3,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "一人親方で、仕事を常用で請負場合の手続き",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "勘定科目 動画制作 個人事業主",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "消費税 高額資産",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "消費税 高額特定資産",
+      "impressions": 3,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "10 万円以上 20 万円未満の備品",
+      "impressions": 2,
+      "clicks": 3,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "お買い物券を利用した売上　消費税",
+      "impressions": 2,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "リース残債 消費税",
+      "impressions": 2,
+      "clicks": 2,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "卸売業　仕分け",
+      "impressions": 2,
+      "clicks": 2,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "償却資産 10万円以上20万円未満",
+      "impressions": 2,
+      "clicks": 2,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券　課税仕入",
+      "impressions": 2,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "贈与税 非上場株式 評価 タイミング",
+      "impressions": 2,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtuber 税金何パーセント",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフト券購 領収書　税率",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "委託販売 会計処理",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 16,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外スポーツ選手出演料消費税",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "小売店　会計　現金",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "日本 輸入 消費税　免税 還付について",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "毛利　順 神奈川",
+      "impressions": 2,
+      "clicks": 1,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "【专业术语标注】#R##N##R##N#残值处理 → 残存価値の処理 / 残価の処理#R##N##R##N#一次性提前偿付全部余款 → 一括前払いにより残リース料の全額を支払う#R##N##R##N#留购 → 留保購入（融资租赁特有术语，指租赁期满后承租人以名义价格购买）#R##N##R##N#清偿……前提下 → ……の支払いを完了することを条件として#R##N##R##N#设定残值 → 設定された残価#R##N##R##N#所有权转移 → 所有権の移転#R##N##R##N#最后一次租金回收日 → 最終リース料の支払日#R##N##R##N#租赁残值 → リース残価#R##N##R##N#8 合同转让#R##N#【日文翻译】#R##N#8 契約上の地位の譲渡（債権譲渡）#R##N#本契約に基づく権利は、上海浦東発展銀行北京電子城支行に譲渡されている。賃借人はここに、本契約に定めるリース料及びその他の支払債務を、賃貸人が上海浦東発展銀行北京電子城支行に開設した銀行口座（口座番号：912001553000000403）にのみ支払うことを確約し、かつ、上海浦東発展銀行北京電子城支行の同意を得る前は、本契約を変更してはならない。#R##N#賃借人は、本契約を含む（ただしこれらに限られない）いかなる契約に基づき賃貸人に対して有する相殺権を、賃貸人に対してのみ主張することができ、上海浦東発展銀行北京電子城支行が本条の規定に基づき譲り受けた権利をもって相殺することはできない。#R##N##R##N#【专业术语标注】#R##N##R##N#合同转让 → 契約上の地位の譲渡 / 債権譲渡（此处条款实质是“权利转让/债权让与”，用債権譲渡更准确）#R##N##R##N#承诺 → 確約する#R##N##R##N#抵销权 → 相殺権#R##N##R##N#受让的权利 → 譲り受けた権利#R##N##R##N#💡 翻译提示：#R##N#第6条中的“付清全部租金”，在融资租赁违约语境下，出租人的诉求通常是期限利益丧失（要求支付未到期的剩余租金）。如果需要强调这一点，可将“リース料の全額”替换为 「残リース料の全額」 或 「期限の利益を喪失させ、リース料の全額を支払わせる」。#R##N##R##N#第8条关于“抵销权”的条款，核心在于抗辩权的切断（即承租人不得向受让人主张对原债权人的抵销权），翻译采用了「相殺権を……賃貸人に対してのみ主張することができ」的表达，符合日本民法关于债权转让中债务人的抗辩限制逻辑。#R##N##R##N#本回答由 ai 生成，内容仅供参考，请仔细甄别",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ebayって消費税かかる？",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtube収益 確定申告 発生主義 受け取り前 所得 計上時期",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフトカード 消費税 非課税 対象",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "デザイン　海外企業に販売　インボイス発行",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ネットで購入した商品についての税金還付手続き",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "一人親方で大型車の運転手として、常用単価で働く場合の税金",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "確定申告　生前贈与",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "割引券 消費税区分",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "居住用賃貸建物 仕入税額控除",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "業務委託報酬 個人建設監理業の請負　源泉徴収必要か",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "国内 消費税 還付",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "在庫 仕訳 例",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "償却資産 倉庫ペンキ",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券 消費税 非課税 不課税",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "少額の特例 請求書 消費税　自動販売機",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "賞味期限切れ商品は、経理上どのように償却するか",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "請求abc インボイス制度 自販機特例",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "贈与税 基礎控除",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 9.5,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "通関手数料 勘定科目",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "投げ銭 税金",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 8.5,
+      "click_position": null,
+      "weeks": 2
+    },
+    {
+      "query": "日本 輸入消費税還付",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "日本 輸入消費税還付　セメント",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "輸入事業者",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "預かり売上",
+      "impressions": 2,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "コインパーキング　自販機特例",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "リース 旧契約残弁済 不課税取引",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "リース解約金 消費税",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "確定申告　源泉引かれてる　知恵袋",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "現金過不足 月にまとめて雑収入に計上してよいか",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "固定資産 10万円以上　椅子　一括償却資　20万円",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "高額資産を取得した場合 消費税",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "高額特定固定資産の控除対象外消費税",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "自販機特例　必要な情報　会社名かく？",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "消費税の設定ミスで返金する場合",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "賞味期限切れ 勘定科目",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "他社の商品券を購入し景品として渡したときの経費　消費税",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "他社商品券 会計処理 消費税",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "輸入消費税　商品を海外仕入先に返品した時　還付請求",
+      "impressions": 1,
+      "clicks": 2,
+      "position": 31,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "note 収益　振込まで申告不要？",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "tiktok収入 消費税 税理士見解",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtubeの収益 源泉",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "オペレーティングリース　解約　残存リース料",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "コインパーキング 自販機特例",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "スマートフォン 20万円未満 資産",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ポイント値引き 仕訳",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "一括償却資産 10万円以上 20万円未満",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外から購入した物品 課税区分は",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "金券 仕訳 消費税",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "個人のマンション賃貸　建物取得価格　消費税を含める",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "高額特定資産 間に合わない",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "国外事業者 取引",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券売上 消費税　非課税",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "食品のギフト券　ぜいりつは",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "生前贈与 深刻 株",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "贈与税用の株価評価報告書 製本",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "年末調整　保険払込証明書の契約者名が従業員ではなく配偶者の場合　大丈夫ですか",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "販売返品とは",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "輸入の仕訳 税抜き経理",
+      "impressions": 1,
+      "clicks": 1,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "\"oiswsrof8yi\" 永井祐介 事業 youtube",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "『工事依頼noがすでに資材品目rに存在するため、仕訳票データがすでに過去に発注されています 』のエラーが出て進めない。#R##N#今回、初回発注なので重複はないと考える。#R##N#過去に問い合わせしている【番号 : inc1275168 】と同じ現象#R##N#よろしくお願いします。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "1、部品の新しい仕入れチャネルについて、各社の口座開設の進捗状況は以下の通りです：#R##N#①日亜：日亜上海の口座開設は完了しており、27年1月から発注可能です。#R##N#②萩原：萩原上海の口座は開設中で、最速で1月中旬、遅くても1月末に開設完了予定。27年2月から発注予定で、部品の納期に合わせて最速で27年7月から部品の取り込みを開始します。#R##N#③豊通：豊通広州の口座は開設中で、豊通の回答では1月以内に口座開設完了可能。27年1月末～2月初めから発注予定で、部品の納期に合わせて最速で27年4月から部品の取り込みを開始します。#R##N#④敏拓吉：以前、敏拓吉上海とは取引があり、口座はそのまま使用可能で、いつでも発注可能な状態です。#R##N#⑤その他（友藤、立花、恩達、澳弘、京写、スタンレー、knt基板、南京商洛）は引き続き取引があり、特に変化はなく、現行の仕入れチャネルを維持します。#R##N##R##N#2、新しい見積もり形式について、価格競争力の反映、新旧見積もり形式による救済tcsz効果額の反映については、できるだけ早くtcszと一緒に資料を整理して御社に提出します。部品以外の改善や競争力の反映も、工場と一緒に検討し、御社の来年の新案件での見積もり獲得を目指します。#R##N##R##N#3、te部品の価格については、御社の指摘内容に基づき、te部品の差額（影響額）をできるだけ早く計算し、新しい仕入れチャネル改善後のtcsz救済効果額との比較資料を作成して御社に提出し、御社の判断を仰ぎます。#R##N##R##N#4、恩達基板の調達サイクルは不安定ですが、随時フォローしています。納期に問題があった場合は、第一報で御社に報告・相談します。#R##N##R##N#以上、内容に不明点があれば、随時ご指摘・連絡ください。よろしくお願いします。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "10/31に返品分として-8,392.08の計上がございますが、日本側では確認が取れませんでした。#R##N##R##N#こちらの内容（商品noなど）について詳細をご教示いただけますと幸いです。#R##N##R##N# #R##N##R##N#お手数をおかけしますが、どうぞよろしくお願いいたします。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "10万以上20万未満は3年間の一括償却",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "10万円以上 一括償却資産ではないもの　業務委託費",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "20万円 資産 一括",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "2日省からの報酬がある場合、税の申告は",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "8%仕入_reduced tax included in the price(8%)#R##N#35_軽減内税8%仕入_reduced tax included in the price(8%)#R##N#選択#R##N# #R##N#36#R##N#36#R##N#36_軽減外税8%仕入_reduced tax excluded from the price(8%)#R##N#36_軽減外税8%仕入_reduced tax excluded from the price(8%)#R##N#選択#R##N# #R##N#37#R##N#37#R##N#37_軽減内税1%仕入_reduced tax included in the price(1%)#R##N#37_軽減内税1%仕入_reduced tax included in the price(1%)#R##N#選択#R##N# #R##N#38#R##N#38#R##N#38_軽減外税1%仕入_reduced tax excluded from the price(1%)#R##N#38_軽減外税1%仕入_reduced tax excluded from the price(1%)",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "adsense 源泉徴収",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "artist 稅込はどう_vo",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "cousinの冬のファンタジーの印税収入は？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ebay輸出 利益率 仕入れ 消費税還付 せどり 課税事業者",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "gift cardの売り上げ いつ",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "https://www.sensehobby.comこの工場の仕入れが可能か？調査をお願いします。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "jcbギフトカードを購入したいが、非課税か",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "nijeria 消費税あるか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "q65.レシートに登録番号の表示が必要です。ご確認の上、再提出してください。 消耗品-オフイス用品、文具、コピー代 office supplies, stationary for 500 jpy on 2026/12/04.",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "sns 運用代行 源泉徴収 原稿料 管理 投稿 予約 税理士",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "sns投稿 デザイン 原稿料 源泉徴収 請求書 国税庁",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "tiktok live 投げ銭 収益 確定申告 雑所得 外国人 非居住者 源泉",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "yahooフリマ 月3万円 売上 税金 2026",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtube paypal link 税金",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtube 動画編集 外注費 経費 節税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtuber 税務上の扱い 日本",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "youtubeに動画をアップして収益を得る 個人事業 仕訳",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "アクリル塗料どんぶり勘定　お金以外",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "アメリカ　国内取引　消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "インフルエンサー インスタ 撮影 服 アクセサリー 経費 按分 国税庁 家事関連費",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "お買物券とギフト券の違い",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ぎふとかーど　　課税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフトカード　会計　税務　差異",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフトカード 景品 課税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフトバリアブル非課税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフト券 換金 手数料 消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフト券 販売 仕訳",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフト券を補助金扱いにする場合、課税対象になるか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ギフト券購入 消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "グッズ 印税 著作権",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "クリエイティブカラースプレー　勘定科目",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "コインランドリー算免税吗",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "このようなサプライヤーから購入する場合、税込みの発票出せないことが多いので、定期便に載せると問題出ます。#R##N#今張さんと別方法考えてるので少々お待ちください。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "スーパーでのイトインは消費税減税の対象になるのか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "スーパーマーケット レジ 過不足 裁判 判決 売上日報",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "スタバギフトカードは課税対象になりますか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ティックトック　税金",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "デジタルコンテンツ販売　個人事業主",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "パソコンのリース契約書において、リース料総額（税抜き）がリース物件価格とrlグレードアップ解約金から構成されているが、rlグレードアップ解約金とは何か。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "ブラッククローバー 印税 収入",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "プラットフォーム 手数料 差し引かれた振込額 帳簿 売上 総額計上 支払手数料 個人事業主",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "リースは経費にできる？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "レジに現金がある",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "レジ締め 合わない",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "レジ締を行おうとする際に、システム金額と申告金額が過不足出る。原因としては、日中のお会計は、何回がエラーになり、エラーになったお会計はジャーナルにも検索できない",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "レストランですが キャシュ売り上げのキャッシュの不足のレコードの仕方をおしえてくださいい。",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "委託売上",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "医療機器 卸売 リベート 値引き 販売奨励金 税務 追徴 課税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "一括償却資産 10万円以上20万円未満 3年均等 仕訳 パソコン",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "一括償却資産 3年均等 10万円以上20万円未満 国税庁",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "一人親方　確定申告　税理士",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "印税 源泉徴収",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "引換券 商品券 消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "映像編集 源泉",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "菓子卸 リベート 販売奨励金 税務 仕入割戻し 消費税 処理",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "課税売上の返還はどんな時に使うのか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外サイトで手配支給した日本国内のホテル代の税区分",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "海外取引 消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "外国の付加価値税 日本の消費税 仕入税額控除 対象外 海外取引",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "外国法人からのインボイス　jct控除",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "株 生前贈与",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "勘定科目 美容費",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "簡易消費税　休業中でも出せる？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "企業からyoutube収入向上につながる印税収入のご提案が来たら受けた方がいいか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "機材のリース料収入　計上科目　売上？　費用のマイナス？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "議員のメイク代必要経費",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "契約経理処理",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "月給だと思ったら報酬だった場合申告",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "源泉徴収された 報酬 確定申告 還付",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "源泉徴収されているのに確定申告必要",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "源泉徴収されていれば確定申告は不要ですか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "現金過不足 仕訳",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "個人記帳方法入門",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "個人事業主 家族を従業員にする",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "個人請負 給与所得と認められる場合",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "固定資産 20万円以下 一括償却",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "控除 分割",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "国外商社　が国内で取引する場合の消費税は",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "国税庁 適格簡易請求書 小売 宛名 不要 注文番号 記載事項",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "在庫品として販売",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "雑所得とは　学資保険",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "支払リース料とは　勘定科目",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "資産高額購買",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "持ち帰りの食品の消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "自社倉庫に仮置きして　売上計上は可能か",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "自動サービス機特例",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "出張手当は消費税がかかる？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券 もらった時 仕訳 消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券 消費税区分",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券　非課税　不課税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券ギフト券違い",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "商品券の購入は非課税化不課税か",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "小売売上税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "少額資産 白色",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "消費税 テイクアウト イートイン",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "消費税の簡易課税制度の選択が3年間制限を受ける特例について、調整対象固定資産の取得は従前から課税事業者であれば適用はなく、高額特定資産については内装費総額の発注が1事業者に対して1千万円以上でも減価償却の取得額が「建物付属設備」と「工具器具備品」で分かれて計上した結果、1千万円を切っていれば適用がない認識であっていますか？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "賞味期限切れ商品　償却方法　経理",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "申告所得税 引かれてる",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "親の自宅のローン支払い 控除対象",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "生前贈与 非課税 110万円 何人",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "生前贈与での支払いは確定申告が必要か",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "税込経理のサンプル用輸入消費税はどの勘定かもく？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "税理士報酬 前受金 源泉徴収税額 確定申告 控除時期",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "切手 商品券 買取 消費税 非課税 課税売上割合 金券ショップ 仕入税額控除",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "相続で揉めないためにできること",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 5,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "相続手続き 10ヶ月 過ぎたら",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "相続税評価額　土地",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "贈与税 基礎控除110万円 受贈者ごと 合算 子と孫",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "担保評価額 相続税評価額(路線価) 違い 銀行 不動産 担保評価 時価 路線価 固定資産税評価額",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "定期同額給与 届出",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "電気工事1人親方外注何日出ていいの？",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "塗料 商社 販売奨励金 リベート 税務 期末 売上計上 国税庁",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "特定課税仕入など各社システム連携の対象にならない消費税区分の条件ってありましたで",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "特定資産の購入 消費税 簡易撮れるか",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "日本　固定資産　20万円以上",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 9,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "日本 輸入 免税 還付について",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 4,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "日本語へ#R##N#工具消耗品費",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "販売用不動産 賃貸 課税売上割合 95%未満 仕入税額控除 個別対応方式 非課税売上対応",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "非上場株式　今のうちに贈与",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 3,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "美容室　施工費　勘定科目",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 8,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "赴任旅費 消費税",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "返品の取り分",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "弁当 総菜 イートイン 消費税 軽減税率 店内飲食 税率 国税庁 q&a",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 7,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "法人化 妻 役員報酬 会社員 副業 損金算入 定期同額給与",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 6,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "法人成り 給与計算",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 1,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "輸入税　勘定科目",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 2,
+      "click_position": null,
+      "weeks": 1
+    },
+    {
+      "query": "路線価 相続税評価額",
+      "impressions": 1,
+      "clicks": 0,
+      "position": 10,
+      "click_position": null,
+      "weeks": 1
+    }
+  ]
+}

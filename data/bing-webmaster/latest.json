@@ -1,62 +1,60 @@
 {
-  "fetched_at": "2026-12-20T22:21:38.568Z",
+  "fetched_at": "2026-12-27T22:58:09.999Z",
   "site_url": "https://mori-zeirishi.net/",
   "window": {
-    "start": "2026-11-21",
-    "end": "2026-12-18",
+    "start": "2026-11-28",
+    "end": "2026-12-25",
     "days_reported": 28,
     "conflicting_dates": []
   },
   "totals": {
-    "impressions": 26551,
-    "clicks": 1042
+    "impressions": 26845,
+    "clicks": 1109
   },
   "files": {
-    "traffic": "20261220/traffic.json",
-    "queries": "20261220/queries.json",
-    "pages": "20261220/pages.json",
-    "crawl": "20261220/crawl.json",
-    "feeds": "20261220/feeds.json"
+    "traffic": "20261227/traffic.json",
+    "queries": "20261227/queries.json",
+    "pages": "20261227/pages.json",
+    "crawl": "20261227/crawl.json",
+    "feeds": "20261227/feeds.json"
   },
   "sections": {
     "traffic": {
       "status": "ok",
-      "raw_rows": 35,
+      "raw_rows": 42,
       "dropped_rows": 0,
       "date_min": "2026-11-14",
-      "date_max": "2026-12-18",
-      "weeks": 28,
-      "weeks_at_cap": 0,
+      "date_max": "2026-12-25",
+      "days": 28,
       "conflicting_dates": []
     },
     "queries": {
       "status": "ok",
-      "raw_rows": 332,
+      "raw_rows": 399,
       "dropped_rows": 0,
-      "used_rows": 281,
+      "used_rows": 282,
       "weeks": 4,
+      "weeks_at_cap": 0,
+      "date_min": "2026-11-20",
+      "date_max": "2026-12-25"
+    },
+    "pages": {
+      "status": "ok",
+      "raw_rows": 200,
+      "dropped_rows": 0,
+      "used_rows": 121,
+      "weeks": 3,
       "weeks_at_cap": 0,
       "date_min": "2026-11-20",
       "date_max": "2026-12-18"
     },
-    "pages": {
-      "status": "ok",
-      "raw_rows": 161,
-      "dropped_rows": 0,
-      "used_rows": 123,
-      "weeks": 3,
-      "weeks_at_cap": 0,
-      "date_min": "2026-11-20",
-      "date_max": "2026-12-11"
-    },
     "crawl": {
       "status": "ok",
-      "raw_rows": 35,
+      "raw_rows": 42,
       "dropped_rows": 0,
       "date_min": "2026-11-14",
-      "date_max": "2026-12-19",
-      "weeks": 27,
-      "weeks_at_cap": 0,
+      "date_max": "2026-12-26",
+      "days": 27,
       "conflicting_dates": []
     },
     "feeds": {
@@ -64,5 +62,11 @@
       "raw_rows": 1,
       "dropped_rows": 0
     }
+  },
+  "daily": {
+    "status": "updated",
+    "first_date": "2026-11-14",
+    "last_date": "2026-12-25",
+    "days": 42
   }
 }

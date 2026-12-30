@@ -1,14 +1,36 @@
 {
-  "fetched_at": "2026-12-20T22:12:47.585Z",
+  "fetched_at": "2026-12-27T22:48:54.239Z",
   "range": {
-    "start": "2026-11-20",
-    "end": "2026-12-17"
+    "start": "2026-11-27",
+    "end": "2026-12-24"
   },
   "property": "https://mori-zeirishi.net/",
   "files": {
-    "queries": "20261220/queries.json",
-    "pages": "20261220/pages.json",
-    "query-page": "20261220/query-page.json",
-    "indexStatus": "20261220/index-status.json"
+    "queries": "20261227/queries.json",
+    "pages": "20261227/pages.json",
+    "query-page": "20261227/query-page.json",
+    "indexStatus": "20261227/index-status.json"
+  },
+  "capped": [],
+  "daily": {
+    "status": "updated",
+    "mode": "backfill",
+    "start": "2025-08-27",
+    "end": "2026-12-26",
+    "site_rows": 123,
+    "page_rows": 6919,
+    "fragment_rows_skipped": 419,
+    "invalid_rows": 0,
+    "capped_months": [],
+    "first_date": "2026-08-25",
+    "last_date": "2026-12-25",
+    "files": [
+      "daily/site.json",
+      "daily/pages-2026-08.json",
+      "daily/pages-2026-09.json",
+      "daily/pages-2026-10.json",
+      "daily/pages-2026-11.json",
+      "daily/pages-2026-12.json"
+    ]
   }
 }
