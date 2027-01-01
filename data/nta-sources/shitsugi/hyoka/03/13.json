@@ -13,12 +13,12 @@
   "body_combined": "次の図のような不整形地はどのように評価するのでしょうか。 不整形地を区分して求めた整形地を基として計算した価額の合計額に、不整形地補正率を乗じて評価します。 （計算例） 1 不整形地を整形地に区分して個々に奥行価格補正を行った価額の合計額 2 不整形地補正率不整形地補正率 0.94（普通住宅地区地積区分A かげ地割合20%） 3 評価額",
   "char_count_body": 169,
   "fetched_at": "2026-12-02T13:30:15.187Z",
-  "last_checked_at": "2026-12-02T13:30:14.188Z",
+  "last_checked_at": "2027-01-01T22:23:03.847Z",
   "html_hash": "ffd91044596dc22df615e9e8e5e93f1a77f909f71cd0e06c475de0edb8f0e382",
   "byte_size": 5103,
   "encoding": "shift_jis",
-  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
-  "etag": "\"13ef-661237a8a0458\"",
+  "last_modified": "Sat, 12 Dec 2026 06:50:34 GMT",
+  "etag": "\"13ef-6626a39b36ee0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/13_01.gif",

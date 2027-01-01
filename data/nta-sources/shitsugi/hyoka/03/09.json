@@ -13,12 +13,12 @@
   "body_combined": "次の図のように路線に接する間口が狭い宅地はどのように評価するのでしょうか。 路線価に奥行価格補正率及び間口狭小補正率を乗じ、更に奥行が長大な宅地については、奥行長大補正率を乗じた価額によって評価します。 なお、間口が狭小な宅地とは、次の表に掲げる間口距離を有する宅地をいい、奥行が長大な宅地とは奥行距離を間口距離で除して得た数値が次の表に掲げるものをいいます。",
   "char_count_body": 180,
   "fetched_at": "2026-12-02T13:29:58.188Z",
-  "last_checked_at": "2026-12-02T13:29:57.188Z",
+  "last_checked_at": "2027-01-01T22:22:55.847Z",
   "html_hash": "83eda4bf580b7b01fcc394c60abf4710e64ea6971fecf5a4604ba87c2cc38058",
   "byte_size": 4589,
   "encoding": "shift_jis",
-  "last_modified": "Thu, 26 Nov 2026 01:01:08 GMT",
-  "etag": "\"11ed-661237a8d2908\"",
+  "last_modified": "Sat, 12 Dec 2026 06:50:34 GMT",
+  "etag": "\"11ed-6626a39b56ab0\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/09_01.gif",

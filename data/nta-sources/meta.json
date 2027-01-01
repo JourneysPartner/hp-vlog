@@ -1,68 +1,27 @@
 {
   "version": 1,
-  "last_crawl_started_at": "2026-12-02T12:48:10.434Z",
-  "last_crawl_finished_at": "2026-12-02T13:58:46.044Z",
-  "last_crawl_duration_seconds": 4236,
+  "last_crawl_started_at": "2027-01-01T21:32:16.050Z",
+  "last_crawl_finished_at": "2027-01-01T22:46:55.407Z",
+  "last_crawl_duration_seconds": 4479,
   "crawl_results": {
-    "fetched": 1560,
-    "skipped": 669,
-    "deleted": 5,
+    "fetched": 9,
+    "skipped": 2221,
+    "deleted": 0,
     "deleted_still": 1,
     "deletion_held": 0,
     "restored": 0,
     "gone_unrecorded": 12,
-    "unlisted": 5,
-    "unlisted_deleted_before": 2,
+    "unlisted": 0,
+    "unlisted_deleted_before": 7,
     "errors_count": 0
   },
   "by_type": {
-    "shitsugi": 1558,
+    "shitsugi": 1559,
     "taxanswer": 679
   },
-  "total_entries_processed": 2235,
+  "total_entries_processed": 2231,
   "max_deletions": 20,
-  "deleted_entries": [
-    {
-      "type": "shitsugi",
-      "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/12.htm",
-      "title": "退職金を手形で支払った場合の源泉徴収をすべき日",
-      "file_path": "shitsugi/gensen/01/12.json",
-      "reason": "nta_error_page",
-      "unlisted": true
-    },
-    {
-      "type": "shitsugi",
-      "url": "https://www.nta.go.jp/law/shitsugi/gensen/06/26.htm",
-      "title": "輸入取立手形のユーザンス金利",
-      "file_path": "shitsugi/gensen/06/26.json",
-      "reason": "nta_error_page",
-      "unlisted": true
-    },
-    {
-      "type": "shitsugi",
-      "url": "https://www.nta.go.jp/law/shitsugi/hojin/27/09.htm",
-      "title": "産業集積事業とその他の事業とに共通して使用される機械及び装置を取得した場合の震災特例法第17条の2の適用の可否",
-      "file_path": "shitsugi/hojin/27/09.json",
-      "reason": "nta_error_page",
-      "unlisted": true
-    },
-    {
-      "type": "shitsugi",
-      "url": "https://www.nta.go.jp/law/shitsugi/joto/22/08.htm",
-      "title": "国外発行のディスカウント債を譲渡した場合",
-      "file_path": "shitsugi/joto/22/08.json",
-      "reason": "nta_error_page",
-      "unlisted": true
-    },
-    {
-      "type": "shitsugi",
-      "url": "https://www.nta.go.jp/law/shitsugi/shotoku/06/31.htm",
-      "title": "債務を承継した場合",
-      "file_path": "shitsugi/shotoku/06/31.json",
-      "reason": "nta_error_page",
-      "unlisted": true
-    }
-  ],
+  "deleted_entries": [],
   "deletion_held_entries": [],
   "restored_entries": [],
   "gone_unrecorded_urls": [
@@ -87,40 +46,35 @@
       "url": "https://www.nta.go.jp/law/shitsugi/gensen/01/12.htm",
       "title": "退職金を手形で支払った場合の源泉徴収をすべき日",
       "file_path": "shitsugi/gensen/01/12.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     },
     {
       "type": "shitsugi",
       "url": "https://www.nta.go.jp/law/shitsugi/gensen/06/26.htm",
       "title": "輸入取立手形のユーザンス金利",
       "file_path": "shitsugi/gensen/06/26.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     },
     {
       "type": "shitsugi",
       "url": "https://www.nta.go.jp/law/shitsugi/hojin/27/09.htm",
       "title": "産業集積事業とその他の事業とに共通して使用される機械及び装置を取得した場合の震災特例法第17条の2の適用の可否",
       "file_path": "shitsugi/hojin/27/09.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     },
     {
       "type": "shitsugi",
       "url": "https://www.nta.go.jp/law/shitsugi/joto/22/08.htm",
       "title": "国外発行のディスカウント債を譲渡した場合",
       "file_path": "shitsugi/joto/22/08.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     },
     {
       "type": "shitsugi",
       "url": "https://www.nta.go.jp/law/shitsugi/shotoku/06/31.htm",
       "title": "債務を承継した場合",
       "file_path": "shitsugi/shotoku/06/31.json",
-      "outcome": "deleted",
-      "reason": "nta_error_page"
+      "outcome": "deleted_before"
     },
     {
       "type": "taxanswer",
