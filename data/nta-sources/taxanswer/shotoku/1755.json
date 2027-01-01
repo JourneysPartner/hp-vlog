@@ -20,11 +20,11 @@
   "char_count_body": 1825,
   "first_fetched_at": "2026-06-21T13:50:12.594Z",
   "fetched_at": "2026-10-01T20:07:10.485Z",
-  "last_checked_at": "2026-12-02T12:50:22.486Z",
+  "last_checked_at": "2027-01-01T21:36:32.781Z",
   "html_hash": "3c8439d9d43e63dc6034fa05531329731bc31f85a921fc7b481c92303ed93e3e",
   "byte_size": 19516,
   "encoding": "utf-8",
-  "last_modified": "Wed, 09 Sep 2026 01:00:08 GMT",
-  "etag": "\"4c3c-65b025f5d6390\"",
+  "last_modified": "Sat, 12 Dec 2026 04:57:10 GMT",
+  "etag": "\"4c3c-66268a42ae7a0\"",
   "as_of_changed_at": "2026-10-01T20:07:10.485Z"
 }

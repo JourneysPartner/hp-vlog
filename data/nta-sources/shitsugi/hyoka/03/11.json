@@ -13,12 +13,12 @@
   "body_combined": "次の図のような不整形地の奥行距離はどのようにして求めるのでしょうか。 奥行距離が一様でないものは平均的な奥行距離によります。具体的には、不整形地にかかる想定整形地の奥行距離を限度として、その不整形地の面積をその間口距離で除して得た数値とします。 上の図のような不整形地にかかる想定整形地は次のとおりとなります。したがって、この不整形地の奥行距離は17.1m(600 &divide;35m=17.1<20)となります。 一般に不整形地について、その奥行距離を図示すれば次のようになります。",
   "char_count_body": 244,
   "fetched_at": "2026-12-02T13:30:05.190Z",
-  "last_checked_at": "2026-12-02T13:30:04.190Z",
+  "last_checked_at": "2027-01-01T22:22:59.847Z",
   "html_hash": "f2f4f9a3cae91bec94704dfd748b4a923c06be91acb99a89f6e1d59548822eb7",
   "byte_size": 5116,
   "encoding": "shift_jis",
-  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
-  "etag": "\"13fc-661237a8b5c18\"",
+  "last_modified": "Sat, 12 Dec 2026 06:50:34 GMT",
+  "etag": "\"13fc-6626a39b45d28\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/11_01.gif",

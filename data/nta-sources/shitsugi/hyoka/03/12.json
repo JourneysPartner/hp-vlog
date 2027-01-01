@@ -13,12 +13,12 @@
   "body_combined": "屈折路に面する不整形地の場合、想定整形地はどのようにとるのでしょうか。 屈折路に面する不整形地に係る想定整形地は、いずれかの路線からの垂線によって又は路線に接する両端を結ぶ直線によって、評価しようとする宅地の全域を囲むく形又は正方形のうち最も面積の小さいものを想定整形地とします。 次の場合には、AからCまでのく形のうち最も面積の小さいもの、すなわちAが想定整形地となります。",
   "char_count_body": 188,
   "fetched_at": "2026-12-02T13:30:11.188Z",
-  "last_checked_at": "2026-12-02T13:30:10.189Z",
+  "last_checked_at": "2027-01-01T22:23:01.847Z",
   "html_hash": "643818eaefd2200d8a52783adb2cb24ac7023fa59a4af96e93a26ab5b1c6b1e0",
   "byte_size": 4752,
   "encoding": "shift_jis",
-  "last_modified": "Thu, 26 Nov 2026 01:01:07 GMT",
-  "etag": "\"1290-661237a8aa098\"",
+  "last_modified": "Sat, 12 Dec 2026 06:50:34 GMT",
+  "etag": "\"1290-6626a39b3e7f8\"",
   "images": [
     {
       "url": "https://www.nta.go.jp/law/shitsugi/hyoka/03/img/12_01.gif",
