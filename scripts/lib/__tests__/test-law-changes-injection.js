@@ -263,6 +263,14 @@ console.log('=== Test 8: 飲食料品の消費税率引下げ（令和8年法律
     '届出の特例（同法3条）は公布の日から',
     '不特定多数の者に定期的に継続して供給する契約',
     '「飲食料品特例」',
+    '登録希望日から課税事業者になることもできる',
+    '令和9年3月17日までに出す',
+    '①だけが課税事業者になる方法だと書かないこと',
+    '終了時（令和11年4月1日）にはこのような経過的な取扱いは無く',
+    '契約の締結日などにかかわらず8%になる',
+    '個人事業者の令和9年分・令和10年分には使えない',
+    '直前の課税期間が令和9年3月31日以前に開始したものに限る',
+    '令和8年12月31日までに結んだ定期供給契約',
   ];
   for (const date of ['2027-01-04', '2027-04-01', '2029-03-31']) {
     for (const persona of ['domestic_ec_seller', 'retail_store']) {
@@ -280,10 +288,14 @@ console.log('=== Test 8: 飲食料品の消費税率引下げ（令和8年法律
   const BILL_WORDING = /法律案|審議中|成立すれば|成立した場合|成立前|未成立|可決|予定|参議院|衆議院|国会/;
   assert(!BILL_WORDING.test(food.title), 'title に法律案段階の文言が無い');
   assert(!BILL_WORDING.test(food.summary), 'summary に法律案段階の文言が無い');
+  assert(!food.summary.includes('1月1日前'), 'summary に「1月1日前」が無い（令和8年12月31日までと書く）');
   for (const date of ['2027-01-04', '2027-04-01', '2029-03-31']) {
     for (const persona of ['domestic_ec_seller', 'retail_store']) {
-      const text = formatChangesForPrompt(getChangesForTopic(
-        { tax_domain: 'consumption_tax', persona }, 2, new Date(date)));
+      // このエントリだけを整形して確かめる（別の消費税の法律案のエントリが増えても落ちないように）
+      const onlyFood = getChangesForTopic(
+        { tax_domain: 'consumption_tax', persona }, 2, new Date(date)).filter(c => c.key === KEY);
+      assert(onlyFood.length === 1, `${date} / ${persona}: ${KEY} だけを取り出せる`);
+      const text = formatChangesForPrompt(onlyFood);
       assert(!BILL_WORDING.test(text), `${date} / ${persona}: 整形に法律案段階の文言が無い`);
     }
   }
