@@ -59,12 +59,13 @@ console.log('\n=== Test 6: 軽微コメント → targeted（部分修正優先�
   assert(r.scope === 'targeted', `scope=${r.scope}（全文再生成にしない）`);
 }
 
-// ── 7. 分類: 長文コメント → full ──────────────────────────────
-console.log('\n=== Test 7: 長い差し戻しコメント → full ===');
+// ── 7. 分類: 長文コメント → targeted（長さだけでは full にしない）──
+console.log('\n=== Test 7: 長い差し戻しコメント → targeted ===');
 {
   const long = 'この記事は'.repeat(30); // 150文字
   const r = classifyRevision(long);
-  assert(r.type === 'full_regenerate', `type=${r.type}（長文は full）`);
+  assert(r.type === 'factual_correction' && r.scope === 'targeted',
+    `type=${r.type} scope=${r.scope}（長文でも targeted）`);
 }
 
 // ── 8. splitSections / joinSections の往復 ────────────────────

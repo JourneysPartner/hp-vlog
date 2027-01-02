@@ -23,7 +23,7 @@ const { buildReferencePagesBlock, findReferencePages,
   findUnappliedReferencePages, formatReferencePages } = require('./lib/nta-reference-pages');
 const { getChangesForTopic, formatChangesForPrompt } = require('./lib/tax-law-changes');
 const { loadDenylist, findMatchingEntry, isTimeLimitedExpired, detectDenyIntent } = require('./lib/denylist');
-const { classifyRevision, splitRevisionPoints } = require('./lib/revision-classifier');
+const { classifyRevision, splitRevisionPoints, matchesOutsideQuotes, isExplicitFullRewrite } = require('./lib/revision-classifier');
 const partial = require('./lib/partial-revise');
 const { buildGenerationPrompt } = require('./lib/article-prompt-builder');
 const { buildReplacementOutlineBlock, formatReplacementFrontmatter, normalizeReplacementSlugs } = require('./lib/replaces');
@@ -2066,7 +2066,7 @@ ${rules.join(RULE_SEP)}`
 }
 
 // ── 差し戻し対応の再生成 (OpenAI API) ──────────────────────────────
-async function regenerateWithContentModel(existingContent, comment) {
+async function regenerateWithContentModel(existingContent, comment, { explicitFullRewrite = false } = {}) {
   // 注: 実際の呼び出しは下部の contentModel.generateSimple に移行済み。
   // createOpenAIClient() は使わない（provider 設定を無視して OpenAI 直叩きになる）。
   const { meta, body: existingBody } = parseFrontmatter(existingContent);
@@ -2153,7 +2153,7 @@ ${PLAIN_WORDING_RULES}
 
 ═══ 差し戻し再生成の注意 ═══
 - コメントで指摘された箇所を重点的に修正すること
-- 指摘されていない部分の品質も記事タイプの必須要素チェックリストに照らして改善すること
+- ${explicitFullRewrite === true ? '指摘されていない部分の品質も記事タイプの必須要素チェックリストに照らして改善すること' : partial.KEEP_UNCHANGED_RULE}
 - 修正の際に記事全体の論理的一貫性が保たれるよう注意すること`;
 
   const userPrompt = `以下のブログ記事に対して、レビュー担当者から差し戻しがありました。
@@ -2612,12 +2612,10 @@ async function regenerateMultiPoint(existingContent, comment, plan, { sourceBloc
  */
 async function maybeUpdateTitleForTargeted(content, comment, origMeta) {
   const titleRelevant =
-    /ターゲット|対象(?:者|読者)?|ペルソナ|(?:広[くげ]|限定|絞)/
-      .test(comment) ||
-    /タイトル/.test(comment);
+    matchesOutsideQuotes(/ターゲット|対象(?:者|読者)?|ペルソナ|(?:広[くげ]|限定|絞)/, comment) ||
+    matchesOutsideQuotes(/タイトル/, comment);
   const summaryRelevant =
-    /要約|サマリー|summary|(?:メタ|meta).{0,8}(?:説明|description)/i
-      .test(comment) ||
+    matchesOutsideQuotes(/要約|サマリー|summary|(?:メタ|meta).{0,8}(?:説明|description)/i, comment) ||
     titleRelevant; // ターゲット変更はタイトル・要約の両方に波及
   if (!titleRelevant && !summaryRelevant) return content;
 
@@ -3354,7 +3352,7 @@ async function main() {
     } else {
       // full: 全文再生成（従来）
       console.log(`[regenerate] full: 全文再生成（本文 provider=${contentModel.resolveProvider()}）...`);
-      content = await regenerateWithContentModel(existing, comment);
+      content = await regenerateWithContentModel(existing, comment, { explicitFullRewrite: isExplicitFullRewrite(classification) });
     }
 
     if (!isRefreshRegeneration) {

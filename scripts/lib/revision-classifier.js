@@ -22,6 +22,9 @@
  *   full        — 全文再生成（full_regenerate）
  *
  * detectDenyIntent（denylist 由来）で禁止意図があれば必ず full_regenerate にする。
+ *
+ * どのルールにも当たらないコメントは、長さに関係なく targeted（指摘箇所のみ最小修正）にする。
+ * full_regenerate の明示ルールは、引用（「…」「『…』」）の中だけに当たった場合は数えない。
  */
 
 const { detectDenyIntent } = require('./denylist');
@@ -182,6 +185,34 @@ function extractSectionHint(comment) {
 }
 
 /**
+ * 正規表現 re が、text の引用（「…」「『…』」）の外にも当たるか調べる。
+ * 引用の中だけに収まる一致は無視する。
+ * 渡された re 自体（lastIndex・フラグ）は変えない。
+ */
+function matchesOutsideQuotes(re, text) {
+  const source = String(text || '');
+  const quoteRanges = [];
+  const quoteRe = /「[^」]*」|『[^』]*』/g;
+  let quoteMatch;
+  while ((quoteMatch = quoteRe.exec(source))) {
+    quoteRanges.push([quoteMatch.index, quoteMatch.index + quoteMatch[0].length]);
+  }
+
+  const flags = re.flags.replace(/g/g, '') + 'g';
+  const scan = new RegExp(re.source, flags);
+  let match;
+  while ((match = scan.exec(source))) {
+    const start = match.index;
+    const end = start + match[0].length;
+    const insideQuote = quoteRanges.some(([qStart, qEnd]) => start >= qStart && end <= qEnd);
+    if (!insideQuote) return true;
+    // 重なる一致も調べるため、一致位置の次の文字から探し直す。
+    scan.lastIndex = start + 1;
+  }
+  return false;
+}
+
+/**
  * 差し戻しコメントを分類する。
  * @returns {Object} { type, scope, sectionHint, reason, denySuppression }
  */
@@ -204,7 +235,11 @@ function classifyRevision(comment) {
     // notPatterns に当たるコメントは、このルールでは扱えない（次のルールへ）
     if (rule.notPatterns && rule.notPatterns.some(re => re.test(text))) continue;
     for (const re of rule.patterns) {
-      if (re.test(text)) {
+      // full_regenerate は、引用した記事の文章の中だけに当たった一致を数えない。
+      const matched = rule.type === 'full_regenerate'
+        ? matchesOutsideQuotes(re, text)
+        : re.test(text);
+      if (matched) {
         return {
           type: rule.type,
           scope: rule.scope,
@@ -218,19 +253,8 @@ function classifyRevision(comment) {
     }
   }
 
-  // 2. どれにも当てはまらない軽微なコメント → targeted（最小修正）
-  //    （全文再生成はコストが高いので、デフォルトは「指摘箇所のみ最小修正」に倒す）
-  //    コメントが非常に長い/抽象的な場合は full に倒す
-  if (text.length >= 120) {
-    return {
-      type: 'full_regenerate',
-      scope: 'full',
-      sectionHint: '',
-      reason: 'コメントが長く広範囲の修正と判断（120文字以上）',
-      denySuppression: false,
-    };
-  }
-
+  // 2. どのルールにも当てはまらないコメント → targeted（最小修正）
+  //    （全文再生成はコストが高いので、長さに関係なく「指摘箇所のみ最小修正」に倒す）
   return {
     type: 'factual_correction',
     scope: 'targeted',
@@ -269,10 +293,23 @@ function splitRevisionPoints(comment) {
   };
 }
 
+/**
+ * 分類結果が「明示の全文書き直し」かどうか。
+ * コメントの明示ルール（パターン一致）で full_regenerate になった場合だけ true。
+ */
+function isExplicitFullRewrite(classification) {
+  return Boolean(classification) &&
+    classification.type === 'full_regenerate' &&
+    !classification.denySuppression &&
+    String(classification.reason || '').startsWith('パターン一致:');
+}
+
 module.exports = {
   BODY_EDIT_PATTERNS,
   classifyRevision,
   extractSectionHint,
+  matchesOutsideQuotes,
+  isExplicitFullRewrite,
   splitRevisionPoints,
   RULES,
 };
