@@ -25,6 +25,10 @@
  *
  * どのルールにも当たらないコメントは、長さに関係なく targeted（指摘箇所のみ最小修正）にする。
  * full_regenerate の明示ルールは、引用（「…」「『…』」）の中だけに当たった場合は数えない。
+ * 読者の変更を全文書き直しとして数えるのは、コメントが記事の読者・ターゲットを
+ * はっきり言っているときだけ（税の用語としての「対象」だけでは数えない）。
+ * 否定が続く動詞（変えずに・変える必要はない など）と、部分を指す語の直後の
+ * 「構成」「全体的に」などは全文書き直しの根拠にしない。
  */
 
 const { detectDenyIntent } = require('./denylist');
@@ -41,27 +45,43 @@ const BODY_EDIT_PATTERNS = [
   /出典/,
 ];
 
+// 部分を指す語。直前にあると、その部分だけの話なので全文書き直しの根拠にしない（「文章」の「章」は除く）。
+const PART_BEFORE = '(?<!(?:表|テーブル|図|(?<!文)章|節|段落|セクション|見出し|項目|リスト|一覧|部分|箇所|計算|試算|まとめ|導入|冒頭|結論)(?:を|は|も|の)?)';
+// 否定（変えずに・変えないで・見直さない・変える必要はない など）が続く動詞は数えない。
+const NOT_NEGATED = '(?![ぁ-ん]{0,2}(?:ず|ない|ません)|[ぁ-ん]{0,2}(?:必要|こと)は(?:な|あり))';
+// 読点・句点・感嘆符・疑問符をまたがない 1 文字。
+const CLAUSE = '[^、。，．！？!?]';
+
+// 記事全体の書き直し（この順）
+const WHOLE_ARTICLE_PATTERNS = [
+  new RegExp(`${PART_BEFORE}全体的に(?:書き直|作り直|見直)${NOT_NEGATED}`),
+  new RegExp(`${PART_BEFORE}全部(?:書き直|作り直)${NOT_NEGATED}`),
+  new RegExp(`${PART_BEFORE}一から(?:書き直|作り直)${NOT_NEGATED}`),
+  new RegExp(`${PART_BEFORE}構成(?:を|から)(?:変え|見直|練り直)${NOT_NEGATED}`),
+  new RegExp(`記事の(?:方向性|趣旨|テーマ)(?:を|が)(?:変え|違)${NOT_NEGATED}`),
+  new RegExp(`別のテーマ(?:で|に)(?:書い|書き直|作り直|作っ|し|変え)${NOT_NEGATED}`),
+  new RegExp(`${PART_BEFORE}テーマを変え${NOT_NEGATED}`),
+  new RegExp(`${PART_BEFORE}テーマが違(?:う|います)(?=[。．！!\\s]|$)`),
+  new RegExp(`${PART_BEFORE}根本的に(?:書き直|作り直|見直|練り直|変え|考え直)${NOT_NEGATED}`),
+];
+
+// 記事の読者・ターゲットの変更（この順）
+const READER_CHANGE_PATTERNS = [
+  new RegExp(`(?:対象読者|読者層?|ターゲット(?:読者|層)?|ペルソナ|記事の対象)(?:を|は)(?:${CLAUSE}{1,20}?(?:に|へ))?(?:広げ|広く|変え|変更|限定|絞|固定)${NOT_NEGATED}`),
+  /(?:ターゲット|ペルソナ|対象読者|読者層)が(?:広|狭)すぎ/,
+  new RegExp(`向けの記事(?:に|へ)(?:し|変え|変更|書き直|作り直)${NOT_NEGATED}`),
+  new RegExp(`記事を${CLAUSE}{1,20}?向けに(?:書き直|作り直|変え|し)${NOT_NEGATED}`),
+  new RegExp(`(?:広く|幅広く|一般的に)${CLAUSE}{0,20}?(?:個人事業|法人|事業者)${CLAUSE}{0,8}?向け(?:に|の記事に)(?:書き直|作り直|変え|変更|し)${NOT_NEGATED}`),
+  new RegExp(`(?:個人事業|法人|事業者)${CLAUSE}{0,10}?(?:全般|全体|幅広く|広く)${CLAUSE}{0,6}?向け(?:に|の記事に)(?:書き直|作り直|変え|変更|し)${NOT_NEGATED}`),
+];
+
 // パターン定義（上から優先度順に評価）
 const RULES = [
   {
     type: 'full_regenerate',
     scope: 'full',
-    // 全面的な書き直し / テーマ変更 / 構成変更
-    patterns: [
-      /全体的に(?:書き直|作り直|見直)/,
-      /全部(?:書き直|作り直)/,
-      /一から(?:書き直|作り直)/,
-      /構成(?:を|から)(?:変え|見直|練り直)/,
-      /記事の(?:方向性|趣旨|テーマ)(?:を|が)(?:変え|違)/,
-      /別のテーマ/,
-      /テーマ(?:を|が)(?:変え|違)/,
-      /根本的に/,
-      // ターゲット / ペルソナの変更（タイトル含め全面的な書き直しが必要）
-      /ターゲット(?:を|は|が)?[\s\S]{0,15}?(?:固定|限定|絞)/,
-      /(?:対象|読者|ペルソナ)(?:を|は|が)?[\s\S]{0,15}?(?:広[くげ]|変え|限定|絞)/,
-      /(?:広く|幅広く|一般的に)[\s\S]{0,20}(?:個人事業|法人|事業者)/,
-      /(?:個人事業|法人|事業者)[\s\S]{0,20}(?:幅広く|広く)/,
-    ],
+    // 全面的な書き直し / テーマ変更 / 構成変更 / 読者・ターゲットの変更
+    patterns: [...WHOLE_ARTICLE_PATTERNS, ...READER_CHANGE_PATTERNS],
   },
   {
     type: 'title_only',
@@ -304,12 +324,23 @@ function isExplicitFullRewrite(classification) {
     String(classification.reason || '').startsWith('パターン一致:');
 }
 
+/**
+ * コメントが記事の読者・ターゲットの変更をはっきり求めているか。
+ * 禁止意図は見ない。
+ */
+function isReaderChangeRequest(comment) {
+  const text = (comment || '').replace(/\s+/g, ' ').trim();
+  return READER_CHANGE_PATTERNS.some(re => matchesOutsideQuotes(re, text));
+}
+
 module.exports = {
   BODY_EDIT_PATTERNS,
+  READER_CHANGE_PATTERNS,
   classifyRevision,
   extractSectionHint,
   matchesOutsideQuotes,
   isExplicitFullRewrite,
+  isReaderChangeRequest,
   splitRevisionPoints,
   RULES,
 };

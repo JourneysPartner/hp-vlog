@@ -11,6 +11,7 @@ const path = require('path');
 const ROOT = path.join(__dirname, '..', '..', '..');
 const {
   classifyRevision, splitRevisionPoints, matchesOutsideQuotes, isExplicitFullRewrite,
+  isReaderChangeRequest, READER_CHANGE_PATTERNS, RULES,
 } = require(path.join(ROOT, 'scripts/lib/revision-classifier'));
 const partial = require(path.join(ROOT, 'scripts/lib/partial-revise'));
 const CM = require(path.join(ROOT, 'scripts/lib/content-model'));
@@ -384,6 +385,204 @@ async function test(name, run) {
     assert(targeted && targeted.points.includes(2), '長い指摘は targeted の段に入る');
     assert(targeted && targeted.classification.type === 'factual_correction' && targeted.classification.scope === 'targeted',
       'targeted の段の分類は targeted');
+  });
+
+  // ── 12. A の全文書き直し（読者の変更ははっきり言うときだけ）─────────
+  await test('12 全文書き直しの明示ルールと対象外の例', () => {
+    const explicit = [
+      '全体的に書き直してください',
+      '一から作り直してください',
+      '構成を見直してください',
+      '別のテーマで書いてください',
+      '根本的に見直してください',
+      'ターゲットを美容室オーナーに絞ってください',
+      '読者を「個人事業主全般」に広げてください',
+      '広く「個人事業主」向けに書き直してください',
+      '「A社の例」→「B社の例」に変更して。そのうえで全体的に書き直してください。',
+      '全体的に構成を見直して書き直してください',
+      '文章を全体的に書き直してください',
+      '記事の構成を見直してください',
+      '記事のテーマが違います',
+      'テーマを変えてください',
+      'テーマが違います。',
+      '別のテーマにしてください',
+      '全部書き直してください',
+      'ターゲットを絞ってください',
+      'ターゲットが広すぎるので絞ってください',
+      '読者を変えてください',
+      '対象読者を法人に変更してください',
+      '記事の対象を法人に変えてください',
+      '読者は初心者に限定してください',
+      '読者層を広げてください',
+      'ペルソナを変えてください',
+      '法人向けの記事にしてください',
+      '記事を初心者向けに書き直してください',
+      '個人事業主全般向けに書き直してください',
+      'ターゲットを個人事業主から法人に変えてください',
+      'ターゲットを固定してください',
+    ];
+    for (const comment of explicit) {
+      const r = classifyRevision(comment);
+      assert(r.type === 'full_regenerate' && r.scope === 'full',
+        `full_regenerate/full: ${comment}（実際: ${r.type}/${r.scope}）`);
+      assert(String(r.reason || '').startsWith('パターン一致:'),
+        `reason がパターン一致で始まる: ${comment}（実際: ${r.reason}）`);
+      assert(isExplicitFullRewrite(r) === true, `isExplicitFullRewrite=true: ${comment}`);
+    }
+
+    const notFull = [
+      '控除の対象になる金額を100万円に変えてください',
+      '一般的に法人の場合の説明を少し足してください',
+      'この計算は根本的に誤っています。',
+      'この計算は根本的に見直す必要があります。',
+      '表の構成を変えてください',
+      'この章を全体的に書き直してください',
+      'まとめを一から書き直してください',
+      '見出しの構成を見直してください',
+      'この段落はテーマが違うので削除してください',
+      'この点は別のテーマの記事で扱うので削除してください',
+      '読者が分かりやすいように表現を変えてください',
+      '読者にとって分かりやすく表現を変えてください',
+      '読者は分かりやすさを求めているので表現を変えてください',
+      '対象者を限定する記述を追加してください',
+      '構成を変えずに、この2文を直してください',
+      '対象読者は変えずに次を直してください',
+      'テーマを変えずに直してください',
+      '対象を法人に限定して説明してください',
+      '説明の範囲を限定してください',
+      'もう少し広く説明してください',
+      '一般的に法人向けの説明が多いので、この段落を削除してください',
+      '法人の場合の説明をもう少し広く書いてください',
+      '課税対象を広げる改正の説明を追加してください',
+      'ターゲットキーワードを見出しに入れてください',
+      '根本的に見直す必要はありません',
+      '構成は変える必要はありません',
+    ];
+    for (const comment of notFull) {
+      const r = classifyRevision(comment);
+      assert(r.type !== 'full_regenerate' && r.scope !== 'full',
+        `full_regenerate にしない: ${comment}（実際: ${r.type}/${r.scope}）`);
+    }
+
+    for (const comment of [
+      '控除の対象になる金額を100万円に変えてください',
+      '一般的に法人の場合の説明を少し足してください',
+    ]) {
+      const r = classifyRevision(comment);
+      assert(r.type === 'factual_correction' && r.scope === 'targeted',
+        `factual_correction / targeted: ${comment}（実際: ${r.type}/${r.scope}）`);
+    }
+  });
+
+  // ── 13. isReaderChangeRequest 単体と規則の共有 ─────────────────────
+  await test('13 isReaderChangeRequest 単体・READER_CHANGE_PATTERNS の共有', () => {
+    const trueComments = [
+      '読者を「個人事業主全般」に広げてください',
+      'ターゲットを美容室オーナーに絞ってください',
+      '記事の対象を法人に変えてください',
+      '法人向けの記事にしてください',
+      '広く「個人事業主」向けに書き直してください',
+      'ターゲットが広すぎます',
+      '読者を\n法人に変えてください',
+    ];
+    for (const comment of trueComments) {
+      assert(isReaderChangeRequest(comment) === true, `isReaderChangeRequest=true: ${JSON.stringify(comment)}`);
+    }
+    const falseComments = [
+      '控除の対象になる金額を100万円に変えてください',
+      '説明の範囲を限定してください',
+      'もう少し広く説明してください',
+      'ターゲットキーワードを見出しに入れてください',
+      '対象読者は変えずに次を直してください',
+      '「読者を法人に変えてください」→「読者を個人に変えてください」に変更して。',
+      '全体的に書き直してください',
+      '',
+      null,
+      undefined,
+    ];
+    for (const comment of falseComments) {
+      assert(isReaderChangeRequest(comment) === false, `isReaderChangeRequest=false: ${JSON.stringify(comment)}`);
+    }
+
+    const allShared = READER_CHANGE_PATTERNS.every(re => RULES[0].patterns.includes(re));
+    assert(allShared, 'READER_CHANGE_PATTERNS のすべての要素が RULES[0].patterns に入っている（同じオブジェクト）');
+    for (const comment of trueComments) {
+      const r = classifyRevision(comment);
+      assert(r.type === 'full_regenerate', `isReaderChangeRequest=true は classifyRevision でも full_regenerate: ${JSON.stringify(comment)}（実際: ${r.type}）`);
+    }
+  });
+
+  // ── 14. B のタイトル・要約の更新 ─────────────────────────────────
+  await test('14 タイトル・要約は名指し（引用の外）か読者の変更のときだけ更新する', async () => {
+    const article = makeArticle(standardBody());
+    const body = G.parseFrontmatter(article).body;
+    const responder = (request) => {
+      if (request.user.includes('JSON形式で {"title"')) {
+        return JSON.stringify({ title: '更新後のタイトル', summary: '更新後の要約です。' });
+      }
+      return body;
+    };
+
+    const noUpdate = [
+      '控除の対象になる金額を100万円に変えてください。',
+      '説明の範囲を限定してください。',
+      'もう少し広く説明してください。',
+      'ターゲットキーワードを見出しに入れてください。',
+      '対象者の要件を正しく直してください。',
+    ];
+    for (const comment of noUpdate) {
+      await withFakeModel(responder, async requests => {
+        const result = await G.regenerateTargeted(article, comment, {
+          sourceBlocks: { combined: '', figures: [] },
+        });
+        assert(requests.length === 1, `呼び出しは 1 回: ${comment}（実際: ${requests.length}）`);
+        const parsed = G.parseFrontmatter(result);
+        assert(parsed.meta.title === '試験用の記事タイトル', `タイトルは元のまま: ${comment}`);
+        assert(parsed.meta.summary === '試験用の要約です。', `要約は元のまま: ${comment}`);
+      });
+    }
+
+    const update = [
+      'タイトルも合わせて直してください。',
+      '要約も合わせて直してください。',
+      '読者を個人事業主全般に広げてください。',
+      'ターゲットを美容室オーナーに絞ってください。',
+    ];
+    for (const comment of update) {
+      await withFakeModel(responder, async requests => {
+        const result = await G.regenerateTargeted(article, comment, {
+          sourceBlocks: { combined: '', figures: [] },
+        });
+        assert(requests.length === 2, `2 回呼ばれる: ${comment}（実際: ${requests.length}）`);
+        assert(requests[1] && requests[1].request.user.includes('JSON形式で {"title"'),
+          `2 回目はタイトル・要約の更新: ${comment}`);
+        const parsed = G.parseFrontmatter(result);
+        assert(parsed.meta.title === '更新後のタイトル', `タイトルが更新される: ${comment}（実際: ${parsed.meta.title}）`);
+        assert(parsed.meta.summary === '更新後の要約です。', `要約が更新される: ${comment}（実際: ${parsed.meta.summary}）`);
+      });
+    }
+  });
+
+  // ── 15. 今の経路を保つ ───────────────────────────────────────────
+  await test('15 #825・#840・#866 の経路と番号付きの fallback は今のまま', () => {
+    const titleOnly = classifyRevision('タイトルの「せどり確定申告の経費はどこまで？レシートがない場合の証明方法」→「せどりの確定申告の経費はどこまで計上できる？レシートがない場合の証明方法」に変えて。');
+    assert(titleOnly.type === 'title_only' && titleOnly.scope === 'frontmatter',
+      `#825: title_only / frontmatter（実際: ${titleOnly.type}/${titleOnly.scope}）`);
+
+    const comment840 = '・「处理」→「処理」に変更して。\n\n・今後は「処理」という文字は「処理」という文字で書いて。';
+    const r840 = classifyRevision(comment840);
+    assert(r840.type === 'factual_correction' && r840.scope === 'targeted',
+      `#840: factual_correction / targeted（実際: ${r840.type}/${r840.scope}）`);
+
+    const comment866 = '「商品と私物を同じ口座で払う。どちらが仕入れか分からなくなり、事業分の切り分けができません。」→「商品と私物を同じ口座で払うと、どちらが仕入れか分かりにくくなり、取引の記録などで事業分を区分する手間が増えます。」に変更して。';
+    const r866 = classifyRevision(comment866);
+    assert(r866.type === 'factual_correction' && r866.scope === 'targeted',
+      `#866: factual_correction / targeted（実際: ${r866.type}/${r866.scope}）`);
+
+    const sections = partial.splitSections(standardBody()).sections;
+    const plan = partial.planRevisionSteps(
+      splitRevisionPoints('1. 表を直してください\n2. 全体的に書き直してください'), sections);
+    assert(plan.fallback === true, '1. 表 2. 全体的に書き直してください は fallback=true');
   });
 
   console.log(`\n=== 結果 ===\nPASS: ${passed} / FAIL: ${failed}`);

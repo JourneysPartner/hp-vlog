@@ -23,7 +23,7 @@ const { buildReferencePagesBlock, findReferencePages,
   findUnappliedReferencePages, formatReferencePages } = require('./lib/nta-reference-pages');
 const { getChangesForTopic, formatChangesForPrompt } = require('./lib/tax-law-changes');
 const { loadDenylist, findMatchingEntry, isTimeLimitedExpired, detectDenyIntent } = require('./lib/denylist');
-const { classifyRevision, splitRevisionPoints, matchesOutsideQuotes, isExplicitFullRewrite } = require('./lib/revision-classifier');
+const { classifyRevision, splitRevisionPoints, matchesOutsideQuotes, isExplicitFullRewrite, isReaderChangeRequest } = require('./lib/revision-classifier');
 const partial = require('./lib/partial-revise');
 const { buildGenerationPrompt } = require('./lib/article-prompt-builder');
 const { buildReplacementOutlineBlock, formatReplacementFrontmatter, normalizeReplacementSlugs } = require('./lib/replaces');
@@ -2608,16 +2608,13 @@ async function regenerateMultiPoint(existingContent, comment, plan, { sourceBloc
 
 /**
  * targeted 修正後、差し戻しコメントがタイトルや要約にも影響する場合に更新する。
- * 例: 「ターゲットを広げて」→ 本文は targeted で修正済み、タイトル・要約も合わせて更新が必要。
+ * タイトル・要約を更新するのは、コメントがタイトル・要約を名指ししたとき（引用の外）か、
+ * 記事の読者・ターゲットの変更をはっきり求めたときだけ。
  */
 async function maybeUpdateTitleForTargeted(content, comment, origMeta) {
-  const titleRelevant =
-    matchesOutsideQuotes(/ターゲット|対象(?:者|読者)?|ペルソナ|(?:広[くげ]|限定|絞)/, comment) ||
-    matchesOutsideQuotes(/タイトル/, comment);
-  const summaryRelevant =
-    matchesOutsideQuotes(/要約|サマリー|summary|(?:メタ|meta).{0,8}(?:説明|description)/i, comment) ||
-    titleRelevant; // ターゲット変更はタイトル・要約の両方に波及
-  if (!titleRelevant && !summaryRelevant) return content;
+  const titleNamed = matchesOutsideQuotes(/タイトル/, comment);
+  const summaryNamed = matchesOutsideQuotes(/要約|サマリー|summary|(?:メタ|meta).{0,8}(?:説明|description)/i, comment);
+  if (!titleNamed && !summaryNamed && !isReaderChangeRequest(comment)) return content;
 
   const { body, meta } = parseFrontmatter(content);
   const { text: raw } = await callSimpleOpenAI({
