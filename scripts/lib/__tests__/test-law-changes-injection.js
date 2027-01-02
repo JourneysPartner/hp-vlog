@@ -194,11 +194,12 @@ console.log('=== Test 7: 令和8年度税制改正の登録 ===');
     '相続の記事には相続の改正だけ');
 }
 
-// -- 8. 飲食料品の消費税率引下げ法案（令和8年10月9日提出）-------------
-// 2026-11-09: 立案中の法律案を1件登録した。成立前なので status は active のまま、
-// valid_to は引下げ期間の終了日で期限切れにする。
+// -- 8. 飲食料品の消費税率引下げ（令和8年法律第102号）------------------
+// 2026-11-09: 立案中の法律案を1件登録した。2026-12-14 に成立（令和8年法律第102号）したため、
+// 2027-01-02 に成立後の条文をもとにエントリを書き換えた。status は active のまま、
+// valid_to は1%の引下げ期間の終了日（令和11年3月31日）。
 console.log('');
-console.log('=== Test 8: 飲食料品の消費税率引下げ法案 ===');
+console.log('=== Test 8: 飲食料品の消費税率引下げ（令和8年法律第102号）===');
 {
   const KEY = 'food_rate_cut_2027_bill';
 
@@ -248,12 +249,95 @@ console.log('=== Test 8: 飲食料品の消費税率引下げ法案 ===');
     { tax_domain: 'consumption_tax', persona: 'domestic_ec_seller' }, 2, new Date('2029-04-01'));
   assert(!later.some(c => c.key === KEY), 'valid_to を過ぎると返らない');
 
-  // プロンプト整形に成立前であることの注意が入る
-  const text = formatChangesForPrompt(getChangesForTopic(
-    { tax_domain: 'consumption_tax', persona: 'domestic_ec_seller' }, 2, NOW));
-  assert(/法律案/.test(text), '整形に「法律案」が入る');
-  assert(/参議院で審議中/.test(text), '整形に「参議院で審議中」が入る');
-  assert(/成立前/.test(text), '整形に「成立前」が入る');
+  // 成立後の文言が注入される（日付・ペルソナごと）
+  const ENACTED_STRINGS = [
+    '令和8年法律第102号',
+    '令和8年12月14日に成立',
+    '施行は令和9年4月1日',
+    '成立済みの法律として書く',
+    '令和9年3月31日までは8%',
+    '令和9年4月1日から令和11年3月31日までは1%',
+    '令和11年4月1日以後は8%に戻る',
+    '消費税率0.78%',
+    '保税地域から引き取る飲食料品',
+    '届出の特例（同法3条）は公布の日から',
+    '不特定多数の者に定期的に継続して供給する契約',
+    '「飲食料品特例」',
+    '登録希望日から課税事業者になることもできる',
+    '令和9年3月17日までに出す',
+    '①だけが課税事業者になる方法だと書かないこと',
+    '終了時（令和11年4月1日）にはこのような経過的な取扱いは無く',
+    '契約の締結日などにかかわらず8%になる',
+    '個人事業者の令和9年分・令和10年分には使えない',
+    '直前の課税期間が令和9年3月31日以前に開始したものに限る',
+    '令和8年12月31日までに結んだ定期供給契約',
+  ];
+  for (const date of ['2027-01-04', '2027-04-01', '2029-03-31']) {
+    for (const persona of ['domestic_ec_seller', 'retail_store']) {
+      const result = getChangesForTopic(
+        { tax_domain: 'consumption_tax', persona }, 2, new Date(date));
+      assert(result.some(c => c.key === KEY), `${date} / ${persona}: ${KEY} が返る`);
+      const text = formatChangesForPrompt(result);
+      for (const s of ENACTED_STRINGS) {
+        assert(text.includes(s), `${date} / ${persona}: 整形に「${s}」が入る`);
+      }
+    }
+  }
+
+  // 法律案の段階の文言は注入されない
+  const BILL_WORDING = /法律案|審議中|成立すれば|成立した場合|成立前|未成立|可決|予定|参議院|衆議院|国会/;
+  assert(!BILL_WORDING.test(food.title), 'title に法律案段階の文言が無い');
+  assert(!BILL_WORDING.test(food.summary), 'summary に法律案段階の文言が無い');
+  assert(!food.summary.includes('1月1日前'), 'summary に「1月1日前」が無い（令和8年12月31日までと書く）');
+  for (const date of ['2027-01-04', '2027-04-01', '2029-03-31']) {
+    for (const persona of ['domestic_ec_seller', 'retail_store']) {
+      // このエントリだけを整形して確かめる（別の消費税の法律案のエントリが増えても落ちないように）
+      const onlyFood = getChangesForTopic(
+        { tax_domain: 'consumption_tax', persona }, 2, new Date(date)).filter(c => c.key === KEY);
+      assert(onlyFood.length === 1, `${date} / ${persona}: ${KEY} だけを取り出せる`);
+      const text = formatChangesForPrompt(onlyFood);
+      assert(!BILL_WORDING.test(text), `${date} / ${persona}: 整形に法律案段階の文言が無い`);
+    }
+  }
+
+  // 記事が参照する key が引き続き解決できる
+  const { materialId, resolveMaterial } = require(path.join(ROOT, 'scripts/lib/writer-materials'));
+  assert(materialId({ kind: 'change', key: KEY }) === 'change:food_rate_cut_2027_bill',
+    'materialId が change:food_rate_cut_2027_bill になる');
+  const resolved = resolveMaterial('change:food_rate_cut_2027_bill');
+  assert(resolved !== null, 'resolveMaterial が null でない');
+  assert(resolved && resolved.kind === 'change', 'kind は change');
+  assert(resolved && resolved.title === food.title, 'title は food.title と同じ');
+  assert(resolved && resolved.url === food.reference, 'url は food.reference と同じ');
+  assert(resolved && resolved.text.includes('令和8年法律第102号'),
+    'resolved.text に令和8年法律第102号が入る');
+  assert(resolved && !BILL_WORDING.test(resolved.text),
+    'resolved.text に法律案段階の文言が無い');
+
+  // 全記事の fact_materials にある change: の id が解決できる
+  const postsDir = path.join(ROOT, 'content/posts');
+  const mdFiles = fs.readdirSync(postsDir).filter(f => f.endsWith('.md'));
+  for (const f of mdFiles) {
+    const src = fs.readFileSync(path.join(postsDir, f), 'utf8');
+    const m = src.match(/^fact_materials:\s*"([^"]*)"/m);
+    if (!m) continue;
+    const changeIds = m[1].split(';').map(s => s.trim()).filter(id => id.startsWith('change:'));
+    for (const id of changeIds) {
+      assert(resolveMaterial(id) !== null, `${f}: ${id} が解決できる`);
+    }
+  }
+
+  // key の改名で壊れることに気づけるよう、参照元2記事を固定する
+  for (const f of [
+    '2026-11-30-solo-proprietor-invoice-consumption-tax.md',
+    '2026-12-28-import-consumption-tax-credit.md',
+  ]) {
+    const src = fs.readFileSync(path.join(postsDir, f), 'utf8');
+    const m = src.match(/^fact_materials:\s*"([^"]*)"/m);
+    const ids = m ? m[1].split(';').map(s => s.trim()) : [];
+    assert(ids.includes('change:food_rate_cut_2027_bill'),
+      `${f} の fact_materials に change:food_rate_cut_2027_bill が含まれる`);
+  }
 }
 
 console.log(`\n=== 結果 ===\nPASS: ${passed} / FAIL: ${failed}`);
