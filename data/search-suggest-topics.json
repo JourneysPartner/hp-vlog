@@ -1984,7 +1984,242 @@
       "primary_question": "免税事業者が課税期間の途中でインボイス登録した場合、いつから課税事業者になりますか？",
       "reader_problem": "登録日や課税期間との関係が分からず、消費税の申告義務がいつから発生するのか不安に感じている。",
       "selected_at": "2026-11-29T22:59:59.674Z"
+    },
+    {
+      "slug": "suggest-ec-kakutei-3a064c",
+      "seed_id": "ec-kakutei",
+      "phrases": [
+        "ネットショップ 確定申告 いくらから",
+        "副業 ネットショップ 確定申告"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "comparison_decision",
+      "primary_question": "副業でネットショップを運営する場合、利益がいくらから確定申告が必要ですか？",
+      "reader_problem": "ネットショップの売上や利益が少額でも申告が必要なのか、自分のケースで判断できない。",
+      "selected_at": "2026-12-27T21:14:58.071Z"
+    },
+    {
+      "slug": "suggest-ec-kanzei-kamoku-c98f98",
+      "seed_id": "ec-kanzei-kamoku",
+      "phrases": [
+        "関税 勘定科目 仕訳",
+        "関税 勘定科目 仕 入 以外"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入時に支払った関税は、どの勘定科目で仕訳すればよいですか？",
+      "reader_problem": "関税を仕入に含めるべきか、別の勘定科目で処理すべきか迷っている。",
+      "selected_at": "2026-12-27T21:14:58.071Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-shiwake-fdd7bb",
+      "seed_id": "ec-yunyu-shiwake",
+      "phrases": [
+        "輸入消費税 仕訳 税抜経理"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "税抜経理を採用している場合、輸入消費税はどのように仕訳すればよいですか？",
+      "reader_problem": "輸入時に支払った消費税を仮払消費税などで処理する方法が分からない。",
+      "selected_at": "2026-12-27T21:14:58.071Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-kojo-999a9a",
+      "seed_id": "ec-yunyu-kojo",
+      "phrases": [
+        "輸入消費税 控除 要件",
+        "輸入消費税 控除 仕組み"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入消費税を仕入税額控除するには、どのような要件を満たす必要がありますか？",
+      "reader_problem": "輸入時に納付した消費税を控除できる条件や、必要な書類が分からない。",
+      "selected_at": "2026-12-27T21:14:58.071Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-kojo-baab75",
+      "seed_id": "ec-yunyu-kojo",
+      "phrases": [
+        "輸入消費税 控除 時期"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入消費税は、いつの課税期間で仕入税額控除できますか？",
+      "reader_problem": "輸入消費税をどの課税期間の申告に反映すればよいか判断できない。",
+      "selected_at": "2026-12-27T21:14:58.071Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-menzei-bf50a4",
+      "seed_id": "ec-yunyu-menzei",
+      "phrases": [
+        "免税事業者 輸入消費税 還付"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "comparison_decision",
+      "primary_question": "免税事業者は、輸入時に納付した消費税の還付を受けられますか？",
+      "reader_problem": "輸入消費税を支払っていても、免税事業者として還付を受けられるのか知りたい。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-ec-yunyu-kyoka-f7ffbc",
+      "seed_id": "ec-yunyu-kyoka",
+      "phrases": [
+        "輸入許可通知書 仕訳"
+      ],
+      "persona": "domestic_ec_seller",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "輸入許可通知書をもとに、輸入時の関税や消費税をどのように仕訳すればよいですか？",
+      "reader_problem": "輸入許可通知書に記載された税額を、会計帳簿へ正しく反映する方法が分からない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-ec-kaigai-3ee8fd",
+      "seed_id": "ec-kaigai",
+      "phrases": [
+        "海外販売 消費税還付",
+        "国内仕入れ 海外販売 消費税"
+      ],
+      "persona": "ebay_export_seller",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "comparison_decision",
+      "primary_question": "国内で仕入れた商品を海外販売する場合、仕入時の消費税の還付を受けられますか？",
+      "reader_problem": "海外販売の売上が輸出免税に該当する場合に、国内仕入れ分の消費税を還付請求できるか判断できない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-creator-nagesen-ff47a2",
+      "seed_id": "creator-nagesen",
+      "phrases": [
+        "投げ銭 税金対策",
+        "投げ銭 税金 ばれ ない"
+      ],
+      "persona": "youtuber",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "basic_explainer",
+      "primary_question": "投げ銭の収入を申告しなかった場合、税務署に把握されることはあるのか？",
+      "reader_problem": "投げ銭の申告漏れが発覚する可能性や、適切に申告したうえでできる税金対策を知りたい。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-salon-biyoushitsu-4596ec",
+      "seed_id": "salon-biyoushitsu",
+      "phrases": [
+        "美容室 経費になる",
+        "美容室 経費 個人事業主"
+      ],
+      "persona": "beauty_salon_owner",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "帳簿・経費",
+      "article_type": "basic_explainer",
+      "primary_question": "個人事業主の美容室では、どのような支出を必要経費にできるのか？",
+      "reader_problem": "材料費や備品、店舗関連の支出などをどこまで経費にできるか判断できない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-kojin-shohizei-94e9da",
+      "seed_id": "kojin-shohizei",
+      "phrases": [
+        "個人事業主 消費税 もらって ない"
+      ],
+      "persona": "general_individual_proprietor",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "取引先から消費税相当額を受け取っていなくても、個人事業主は消費税を納める必要がありますか？",
+      "reader_problem": "請求時に消費税を別途受け取っていないため、納税義務や税額の計算方法が気になっている。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-kojin-shohizei-6ec5bb",
+      "seed_id": "kojin-shohizei",
+      "phrases": [
+        "個人事業主 消費税 予定納税"
+      ],
+      "persona": "general_individual_proprietor",
+      "tax_domain": "consumption_tax",
+      "category": "消費税",
+      "article_type": "basic_explainer",
+      "primary_question": "個人事業主に消費税の中間納付が必要になるのは、どのような場合ですか？",
+      "reader_problem": "消費税の予定納税が必要になる条件や納付時期がわからず、資金繰りの見通しを立てられない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-kojin-kaigyou-b52c13",
+      "seed_id": "kojin-kaigyou",
+      "phrases": [
+        "開業届 出さないといけない人",
+        "開業届け 出さないとどうなる",
+        "個人事業主 開業届 出さないとどうなる",
+        "フリーランス 開業届 出さないとどうなる"
+      ],
+      "persona": "general_individual_proprietor",
+      "tax_domain": "income_tax",
+      "category": "所得税",
+      "article_type": "basic_explainer",
+      "primary_question": "個人事業を始めた人は、開業届を提出する必要があり、出さない場合にどのような影響がありますか？",
+      "reader_problem": "開業届の提出義務や期限、未提出によって青色申告などに影響が出るのか判断できない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-houjin-yakuin-afd5f1",
+      "seed_id": "houjin-yakuin",
+      "phrases": [
+        "役員報酬 決め方 金額",
+        "役員報酬 決め方 節税"
+      ],
+      "persona": "general_corporation",
+      "tax_domain": "bookkeeping_expenses",
+      "category": "法人税",
+      "article_type": "comparison_decision",
+      "primary_question": "法人の役員報酬はいくらに設定すると、税負担を抑えやすいですか？",
+      "reader_problem": "役員報酬の金額をどう決めれば、会社と役員個人の税負担を踏まえた設定になるのか悩んでいる。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-invoice-2wari-11f2a2",
+      "seed_id": "invoice-2wari",
+      "phrases": [
+        "インボイス 2割特例 3割特例"
+      ],
+      "persona": "general_individual_proprietor",
+      "tax_domain": "invoice_system",
+      "category": "インボイス",
+      "article_type": "comparison_decision",
+      "primary_question": "インボイスの2割特例と3割特例には、どのような違いがありますか？",
+      "reader_problem": "それぞれの制度の対象や計算方法が異なるのか、自分に関係する制度がわからない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
+    },
+    {
+      "slug": "suggest-invoice-menzei-06ff60",
+      "seed_id": "invoice-menzei",
+      "phrases": [
+        "免税事業者 インボイス登録 いつから課税事業者",
+        "免税事業者 インボイス登録 期中"
+      ],
+      "persona": "general_individual_proprietor",
+      "tax_domain": "invoice_system",
+      "category": "インボイス",
+      "article_type": "basic_explainer",
+      "primary_question": "免税事業者がインボイス登録をすると、いつから課税事業者になりますか？",
+      "reader_problem": "登録日や期中登録によって、消費税の申告・納税がいつから必要になるのか判断できない。",
+      "selected_at": "2026-12-27T21:14:58.072Z"
     }
   ],
-  "updated_at": "2026-11-29T22:59:59.674Z"
+  "updated_at": "2026-12-27T21:14:58.072Z"
 }
