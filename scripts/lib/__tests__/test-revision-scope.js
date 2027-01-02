@@ -12,6 +12,7 @@ const ROOT = path.join(__dirname, '..', '..', '..');
 const {
   classifyRevision, splitRevisionPoints, matchesOutsideQuotes, isExplicitFullRewrite,
   isReaderChangeRequest, READER_CHANGE_PATTERNS, RULES,
+  scanQuoteRanges, maskQuotes, requestClauses, frontmatterChangeRequest,
 } = require(path.join(ROOT, 'scripts/lib/revision-classifier'));
 const partial = require(path.join(ROOT, 'scripts/lib/partial-revise'));
 const CM = require(path.join(ROOT, 'scripts/lib/content-model'));
@@ -402,9 +403,7 @@ async function test(name, run) {
       '全体的に構成を見直して書き直してください',
       '文章を全体的に書き直してください',
       '記事の構成を見直してください',
-      '記事のテーマが違います',
       'テーマを変えてください',
-      'テーマが違います。',
       '別のテーマにしてください',
       '全部書き直してください',
       'ターゲットを絞ってください',
@@ -457,6 +456,8 @@ async function test(name, run) {
       'ターゲットキーワードを見出しに入れてください',
       '根本的に見直す必要はありません',
       '構成は変える必要はありません',
+      '記事のテーマが違います',
+      'テーマが違います。',
     ];
     for (const comment of notFull) {
       const r = classifyRevision(comment);
@@ -482,7 +483,6 @@ async function test(name, run) {
       '記事の対象を法人に変えてください',
       '法人向けの記事にしてください',
       '広く「個人事業主」向けに書き直してください',
-      'ターゲットが広すぎます',
       '読者を\n法人に変えてください',
     ];
     for (const comment of trueComments) {
@@ -495,6 +495,7 @@ async function test(name, run) {
       'ターゲットキーワードを見出しに入れてください',
       '対象読者は変えずに次を直してください',
       '「読者を法人に変えてください」→「読者を個人に変えてください」に変更して。',
+      'ターゲットが広すぎます',
       '全体的に書き直してください',
       '',
       null,
@@ -543,12 +544,12 @@ async function test(name, run) {
     }
 
     const update = [
-      'タイトルも合わせて直してください。',
-      '要約も合わせて直してください。',
-      '読者を個人事業主全般に広げてください。',
-      'ターゲットを美容室オーナーに絞ってください。',
+      ['タイトルも合わせて直してください。', 'タイトルだけ'],
+      ['要約も合わせて直してください。', '要約だけ'],
+      ['読者を個人事業主全般に広げてください。', 'タイトルと要約'],
+      ['ターゲットを美容室オーナーに絞ってください。', 'タイトルと要約'],
     ];
-    for (const comment of update) {
+    for (const [comment, only] of update) {
       await withFakeModel(responder, async requests => {
         const result = await G.regenerateTargeted(article, comment, {
           sourceBlocks: { combined: '', figures: [] },
@@ -557,8 +558,16 @@ async function test(name, run) {
         assert(requests[1] && requests[1].request.user.includes('JSON形式で {"title"'),
           `2 回目はタイトル・要約の更新: ${comment}`);
         const parsed = G.parseFrontmatter(result);
-        assert(parsed.meta.title === '更新後のタイトル', `タイトルが更新される: ${comment}（実際: ${parsed.meta.title}）`);
-        assert(parsed.meta.summary === '更新後の要約です。', `要約が更新される: ${comment}（実際: ${parsed.meta.summary}）`);
+        if (only === 'タイトルだけ') {
+          assert(parsed.meta.title === '更新後のタイトル', `タイトルが更新される: ${comment}（実際: ${parsed.meta.title}）`);
+          assert(parsed.meta.summary === '試験用の要約です。', `要約は元のまま: ${comment}（実際: ${parsed.meta.summary}）`);
+        } else if (only === '要約だけ') {
+          assert(parsed.meta.title === '試験用の記事タイトル', `タイトルは元のまま: ${comment}（実際: ${parsed.meta.title}）`);
+          assert(parsed.meta.summary === '更新後の要約です。', `要約が更新される: ${comment}（実際: ${parsed.meta.summary}）`);
+        } else {
+          assert(parsed.meta.title === '更新後のタイトル', `タイトルが更新される: ${comment}（実際: ${parsed.meta.title}）`);
+          assert(parsed.meta.summary === '更新後の要約です。', `要約が更新される: ${comment}（実際: ${parsed.meta.summary}）`);
+        }
       });
     }
   });
@@ -583,6 +592,461 @@ async function test(name, run) {
     const plan = partial.planRevisionSteps(
       splitRevisionPoints('1. 表を直してください\n2. 全体的に書き直してください'), sections);
     assert(plan.fallback === true, '1. 表 2. 全体的に書き直してください は fallback=true');
+  });
+
+  // ── 16. レビューの例の表（H1・H2・M1・M2・M4・M6）──────────────
+  await test('16 レビューの例の表: 全文書き直しになるもの・ならないもの', () => {
+    const assertFull = (comment, label) => {
+      const r = classifyRevision(comment);
+      assert(r.type === 'full_regenerate' && r.scope === 'full',
+        `${label || 'full'}: full_regenerate / full: ${comment}（実際: ${r.type}/${r.scope}）`);
+      assert(isExplicitFullRewrite(r) === true, `${label || 'full'}: isExplicitFullRewrite=true: ${comment}`);
+    };
+    const assertNotFull = (comment, label) => {
+      const r = classifyRevision(comment);
+      assert(r.type !== 'full_regenerate' && r.scope !== 'full',
+        `${label || 'full でない'}: full_regenerate にしない: ${comment}（実際: ${r.type}/${r.scope}）`);
+    };
+
+    const h1 = [
+      '読者を惹きつけるタイトルに変更してください。',
+      'ターゲットを意識した見出しに変えてください。',
+      'ペルソナを意識した言い回しに変更して。',
+      '初心者向けの記事にしては専門用語が多いので、「課税標準額」を「税金を計算するもとになる金額」に言い換えてください。',
+      '読者を不安にさせない表現に変えてください。',
+      '読者を誤解させない書き方に変えてください。',
+      '読者を迷わせない順番に変えて。',
+    ];
+    for (const comment of h1) {
+      assertNotFull(comment, 'H1');
+      assert(isReaderChangeRequest(comment) === false, `H1: isReaderChangeRequest=false: ${comment}`);
+    }
+    const titleTarget = classifyRevision('読者を惹きつけるタイトルに変更してください。');
+    assert(titleTarget.type === 'title_only' && titleTarget.scope === 'frontmatter',
+      `H1: タイトル変更は title_only / frontmatter（実際: ${titleTarget.type}/${titleTarget.scope}）`);
+
+    const h2 = [
+      '全部書き直さなくていいので、次の2文だけ直してください。「A社の例です。」→「B社の例です。」',
+      '全体的に書き直しはしないで、「1,000万円という1本の線です。」→「1,000万円を超えるか超えないかです。」に変更して。',
+      '全体的に書き直しは不要です。「課税売上高」→「課税売上高（税抜き）」に変えて。',
+      '一から作り直さなくて大丈夫です。数字だけ「800,000」→「80万」に変えてください。',
+      '構成を変えなくていいので、この段落の言い回しだけ直してください。',
+      '構成を変えてはいけません。「A」→「B」だけ直して。',
+      '構成を変える必要なし。「A」→「B」に変更して。',
+    ];
+    for (const comment of h2) assertNotFull(comment, 'H2');
+
+    for (const comment of ['全体的に書き直してもらえませんか。', '全体的に書き直してほしいです。']) {
+      assertFull(comment, 'H2 丁寧な依頼');
+    }
+
+    const numbered = '1. 全部書き直さなくていいので、「A社の例です。」→「B社の例です。」に変えて。\n2. 「C社の例です。」→「D社の例です。」に変えて。';
+    const sections = partial.splitSections(standardBody()).sections;
+    const plan = partial.planRevisionSteps(splitRevisionPoints(numbered), sections);
+    assert(plan.fallback === false, 'H2 番号付き: planRevisionSteps で fallback=false');
+    assertNotFull(numbered, 'H2 番号付き');
+
+    const m1 = [
+      'この文の構成を変えて、結論を先に書いてください。',
+      'この説明の構成を見直して、要件を箇条書きにしてください。',
+      'FAQの構成を変えて、質問を3つにしてください。',
+      'この説明を全体的に見直して、もう少し短くしてください。',
+      '具体例を全体的に見直してください。金額が古いです。',
+      '誤字がないか全体的に見直してください。',
+      'この段落は記事のテーマが違うので削除してください。',
+      'ここは記事の趣旨が違うので削除してください。',
+      'この部分は別のテーマで書いた記事があるので、そちらに任せて削除してください。',
+      'この内容は別のテーマでしっかり説明しているので削除してください。',
+    ];
+    for (const comment of m1) assertNotFull(comment, 'M1');
+
+    const m2 = [
+      '「この記事では、読者を「個人事業主」に限定して説明します。」→「この記事では、個人事業主の方向けに説明します。」に変更して。',
+      '"構成を変えると分かりやすくなります。"→"順番を変えると分かりやすくなります。"に変更して。',
+      '“構成を変えると分かりやすくなります。”→“順番を変えると分かりやすくなります。”に変更して。',
+      '「A社の例です。」→「B社の例です。」に変更して。「全体的に書き直してください',
+      '全体的に書き直してください」→「B社の例です。」に変更して。',
+    ];
+    for (const comment of m2) {
+      assertNotFull(comment, 'M2');
+      assert(isReaderChangeRequest(comment) === false, `M2: isReaderChangeRequest=false: ${comment}`);
+    }
+
+    const m4 = [
+      '記事全体を書き直してください。',
+      '全面的に書き直してください。',
+      '全文を書き直してください。',
+      '最初から書き直してください。',
+      'ゼロから書き直してください。',
+      '全体的に書き換えてください。',
+      '全体的にリライトしてください。',
+      '全体的に、書き直してください。',
+    ];
+    for (const comment of m4) assertFull(comment, 'M4');
+
+    for (const comment of ['ターゲットが広すぎます', 'ペルソナが狭すぎる']) {
+      assertNotFull(comment, '部長の決定');
+      assert(isReaderChangeRequest(comment) === false, `部長の決定: isReaderChangeRequest=false: ${comment}`);
+    }
+
+    const m6 = [
+      'タイトルは変えないで、「A社の例です。」→「B社の例です。」に変更して。',
+      'タイトルはそのままで、「A社の例です。」→「B社の例です。」に変更して。',
+      '「A社の例です。」→「B社の例です。」に変更して。タイトルは変えないでください。',
+    ];
+    for (const comment of m6) {
+      const r = classifyRevision(comment);
+      assert(r.type === 'factual_correction' && r.scope === 'targeted',
+        `M6: factual_correction / targeted: ${comment}（実際: ${r.type}/${r.scope}）`);
+    }
+    const m825 = classifyRevision('タイトルの「せどり確定申告の経費はどこまで？レシートがない場合の証明方法」→「せどりの確定申告の経費はどこまで計上できる？レシートがない場合の証明方法」に変えて。');
+    assert(m825.type === 'title_only' && m825.scope === 'frontmatter',
+      `M6: #825 は title_only / frontmatter のまま（実際: ${m825.type}/${m825.scope}）`);
+  });
+
+  // ── 17. scanQuoteRanges・maskQuotes 単体 ─────────────────────────
+  await test('17 scanQuoteRanges / maskQuotes / matchesOutsideQuotes', () => {
+    const nested = '「この記事では、読者を「個人事業主」に限定して説明します。」';
+    const nestedRanges = scanQuoteRanges(nested);
+    assert(nestedRanges.length === 1 && nestedRanges[0][0] === 0 && nestedRanges[0][1] === nested.length,
+      `入れ子の引用は外側 1 つの範囲（実際: ${JSON.stringify(nestedRanges)}）`);
+    assert(matchesOutsideQuotes(/読者を[\s\S]{0,20}限定/, nested) === false,
+      '入れ子の引用の中だけの一致は false');
+
+    const doubleRanges = scanQuoteRanges('"構成を変える"→"順番を変える"');
+    assert(doubleRanges.length === 2, `半角 " は交互に開閉して 2 範囲（実際: ${JSON.stringify(doubleRanges)}）`);
+    const curly = scanQuoteRanges('“構成を変える”と‘順番を変える’');
+    assert(curly.length === 2, `“…” と ‘…’ も範囲になる（実際: ${JSON.stringify(curly)}）`);
+
+    const unclosed = scanQuoteRanges('「A社の例です。」→「全体的に書き直してください');
+    assert(unclosed.length === 2 && unclosed[1][0] === 10 && unclosed[1][1] === '「A社の例です。」→「全体的に書き直してください'.length,
+      `閉じていない開き括弧は最後まで（実際: ${JSON.stringify(unclosed)}）`);
+    const noOpen = scanQuoteRanges('全体的に書き直してください」→「B社の例です。」');
+    assert(noOpen[0][0] === 0 && noOpen[0][1] === '全体的に書き直してください」'.length,
+      `開き括弧の無い閉じ括弧は先頭から（実際: ${JSON.stringify(noOpen)}）`);
+
+    for (const text of ['「個人事業主全般」', '「一般的に法人の場合は」', nested, '引用なし']) {
+      assert(maskQuotes(text).length === text.length, `maskQuotes の長さが元と同じ: ${text.slice(0, 12)}`);
+    }
+    const personMasked = maskQuotes('「個人事業主全般」');
+    assert(personMasked === '\uE001'.repeat('「個人事業主全般」'.length),
+      `人の種類の引用は \\uE001（実際: ${JSON.stringify(personMasked)}）`);
+    const otherMasked = maskQuotes('「一般的に法人の場合は」');
+    assert(otherMasked === '\uE000'.repeat('「一般的に法人の場合は」'.length),
+      `それ以外は \\uE000（実際: ${JSON.stringify(otherMasked)}）`);
+  });
+
+  // ── 18. requestClauses 単体 ──────────────────────────────────────
+  await test('18 requestClauses: 文の切り出し・改行・読点・箇条書き・引用の塗りつぶし', () => {
+    assert(requestClauses('全体的に書き直してください。お願いします').join('|') === '全体的に書き直してください|お願いします',
+      `句点で区切る（実際: ${JSON.stringify(requestClauses('全体的に書き直してください。お願いします'))}）`);
+    const splitNewline = requestClauses('一行目です\n二行目です');
+    assert(splitNewline.length === 2 && splitNewline[0] === '一行目です' && splitNewline[1] === '二行目です',
+      `言い切りの行は改行で区切る（実際: ${JSON.stringify(splitNewline)}）`);
+    const joinedNewlineDesuNe = requestClauses('一行目ですね\n二行目です');
+    assert(joinedNewlineDesuNe.length === 1,
+      `言い切りでない「〜ですね」の行は改行で区切らない（実際: ${JSON.stringify(joinedNewlineDesuNe)}）`);
+    const joinedNewline = requestClauses('読者を\n法人に変えてください');
+    assert(joinedNewline.length === 1 && joinedNewline[0] === '読者を法人に変えてください',
+      `助詞で終わる行の改行は区切らない（実際: ${JSON.stringify(joinedNewline)}）`);
+    const direct = requestClauses('全体的に書き直してください補足の説明です。');
+    assert(direct[0] === '全体的に書き直してください' && direct.length === 2,
+      `「ください」の直後で区切る（実際: ${JSON.stringify(direct)}）`);
+    const noSplit = requestClauses('全体的に書き直してくださいとは言いません。');
+    assert(noSplit.length === 1, `「…くださいとは」は区切らない（実際: ${JSON.stringify(noSplit)}）`);
+    const connective = requestClauses('「A」→「B」に変更して、そのうえで全体的に書き直してください。');
+    assert(connective.length === 2 && connective[1] === 'そのうえで全体的に書き直してください',
+      `「そのうえで」の前の読点で区切る（実際: ${JSON.stringify(connective)}）`);
+    const bullets = requestClauses('1. ・「A社の例です。」を直してください\n② 語尾を直してください');
+    assert(bullets.length === 2 && bullets[0].startsWith('\uE000') && bullets[1] === '語尾を直してください',
+      `箇条書きの記号・番号を取り除き、引用は塗りつぶされる（実際: ${JSON.stringify(bullets)}）`);
+    const joinedBullets = requestClauses('1. ・「A社の例です。」を直して\n② 語尾を直してください');
+    assert(joinedBullets.length === 1,
+      `て形の行は次の番号の行とつながる（実際: ${JSON.stringify(joinedBullets)}）`);
+  });
+
+  // ── 19. タイトル・要約（別々に判定）──────────────────────────────
+  await test('19 タイトル・要約は名指しした方だけ更新し、読者の変更は両方更新する', async () => {
+    const article = makeArticle(standardBody());
+    const body = G.parseFrontmatter(article).body;
+    const responder = (request) => {
+      if (request.user.includes('JSON形式で {"title"')) {
+        return JSON.stringify({ title: '更新後のタイトル', summary: '更新後の要約です。' });
+      }
+      return body;
+    };
+    const run = async (comment) => {
+      let captured = null;
+      await withFakeModel(responder, async requests => {
+        const result = await G.regenerateTargeted(article, comment, {
+          sourceBlocks: { combined: '', figures: [] },
+        });
+        captured = { requests, parsed: G.parseFrontmatter(result) };
+      });
+      return captured;
+    };
+
+    const cases = [
+      ['タイトルも合わせて直してください。', 2, '更新後のタイトル', '試験用の要約です。'],
+      ['要約も合わせて直してください。', 2, '試験用の記事タイトル', '更新後の要約です。'],
+      ['読者を個人事業主全般に広げてください。', 2, '更新後のタイトル', '更新後の要約です。'],
+      ['ターゲットを美容室オーナーに絞ってください。', 2, '更新後のタイトル', '更新後の要約です。'],
+      ['タイトルに2025年とありますが、本文の年度が2024年のままなので本文を2025年に直してください。', 1, '試験用の記事タイトル', '試験用の要約です。'],
+      ['要約すると、この段落は冗長なので半分にしてください。', 1, '試験用の記事タイトル', '試験用の要約です。'],
+      ['タイトルは変えないで、「A社の例です。」→「B社の例です。」に変更して。', 1, '試験用の記事タイトル', '試験用の要約です。'],
+      ['タイトルはそのままで、語尾を丁寧にしてください。', 1, '試験用の記事タイトル', '試験用の要約です。'],
+      ['ターゲットが広すぎます', 1, '試験用の記事タイトル', '試験用の要約です。'],
+    ];
+    for (const [comment, calls, title, summary] of cases) {
+      const { requests, parsed } = await run(comment);
+      assert(requests.length === calls, `呼び出し回数: ${comment}（期待 ${calls} / 実際: ${requests.length}）`);
+      assert(parsed.meta.title === title, `タイトル: ${comment}（実際: ${parsed.meta.title}）`);
+      assert(parsed.meta.summary === summary, `要約: ${comment}（実際: ${parsed.meta.summary}）`);
+      if (calls === 2) {
+        assert(requests[1].request.user.includes('変更を求められていない項目は、現在の値をそのまま返してください'),
+          `タイトル用の呼び出しに未変更項目の指示がある: ${comment}`);
+      }
+    }
+
+    const fm = [
+      ['タイトルも合わせて直してください。', { title: true, summary: false, readerChange: false }],
+      ['要約も合わせて直してください。', { title: false, summary: true, readerChange: false }],
+      ['読者を個人事業主全般に広げてください。', { title: false, summary: false, readerChange: true }],
+      ['要約すると、この段落は冗長なので半分にしてください。', { title: false, summary: false, readerChange: false }],
+      ['タイトルは変えないで、「A社の例です。」→「B社の例です。」に変更して。', { title: false, summary: false, readerChange: false }],
+      ['タイトルはそのままで、語尾を丁寧にしてください。', { title: false, summary: false, readerChange: false }],
+      ['タイトルに2025年とありますが、本文の年度が2024年のままなので本文を2025年に直してください。', { title: false, summary: false, readerChange: false }],
+      ['ターゲットが広すぎます', { title: false, summary: false, readerChange: false }],
+    ];
+    for (const [comment, expected] of fm) {
+      const req = frontmatterChangeRequest(comment);
+      assert(req.title === expected.title && req.summary === expected.summary && req.readerChange === expected.readerChange,
+        `frontmatterChangeRequest: ${comment}（実際: ${JSON.stringify(req)}）`);
+    }
+  });
+
+  // ── 20. M5 本文が変わらないときの警告 ────────────────────────────
+  await test('20 warnIfUnchanged: 本文が変わらないときの警告', async () => {
+    const body = standardBody();
+    const article = makeArticle(body);
+
+    await withFakeModel(() => body, async requests => {
+      const result = await G.regenerateTargeted(article, `${COMMENT_872}\nタイトルも合わせて直してください。`, {
+        sourceBlocks: { combined: '', figures: [] }, warnIfUnchanged: true,
+      });
+      assert(requests.length === 1, `warnIfUnchanged: タイトル用の呼び出しはしない（実際: ${requests.length}）`);
+      const parsed = G.parseFrontmatter(result);
+      assert(parsed.body.trim() === body.trim(), '本文は元のまま');
+      assert(parsed.meta.review_status === 'needs_revision', `review_status=needs_revision（実際: ${parsed.meta.review_status}）`);
+      assert(String(parsed.meta.review_comment).includes('【自動再生成の警告】'), 'review_comment に【自動再生成の警告】');
+      assert(String(parsed.meta.review_comment).includes('本文を変更せずに返した'), 'review_comment に「本文を変更せずに返した」');
+    });
+
+    const bannedBody = `## 消費税の課税事業者の判定
+
+読後に書類を確認します。
+
+## 課税標準額の計算
+
+1,100万円の試算です。
+
+## まとめ
+
+制度の内容を確認しました。
+
+---
+
+${DISCLAIMER}`;
+    await withFakeModel(() => bannedBody, async () => {
+      const result = await G.regenerateTargeted(makeArticle(bannedBody), '確認してください。', {
+        sourceBlocks: { combined: '', figures: [] }, warnIfUnchanged: true,
+      });
+      const parsed = G.parseFrontmatter(result);
+      assert(String(parsed.meta.review_comment).includes('【自動反映は一部のみ】'), '禁止表現あり: 【自動反映は一部のみ】');
+      assert(!parsed.body.includes('読後') && parsed.body.includes('読み終えたあと'), '禁止表現が置き換えられた本文');
+      assert(parsed.meta.review_status === 'needs_revision', '禁止表現あり: needs_revision');
+    });
+
+    const changedBody = body.replace('制度の内容を確認しました。', '制度の内容を確認しました。補足です。');
+    await withFakeModel(() => changedBody, async () => {
+      const result = await G.regenerateTargeted(article, '確認してください。', {
+        sourceBlocks: { combined: '', figures: [] }, warnIfUnchanged: true,
+      });
+      assert(G.parseFrontmatter(result).meta.review_status === 'draft', '1 か所変われば draft');
+    });
+
+    await withFakeModel(() => body, async () => {
+      const result = await G.regenerateTargeted(article, '確認してください。', {
+        sourceBlocks: { combined: '', figures: [] },
+      });
+      assert(G.parseFrontmatter(result).meta.review_status === 'draft', 'オプション無し: 本文が同じでも draft');
+    });
+
+    await withFakeModel(() => body, async requests => {
+      const result = await G.regenerateSection(article, '確認してください。', {
+        type: 'section_only', sectionHint: '存在しない見出しの確認',
+      }, { sourceBlocks: { combined: '', figures: [] }, warnIfUnchanged: true });
+      const parsed = G.parseFrontmatter(result);
+      assert(requests.length === 1, `regenerateSection から targeted へ切り替わり 1 回（実際: ${requests.length}）`);
+      assert(parsed.meta.review_status === 'needs_revision', 'section fallback: needs_revision');
+      assert(String(parsed.meta.review_comment).includes('【自動再生成の警告】'), 'section fallback: 警告が付く');
+    });
+
+    const fs = require('fs');
+    const source = fs.readFileSync(path.join(ROOT, 'scripts/generate-draft.js'), 'utf8');
+    assert(source.includes('regenerateTargeted(existing, comment, { warnIfUnchanged: true })'),
+      'main: regenerateTargeted に warnIfUnchanged: true');
+    assert(source.includes('regenerateSection(existing, comment, classification, { warnIfUnchanged: true })'),
+      'main: regenerateSection に warnIfUnchanged: true');
+  });
+
+  // ── 21. L1 プロンプトの文言 ──────────────────────────────────────
+  await test('21 L1: targeted / section のプロンプトに「改善」が無く、穏当な「です・ます」調の文言がある', () => {
+    const meta = { title: '試験用の記事タイトル', summary: '試験用の要約です。' };
+    const body = standardBody();
+    const tone = '穏当な「です・ます」調（書き換える箇所だけ）。';
+    const prompts = [
+      ['buildTargetedPrompt', partial.buildTargetedPrompt(meta, COMMENT_872, body, '')],
+      ['buildTargetedPromptRetry', partial.buildTargetedPromptRetry(meta, COMMENT_872, body, 10, body.length, '')],
+      ['buildSectionPrompt（差し替え）', partial.buildSectionPrompt(meta, '確認事項を直してください。',
+        { heading: '確認事項', body: '本文です。' }, { type: 'factual_correction' }, '')],
+    ];
+    for (const [label, prompt] of prompts) {
+      const system = prompt.system || '';
+      const user = prompt.user || '';
+      assert(!system.split(KEEP).join('').includes('改善') && !user.split(KEEP).join('').includes('改善'),
+        `${label}: KEEP_UNCHANGED_RULE 以外に「改善」が無い`);
+      assert(`${system}\n${user}`.includes(tone),
+        `${label}: 穏当な「です・ます」調の文言がある`);
+      assert(`${system}\n${user}`.includes(KEEP), `${label}: KEEP_UNCHANGED_RULE が残っている`);
+    }
+    assert(prompts[0][1].user.includes(`${body}\n\n${tone}`),
+      'buildTargetedPrompt: user の本文のすぐ後ろが穏当な「です・ます」調（書き換える箇所だけ）。');
+    assert(prompts[1][1].user.includes(`${body}\n\n${tone}`),
+      'buildTargetedPromptRetry: user の本文のすぐ後ろが穏当な「です・ます」調（書き換える箇所だけ）。');
+  });
+
+  // ── 22. 今の経路を保つ ───────────────────────────────────────────
+  await test('22 #872・#820・#825・#840・#866 の経路は今のまま', () => {
+    for (const [label, comment] of [['#872', COMMENT_872], ['#820', COMMENT_820]]) {
+      const r = classifyRevision(comment);
+      assert(r.type === 'factual_correction' && r.scope === 'targeted',
+        `${label}: factual_correction / targeted（実際: ${r.type}/${r.scope}）`);
+    }
+    const titleOnly = classifyRevision('タイトルの「せどり確定申告の経費はどこまで？レシートがない場合の証明方法」→「せどりの確定申告の経費はどこまで計上できる？レシートがない場合の証明方法」に変えて。');
+    assert(titleOnly.type === 'title_only' && titleOnly.scope === 'frontmatter',
+      `#825: title_only / frontmatter（実際: ${titleOnly.type}/${titleOnly.scope}）`);
+    const r840 = classifyRevision('・「处理」→「処理」に変更して。\n\n・今後は「処理」という文字は「処理」という文字で書いて。');
+    assert(r840.type === 'factual_correction' && r840.scope === 'targeted',
+      `#840: factual_correction / targeted（実際: ${r840.type}/${r840.scope}）`);
+    const r866 = classifyRevision('「商品と私物を同じ口座で払う。どちらが仕入れか分からなくなり、事業分の切り分けができません。」→「商品と私物を同じ口座で払うと、どちらが仕入れか分かりにくくなり、取引の記録などで事業分を区分する手間が増えます。」に変更して。');
+    assert(r866.type === 'factual_correction' && r866.scope === 'targeted',
+      `#866: factual_correction / targeted（実際: ${r866.type}/${r866.scope}）`);
+  });
+
+  // ── 23. R13b 改行で区切る条件 ────────────────────────────────────
+  await test('23 R13b 改行で区切る条件（句点・空行・言い切りのあとだけ区切る）', () => {
+    const assertFull = comment => {
+      const r = classifyRevision(comment);
+      assert(r.type === 'full_regenerate' && r.scope === 'full',
+        `full: full_regenerate / full: ${JSON.stringify(comment)}（実際: ${r.type}/${r.scope}）`);
+      assert(isExplicitFullRewrite(r) === true,
+        `full: isExplicitFullRewrite=true: ${JSON.stringify(comment)}`);
+    };
+    const assertNotFull = comment => {
+      const r = classifyRevision(comment);
+      assert(r.type !== 'full_regenerate' && r.scope !== 'full',
+        `full でない: ${JSON.stringify(comment)}（実際: ${r.type}/${r.scope}）`);
+    };
+
+    // full でない（名詞・見出しだけの行は次の行とつながる）
+    const nounLines = [
+      '第2章\n全体的に書き直してください',
+      '【注意点】\n全部作り直してください',
+      'Q&A\n最初から書き直してください',
+      '「よくある質問」\n全体的に書き直してください',
+      '具体例の段落\n全面的に書き直してください',
+    ];
+    for (const comment of nounLines) assertNotFull(comment);
+
+    // full でない（て形などの行は次の行とつながる）
+    const continuationLines = [
+      '全体的に作り直して\nほしいとは思っていません',
+      '構成を変えて\nという意味ではありません',
+      '全体的に書き直して\nいただく必要はありません',
+      '最初から書き直して\nくださいとは言っていません',
+      '読者を法人に変えて\nほしいわけではありません',
+    ];
+    for (const comment of continuationLines) assertNotFull(comment);
+    assert(isReaderChangeRequest('読者を法人に変えて\nほしいわけではありません') === false,
+      '読者を法人に変えて\\nほしいわけではありません: isReaderChangeRequest=false');
+
+    const teFormContinuations = [
+      '全体的に書き直して\nも効果は薄いので、数字だけ直してください',
+      '構成を変えて\nいる途中なので、今回は触らないでください',
+      '全部作り直して\nしまうと困ります',
+      '最初から書き直して\nみるのはやめてください',
+    ];
+    for (const comment of teFormContinuations) assertNotFull(comment);
+
+    // full でない（言い切りの後ろがひらがなで始まる行はつながる）
+    assertNotFull('全体的に書き直してください\nとは言いません');
+
+    // full でない（3 版目で追加）
+    for (const comment of [
+      '全体的に書き直して\n欲しいわけではない',
+      '全体的に作り直して\n意味がないので、数字だけ直してください',
+      '最初から書き直してほしいです\nが、今回は誤字だけ直してください',
+    ]) assertNotFull(comment);
+
+    // full でない（3 版目で期待を full から変えた）
+    for (const comment of [
+      '「A社の例です。」→「B社の例です。」に変更して\n全文を書き直してください',
+      '全体的に書き直してください\nよろしくお願いします',
+      '「A社の例です。」→「B社の例です。」に変更して\nそのうえで全体的に書き直してください',
+      '「A社の例です。」→「B社の例です。」に変更して\nすみません、全部作り直してください',
+    ]) assertNotFull(comment);
+
+    // full のまま
+    for (const comment of [
+      '全文リライト\nお願いします',
+      '全部作り直してください\n見出しも短くしてください',
+      '全部作り直してください\nそのうえで見出しも短くしてください',
+      '全部作り直してください\n\nお願いします',
+      '全部作り直してください\r\n\r\nお願いします',
+      '全部作り直してください\n　\nお願いします',
+      '全部作り直してください\n',
+    ]) assertFull(comment);
+
+    const c1 = requestClauses('第2章\n全体的に書き直してください');
+    assert(c1.length === 1 && c1[0] === '第2章全体的に書き直してください',
+      `requestClauses: 名詞の行は 1 つ（実際: ${JSON.stringify(c1)}）`);
+    const c2 = requestClauses('全体的に作り直して\nほしいとは思っていません');
+    assert(c2.length === 1, `requestClauses: 続きの行は 1 つ（実際: ${JSON.stringify(c2)}）`);
+    const c3 = requestClauses('「A」→「B」に変更して\n全文を書き直してください');
+    assert(c3.length === 1, `requestClauses: て形の行は 1 つ（実際: ${JSON.stringify(c3)}）`);
+    const c4 = requestClauses('全体的に書き直してください\nよろしくお願いします');
+    assert(c4.length === 1, `requestClauses: 言い切りの後ろがひらがなの行は 1 つ（実際: ${JSON.stringify(c4)}）`);
+    const c5 = requestClauses('全体的に書き直して\nも効果は薄い');
+    assert(c5.length === 1, `requestClauses: て形の後ろが続く行は 1 つ（実際: ${JSON.stringify(c5)}）`);
+    const c6 = requestClauses('「A」→「B」に変更して\nそのうえで全体的に書き直してください');
+    assert(c6.length === 1, `requestClauses: そのうえで の行は 1 つ（実際: ${JSON.stringify(c6)}）`);
+    const c7 = requestClauses('全体的に書き直して\n欲しいわけではない');
+    assert(c7.length === 1, `requestClauses: 欲しいわけではない の行は 1 つ（実際: ${JSON.stringify(c7)}）`);
+    const c8 = requestClauses('最初から書き直してほしいです\nが、今回は誤字だけ直してください');
+    assert(c8.length === 1, `requestClauses: ひらがなの接続の行は 1 つ（実際: ${JSON.stringify(c8)}）`);
+    const c9 = requestClauses('全部作り直してください\n見出しも短くしてください');
+    assert(c9.length === 2, `requestClauses: 言い切りの後ろが漢字の行は 2 つ（実際: ${JSON.stringify(c9)}）`);
+    const c10 = requestClauses('全部作り直してください\nそのうえで見出しも短くしてください');
+    assert(c10.length === 2, `requestClauses: 言い切りの後ろが LEAD の語の行は 2 つ（実際: ${JSON.stringify(c10)}）`);
+    const c11 = requestClauses('全部作り直してください\n\nお願いします');
+    assert(c11.length === 2, `requestClauses: 空行の後ろは 2 つ（実際: ${JSON.stringify(c11)}）`);
+
+    const r15a = 'タイトルは\n変えないで、「C社の例です。」→「D社の例です。」に変更して。';
+    const r15aResult = classifyRevision(r15a);
+    assert(r15aResult.type === 'factual_correction' && r15aResult.scope === 'targeted',
+      `R15a: factual_correction / targeted（実際: ${r15aResult.type}/${r15aResult.scope}）`);
+    assert(frontmatterChangeRequest(r15a).title === false, 'R15a: frontmatterChangeRequest.title=false');
   });
 
   console.log(`\n=== 結果 ===\nPASS: ${passed} / FAIL: ${failed}`);

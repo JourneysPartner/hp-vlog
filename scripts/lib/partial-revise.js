@@ -404,7 +404,7 @@ function sourceSection(sourceBlock) {
 // 対象セクションだけを渡し、そのセクションだけを返してもらう。
 function buildSectionPrompt(meta, comment, section, classification, sourceBlock) {
   const isAdd = classification.type === 'add_section';
-  const sys = 'あなたは日本の税理士事務所のブログライターです。記事の指定セクションだけを、差し戻しコメントに沿って改善します。記事全体は作り直しません。';
+  const sys = 'あなたは日本の税理士事務所のブログライターです。記事の指定セクションだけを、差し戻しコメントに沿って修正します。記事全体は作り直しません。';
 
   if (isAdd) {
     return {
@@ -425,7 +425,7 @@ ${sourceSection(sourceBlock)}
 
   return {
     system: sys,
-    user: `以下の記事セクションを、差し戻しコメントに沿って改善してください。
+    user: `以下の記事セクションを、差し戻しコメントに沿って修正してください。
 このセクション（## 見出し含む）だけを Markdown で返してください。他のセクションや frontmatter は出力しないでください。
 ${KEEP_UNCHANGED_RULE}
 
@@ -437,7 +437,7 @@ ${comment}
 ${section.body}
 ${sourceSection(sourceBlock)}
 表の指摘があれば GFM テーブル（| 列 | 列 | と |---|---| 区切り）で正しく整える。
-見出しの階層は h2/h3 のみ。穏当な「です・ます」調。誇大表現禁止。`,
+見出しの階層は h2/h3 のみ。穏当な「です・ます」調（書き換える箇所だけ）。誇大表現禁止。`,
   };
 }
 
@@ -466,7 +466,7 @@ ${sourceSection(sourceBlock)}
 【記事本文（現状）— これを全文ベースに、指摘箇所のみ最小修正したものを出力】
 ${body}
 
-穏当な「です・ます」調。誇大表現禁止。`,
+穏当な「です・ます」調（書き換える箇所だけ）。誇大表現禁止。`,
   };
 }
 
@@ -507,7 +507,7 @@ ${sourceSection(sourceBlock)}
 【記事本文（現状）— これを全文ベースに、指摘箇所のみ最小修正したものを出力】
 ${body}
 
-穏当な「です・ます」調。誇大表現禁止。`,
+穏当な「です・ます」調（書き換える箇所だけ）。誇大表現禁止。`,
   };
 }
 

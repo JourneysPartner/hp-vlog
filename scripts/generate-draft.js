@@ -23,7 +23,7 @@ const { buildReferencePagesBlock, findReferencePages,
   findUnappliedReferencePages, formatReferencePages } = require('./lib/nta-reference-pages');
 const { getChangesForTopic, formatChangesForPrompt } = require('./lib/tax-law-changes');
 const { loadDenylist, findMatchingEntry, isTimeLimitedExpired, detectDenyIntent } = require('./lib/denylist');
-const { classifyRevision, splitRevisionPoints, matchesOutsideQuotes, isExplicitFullRewrite, isReaderChangeRequest } = require('./lib/revision-classifier');
+const { classifyRevision, splitRevisionPoints, isExplicitFullRewrite, frontmatterChangeRequest } = require('./lib/revision-classifier');
 const partial = require('./lib/partial-revise');
 const { buildGenerationPrompt } = require('./lib/article-prompt-builder');
 const { buildReplacementOutlineBlock, formatReplacementFrontmatter, normalizeReplacementSlugs } = require('./lib/replaces');
@@ -2381,7 +2381,7 @@ async function enforceTitleBannedPhrases(content, comment) {
 }
 
 // ── 部分再生成: section（対象セクションのみ差し替え／追加）──────
-async function regenerateSection(existingContent, comment, classification, { preserveTitle = false, sourceBlocks } = {}) {
+async function regenerateSection(existingContent, comment, classification, { preserveTitle = false, sourceBlocks, warnIfUnchanged = false } = {}) {
   const { meta, body } = parseFrontmatter(existingContent);
   const { intro, sections } = partial.splitSections(body);
   const { combined: srcBlock, figures: srcFigures } = sourceBlocks || await buildRegenSourceBlocks(meta, body);
@@ -2409,7 +2409,7 @@ async function regenerateSection(existingContent, comment, classification, { pre
   if (idx < 0) {
     // 対象が特定できない → targeted にフォールバック（全文最小修正）
     console.warn('[regenerate] 対象セクション特定不可 → targeted にフォールバック');
-    return regenerateTargeted(existingContent, comment, { preserveTitle: preserveTitle || Boolean(classification && classification.preserveTitle), sourceBlocks });
+    return regenerateTargeted(existingContent, comment, { preserveTitle: preserveTitle || Boolean(classification && classification.preserveTitle), sourceBlocks, warnIfUnchanged });
   }
   const { system, user } = partial.buildSectionPrompt(meta, comment, sections[idx], classification, srcBlock);
   const notes = partial.removeNewInternalNotes(sections[idx].raw, postProcessBodyOnly((await callSimpleOpenAI({ system, user, figures: srcFigures }, 4096, { kind: 'body' })).text));
@@ -2451,7 +2451,7 @@ function internalNotesWarning(existingContent, body, comment) {
   return rebuildWithBodyAndWarning(existingContent, body, comment + note);
 }
 
-async function regenerateTargeted(existingContent, comment, { preserveTitle = false, sourceBlocks, materialsRecorded = false } = {}) {
+async function regenerateTargeted(existingContent, comment, { preserveTitle = false, sourceBlocks, materialsRecorded = false, warnIfUnchanged = false } = {}) {
   const { body, meta } = parseFrontmatter(existingContent);
   const origLen = body.trim().length;
 
@@ -2496,6 +2496,20 @@ async function regenerateTargeted(existingContent, comment, { preserveTitle = fa
     console.warn('[regenerate] ⚠ 元本文を維持し、review_comment に警告を追記します。');
     const warnNote = `\n\n【自動再生成の警告】このコメントを自動で本文に反映できませんでした（LLM が ${guard.reason}）。手動で該当箇所を直すか、コメントを具体化して再度お試しください。`;
     return rebuildWithBodyAndWarning(existingContent, body, comment + warnNote);
+  }
+  if (warnIfUnchanged) {
+    const norm = s => String(s).replace(/\s+/g, ' ').trim();
+    const sanitized = sanitizeBannedPhrases(body);
+    if (norm(revised) === norm(sanitized)) {
+      if (sanitized !== body) {
+        console.warn('[regenerate] ⚠ targeted: 本文が変わらなかった（禁止表現の自動置換のみ適用）');
+        return rebuildWithBodyAndWarning(existingContent, sanitized,
+          comment + '\n\n【自動反映は一部のみ】禁止表現の自動置換だけ適用しました（LLM が本文を変更せずに返したため）。その他のご指示は手動でご確認ください。');
+      }
+      console.warn('[regenerate] ⚠ targeted: 本文が変わらなかった → review_comment に警告を追記します。');
+      return rebuildWithBodyAndWarning(existingContent, body,
+        comment + '\n\n【自動再生成の警告】このコメントを自動で本文に反映できませんでした（LLM が本文を変更せずに返したため）。手動で該当箇所を直すか、コメントを具体化して再度お試しください。');
+    }
   }
   let result = rebuildWithBody(existingContent, revised);
   if (!preserveTitle) result = await maybeUpdateTitleForTargeted(result, comment, meta);
@@ -2608,18 +2622,22 @@ async function regenerateMultiPoint(existingContent, comment, plan, { sourceBloc
 
 /**
  * targeted 修正後、差し戻しコメントがタイトルや要約にも影響する場合に更新する。
- * タイトル・要約を更新するのは、コメントがタイトル・要約を名指ししたとき（引用の外）か、
- * 記事の読者・ターゲットの変更をはっきり求めたときだけ。
+ * タイトル・要約は別々に判定し、変更を求められた項目だけを反映する
+ * （読者の変更をはっきり求めたときは両方）。求められていない項目は現在の値のまま。
  */
 async function maybeUpdateTitleForTargeted(content, comment, origMeta) {
-  const titleNamed = matchesOutsideQuotes(/タイトル/, comment);
-  const summaryNamed = matchesOutsideQuotes(/要約|サマリー|summary|(?:メタ|meta).{0,8}(?:説明|description)/i, comment);
-  if (!titleNamed && !summaryNamed && !isReaderChangeRequest(comment)) return content;
+  const req = frontmatterChangeRequest(comment);
+  const wantTitle = req.title || req.readerChange;
+  const wantSummary = req.summary || req.readerChange;
+  if (!wantTitle && !wantSummary) return content;
+  const targetLabel = wantTitle && wantSummary ? 'タイトルと要約' : wantTitle ? 'タイトルだけ' : '要約だけ';
 
   const { body, meta } = parseFrontmatter(content);
   const { text: raw } = await callSimpleOpenAI({
     system: 'あなたは日本の税理士事務所のブログ編集者です。差し戻しコメントを踏まえて、記事のタイトルと要約（summary）を修正してください。JSON形式で返してください。',
-    user: `差し戻しコメントの指摘を踏まえ、以下の記事のタイトルと要約を修正してください。
+    user: `差し戻しコメントの指摘を踏まえ、以下の記事の${targetLabel}を修正してください。
+変更してよい項目: ${targetLabel}
+差し戻しコメントで変更を求められていない項目は、現在の値をそのまま返してください。
 JSON形式で {"title":"修正後タイトル","summary":"修正後要約（120文字以内）"} だけを返してください。
 
 【差し戻しコメント】
@@ -2642,12 +2660,12 @@ ${body.slice(0, 500)}`,
     const jsonMatch = raw.match(/\{[\s\S]*\}/);
     if (jsonMatch) {
       const parsed = JSON.parse(jsonMatch[0]);
-      if (parsed.title) newTitle = parsed.title.replace(/^["「『]|["」』]$/g, '');
-      if (parsed.summary) newSummary = parsed.summary.replace(/^["「『]|["」』]$/g, '');
+      if (wantTitle && parsed.title) newTitle = parsed.title.replace(/^["「『]|["」』]$/g, '');
+      if (wantSummary && parsed.summary) newSummary = parsed.summary.replace(/^["「『]|["」』]$/g, '');
     }
   } catch (e) {
     const line = raw.trim().replace(/^["「『]|["」』]$/g, '');
-    if (line.length >= 4) newTitle = line;
+    if (wantTitle && line.length >= 4) newTitle = line;
   }
 
   let result = content;
@@ -3340,11 +3358,11 @@ async function main() {
       console.log('[regenerate] title_only: 本文を保持し frontmatter のみ更新');
     } else if (scope === 'section') {
       // section スコープ: 対象セクションだけ抽出して差し替え／追加
-      content = await regenerateSection(existing, comment, classification);
+      content = await regenerateSection(existing, comment, classification, { warnIfUnchanged: true });
       console.log('[regenerate] section: 対象セクションのみ差し替え');
     } else if (scope === 'targeted') {
       // targeted: 本文全体を渡し「指摘箇所のみ最小修正」
-      content = await regenerateTargeted(existing, comment);
+      content = await regenerateTargeted(existing, comment, { warnIfUnchanged: true });
       console.log('[regenerate] targeted: 指摘箇所のみ最小修正');
     } else {
       // full: 全文再生成（従来）
