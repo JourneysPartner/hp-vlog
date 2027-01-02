@@ -24,7 +24,8 @@ published_at: "2026-12-05T12:01:32.470+09:00"
 pr_number: ""
 preview_url: ""
 created_at: "2026-12-04T00:06:42.172Z"
-updated_at: "2026-12-05T12:01:32.470+09:00"
+updated_at: "2027-01-01T16:10:00.000+09:00"
+reviewed_at: "2027-01-01T16:10:00.000+09:00"
 source_bundle: "https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6505.htm;https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6375.htm;https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6498.htm;https://www.nta.go.jp/taxes/shiraberu/taxanswer/shohi/6501.htm;消費税法30条;消費税法37条;消費税法施行令56条;消費税法施行令57条の2;消費税法施行規則17条;消費税法施行令70条の13"
 tax_terms: "税込経理 税抜経理 簡易課税 仕入税額控除"
 fact_plan_status: "ok"
@@ -198,7 +199,7 @@ publish_slot: "morning"
 
 ## 判断を誤ったときに起きること
 
-- 簡易課税なのに輸入消費税を積み上げて控除してしまうと、控除しすぎの申告になります
+- 簡易課税なのに、みなし仕入率ではなく輸入消費税の実額で控除してしまうと、実額とみなし額のどちらが大きいかで、控除しすぎにも控除不足にもなります
 - 免税事業者のまま仮払消費税等に分けて還付を期待しても、還付を受けられるのは課税事業者に限られます
 - 輸入許可書を保存していないと、その輸入分の仕入税額控除の根拠を欠きます
 - 関税と輸入消費税をまとめて租税公課で処理すると、原価と仮払消費税等の区分が崩れます
