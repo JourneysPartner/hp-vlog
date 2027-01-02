@@ -13,7 +13,10 @@
  * 実際の LLM 呼び出しは呼び出し側（generate-draft.js / content-model）に任せる。
  */
 
-const { classifyRevision, extractSectionHint, RULES } = require('./revision-classifier');
+const { classifyRevision } = require('./revision-classifier');
+
+// 部分修正のプロンプトで、指摘箇所以外を変えないことを明示する文言。
+const KEEP_UNCHANGED_RULE = '差し戻しコメントで指摘された箇所以外は、一字一句変えずに元の文章のまま残すこと（言い回しの改善・表現の統一・補足の追加・削除・並べ替えもしない）。';
 
 // ── 本文を h2（## ）単位のセクションに分割 ──────────────────────
 // 戻り値: { intro, sections: [{ heading, body, raw }] }
@@ -209,16 +212,7 @@ function planRevisionSteps(split, sections) {
   if (preface.type === 'title_only') title = { kind: 'title', points: [], texts: [], classification: preface };
   for (const point of split.points) {
     const classified = classifyInstruction(point.text);
-    let classification = classified.classification;
-    const text = classified.text.replace(/\s+/g, ' ').trim();
-    if (classification.type === 'full_regenerate' && !classification.denySuppression &&
-        classification.reason === 'コメントが長く広範囲の修正と判断（120文字以上）' &&
-        !RULES.some(rule => rule.patterns.some(pattern => pattern.test(text)))) {
-      // 番号付きの一指摘が具体的で長い場合は、全文を渡して最小修正する。
-      classification = { ...classification, type: 'factual_correction', scope: 'targeted',
-        sectionHint: extractSectionHint(point.text),
-        reason: '指摘が長い（複数の指摘の 1 つなので全文の最小修正）' };
-    }
+    const classification = classified.classification;
     classifications.push({ no: point.no, ...classification });
     if (classification.type === 'full_regenerate' || classification.denySuppression) {
       return { fallback: true, reason: `指摘 ${point.no}: ${classification.reason}`, classifications };
@@ -410,7 +404,7 @@ function sourceSection(sourceBlock) {
 // 対象セクションだけを渡し、そのセクションだけを返してもらう。
 function buildSectionPrompt(meta, comment, section, classification, sourceBlock) {
   const isAdd = classification.type === 'add_section';
-  const sys = 'あなたは日本の税理士事務所のブログライターです。記事の指定セクションだけを、差し戻しコメントに沿って改善します。記事全体は作り直しません。';
+  const sys = 'あなたは日本の税理士事務所のブログライターです。記事の指定セクションだけを、差し戻しコメントに沿って修正します。記事全体は作り直しません。';
 
   if (isAdd) {
     return {
@@ -431,8 +425,9 @@ ${sourceSection(sourceBlock)}
 
   return {
     system: sys,
-    user: `以下の記事セクションを、差し戻しコメントに沿って改善してください。
+    user: `以下の記事セクションを、差し戻しコメントに沿って修正してください。
 このセクション（## 見出し含む）だけを Markdown で返してください。他のセクションや frontmatter は出力しないでください。
+${KEEP_UNCHANGED_RULE}
 
 【差し戻しコメント】
 ${comment}
@@ -442,7 +437,7 @@ ${comment}
 ${section.body}
 ${sourceSection(sourceBlock)}
 表の指摘があれば GFM テーブル（| 列 | 列 | と |---|---| 区切り）で正しく整える。
-見出しの階層は h2/h3 のみ。穏当な「です・ます」調。誇大表現禁止。`,
+見出しの階層は h2/h3 のみ。穏当な「です・ます」調（書き換える箇所だけ）。誇大表現禁止。`,
   };
 }
 
@@ -451,9 +446,9 @@ ${sourceSection(sourceBlock)}
 // という指示と隣接し、出力が断片化しにくいため。
 function buildTargetedPrompt(meta, comment, body, sourceBlock) {
   return {
-    system: 'あなたは日本の税理士事務所のブログ編集者です。差し戻しコメントで指摘された箇所のみを最小限修正し、それ以外は元の文章をそのまま保ちます。本文を書き換えたり短くしたりしてはいけません。事実の修正は、添付された出典の本文だけを根拠に行い、記憶で数字や適用範囲を補ってはいけません。',
+    system: 'あなたは日本の税理士事務所のブログ編集者です。差し戻しコメントで指摘された箇所のみを最小限修正し、それ以外は元の文章をそのまま保ちます。本文を書き換えたり短くしたりしてはいけません。事実の修正は、添付された出典の本文だけを根拠に行い、記憶で数字や適用範囲を補ってはいけません。\n' + KEEP_UNCHANGED_RULE,
     user: `以下の記事本文を、差し戻しコメントで指摘された箇所だけ最小限修正してください。
-指摘されていない箇所は元の文章をそのまま維持し、不要な書き換えはしないでください。
+${KEEP_UNCHANGED_RULE}
 修正後の「本文 Markdown 全体」だけを返してください（frontmatter は出力しない）。
 
 【絶対に守る制約】
@@ -471,7 +466,7 @@ ${sourceSection(sourceBlock)}
 【記事本文（現状）— これを全文ベースに、指摘箇所のみ最小修正したものを出力】
 ${body}
 
-穏当な「です・ます」調。誇大表現禁止。`,
+穏当な「です・ます」調（書き換える箇所だけ）。誇大表現禁止。`,
   };
 }
 
@@ -480,13 +475,14 @@ ${body}
 // 「前回失敗の通告 + 絶対遵守の出力フォーマット指示」を強化する。
 function buildTargetedPromptRetry(meta, comment, body, prevOutputLen, origBodyLen, sourceBlock) {
   return {
-    system: 'あなたは日本の税理士事務所のブログ編集者です。差し戻しコメントで指摘された箇所のみを最小限修正し、それ以外は元の文章をそのまま保ちます。指示が技術的に難しい・該当文字列が無い等の場合でも、必ず元の本文を全文そのまま出力すること。短縮・要約・拒否メッセージ・解説文の出力は厳禁です。',
+    system: 'あなたは日本の税理士事務所のブログ編集者です。差し戻しコメントで指摘された箇所のみを最小限修正し、それ以外は元の文章をそのまま保ちます。指示が技術的に難しい・該当文字列が無い等の場合でも、必ず元の本文を全文そのまま出力すること。短縮・要約・拒否メッセージ・解説文の出力は厳禁です。\n' + KEEP_UNCHANGED_RULE,
     user: `【前回出力の問題】
 前回の出力は ${prevOutputLen} 文字でした（元本文は ${origBodyLen} 文字）。
 本文の 60% 未満まで縮小されたため、システムにより破棄されました。
 
 【今回の指示】
 以下の記事本文を、差し戻しコメントで指摘された箇所だけ最小限修正してください。
+${KEEP_UNCHANGED_RULE}
 **修正できない・該当箇所が見つからない・指示が曖昧な場合も、必ず元本文を全文そのまま出力してください**。
 「拒否メッセージ」「修正不能の説明文」「短い要約」「箇条書きだけ」を返してはいけません。
 
@@ -511,7 +507,7 @@ ${sourceSection(sourceBlock)}
 【記事本文（現状）— これを全文ベースに、指摘箇所のみ最小修正したものを出力】
 ${body}
 
-穏当な「です・ます」調。誇大表現禁止。`,
+穏当な「です・ます」調（書き換える箇所だけ）。誇大表現禁止。`,
   };
 }
 
@@ -650,6 +646,7 @@ function isBodyShrinkageSuspicious(originalBody, newBody, minRatio = 0.6) {
 }
 
 module.exports = {
+  KEEP_UNCHANGED_RULE,
   splitSections,
   joinSections,
   findTargetSectionIndex,

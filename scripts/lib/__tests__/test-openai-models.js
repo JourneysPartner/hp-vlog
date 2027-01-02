@@ -158,7 +158,7 @@ async function main() {
       assert(workflow.includes('regenerate_failed'));
       assert(workflow.includes('if: failure()\n'));
       const source = fs.readFileSync(path.join(__dirname, '../../generate-draft.js'), 'utf8');
-      assert(source.includes('regenerateWithContentModel(existing, comment)'));
+      assert(source.includes('regenerateWithContentModel(existing, comment, { explicitFullRewrite: isExplicitFullRewrite(classification) })'));
     } finally { fs.rmSync(dir, { recursive: true, force: true }); }
   });
   await test('R6', '差し戻しの全文生成失敗は呼び出し元へ返り、元の記事を保持する', async () => {

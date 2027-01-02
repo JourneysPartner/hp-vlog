@@ -121,17 +121,20 @@ async function main() {
       assert.equal(P.planRevisionSteps(splitRevisionPoints(`1. 表を直してください\n2. ${text}${'補足の説明です。'.repeat(20)}`), sections).fallback, true);
     }
   });
-  await test('3b 長さだけで全文分類された具体的な置換指摘は targeted', () => {
+  await test('3b 長い具体的な置換指摘は単独でも番号付きでも targeted', () => {
     const point = `2. 「変更前の文章です」を「変更後の文章です」に直してください。${'確認する資料の記載を根拠にしてください。'.repeat(8)}`;
     assert(point.length > 120);
-    assert.equal(classifyRevision(point).type, 'full_regenerate', '単独コメントの既存分類は変えない');
+    const single = classifyRevision(point);
+    assert.equal(single.type, 'factual_correction');
+    assert.equal(single.scope, 'targeted');
+    assert.equal(single.reason, 'デフォルト: 指摘箇所のみ最小修正（部分修正優先）');
     const plan = P.planRevisionSteps(splitRevisionPoints(`1. 表を直してください\n${point}`), sections);
     assert.equal(plan.fallback, false);
     const targeted = plan.steps.find(step => step.kind === 'targeted');
     assert.deepEqual(targeted.points, [2]);
     assert.deepEqual(targeted.classification, {
       type: 'factual_correction', scope: 'targeted', sectionHint: '変更前の文章です',
-      reason: '指摘が長い（複数の指摘の 1 つなので全文の最小修正）', denySuppression: false,
+      reason: 'デフォルト: 指摘箇所のみ最小修正（部分修正優先）', denySuppression: false,
     });
     assert(targeted.instruction.includes(point));
   });
